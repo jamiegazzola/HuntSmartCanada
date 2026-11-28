@@ -785,7 +785,7 @@ function osProvincePanel() {
 }
 function osRegionPanel(rows) {
   const speciesCount = [...new Set(rows.map(r => r.species))].length;
-  return `<div class="os-region-summary"><b>Everything huntable in ${osEscape(osRegionName(osSelectedRegion))}</b><span>${speciesCount} species/categories · ${rows.length} General Open Season rows. Choose a species or exact opportunity below to highlight matching WMUs.</span></div>${osOpportunityList(rows)}`;
+  return `<div class="os-region-summary"><b>Archived seasons in ${osEscape(osRegionName(osSelectedRegion))}</b><span>${speciesCount} species/categories · ${rows.length} General Open Season rows. Choose a species or exact opportunity below to highlight matching WMUs.</span></div>${osOpportunityList(rows)}`;
 }
 function osSpeciesPanel(rows) {
   const wmus = osWMUsForRows(rows);
@@ -1632,7 +1632,7 @@ function osProvincePanel() {
 }
 function osRegionPanel(rows) {
   const speciesCount = [...new Set(rows.map(r => r.species))].length;
-  return `<div class="os-region-summary"><b>Everything huntable in ${osEscape(osSelectedRegionLabel())}</b><span>${speciesCount} species/categories · ${rows.length} General Open Season rows. Choose a species or exact opportunity below to highlight matching WMUs.</span></div>${osOpportunityList(rows)}`;
+  return `<div class="os-region-summary"><b>Archived seasons in ${osEscape(osSelectedRegionLabel())}</b><span>${speciesCount} species/categories · ${rows.length} General Open Season rows. Choose a species or exact opportunity below to highlight matching WMUs.</span></div>${osOpportunityList(rows)}`;
 }
 function osSpeciesPanel(rows) {
   const wmus = osWMUsForRows(rows);
@@ -3889,7 +3889,7 @@ Object.assign(window, {
     const zoneText = zones > 0
       ? `${zones} LEH-only zone${zones === 1 ? '' : 's'} shown for ${sp} in WMU ${exactWmu}.`
       : `No matching LEH-only zone polygons found for ${sp} in WMU ${exactWmu}.`;
-    const regionLinks = regs.map(k => `<a href="${synopsisHref(synopsisPageForRegion(k))}" target="_blank" rel="noopener">Open ${osEscape(osRegionName ? osRegionName(k) : 'Region ' + k)} synopsis</a>`).join('');
+    const regionLinks = regs.map(k => `<a href="${synopsisHref(synopsisPageForRegion(k))}" target="_blank" rel="noopener">Open ${osEscape(osRegionName ? osRegionName(k) : 'Region ' + k)} archived synopsis</a>`).join('');
     const mapLinks = osSynopsisMapLinksForRows(rows || []);
     return `<div class="os-leh-note">
       <strong>LEH-only zone context</strong>
@@ -4152,7 +4152,7 @@ Object.assign(window, {
   function v61SynopsisHref(page) { return `${SYN_PDF}#page=${encodeURIComponent(String(page || 1))}`; }
   function v61RegionLinks() {
     const regs = v61SelectedRegionKeys();
-    return regs.slice(0,4).map(k => `<a href="${v61SynopsisHref(SYN_REGION_PAGE[k] || 1)}" target="_blank" rel="noopener">Open ${osEscape(typeof osRegionName === 'function' ? osRegionName(k) : 'Region ' + k)} synopsis</a>`).join('');
+    return regs.slice(0,4).map(k => `<a href="${v61SynopsisHref(SYN_REGION_PAGE[k] || 1)}" target="_blank" rel="noopener">Open ${osEscape(typeof osRegionName === 'function' ? osRegionName(k) : 'Region ' + k)} archived synopsis</a>`).join('');
   }
   function v61LEHNotice(rows) {
     const sp = v61SelectedSpecies();
@@ -4492,7 +4492,7 @@ Object.assign(window, {
   function v62SynopsisHref(page) { return `${SYN_PDF}#page=${encodeURIComponent(String(page || 1))}`; }
   function v62RegionLinks() {
     const regs = (typeof osSelectedRegionKeys === 'function') ? osSelectedRegionKeys().map(String) : [];
-    return regs.slice(0,2).map(k => `<a href="${v62SynopsisHref(SYN_REGION_PAGE[k] || 1)}" target="_blank" rel="noopener">Open ${osEscape(typeof osRegionName === 'function' ? osRegionName(k) : 'Region ' + k)} synopsis</a>`).join('');
+    return regs.slice(0,2).map(k => `<a href="${v62SynopsisHref(SYN_REGION_PAGE[k] || 1)}" target="_blank" rel="noopener">Open ${osEscape(typeof osRegionName === 'function' ? osRegionName(k) : 'Region ' + k)} archived synopsis</a>`).join('');
   }
   function v62LEHNotice() {
     const sp = v62Species(), wmu = v62WMU();
@@ -4878,7 +4878,7 @@ Object.assign(window, {
   function synopsisHref(page) { return `${SYN_PDF}#page=${encodeURIComponent(String(page || 1))}`; }
   function regionLinks() {
     const regs = (typeof osSelectedRegionKeys === 'function') ? osSelectedRegionKeys().map(String) : [];
-    return regs.slice(0,2).map(k => `<a href="${synopsisHref(SYN_REGION_PAGE[k] || 1)}" target="_blank" rel="noopener">Open ${osEscape(typeof osRegionName === 'function' ? osRegionName(k) : 'Region ' + k)} synopsis</a>`).join('');
+    return regs.slice(0,2).map(k => `<a href="${synopsisHref(SYN_REGION_PAGE[k] || 1)}" target="_blank" rel="noopener">Open ${osEscape(typeof osRegionName === 'function' ? osRegionName(k) : 'Region ' + k)} archived synopsis</a>`).join('');
   }
   function lehNotice() {
     const sp = currentSpecies(), wmu = currentWMU();
@@ -4945,7 +4945,7 @@ Object.assign(window, {
 
   function cleanupLegend(){
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
-      el.innerHTML = '<span><i class="selected matching"></i> Matching WMU</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
+      el.innerHTML = '<span><i class="selected matching"></i> Matching WMU</span><span>2024–2026 archive</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });
   }
 
@@ -5161,7 +5161,7 @@ Object.assign(window, {
 
   function polishLegend(){
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
-      el.innerHTML = '<span><i class="selected matching"></i> Matching WMU</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
+      el.innerHTML = '<span><i class="selected matching"></i> Matching WMU</span><span>2024–2026 archive</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });
   }
 
@@ -5663,7 +5663,7 @@ Object.assign(window, {
       const k = regs && regs[0];
       const pages = { '1':21, '2':28, '3':34, '4':38, '5':44, '6':50, '7A':57, '7B':62, '8':68 };
       const label = (typeof osRegionName === 'function' && k) ? osRegionName(k) : 'region synopsis';
-      return k ? `<a href="./2024-2026%20hunting%20synopsis.pdf#page=${pages[String(k)] || 1}" target="_blank" rel="noopener">Open ${esc(label)} synopsis</a>` : '';
+      return k ? `<a href="./2024-2026%20hunting%20synopsis.pdf#page=${pages[String(k)] || 1}" target="_blank" rel="noopener">Open ${esc(label)} archived synopsis</a>` : '';
     } catch(e) { return ''; }
   }
   function noteHtml(){
@@ -5964,7 +5964,7 @@ Object.assign(window, {
     if (!k) return '';
     const label = (typeof osRegionName === 'function') ? osRegionName(k) : ('Region ' + k);
     const page = REGION_PAGE[String(k)] || 1;
-    return `<a class="os-leh-mini-link" href="${PDF}#page=${page}" target="_blank" rel="noopener">Synopsis</a>`;
+    return `<a class="os-leh-mini-link" href="${PDF}#page=${page}" target="_blank" rel="noopener">Archived synopsis</a>`;
   }
   function updateHeaderButton(){
     const btn = document.getElementById('osPanelViewLEHBtn');
@@ -6285,7 +6285,7 @@ Object.assign(window, {
     const k = selectedRegions()[0];
     if (!k) return '';
     const page = REGION_PAGE[String(k)] || 1;
-    return `<a class="os-leh-mini-link" href="${PDF}#page=${page}" target="_blank" rel="noopener">Synopsis</a>`;
+    return `<a class="os-leh-mini-link" href="${PDF}#page=${page}" target="_blank" rel="noopener">Archived synopsis</a>`;
   }
   function miniNoteHtml(){
     if (!selectedSpecies() || !selectedWMU()) return '';

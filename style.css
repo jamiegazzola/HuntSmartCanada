@@ -10977,3 +10977,30 @@ body.hs-filter-map-modal-open { overflow: hidden !important; }
     font-size: 15px !important;
   }
 }
+
+#bcOpenSeasonsPage .os-archive-notice {
+  margin: 8px 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#bcOpenSeasonsPage .os-archive-notice a {
+  color: var(--accent-bright);
+  text-decoration: underline;
+}
+
+#mapPage .fullmap-expand-results {
+  display: none;
+}
+
+.fm-card-odds-context {
+  flex: 0 1 auto;
+  max-width: 48%;
+  text-align: right;
+}
+.fm-card-basis {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.3;
+}

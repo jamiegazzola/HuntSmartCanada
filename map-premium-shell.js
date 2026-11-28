@@ -370,6 +370,11 @@
   #mapPage.hs-premium-map .fullmap-goto-btn {
     display: none !important;
   }
+  #mapPage.hs-premium-map #fullMapResultsDrawer.is-collapsed .fullmap-expand-results {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 36px;
+  }
   #mapPage.hs-premium-map .fullmap-results-title { font-size: 15px !important; }
   #mapPage.hs-premium-map .fullmap-results-count {
     margin-top: 3px !important;
@@ -484,10 +489,11 @@
     const odds = firstCard.querySelector('.fm-card-odds');
     const success = firstCard.querySelector('.fm-card-success');
     const successSort = !!document.querySelector('#fmSortSuccess.active');
-    const value = successSort && success
-      ? String(success.textContent || '').replace(/\s*success\s*/i, '').trim()
-      : String(odds && odds.textContent || '').trim();
+    const [successValue, successBasis] = (success?.textContent || '').split(' success · ');
+    const value = successSort ? (successBasis ? successValue : '') : odds?.textContent.trim();
+    const basis = successSort ? successBasis : firstCard.querySelector('.fm-card-basis')?.textContent.trim();
     const label = successSort ? 'Highest hunter success' : 'Best draw odds';
+    const labelText = basis ? `${label} · ${basis}` : label;
     const speciesText = species ? species.textContent.trim() : 'Top opportunity';
     const valueText = value || '—';
 
@@ -504,7 +510,7 @@
       const labelEl = summary.querySelector('.hs-premium-summary-label');
       const speciesEl = summary.querySelector('.hs-premium-summary-species');
       const valueEl = summary.querySelector('.hs-premium-summary-value');
-      if (labelEl && labelEl.textContent !== label) labelEl.textContent = label;
+      if (labelEl && labelEl.textContent !== labelText) labelEl.textContent = labelText;
       if (speciesEl && speciesEl.textContent !== speciesText) speciesEl.textContent = speciesText;
       if (valueEl && valueEl.textContent !== valueText) valueEl.textContent = valueText;
     }
@@ -570,6 +576,11 @@
     const d = drawer();
     if (!d || d.__hsPremiumObserved) return;
     d.__hsPremiumObserved = true;
+    d.querySelector('.fullmap-expand-results')?.addEventListener('click', function () {
+      d.classList.remove('is-collapsed');
+      d.querySelector('.fullmap-sort-btn.active')?.focus();
+      setTimeout(() => fullMapInstance?.resize(), 200);
+    });
     drawerObserver = new MutationObserver(function (mutations) {
       if (!mutations.some(function (mutation) { return mutation.type === 'attributes'; })) return;
       syncDrawerState();

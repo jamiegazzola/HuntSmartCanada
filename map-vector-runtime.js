@@ -198,6 +198,13 @@
     }
   }
 
+  function prepareGOSRegions() {
+    if (typeof BC_REGION_GEOJSON !== 'undefined') return Promise.resolve();
+    return loadScript(`./bc-region-geojson.js?v=${TILE_VERSION}`).catch(error => {
+      console.warn('[HuntSmart General Open Seasons] Using WMU boundaries for regions', error);
+    });
+  }
+
   function wrapFullMap() {
     const original = unwrapPerformanceGate(window.fullMapInit);
     if (typeof original !== 'function') return;
@@ -238,7 +245,7 @@
       if (pending) return pending;
       if (document.getElementById('osMapLoading')?.dataset.state === 'error' && !options?.retry) return;
       setHuntMapStatus('osMapLoading', 'loading', 'Loading BC General Open Seasons map…');
-      pending = Promise.all([prepareGeometry('BC'), ensureHuntMapLibrary()])
+      pending = Promise.all([prepareGeometry('BC'), prepareGOSRegions(), ensureHuntMapLibrary()])
         .then(() => {
           patchMapboxPrototype();
           return original.apply(this, arguments);

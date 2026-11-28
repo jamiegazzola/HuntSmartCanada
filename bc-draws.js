@@ -114,11 +114,22 @@ let selAreas = new Set(); // applied from filter page fpSelBap
 // BC Data Catalogue draw report is finalized through fall 2025.
 const BC_ACTUAL_ODDS_YEAR = 2025;
 
-function getBCActualOdds(r) {
-  const ydo = r.yearly_draw_odds || {};
-  if (ydo[BC_ACTUAL_ODDS_YEAR] !== undefined) return parseFloat(ydo[BC_ACTUAL_ODDS_YEAR]);
-  const years = Object.keys(ydo).map(Number).filter(y => y <= BC_ACTUAL_ODDS_YEAR).sort((a,b)=>b-a);
-  return years.length > 0 ? parseFloat(ydo[years[0]]) : null;
+function getBCDrawOdds(r) {
+  if (r.actual_results_match) {
+    let year = 0;
+    let pct = null;
+    for (const [key, value] of Object.entries(r.yearly_draw_odds || {})) {
+      const reportYear = Number(key);
+      const reportPct = parseFloat(value);
+      if (reportYear > year && reportYear <= BC_ACTUAL_ODDS_YEAR && Number.isFinite(reportPct)) {
+        year = reportYear;
+        pct = reportPct;
+      }
+    }
+    if (year) return { pct, year, basis: `${year} draw odds` };
+  }
+  const pct = parseFloat(r['%']);
+  return { pct: Number.isFinite(pct) ? pct : null, basis: 'Synopsis odds' };
 }
 
 function bcOddsForChart(r) {
@@ -483,20 +494,23 @@ function toggleChartView(chartId, mode, btn) {
 }
 
 // ── Compute 10yr harvest avg from bar chart data (single source of truth for badge) ──
-function computeHarvestAvg(yearlyData) {
+function computeHarvestSummary(yearlyData) {
   if (!yearlyData) return null;
-  const vals = Object.entries(yearlyData)
-    .filter(([y]) => String(y).slice(0,4) < '2025')  // exclude incomplete current year
+  const values = Object.entries(yearlyData)
+    .filter(([year]) => String(year).slice(0,4) < '2025') // exclude incomplete current year
     .sort((a,b) => String(a[0]).slice(0,4).localeCompare(String(b[0]).slice(0,4)))
     .slice(-10)
-    .map(e => parseFloat(e[1]))
-    .filter(v => isFinite(v) && v >= 0);
-  if (vals.length < 1) return null;
-  const avg = vals.reduce((a,b)=>a+b,0) / vals.length;
-  // yearly_fill_rates stores decimals (0.29 = 29%); AB history stores percents (29)
-  // Detect by whether all values are <= 1
-  const isDecimal = vals.every(v => v <= 1);
-  return Math.round(isDecimal ? avg * 100 : avg);
+    .map(([, value]) => parseFloat(value))
+    .filter(value => Number.isFinite(value) && value >= 0);
+  if (!values.length) return null;
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  // BC stores fractions and AB historical files store percentages.
+  const scale = values.every(value => value <= 1) ? 100 : 1;
+  return { rate: Math.round(mean * scale), years: values.length };
+}
+
+function computeHarvestAvg(yearlyData) {
+  return computeHarvestSummary(yearlyData)?.rate ?? null;
 }
 
 function computeABHarvestAvg(species, wmu) {
@@ -770,7 +784,8 @@ function applyFilters() {
 
   // Season sort: Aug=earliest; pre-Aug months wrap to end
   if (sortMode==='odds') {
-    filtered.sort((a,b)=>(getBCActualOdds(b)||0)-(getBCActualOdds(a)||0));
+    const odds = new Map(filtered.map(row => [row, getBCDrawOdds(row).pct ?? -1]));
+    filtered.sort((a,b)=>odds.get(b)-odds.get(a));
   } else if (sortMode==='success') {
     filtered.sort((a,b) => {
       const fa = computeHarvestAvg(a.yearly_fill_rates);
@@ -866,8 +881,8 @@ function toggleSavedCard(key) {
 
 // Builds expand HTML for a BC draw — used by both draw cards and saved cards
 function buildBCExpandHTML(r, idPrefix) {
-  const actualPct = getBCActualOdds(r);
-  const pct = actualPct !== null ? fmt(actualPct) : fmt(r['%']);
+  const drawOdds = getBCDrawOdds(r);
+  const pct = fmt(drawOdds.pct);
   const fr  = computeHarvestAvg(r.yearly_fill_rates);
   const frFmt = fr !== null ? fr + '%' : null;
   const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
@@ -947,7 +962,7 @@ function buildBCExpandHTML(r, idPrefix) {
       <div class="ei"><div class="ei-label">Draw Code</div><div class="ei-val">${r.Code}</div></div>
       <div class="ei"><div class="ei-label">Zone</div><div class="ei-val">${r.Zone||'—'}</div></div>
       <div class="ei"><div class="ei-label">Season</div><div class="ei-val">${r.Season}</div></div>
-      <div class="ei"><div class="ei-label">Draw Odds (${BC_ACTUAL_ODDS_YEAR} actual)</div><div class="ei-val">${pct}</div></div>
+      <div class="ei"><div class="ei-label">${drawOdds.basis}</div><div class="ei-val">${pct}</div></div>
       <div class="ei"><div class="ei-label">Tags Available</div><div class="ei-val">${r.Tags}</div></div>
       ${r.fill_rate_alltime!=null?`<div class="ei"><div class="ei-label">Harvest Success (all-time)</div><div class="ei-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:10px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></div></div>`:''}
     </div>
@@ -964,9 +979,9 @@ function renderCards() {
   if (WRITEUPS) show.forEach(r=>{ if(!r.writeup){const k=`${r.Species}_${r.MU}_${r.Code}`;if(WRITEUPS[k])r.writeup=WRITEUPS[k];}});
 
   function buildBCCard(r,i) {
-    const actualPct = getBCActualOdds(r);
-    const pct = actualPct !== null ? fmt(actualPct) : fmt(r['%']);
-    const cls = oddsClass(actualPct !== null ? actualPct : r['%']);
+    const drawOdds = getBCDrawOdds(r);
+    const pct = fmt(drawOdds.pct);
+    const cls = oddsClass(drawOdds.pct);
     const fr = computeHarvestAvg(r.yearly_fill_rates);
     const frFmt = fr !== null ? fr + '%' : null;
     const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
@@ -981,9 +996,9 @@ function renderCards() {
           <div class="card-class">${r.Class}${r.Zone?' &nbsp;·&nbsp; Zone '+r.Zone:''}</div>
           ${fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`}
         </div>
-        <div class="odds-badge" data-tooltip="Draw Odds: % of applicants who were drawn in ${BC_ACTUAL_ODDS_YEAR} (actual result from BC data catalogue).">
+        <div class="odds-badge">
           <div class="odds-pct">${pct}</div>
-          <div class="odds-ratio">${BC_ACTUAL_ODDS_YEAR}</div>
+          <div class="odds-ratio">${drawOdds.basis}</div>
         </div>
       </div>
       <div class="card-info">

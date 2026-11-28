@@ -1,11 +1,10 @@
 /* HuntSmart map cold-start prewarm runtime.
- * Keeps optional/heavy overlays lazy while warming only the tiny WMU vector manifest
- * and the first likely viewport tiles before the user opens the Map tab.
+ * Warms the WMU index and first likely viewport tiles when a user heads for Maps.
  */
 (function () {
   'use strict';
 
-  const VERSION = '2026-10-30-prewarm-v1';
+  const VERSION = '2026-11-28-prewarm-v2';
   const state = {
     started: false,
     completed: false,
@@ -107,18 +106,6 @@
     }
   }
 
-  function scheduleIdlePrewarm() {
-    const run = () => {
-      if (document.visibilityState === 'hidden') return;
-      prewarm();
-    };
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(run, { timeout: 2200 });
-    } else {
-      setTimeout(run, 900);
-    }
-  }
-
   function installIntentPrewarm() {
     const selector = '#navMap, #mNavMap, [data-tab="map"], [data-section="map"], [data-page="map"]';
     const warmFromIntent = event => {
@@ -139,5 +126,4 @@
 
   installConnectionHints();
   installIntentPrewarm();
-  scheduleIdlePrewarm();
 })();

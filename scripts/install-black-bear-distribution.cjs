@@ -103,7 +103,7 @@ html=replace(html,'  <div id="error" ','  <div id="hs-grizzly-legend" class="hs-
 fs.appendFileSync(file('app.css'),'\nbody.bc-grizzly-distribution:not(.hunter-success-only) .layer-note:not([hidden]){display:block!important}\n');
 html=html.replace(/app\.css\?v=[^"]+/,'app.css?v=bc-grizzly-stats-20261124');
 html=html.replace(/app\.js\?v=[^"]+/,'app.js?v=bc-grizzly-stats-20261124');
-html=html.replace(/harvest-success\.js\?v=[^"]+/,'harvest-success.js?v=bc-grizzly-stats-20261124');
+html=html.replace(/harvest-success\.js\?v=[^"]+/,'harvest-success.js?v=coverage-20261128');
 
 
 /* Grizzly-only distribution statistics: exact published subunit attributes. */

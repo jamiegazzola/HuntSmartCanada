@@ -43,7 +43,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
 <link rel="preload" as="image" href="./images/hero-bg.jpg" fetchpriority="high"/>
-<link href="./style.css?v=map-recovery-20261128" rel="stylesheet"/>
+<link href="./style.css?v=20261128-data-context" rel="stylesheet"/>
 <link href="./homepage-polish.css?v=20261127mapfirst" rel="stylesheet"/>
 <link href="./auth-styles.css?v=20260611e" rel="stylesheet"/>
 <link href="./stripe-styles.css?v=20260611e" rel="stylesheet"/>
@@ -1064,6 +1064,7 @@ summary.hs-green-detail-toggle:focus-visible,
         </div>
         <div class="os-map-legend">
           <span><i class="selected matching"></i> Matching WMU</span>
+          <span>2024–2026 archive</span>
           <a class="os-gos-updates" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>
         </div>
       </div>
@@ -1075,6 +1076,10 @@ summary.hs-green-detail-toggle:focus-visible,
             <h2 id="osPanelTitle">BC General Open Seasons</h2>
             <span id="osResultsCount">0 season rows</span>
           </div>
+          <p class="os-archive-notice"><strong>2024–2026 season archive.</strong>
+            <a href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis" target="_blank" rel="noopener">Current BC synopsis</a>
+            · <a href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">In-season updates</a>
+          </p>
           <div class="os-panel-actions">
             <button type="button" onclick="osBackToProvince()">Back to BC</button>
             <button type="button" onclick="osClearWMU()">Clear WMU</button>
@@ -1235,10 +1240,11 @@ summary.hs-green-detail-toggle:focus-visible,
               </label>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
+              <button type="button" class="fullmap-expand-results fullmap-goto-btn" aria-controls="fullMapResultsGrid">Show draws</button>
               <button class="fullmap-goto-btn" id="fullMapGotoBtn" onclick="fullMapGoToDraws()">
                 View Full List →
               </button>
-              <button class="fullmap-close-results" onclick="fullMapCloseResults()">✕</button>
+              <button class="fullmap-close-results" onclick="fullMapCloseResults()" aria-label="Close draw results">✕</button>
             </div>
           </div>
           <div class="fullmap-results-sort-row">

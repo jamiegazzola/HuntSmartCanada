@@ -58,4 +58,5 @@ jobs:
           done
           node --check site/maps.js
           node --check site/terrain-intelligence.js
+          node scripts/test-map-startup.cjs
           echo "Local build and HTTP smoke passed; no Netlify deployment was requested."

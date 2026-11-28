@@ -177,6 +177,7 @@
     return Number.isFinite(area)&&area>0?area:null;
   }
   let areaByWmu=new Map();
+  const UNCOMPARABLE_WMU_COLOR='#8c9494';
   function densityFor(id,record=unitStats(id)){
     const area=areaByWmu.get(id);
     // Pooled hunters are hunter-years. Convert to mean per reported year.
@@ -203,6 +204,12 @@
         span.append(swatch,document.createTextNode(name));
         legendNode.append(span);
       });
+      const unavailable=document.createElement('span');
+      unavailable.className='hs-elk-data-note';
+      const grey=document.createElement('i');
+      grey.style.backgroundColor=UNCOMPARABLE_WMU_COLOR;
+      unavailable.append(grey,document.createTextNode('Insufficient or missing estimates'));
+      legendNode.append(unavailable);
       if(mapMetric==='success'&&documentedWithoutRate()>0){
         const item=document.createElement('span');
         item.className='hs-inspected-legend';
@@ -422,8 +429,7 @@
     return {hunters,kills,years,rate:checked&&Number.isFinite(checked[0])?checked[0]:Math.round(1000*kills/hunters)/10,
       reliable:hunters>=(pooled?50:10)&&kills<=hunters&&
         (!checked||checked[1]==='ratio_comparable')&&
-        Number.isFinite(years)&&years>=(pooled?Math.min(3,requested):1),
-      coverage:years+'/'+requested};
+      Number.isFinite(years)&&years>=(pooled?Math.min(3,requested):1)};
   }
   function unitStats(id) {
     if(!sampleCache.has(id))sampleCache.set(id,sample(selectedRow(id)));
@@ -503,7 +509,7 @@
       const classScale=mapMetric==='success'?
         ((elkPolicy.isElk(key())||key()==='wood_bison')?elkSuccessClasses:classes):densityClasses;
       const colour=classScale.find(x=>value<=x.max)?.color||'#c45145';
-      return {fillColor:ok?colour:documented?INSPECTION_EVIDENCE_COLOR:'#8c9494',
+      return {fillColor:ok?colour:documented?INSPECTION_EVIDENCE_COLOR:UNCOMPARABLE_WMU_COLOR,
         fillOpacity:(excluded?0:ok?0.76:documented?0.38:record?0.17:0.07)*opacity,
         strokeColor:id===selectedWmu?'#fff':ok?'#e5e7da':documented?'#c3d4e3':'#a9aeae',
         strokeOpacity:(excluded?0:ok?0.85:documented?0.9:0.28)*opacity,
@@ -564,15 +570,15 @@
     if(!card)return;
     const write=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value;};
     write('hs-wmu-title','WMU '+id);
-    write('hs-wmu-meta',label()+' · '+selectedYearLabel());
     write('hs-wmu-rate',s?.reliable?s.rate.toFixed(1)+'%':'—');
     write('hs-wmu-harvest',s?Math.round(s.kills).toLocaleString():'—');
     write('hs-wmu-hunters',s?Math.round(s.hunters).toLocaleString():'—');
     const density=densityFor(id,s);
     write('hs-wmu-density',density===null?'—':density.toFixed(density<10?1:0));
-    const densityDescription=document.getElementById('hs-wmu-meta');
-    if(densityDescription)densityDescription.textContent=label()+' · '+selectedYearLabel()+
-      (mapMetric==='density'?' · Hunter density':' · Hunter success');
+    const requestedYears=selectedYears().length;
+    const coverage=requestedYears>1?' · '+(s?.years||0)+' of '+requestedYears+' years reported':'';
+    write('hs-wmu-meta',label()+' · '+selectedYearLabel()+
+      (mapMetric==='density'?' · Hunter density':' · Hunter success')+coverage);
     const inspected=recordedKills(id);
     const recordedNode=document.getElementById('hs-wmu-recorded');
     const inspectionSource=document.getElementById('hs-wmu-inspection-source');
@@ -595,10 +601,10 @@
       'BC LEH survey estimates only. GOS and combined rates are unavailable. Only single-WMU hunts are mapped; sums across hunt codes represent hunter participations, not unique hunters.':
       'Combined resident estimates (LEH and GOS); original survey response counts are not supplied. Annual ratios may be volatile in low-volume units; not subspecies-specific.';
     const huntersLabel=document.getElementById('hs-wmu-hunters-label');
-    if(huntersLabel)huntersLabel.textContent=huntMode()==='leh'?'LEH hunter participations':'Hunters';
+    if(huntersLabel)huntersLabel.textContent=huntMode()==='leh'?'LEH hunter participations':
+      requestedYears>1?'Est. hunter participations':'Est. hunters';
     if(!s?.reliable)caveats.push(s?'Low estimated hunter volume or non-comparable harvest/hunter ratio. This is a presentation rule, not a statistical confidence interval.':'No comparable resident estimate for this period.');
     if(!s?.reliable&&s?.kills>0)caveats.push('Estimated harvest is reported here even though this sample cannot support a comparable success rate. This does not mean zero harvest.');
-    if(s?.coverage&&selectedYears().length>1)caveats.push('Reported years: '+s.coverage+'.');
     if(elkPolicy.isElk(key()))caveats.push('BC provincial ELK harvest statistics combine Roosevelt and Rocky Mountain elk; the success rate is not subspecies-specific.');
     else if(!EXACT.has(key()))caveats.push('BC category: '+(NAMES[code()]||'unavailable')+'; not subspecies-specific.');
     if(elkPolicy.isRocky(key()))caveats.push('Regions 1 and 2 are excluded from the Rocky Mountain elk view. Interior all-elk figures are not confirmed Rocky Mountain elk success.');
