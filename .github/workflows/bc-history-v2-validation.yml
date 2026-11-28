@@ -1,0 +1,38 @@
+name: BC LEH History V2 Validation
+on:
+  pull_request:
+    branches: [preview/live-production-github]
+    paths:
+      - scripts/build-bc-historical-success-v2.mjs
+      - .github/workflows/bc-history-v2-validation.yml
+      - draws.json
+  push:
+    branches: [preview/live-production-github]
+    paths:
+      - scripts/build-bc-historical-success-v2.mjs
+      - .github/workflows/bc-history-v2-validation.yml
+      - draws.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test conservative identity and metric rules
+        run: node scripts/build-bc-historical-success-v2.mjs --self-test
+      - name: Generate source-pinned parallel history
+        run: node scripts/build-bc-historical-success-v2.mjs draws.json bc-history-v2-artifacts
+      - name: Verify legacy data unchanged
+        run: git diff --exit-code -- draws.json
+      - name: Upload reproducible survey and validation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bc-history-v2-validation
+          path: bc-history-v2-artifacts/
+          retention-days: 14
