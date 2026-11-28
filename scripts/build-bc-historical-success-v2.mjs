@@ -130,7 +130,15 @@ if(!process.argv.includes('--self-test')) {
  const bytes=Buffer.from(await response.arrayBuffer());
  const result=build(JSON.parse(drawsBytes),parseCsv(bytes.toString('utf8')));
  if(result.stats.officialYearRange[1]<2024)throw Error('Official data regressed below previously verified 2024');
- if(!result.stats.exactAnchors||!result.stats.acceptedObservations)throw Error('No validated history; inspect source schema or identity bridge');
+ if(!result.stats.exactAnchors||!result.stats.acceptedObservations){
+   const raw=parseCsv(bytes.toString('utf8')), current=JSON.parse(drawsBytes), officialRows=raw.map(official).filter(Boolean);
+   const latest=officialRows.filter(r=>r.year===result.stats.officialYearRange[1]);
+   const counts={}; for(const r of result.records) counts[r.reason]=(counts[r.reason]||0)+1;
+   const pairs=current.slice(0,80).flatMap(d=>latest.filter(o=>o.code===code(d.Code)).slice(0,1).map(o=>({current:{species:norm(d.Species),region:region(d.MU_General),area:norm(d.Area),wmu:wmu(d.MU),zone:norm(d.Zone),animalClass:norm(d.Class),season:currentSeason(d.Season)},official:o,rawDates: ['Season 1 Start','Season 1 End','Season 2 Start','Season 2 End'].map(k=>raw[o.row-2][k]),rawRegion:raw[o.row-2].Region})));
+   const fields=['species','region','area','wmu','zone','animalClass','season'];
+   console.log(JSON.stringify({stats:result.stats,counts,latestRows:latest.length,parseableIdentities:latest.filter(o=>o.identity).length,fieldMatches:Object.fromEntries(fields.map(k=>[k,pairs.filter(p=>p.current[k]===p.official[k]).length])),sample:pairs.slice(0,5)},null,2));
+   throw Error('No validated history; inspect source schema or identity bridge');
+ }
  const hash=b=>createHash('sha256').update(b).digest('hex');
  result.source={url:SOURCE,retrievedAt:new Date().toISOString(),sha256:hash(bytes),drawsSha256:hash(drawsBytes)};
  fs.mkdirSync(outDir,{recursive:true});
