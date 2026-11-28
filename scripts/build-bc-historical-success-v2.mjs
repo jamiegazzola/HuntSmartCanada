@@ -53,6 +53,18 @@ function official(r,i){
   o.identity=o.species&&o.region!==null&&o.area&&o.wmu&&o.animalClass&&o.season?JSON.stringify([o.species,o.regionRaw,o.area,o.wmu,o.zone,o.animalClass,o.season]):null;return o;
 }
 
+// Explicit semantic crosswalk, not learned from coincidental hunt-code matches.
+// Geographic area is accepted only when the source encodes the exact unqualified WMU + zone.
+// Multi-WMU hunts, footnotes and restrictions remain REVIEW.
+const SPECIES_CODES=Object.freeze({'BISON':'BISO','BLACK BEAR':'BEAB','CARIBOU':'CARI','MOOSE':'MOOS','MOUNTAIN GOAT':'GOAT','MULE DEER':'DEMU','ROCKY MOUNTAIN ELK':'ELK','ROOSEVELT ELK':'ELK','BIGHORN SHEEP':'SHEE','THINHORN SHEEP':'SHEE'});
+const CLASS_CODES=Object.freeze({'EITHER SEX':'EITHER SEX, ANY AGE','5 PT BULL':'AT LEAST 5 POINTS','ADULT':'ADULT ONLY','ANTLERLESS':'ANTLERLESS ONLY','BULL':'BULL ONLY','CALF ONLY':'CALF ONLY','AT LEAST 3/4 CURL':'AT LEAST 3/4 CURL','AT LEAST FULL CURL':'AT LEAST FULL CURL','EWE OR LAMB':'EWE OR LAMB ONLY','RAM':'RAM ONLY'});
+function currentIdentity(d){
+ const mu=wmu(d.MU),z=norm(d.Zone),m=mu.match(/^([1-8])-(\d{2})$/);
+ const r=region(d.MU_General),species=SPECIES_CODES[norm(d.Species)],animalClass=CLASS_CODES[norm(d.Class)],season=currentSeason(d.Season);
+ if(!m||!species||!animalClass||!season||r!==Number(m[1])||!norm(d.Area)||!/^([A-Z])?$/.test(z))return null;
+ const encoded=m[1]+m[2];
+ return {species,region:r,area:encoded+z,wmu:encoded,zone:z,animalClass,season};
+}
 function build(draws,raw){
   if(!Array.isArray(draws)||!draws.length)throw Error('Invalid draws input');
   const currentCodes=draws.map(r=>code(r.Code));if(currentCodes.some(c=>!c)||new Set(currentCodes).size!==draws.length)throw Error('Invalid or duplicate current hunt codes');
@@ -65,14 +77,14 @@ function build(draws,raw){
   for(const d of draws){
     const c=code(d.Code),legacy=Object.keys(d.yearly_fill_rates||{}).filter(y=>/^\d{4}$/.test(y)).map(Number).sort((a,b)=>a-b);
     const out={code:c,legacyYears:legacy,anchor:null,classification:'REVIEW',reason:null,observations:[],reviewYears:[]};records.push(out);
-    const meta={species:norm(d.Species),region:region(d.MU_General),area:norm(d.Area),wmu:wmu(d.MU),zone:norm(d.Zone),animalClass:norm(d.Class),season:currentSeason(d.Season)};
-    if(!meta.species||meta.region===null||!meta.area||!meta.wmu||!meta.animalClass||!meta.season){out.reason='incomplete_current_identity';continue;}
+    const meta=currentIdentity(d);
+    if(!meta){out.reason='unmapped_or_qualified_current_identity';continue;}
     const possible=(byCode.get(c)||[]).filter(r=>r.year===maxYear);
     const matches=possible.filter(r=>r.identity&&['species','region','area','wmu','zone','animalClass','season'].every(k=>r[k]===meta[k]));
     if(possible.length!==1||matches.length!==1){out.reason=possible.length?'ambiguous_or_mismatched_latest_identity':'no_latest_year_code';continue;}
     const anchor=matches[0];
     if((byYearIdentity.get(maxYear+'|'+anchor.identity)||[]).length!==1){out.reason='non_unique_latest_identity';continue;}
-    out.anchor={year:anchor.year,sourceRow:anchor.row,identity:JSON.parse(anchor.identity)};out.classification='EXACT';out.reason='strict_latest_code_and_full_identity';
+    out.anchor={year:anchor.year,sourceRow:anchor.row,identity:JSON.parse(anchor.identity)};out.classification='EXACT';out.reason='strict_latest_code_and_encoded_geography_class_season';
     // Walk back only through consecutive years. A gap, alternate code, duplicate or
     // identity change terminates accepted exact-code history. No silent code merges.
     const lineage=byIdentity.get(anchor.identity)||[];
@@ -98,13 +110,13 @@ function build(draws,raw){
   const short=records.filter(r=>r.legacyYears.length===2||r.legacyYears.length===3);
   const improved=short.filter(r=>r.observations.length>r.legacyYears.length);
   const stats={currentRecords:draws.length,officialRows:rows.length,invalidOfficialRows:raw.length-rows.length,officialYearRange:[minYear,maxYear],exactAnchors:records.filter(r=>r.anchor).length,reviewRecords:records.filter(r=>!r.anchor).length,acceptedObservations:records.reduce((n,r)=>n+r.observations.length,0),predecessorCandidateRows:candidates.length,predecessorCandidateRecords:new Set(candidates.map(r=>r.currentCode)).size,verifiedLineageObservations:0,shortHistoryRecords:short.length,shortHistoryExactAnchors:short.filter(r=>r.anchor).length,shortHistoryMoreAcceptedSurveyYears:improved.length,shortHistoryMaxAdditionalSurveyYears:Math.max(0,...improved.map(r=>r.observations.length-r.legacyYears.length))};
-  return {schemaVersion:2,metric:'estimated kills / estimated hunters (harvest per estimated hunter, not draw odds, fill rate, or probability of a successful hunter; can exceed 1)',policy:'Exact latest code and complete identity; unique consecutive same-code observations only. Predecessor codes remain REVIEW pending documented crosswalk. No legacy values merged.',stats,records,predecessorCandidates:candidates};
+  return {schemaVersion:2,metric:'estimated kills / estimated hunters (harvest per estimated hunter, not draw odds, fill rate, or probability of a successful hunter; can exceed 1)',policy:'Exact latest code, explicit species/class crosswalk, unqualified encoded WMU and zone, exact season; unique consecutive same-code observations only. Official elk/sheep codes do not independently establish subspecies. Predecessor codes remain REVIEW pending documented crosswalk. No legacy values merged.',stats,records,predecessorCandidates:candidates};
 }
 
 function selfTest(){
  const assert=(v,m)=>{if(!v)throw Error('Self-test: '+m);};
- const d={Code:'0001',Species:'Test species',MU:'1-01',MU_General:1,Area:'Test area',Zone:'A',Class:'Either sex',Season:'Oct 1-Oct 15',yearly_fill_rates:{2023:.5,2024:.2}};
- const row=(year,c='0001',extra={})=>({'Year':String(year),'Hunt Code':c,'Species':'Test species','Region':'1','LEH Hunt Area':'Test area','WMU':'1-1','Zone':'A','Animal Class':'Either sex','Season 1 Start':'2024-10-01','Season 1 End':'2024-10-15','Season 2 Start':'','Season 2 End':'','Estimated Hunters':'2.5','Estimated Kills':'3',...extra});
+ const d={Code:'0001',Species:'Bison',MU:'1-01',MU_General:1,Area:'Test area',Zone:'A',Class:'Either sex',Season:'Oct 1-Oct 15',yearly_fill_rates:{2023:.5,2024:.2}};
+ const row=(year,c='0001',extra={})=>({'Year':String(year),'Hunt Code':c,'Species':'BISO','Region':'1','LEH Hunt Area':'101A','WMU':'101','Zone':'A','Animal Class':'EITHER SEX, ANY AGE','Season 1 Start':'2024-10-01','Season 1 End':'2024-10-15','Season 2 Start':'','Season 2 End':'','Estimated Hunters':'2.5','Estimated Kills':'3',...extra});
  const r=build([d],[row(2022,'0002'),row(2023),row(2024)]);
  assert(r.records[0].observations.length===2,'same-code history');assert(r.records[0].observations[0].harvestPerEstimatedHunter===1.2,'ratio above one preserved');assert(r.predecessorCandidates.length===1,'predecessor is review only');
  assert(build([d],[row(2024),row(2024)]).stats.exactAnchors===0,'duplicate anchor');
@@ -117,7 +129,10 @@ function selfTest(){
  assert(build([d],[row(2024),row(2024,'0002')]).stats.exactAnchors===0,'concurrent equivalent codes');
  assert(date('2024-02-30')===null&&date('2024-02-29')==='02-29','calendar validation');
  assert(JSON.stringify(d.yearly_fill_rates)==='{"2023":0.5,"2024":0.2}','legacy untouched');
- return 12;
+ assert(build([{...d,MU:'1-01*'}],[row(2024)]).stats.exactAnchors===0,'qualified geography stays review');
+ assert(build([d],[row(2024,'0001',{'LEH Hunt Area':'102A'})]).stats.exactAnchors===0,'encoded hunt area mismatch');
+ assert(build([d],[row(2024,'0001',{'Animal Class':'ANTLERLESS ONLY'})]).stats.exactAnchors===0,'class mismatch');
+ return 15;
 }
 const passed=selfTest();
 console.log('Passed '+passed+' identity and metric self-tests');
