@@ -53,7 +53,7 @@ function refreshSavedBCDrawsFromData() {
 }
 
 function _bcDisplayOddsValue(r) {
-  if (typeof getBCActualOdds === 'function') return getBCActualOdds(r);
+  if (typeof getBCDrawOdds === 'function') return getBCDrawOdds(r).pct;
   const pct = parseFloat(r?.['%']);
   if (isFinite(pct)) return pct;
   const ydo = r?.yearly_draw_odds || {};

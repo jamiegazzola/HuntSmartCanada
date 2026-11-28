@@ -112,10 +112,7 @@ function renderDrawDetailPage() {
   if (type === 'BC') {
     const r = d;
     const isNewDraw = (typeof isNewSynopsisHunt === 'function') ? isNewSynopsisHunt(r) : !!r.is_new;
-    const rowPct = parseFloat(r['%']);
-    const actualPctRaw = (typeof getBCActualOdds === 'function') ? getBCActualOdds(r) : null;
-    // Ultra-low odds can be rounded to 0.0 in yearly history; prefer the row's precise % when present.
-    const actualPct = (isFinite(rowPct) && rowPct > 0) ? rowPct : actualPctRaw;
+    const drawOdds = getBCDrawOdds(r);
     const ddFmtOdds = (p) => {
       const n = parseFloat(p);
       if (!isFinite(n)) return '?%';
@@ -123,13 +120,13 @@ function renderDrawDetailPage() {
       const val = (n > 0 && n.toFixed(1) === '0.0') ? n.toFixed(2) : (n >= 10 ? Math.round(n) : n.toFixed(1));
       return val + '%';
     };
-    const pct = isNewDraw ? 'NEW' : (actualPct !== null ? ddFmtOdds(actualPct) : ddFmtOdds(r['%']));
-    const cls = isNewDraw ? 'new' : oddsClass(actualPct !== null ? actualPct : r['%']);
+    const pct = isNewDraw ? 'NEW' : ddFmtOdds(drawOdds.pct);
+    const cls = isNewDraw ? 'new' : oddsClass(drawOdds.pct);
     const fr = computeHarvestAvg(r.yearly_fill_rates);
     const frFmt = fr !== null ? fr + '%' : '—';
     const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
 
-    // odds chart — use filtered data (exclude incomplete 2025)
+    // Odds chart uses years covered by the draw report.
     const chartData = bcOddsForChart(r);
     const allOddsEntries = Object.entries(chartData).sort((a,b)=>+a[0]-+b[0]).filter(e=>isFinite(parseFloat(e[1]))&&parseFloat(e[1])>0&&parseFloat(e[1])<=100);
     const nYrs = Math.min(allOddsEntries.length, 10);
@@ -148,8 +145,7 @@ function renderDrawDetailPage() {
         </div>
         <div class="dd-hero-right">
           <div class="dd-odds-big ${cls}">${pct}</div>
-          <div class="dd-odds-sub">Draw Odds</div>
-          <div class="dd-odds-ratio">${BC_ACTUAL_ODDS_YEAR} actual</div>
+          <div class="dd-odds-sub">${isNewDraw ? 'Draw odds' : drawOdds.basis}</div>
         </div>
       </div>
       <div class="dd-grid">
@@ -167,8 +163,8 @@ function renderDrawDetailPage() {
         <div class="dd-card">
           <div class="dd-card-title">Success Data</div>
           <div class="dd-rows">
-            <div class="dd-row"><span class="dd-lbl">Draw Odds (${BC_ACTUAL_ODDS_YEAR} actual)</span><span class="dd-val">${pct}</span></div>
-            <div class="dd-row"><span class="dd-lbl">Synopsis Odds (${BC_ACTUAL_ODDS_YEAR})</span><span class="dd-val">${r.Odds}</span></div>
+            <div class="dd-row"><span class="dd-lbl">${isNewDraw ? 'Draw odds' : drawOdds.basis}</span><span class="dd-val">${pct}</span></div>
+            ${r.Synopsis_Odds ? `<div class="dd-row"><span class="dd-lbl">Synopsis ratio</span><span class="dd-val">${r.Synopsis_Odds}</span></div>` : ''}
             ${r.fill_rate_alltime!=null?`<div class="dd-row"><span class="dd-lbl">Harvest Success (all-time)</span><span class="dd-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:11px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></span></div>`:''}
           </div>
         </div>
@@ -253,7 +249,7 @@ function renderDrawDetailPage() {
           <div class="dd-card-title">Success &amp; Odds</div>
           <div class="dd-rows">
             <div class="dd-row"><span class="dd-lbl">Latest Odds (${c.latestYear})</span><span class="dd-val">${abFmt(c.latestOdds)}</span></div>
-            ${c.personalOdds!==null?`<div class="dd-row"><span class="dd-lbl">Your Odds (${c.userPts} pts)</span><span class="dd-val" style="color:#4ade80">${abFmt(c.personalOdds)}</span></div>`:''}
+            ${c.personalOdds!==null?`<div class="dd-row"><span class="dd-lbl">Observed odds (${abDrawOddsBasis(c)})</span><span class="dd-val" style="color:#4ade80">${abFmt(c.personalOdds)}</span></div>`:''}
             <div class="dd-row"><span class="dd-lbl">Harvest Success (10yr avg)</span><span class="dd-val ${histAvgCls}-text">${histAvgFmt}</span></div>
             ${c.harvestSuccess!==null?`<div class="dd-row"><span class="dd-lbl">2024 Special Licence Success</span><span class="dd-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${abFmt(c.harvestSuccess)}</span></div>`:''}
           </div>

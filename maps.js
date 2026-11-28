@@ -2136,11 +2136,14 @@ function fullMapShowResults() {
   if (fullMapProvince === 'BC') {
     cards = DATA.filter(r => regions.some(id => bcMUMatchesPolygon(r.MU, id)) && _fullMapDrawMatchesSpeciesName(r.Species)).map(r => {
       const isNewDraw = (typeof isNewSynopsisHunt === 'function') ? isNewSynopsisHunt(r) : !!r.is_new;
-      const rawOdds = parseFloat(r['%']);
+      const drawOdds = getBCDrawOdds(r);
+      const harvest = computeHarvestSummary(r.yearly_fill_rates);
       return {
         _type:'BC', species:r.Species, mu:r.MU, code:r.Code, zone:r.Zone || '',
-        odds:(!isNewDraw && isFinite(rawOdds)) ? rawOdds : null, isNew: isNewDraw,
-        success:computeHarvestAvg(r.yearly_fill_rates),
+        odds:isNewDraw ? null : drawOdds.pct, isNew: isNewDraw,
+        oddsBasis:drawOdds.basis,
+        success:harvest?.rate ?? null,
+        successBasis:harvest ? `${harvest.years} reported yr${harvest.years === 1 ? '' : 's'}` : '',
         season:r.Season||'', class:r.Class||''
       };
     });
@@ -2149,7 +2152,8 @@ function fullMapShowResults() {
     cards = allCards.filter(c => regions.some(id => abCardMatchesWMU(c,id)) && _fullMapDrawMatchesSpeciesName(c.species)).map(c => ({
       _type:'AB', species:c.species, mu:c.wmu, code:c.draw,
       odds:c.personalOdds!==null?c.personalOdds:c.latestOdds,
-      success:c.harvestSuccess, season:c.season||'', class:c.draw||''
+      oddsBasis:abDrawOddsBasis(c),
+      success:c.harvestSuccess, successBasis:'2024 harvest', season:c.season||'', class:c.draw||''
     }));
   }
 
@@ -2173,8 +2177,8 @@ function fullMapShowResults() {
           const click = c._type==='BC'?`openBCDrawDetailFromMap('${c.code}','${c.mu}')`:`openABDrawDetailFromMap('${c.code}','${c.mu}')`;
           const areaLabel = c._type === 'BC' ? (c.zone ? `Zone ${c.zone}` : 'Zone —') : (c.code || 'Draw');
           return `<div class="fm-card ${cls}" onclick="${click}" style="cursor:pointer">
-            <div class="fm-card-top"><div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds ${cls}">${oddsStr}</div></div>
-            <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success</span>`:`<span class="fm-card-success fill-none">No success data</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}</div>
+            <div class="fm-card-top"><div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds-context"><div class="fm-card-odds ${cls}">${oddsStr}</div>${!c.isNew && c.odds != null ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.oddsBasis)}</div>` : ''}</div></div>
+            <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success · ${fullMapEscapeHtml(c.successBasis)}</span>`:`<span class="fm-card-success fill-none">No success data</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}</div>
           </div>`;
         }).join('');
   }

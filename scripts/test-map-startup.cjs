@@ -23,6 +23,43 @@ async function main() {
   vm.createContext(dataCtx);vm.runInContext(ab,dataCtx);
   const a=dataCtx.loadABData(),b=dataCtx.loadABData();assert.equal(a,b);assert.equal(fetches,1);
   release({ok:true,json:async()=>[{wmu:'100',huntCode:'1',pctDrawn:10}]});await a;assert.equal(dataCtx.AB_DATA.length,1);
+  // The personalized Alberta result uses the same cohort totals as its detail table.
+  const baseRow = { species:'Elk', wmu:'100', draw:'Antlered Elk', year:2024, quota:100 };
+  const cards = {
+    AB_DATA: [
+      { ...baseRow, pointBalance:4, totalApplicants:10, drawApplicants:2, pctDrawn:20 },
+      { ...baseRow, pointBalance:4, totalApplicants:30, drawApplicants:15, pctDrawn:50 },
+      { ...baseRow, pointBalance:0, totalApplicants:5, drawApplicants:0, pctDrawn:0 }
+    ],
+    AB_HARVEST:{}, _abAllCardsCache:null, getAbPriorityKey:()=>'elk',
+    abProfile:{ priorities:{ elk:4 } }
+  };
+  vm.createContext(cards);
+  vm.runInContext(fs.readFileSync('ab-cards.js','utf8'),cards);
+  let [card] = cards.buildABCards();
+  assert.equal(card.personalOdds, 42.5);
+  assert.equal(card.personalRow, card.ptBreakdown[0]);
+  cards.abProfile.priorities.elk = 5;
+  cards._abAllCardsCache = null;
+  [card] = cards.buildABCards();
+  assert.equal(card.personalOdds, 42.5);
+  assert.equal(cards.abDrawOddsBasis(card), '2024 · 4 pts (nearest lower)');
+  cards.abProfile.priorities.elk = 0;
+  cards._abAllCardsCache = null;
+  [card] = cards.buildABCards();
+  assert.equal(card.personalOdds, 0);
+
+  const draws = fs.readFileSync('bc-draws.js','utf8');
+  const oddsSource = draws.slice(draws.indexOf('const BC_ACTUAL_ODDS_YEAR'),draws.indexOf('function bcOddsForChart'));
+  const drawCtx = vm.createContext({});
+  vm.runInContext(oddsSource,drawCtx);
+  const history = { '%':2, yearly_draw_odds:{ 2023:6, 2025:4, 2026:9 } };
+  assert.equal(drawCtx.getBCDrawOdds({ ...history, actual_results_match:true }).pct, 4);
+  assert.equal(drawCtx.getBCDrawOdds(history).basis, 'Synopsis odds');
+  assert.equal(drawCtx.getBCDrawOdds(history).pct, 2);
+
+  const html = fs.readFileSync('site/index.html','utf8');
+  assert.doesNotMatch(html, /(?:href|src)="[^"]*(?:\/map-tiles\/[^" ]+\/manifest\.json|bc-region-geojson\.js)/);
   const manifest=JSON.parse(fs.readFileSync('site/map-tiles/20261128-v5/manifest.json'));
   assert.equal(manifest.bc.featureCount,225);assert.equal(manifest.ab.featureCount,198);
   assert.ok(zlib.gzipSync(JSON.stringify(manifest)).length<350000);
@@ -35,6 +72,6 @@ async function main() {
     const original=url[1].replace(/\.[a-f0-9]{16}\.json$/,'.json');
     assert.deepEqual(JSON.parse(fs.readFileSync('site/app-data/'+url[1])),JSON.parse(fs.readFileSync(original)));
   }
-  console.log('PASS: return navigation, WebGL retry, Alberta request deduplication, manifest budget and exact data preservation');
+  console.log('PASS: map startup, retries, reported odds and data preservation');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

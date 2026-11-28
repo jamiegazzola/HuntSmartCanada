@@ -39,6 +39,12 @@ function abRemoveSaved(key) {
   }
 }
 
+function abDrawOddsBasis(card) {
+  if (!card.personalRow) return `${card.latestYear} draw odds`;
+  const points = card.personalRow.pointBalance;
+  return `${card.latestYear} · ${points} pt${points === 1 ? '' : 's'}${points === card.userPts ? '' : ' (nearest lower)'}`;
+}
+
 // ── BUILD AGGREGATED CARDS ──
 function buildABCards() {
   if (_abAllCardsCache) return _abAllCardsCache;
@@ -92,33 +98,7 @@ function buildABCards() {
     const drawnRows = latestAgg.rows.filter(r => r.drawApplicants > 0).sort((a,b) => a.pointBalance - b.pointBalance);
     const minPtsToDraw = drawnRows.length > 0 ? drawnRows[0].pointBalance : null;
 
-    // Personalized odds at user's point level
-    let personalOdds = null;
-    let personalRow = null;
-    if (!isNaN(userPts) && userPts >= 0) {
-      const exact = latestAgg.rows.find(r => r.pointBalance === userPts);
-      if (exact) { personalOdds = exact.pctDrawn; personalRow = exact; }
-      else {
-        // Find best row at or below user's points that had draws
-        const below = latestAgg.rows.filter(r => r.pointBalance <= userPts && r.drawApplicants > 0)
-          .sort((a,b) => b.pointBalance - a.pointBalance);
-        if (below.length > 0) { personalOdds = below[0].pctDrawn; personalRow = below[0]; }
-        else personalOdds = 0;
-      }
-    }
-
-    // Threshold comparison
-    let thresholdStatus = 'no_data';
-    if (minPtsToDraw !== null && !isNaN(userPts) && userPts >= 0) {
-      if (userPts > minPtsToDraw) thresholdStatus = 'above';
-      else if (userPts === minPtsToDraw) thresholdStatus = 'at';
-      else thresholdStatus = 'below';
-    } else if (minPtsToDraw !== null && isNaN(userPts)) {
-      thresholdStatus = 'no_profile';
-    }
-
-    // Point breakdown for latest year (for expanded card table)
-    // Group by pointBalance to merge duplicate rows at same pt level
+    // Share observed priority-level totals between the estimate and its breakdown.
     const ptMap = {};
     for (const r of latestAgg.rows) {
       if (r.totalApplicants <= 0 && r.drawApplicants <= 0) continue;
@@ -129,6 +109,24 @@ function buildABCards() {
     const ptBreakdown = Object.values(ptMap)
       .map(r => ({ ...r, pctDrawn: r.totalApplicants > 0 ? (r.drawApplicants / r.totalApplicants * 100) : 0 }))
       .sort((a,b) => b.pointBalance - a.pointBalance);
+
+    let personalRow = null;
+    if (Number.isInteger(userPts) && userPts >= 0) {
+      personalRow = ptBreakdown.find(row => row.pointBalance === userPts && row.totalApplicants > 0) ||
+        ptBreakdown.find(row => row.pointBalance < userPts && row.drawApplicants > 0 && row.totalApplicants > 0) ||
+        null;
+    }
+    const personalOdds = personalRow?.pctDrawn ?? null;
+
+    // Threshold comparison
+    let thresholdStatus = 'no_data';
+    if (minPtsToDraw !== null && !isNaN(userPts) && userPts >= 0) {
+      if (userPts > minPtsToDraw) thresholdStatus = 'above';
+      else if (userPts === minPtsToDraw) thresholdStatus = 'at';
+      else thresholdStatus = 'below';
+    } else if (minPtsToDraw !== null && isNaN(userPts)) {
+      thresholdStatus = 'no_profile';
+    }
 
     // Yearly odds object for line chart { '2022': 10.5, '2023': 8.2, ... }
     const yearlyOddsObj = {};
@@ -336,9 +334,9 @@ function abRenderCards(cards) {
       ${harvestBadgeVisible}
       ${threshBadge}
     </div>
-    <div class="odds-badge" style="flex-shrink:0" data-tooltip="${isPersonal ? 'Your personal draw odds at your current priority point level for this draw.' : 'Draw Odds: % of applicants selected in the most recent draw year. Your odds may differ based on your priority points.'}">
+    <div class="odds-badge" style="flex-shrink:0" data-tooltip="${isPersonal ? 'Observed share drawn at the priority level shown.' : 'Observed share of applicants drawn in the most recent year in the dataset.'}">
       <div class="odds-pct">${abFmt(displayOdds)}</div>
-      <div class="odds-ratio">${isPersonal ? `${c.userPts} pt${c.userPts === 1 ? '' : 's'} odds` : c.latestYear}</div>
+      <div class="odds-ratio">${abDrawOddsBasis(c)}</div>
     </div>
   </div>
   <div class="card-info">

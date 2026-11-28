@@ -25,6 +25,7 @@ geometry_files = [
     "ab-wmu-geojson-3.js",
     "ab-wmu-geojson.js",
     "bc-wmu-geojson.js",
+    "bc-region-geojson.js",
 ]
 
 for filename in geometry_files:
