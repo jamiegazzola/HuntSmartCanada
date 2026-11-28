@@ -85,23 +85,40 @@ function build(draws,raw){
     const anchor=matches[0];
     if((byYearIdentity.get(maxYear+'|'+anchor.identity)||[]).length!==1){out.reason='non_unique_latest_identity';continue;}
     out.anchor={year:anchor.year,sourceRow:anchor.row,identity:JSON.parse(anchor.identity)};out.classification='EXACT';out.reason='strict_latest_code_and_encoded_geography_class_season';
-    // Walk back only through consecutive years. A gap, alternate code, duplicate or
-    // identity change terminates accepted exact-code history. No silent code merges.
+    // Build a strictly consecutive official identity chain. Each year must have
+    // exactly one row for the entire identity and exactly one row for its code.
+    // A code transition needs two consecutive identity-matched years on each side;
+    // single-year codes, gaps, duplicates and competing identities remain REVIEW.
     const lineage=byIdentity.get(anchor.identity)||[];
+    function rowAt(y){
+      const identities=byYearIdentity.get(y+'|'+anchor.identity)||[];
+      if(identities.length!==1)return null;
+      const r=identities[0],codes=byYearCode.get(y+'|'+r.code)||[];
+      return codes.length===1&&codes[0]===r?r:null;
+    }
+    let activeCode=c,segmentYears=0,transitions=[],seenCodes=new Set([c]);
     for(let y=maxYear;y>=minYear;y--){
-      const same=byYearCode.get(y+'|'+c)||[], sameIdentity=byYearIdentity.get(y+'|'+anchor.identity)||[];
-      if(same.length!==1||sameIdentity.length!==1||same[0]!==sameIdentity[0])break;
-      const r=same[0];
+      const r=rowAt(y);
+      if(!r)break;
+      if(r.code!==activeCode){
+        const prior=rowAt(y-1);
+        if(segmentYears<2||!prior||prior.code!==r.code||seenCodes.has(r.code))break;
+        transitions.push({fromCode:r.code,toCode:activeCode,oldLastYear:y,newFirstYear:y+1,evidenceYears:[y-1,y,y+1,y+2],method:'unique consecutive official full identity, two years each side'});
+        activeCode=r.code;seenCodes.add(r.code);segmentYears=0;
+      }
+      segmentYears++;
       if(used.has(r.row))throw Error('Official observation reused by two current records');
       used.add(r.row);
-      if(r.estimatedHunters===null||r.estimatedKills===null||r.estimatedHunters<=0){out.reviewYears.push({year:y,sourceRow:r.row,classification:'REJECTED',reason:'missing_or_zero_denominator'});continue;}
-      out.observations.push({year:y,sourceCode:r.code,sourceRow:r.row,classification:'EXACT',estimatedHunters:r.estimatedHunters,estimatedKills:r.estimatedKills,harvestPerEstimatedHunter:r.estimatedKills/r.estimatedHunters});
+      if(r.estimatedHunters===null||r.estimatedKills===null||r.estimatedHunters<=0){out.reviewYears.push({year:y,sourceCode:r.code,sourceRow:r.row,classification:'REJECTED',reason:'missing_or_zero_denominator'});continue;}
+      const classification=transitions.length?'VERIFIED_LINEAGE':'EXACT';
+      out.observations.push({year:y,sourceCode:r.code,sourceRow:r.row,classification,estimatedHunters:r.estimatedHunters,estimatedKills:r.estimatedKills,harvestPerEstimatedHunter:r.estimatedKills/r.estimatedHunters,...(transitions.length?{lineageEvidence:transitions.map(t=>({...t}))}:{})});
     }
+    out.lineageTransitions=transitions;
     const accepted=new Set(out.observations.map(r=>r.year));
     const rejected=new Set(out.reviewYears.map(r=>r.year));
     for(const r of lineage){if(accepted.has(r.year)||rejected.has(r.year))continue;
       const unique=(byYearIdentity.get(r.year+'|'+anchor.identity)||[]).length===1&&(byYearCode.get(r.year+'|'+r.code)||[]).length===1;
-      const entry={year:r.year,sourceCode:r.code,sourceRow:r.row,classification:unique?'REVIEW':'REJECTED',reason:!unique?'ambiguous_official_identity':r.code===c?'discontinuous_exact_code':'predecessor_requires_documented_crosswalk'};
+      const entry={year:r.year,sourceCode:r.code,sourceRow:r.row,classification:unique?'REVIEW':'REJECTED',reason:!unique?'ambiguous_official_identity':r.code===c?'discontinuous_exact_code':'predecessor_transition_not_verified'};
       out.reviewYears.push(entry);
       if(entry.classification==='REVIEW'&&r.code!==c)candidates.push({currentCode:c,...entry});
     }
@@ -109,8 +126,8 @@ function build(draws,raw){
   }
   const short=records.filter(r=>r.legacyYears.length===2||r.legacyYears.length===3);
   const improved=short.filter(r=>r.observations.length>r.legacyYears.length);
-  const stats={currentRecords:draws.length,officialRows:rows.length,invalidOfficialRows:raw.length-rows.length,officialYearRange:[minYear,maxYear],exactAnchors:records.filter(r=>r.anchor).length,reviewRecords:records.filter(r=>!r.anchor).length,acceptedObservations:records.reduce((n,r)=>n+r.observations.length,0),predecessorCandidateRows:candidates.length,predecessorCandidateRecords:new Set(candidates.map(r=>r.currentCode)).size,verifiedLineageObservations:0,shortHistoryRecords:short.length,shortHistoryExactAnchors:short.filter(r=>r.anchor).length,shortHistoryMoreAcceptedSurveyYears:improved.length,shortHistoryMaxAdditionalSurveyYears:Math.max(0,...improved.map(r=>r.observations.length-r.legacyYears.length))};
-  return {schemaVersion:2,metric:'estimated kills / estimated hunters (harvest per estimated hunter, not draw odds, fill rate, or probability of a successful hunter; can exceed 1)',policy:'Exact latest code, explicit species/class crosswalk, unqualified encoded WMU and zone, exact season; unique consecutive same-code observations only. Official elk/sheep codes do not independently establish subspecies. Predecessor codes remain REVIEW pending documented crosswalk. No legacy values merged.',stats,records,predecessorCandidates:candidates};
+  const stats={currentRecords:draws.length,officialRows:rows.length,invalidOfficialRows:raw.length-rows.length,officialYearRange:[minYear,maxYear],exactAnchors:records.filter(r=>r.anchor).length,reviewRecords:records.filter(r=>!r.anchor).length,acceptedObservations:records.reduce((n,r)=>n+r.observations.length,0),predecessorCandidateRows:candidates.length,predecessorCandidateRecords:new Set(candidates.map(r=>r.currentCode)).size,verifiedLineageObservations:records.reduce((n,r)=>n+r.observations.filter(o=>o.classification==='VERIFIED_LINEAGE').length,0),verifiedLineageRecords:records.filter(r=>r.observations.some(o=>o.classification==='VERIFIED_LINEAGE')).length,shortHistoryLineageRecords:short.filter(r=>r.observations.some(o=>o.classification==='VERIFIED_LINEAGE')).length,shortHistoryRecords:short.length,shortHistoryExactAnchors:short.filter(r=>r.anchor).length,shortHistoryMoreAcceptedSurveyYears:improved.length,shortHistoryMaxAdditionalSurveyYears:Math.max(0,...improved.map(r=>r.observations.length-r.legacyYears.length))};
+  return {schemaVersion:2,metric:'estimated kills / estimated hunters (harvest per estimated hunter, not draw odds, fill rate, or probability of a successful hunter; can exceed 1)',policy:'Exact latest code, explicit species/class crosswalk, unqualified encoded WMU and zone, exact season; unique consecutive full official identity; code transitions require two same-identity years on each side and unique code/identity in each year. VERIFIED_LINEAGE denotes verified survey-record continuity under this rule, not an official regulatory crosswalk or proof of unchanged legal boundaries. Other predecessors remain REVIEW. Official elk/sheep codes do not independently establish subspecies. No legacy values merged.',stats,records,predecessorCandidates:candidates};
 }
 
 function selfTest(){
@@ -132,7 +149,13 @@ function selfTest(){
  assert(build([{...d,MU:'1-01*'}],[row(2024)]).stats.exactAnchors===0,'qualified geography stays review');
  assert(build([d],[row(2024,'0001',{'LEH Hunt Area':'102A'})]).stats.exactAnchors===0,'encoded hunt area mismatch');
  assert(build([d],[row(2024,'0001',{'Animal Class':'ANTLERLESS ONLY'})]).stats.exactAnchors===0,'class mismatch');
- return 15;
+ const linked=build([d],[row(2021,'0002'),row(2022,'0002'),row(2023),row(2024)]);
+ assert(linked.stats.verifiedLineageObservations===2&&linked.records[0].observations.length===4,'two years each side confirms survey lineage');
+ assert(linked.records[0].observations[0].lineageEvidence[0].newFirstYear===2023,'transition provenance');
+ assert(build([d],[row(2021,'0002'),row(2022,'0002'),row(2024)]).stats.verifiedLineageObservations===0,'gap blocks lineage');
+ assert(build([d],[row(2021,'0002'),row(2022,'0002'),row(2022,'0003'),row(2023),row(2024)]).stats.verifiedLineageObservations===0,'ambiguous transition blocks lineage');
+ assert(build([d],[row(2021,'0002'),row(2022,'0002',{'Zone':'B'}),row(2023),row(2024)]).stats.verifiedLineageObservations===0,'changed identity blocks lineage');
+ return 20;
 }
 const passed=selfTest();
 console.log('Passed '+passed+' identity and metric self-tests');
