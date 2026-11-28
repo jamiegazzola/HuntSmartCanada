@@ -22,7 +22,7 @@
     style.textContent = `
 /* ===== HuntSmart premium map shell ===== */
 #mapPage.hs-premium-map {
-  --hs-inspector-width: clamp(350px, 28vw, 400px);
+  --hs-inspector-width: clamp(350px, 32vw, 450px);
   --hs-map-gap: 14px;
   --hs-map-surface: rgba(12,16,14,.92);
   --hs-map-surface-strong: rgba(12,16,14,.975);
@@ -97,22 +97,23 @@
     position: absolute !important;
     top: 70px !important;
     right: var(--hs-map-gap) !important;
-    bottom: var(--hs-map-gap) !important;
+    bottom: auto !important;
     left: auto !important;
     z-index: 9360 !important;
     width: var(--hs-inspector-width) !important;
     min-width: 0 !important;
     max-width: calc(100% - 28px) !important;
     height: auto !important;
-    max-height: none !important;
+    min-height: 0 !important;
+    max-height: min(480px, calc(100% - 84px)) !important;
     margin: 0 !important;
     border: 1px solid var(--hs-map-border) !important;
-    border-radius: 17px !important;
-    background: var(--hs-map-surface-strong) !important;
-    box-shadow: 0 20px 56px rgba(0,0,0,.38) !important;
+    border-radius: 10px !important;
+    background: #111713 !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,.30) !important;
     overflow: hidden !important;
-    backdrop-filter: blur(20px) saturate(120%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     animation: hsInspectorIn .18s ease-out both;
   }
   @keyframes hsInspectorIn {
@@ -123,7 +124,8 @@
     position: sticky !important;
     top: 0 !important;
     z-index: 4 !important;
-    padding: 15px 15px 12px !important;
+    flex: 0 0 auto !important;
+    padding: 10px 12px 8px !important;
     border-bottom: 1px solid rgba(255,255,255,.08) !important;
     background: rgba(12,16,14,.97) !important;
     backdrop-filter: blur(18px) !important;
@@ -295,6 +297,91 @@
   #mapPage.hs-premium-map .fm-card-success {
     font-size: 9.5px !important;
   }
+
+
+  /* Floating comparison panel — the same three-column model as mobile.
+     Keep the panel content-sized instead of occupying the full map height. */
+  #mapPage.hs-premium-map #fullMapResultsDrawer .hs-premium-kicker,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .hs-premium-inspector-summary,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-leh-species-wrap.hs-leh-species-synced,
+  #mapPage.hs-premium-map #fullMapResultsDrawer:has(.fm-no-results) .fullmap-results-sort-row,
+  #mapPage.hs-premium-map #fullMapResultsDrawer:has(.fm-no-results) .fullmap-leh-species-wrap {
+    display: none !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-results-count {
+    margin-top: 3px !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important;
+    font-size: 11px !important; font-weight: 500 !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-results-sort-row { margin-top: 8px !important; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-results-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    gap: 0 !important;
+    padding: 0 12px 6px !important;
+    overflow-y: auto !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-heading,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-top {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(66px,23%) minmax(65px,23%) !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-heading {
+    flex: 0 0 auto; position: sticky; top: 0; z-index: 1;
+    padding: 7px 3px;
+    background: #111713; color: #a8b4aa;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    font-size: 11px; font-weight: 600;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-heading > :not(:first-child),
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-success,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-odds-context { text-align: right !important; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card {
+    flex: 0 0 auto !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 7px 3px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.09) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card:last-child { border-bottom: 0 !important; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card:hover,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card:focus-visible {
+    transform: none !important; background: #202c23 !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-species,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-meta,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-bottom { display: none !important; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-identity { min-width: 0 !important; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-copy,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-success { display: block !important; min-width: 0; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-title {
+    font-size: 13px; line-height: 1.25; font-weight: 600; color: #f4f7f4; overflow-wrap: anywhere;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-meta,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-success small,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-basis {
+    font-size: 10px !important; line-height: 1.2 !important; color: #a1aea4 !important;
+    margin: 2px 0 0 !important;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-meta:empty { display: none !important; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-comparison-success small { display: block; }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success,
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-odds {
+    font-size: 14px !important; line-height: 1.2 !important; font-weight: 650 !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-odds-context { max-width: none !important; min-width: 0; }
+  body:has(#mapPage.hs-premium-results-open) #hsFullMapTooltip { display: none !important; }
 
   #mapPage.hs-premium-map #fullMapControlStack {
     transition: right .18s ease, opacity .15s ease !important;
@@ -821,6 +908,7 @@
     window.__HUNTSMART_COMPACT_MAP_RESULTS__ = true;
     window.__HUNTSMART_COMPACT_MAP_ROWS__ = true;
     window.__HUNTSMART_MAP_COMPARISON_TABLE__ = true;
+    window.__HUNTSMART_FLOATING_DESKTOP_RESULTS__ = true;
     setTimeout(refreshShell, 200);
     setTimeout(refreshShell, 700);
     window.addEventListener('resize', function () { setTimeout(syncDrawerState, 0); });

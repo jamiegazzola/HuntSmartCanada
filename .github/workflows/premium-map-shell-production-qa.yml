@@ -47,7 +47,8 @@ jobs:
                   !!window.__HUNTSMART_PREMIUM_MAP_SHELL__ &&
                   !!window.__HUNTSMART_COMPACT_MAP_RESULTS__ &&
                   !!window.__HUNTSMART_COMPACT_MAP_ROWS__ &&
-                  !!window.__HUNTSMART_MAP_COMPARISON_TABLE__,
+                  !!window.__HUNTSMART_MAP_COMPARISON_TABLE__ &&
+                  !!window.__HUNTSMART_FLOATING_DESKTOP_RESULTS__,
                   null,
                   { timeout: 30000 }
                 );
@@ -167,9 +168,25 @@ jobs:
 
               if (!viewport.mobile) {
                 assert(state.drawer.position === 'absolute', `Desktop inspector is not an overlay: ${JSON.stringify(state.drawer)}`);
-                assert(state.drawer.width >= 340 && state.drawer.width <= 420, `Desktop inspector width is outside premium range: ${state.drawer.width}`);
+                assert(state.drawer.width >= 340 && state.drawer.width <= 460, `Desktop inspector width is outside premium range: ${state.drawer.width}`);
                 assert(state.drawer.right <= viewport.width - 8 && state.drawer.bottom <= viewport.height - 8, 'Desktop inspector is clipped by viewport.');
-                assert(state.summary && state.kicker, 'Desktop inspector premium summary/header is missing.');
+                assert(state.drawer.height <= 481 && state.drawer.bottom < state.map.bottom - 30, 'Desktop panel should float, not stretch to the bottom.');
+                await page.evaluate(() => {
+                  const sheep = _fullMapAllSpecies().find(s => /bighorn sheep/i.test(s));
+                  if (!sheep) throw new Error('Bighorn sheep data missing');
+                  fullMapSetSpecies(sheep);
+                });
+                await page.waitForFunction(() => document.querySelector('#fullMapResultsGrid .fm-mobile-row-title')?.getClientRects().length);
+                const desktopTable = await page.evaluate(() => {
+                  const d=document.getElementById('fullMapResultsDrawer'),g=document.getElementById('fullMapResultsGrid');
+                  const headings=[...g.querySelectorAll('.fm-comparison-heading span')];
+                  const rows=[...g.querySelectorAll('.fm-card')];
+                  return {height:d.getBoundingClientRect().height,columns:headings.map(x=>x.textContent.trim()),visible:!!headings[0]?.getClientRects().length,rows:rows.length,scroll:g.scrollHeight-g.clientHeight,summary:getComputedStyle(d.querySelector('.hs-premium-inspector-summary')).display,success:rows.map(x=>x.querySelector('.fm-comparison-success').textContent.trim()),aligned:rows.every(row=>Math.abs(row.querySelector('.fm-card-odds-context').getBoundingClientRect().right-headings[1].getBoundingClientRect().right)<5&&Math.abs(row.querySelector('.fm-comparison-success').getBoundingClientRect().right-headings[2].getBoundingClientRect().right)<5)};
+                });
+                assert(desktopTable.visible && desktopTable.columns.join('|')==='Hunt / Zone|Odds|Success' && desktopTable.aligned,'Desktop comparison columns missing or misaligned.');
+                assert(desktopTable.summary==='none','Redundant desktop summary still visible.');
+                assert(desktopTable.rows===5 && desktopTable.scroll<=4,'Expected five visible sheep draws: '+JSON.stringify(desktopTable));
+                await page.screenshot({path:'premium-map-shell-comparison-desktop.png',fullPage:false});
                 assert(!intersects(state.drawer, state.shell), 'Desktop inspector overlaps BC/Alberta/LEH/GOS/Guide controls.');
                 assert(!intersects(state.drawer, state.search), 'Desktop inspector overlaps search.');
                 assert(!intersects(state.drawer, state.toolbar), 'Desktop inspector overlaps species/layers controls.');
@@ -219,7 +236,7 @@ jobs:
                 });
                 assert(comparison.visible && comparison.columns.join('|')==='Hunt / Zone|Odds|Success','Comparison headers are missing.');
                 assert(comparison.rows.length>0 && comparison.rows.every(row=>row.visible && Math.abs(row.odds-comparison.headerOdds)<5 && Math.abs(row.success-comparison.headerSuccess)<5),'Comparison columns are not aligned.');
-                assert(comparison.rows.every(row=>row.value==='—'||/^\\d+(?:\\.\\d+)?%$/.test(row.value)), 'Invalid harvest success value.');
+                assert(comparison.rows.every(row=>row.value==='—'||/^[0-9]+(?:[.][0-9]+)?%$/.test(row.value)), 'Invalid harvest success value.');
                 if(comparison.rows.length<=5)assert(comparison.scrolled<=4,'Five-draw comparison should fit without scrolling: '+comparison.scrolled);
                 await page.screenshot({path:'premium-map-shell-comparison-mobile.png',fullPage:false});
                 const close = page.locator('#fullMapResultsDrawer .fullmap-close-results');
