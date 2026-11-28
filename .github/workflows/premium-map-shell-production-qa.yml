@@ -46,7 +46,8 @@ jobs:
                   !!window.__HUNTSMART_INTERACTIVE_MAP__ &&
                   !!window.__HUNTSMART_PREMIUM_MAP_SHELL__ &&
                   !!window.__HUNTSMART_COMPACT_MAP_RESULTS__ &&
-                  !!window.__HUNTSMART_COMPACT_MAP_ROWS__,
+                  !!window.__HUNTSMART_COMPACT_MAP_ROWS__ &&
+                  !!window.__HUNTSMART_MAP_COMPARISON_TABLE__,
                   null,
                   { timeout: 30000 }
                 );
@@ -197,6 +198,30 @@ jobs:
                 assert(!(await page.locator('#hsFullMapTooltip').isVisible()), 'Map tooltip can cover results.');
                 const firstRow = await page.locator('#fullMapResultsGrid .fm-card').first().boundingBox();
                 assert(firstRow && firstRow.height <= 64, 'Compact hunt row is too tall.');
+                const comparison = await page.evaluate(() => {
+                  const grid = document.getElementById('fullMapResultsGrid');
+                  const headings = [...grid.querySelectorAll('.fm-comparison-heading > span')];
+                  const cards = [...grid.querySelectorAll('.fm-card')];
+                  const rect = el => el.getBoundingClientRect();
+                  return {
+                    columns:headings.map(el=>el.textContent.trim()),
+                    visible:getComputedStyle(headings[0].parentElement).display!=='none',
+                    rows:cards.map(card=>({
+                      height:rect(card).height,
+                      odds:rect(card.querySelector('.fm-card-odds-context')).right,
+                      success:rect(card.querySelector('.fm-comparison-success')).right,
+                      value:card.querySelector('.fm-mobile-row-success').textContent.trim(),
+                      visible:getComputedStyle(card.querySelector('.fm-comparison-success')).display!=='none'
+                    })),
+                    headerOdds:rect(headings[1]).right,headerSuccess:rect(headings[2]).right,
+                    scrolled:grid.scrollHeight-grid.clientHeight
+                  };
+                });
+                assert(comparison.visible && comparison.columns.join('|')==='Hunt / Zone|Odds|Success','Comparison headers are missing.');
+                assert(comparison.rows.length>0 && comparison.rows.every(row=>row.visible && Math.abs(row.odds-comparison.headerOdds)<5 && Math.abs(row.success-comparison.headerSuccess)<5),'Comparison columns are not aligned.');
+                assert(comparison.rows.every(row=>row.value==='—'||/^\\d+(?:\\.\\d+)?%$/.test(row.value)), 'Invalid harvest success value.');
+                if(comparison.rows.length<=5)assert(comparison.scrolled<=4,'Five-draw comparison should fit without scrolling: '+comparison.scrolled);
+                await page.screenshot({path:'premium-map-shell-comparison-mobile.png',fullPage:false});
                 const close = page.locator('#fullMapResultsDrawer .fullmap-close-results');
                 const closeBox = await close.boundingBox();
                 assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, 'Close target is smaller than 44px.');

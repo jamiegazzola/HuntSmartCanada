@@ -2173,19 +2173,19 @@ function fullMapShowResults() {
   if (grid) {
     grid.innerHTML = cards.length === 0
       ? '<div class="fm-no-results">No draws found for this species / WMU combination.</div>'
-      : cards.map(c => {
+      : '<div class="fm-comparison-heading" hidden aria-hidden="true"><span>Hunt / Zone</span><span>Odds</span><span>Success</span></div>' + cards.map(c => {
           const cls = c.isNew ? 'new' : (fullMapProvince==='BC' ? ((c.odds||0)>=5?'green':(c.odds||0)>=1?'yellow':'red') : ((c.odds||0)>=20?'green':(c.odds||0)>=5?'yellow':'red'));
           const oddsStr = c.isNew ? 'NEW' : (c.odds!=null ? (((c.odds > 0 && c.odds.toFixed(1)==='0.0') ? c.odds.toFixed(2) : (c.odds>=10?Math.round(c.odds):c.odds.toFixed(1))) + '%') : 'No data');
           const succStr = c.success!=null?((c.success>=10?Math.round(c.success):c.success.toFixed(1))+'%'):null;
           const succCls = c.success!=null?(c.success>=(fullMapProvince==='BC'?40:50)?'fill-high':c.success>=(fullMapProvince==='BC'?20:25)?'fill-mid':'fill-low'):'fill-none';
           const click = c._type==='BC'?`openBCDrawDetailFromMap('${c.code}','${c.mu}')`:`openABDrawDetailFromMap('${c.code}','${c.mu}')`;
           const areaLabel = c._type === 'BC' ? (c.zone ? `Zone ${c.zone}` : 'Zone —') : (c.code || 'Draw');
-          const compactTitle = [c._type === 'BC' && c.zone ? areaLabel : '', c.class || c.species].filter(Boolean).join(' · ');
-          const compactLocation = [!fullMapSelectedSpecies ? c.species : '', regions.length > 1 ? 'WMU ' + c.mu : ''].filter(Boolean);
-          const compactMeta = [...compactLocation, c.season && c.season !== '1' ? c.season : ''].filter(Boolean).join(' · ');
-          const compactSuccess = succStr ? succStr + ' success · ' + c.successBasis : 'No success data';
-          return `<div class="fm-card ${cls}" onclick="${click}" style="cursor:pointer">
-            <div class="fm-card-top"><div class="fm-card-identity"><div class="fm-mobile-row-copy" hidden><div class="fm-mobile-row-title">${fullMapEscapeHtml(compactTitle)}</div><div class="fm-mobile-row-meta">${fullMapEscapeHtml(compactMeta)}</div><div class="fm-mobile-row-success ${succCls}">${fullMapEscapeHtml(compactSuccess)}</div></div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds-context"><div class="fm-card-odds ${cls}">${oddsStr}</div>${!c.isNew && c.odds != null ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.oddsBasis)}</div>` : ''}</div></div>
+          const compactTitle = c.class || c.species;
+          const compactLocation = [c._type === 'BC' && c.zone ? areaLabel : '', !fullMapSelectedSpecies && c.species !== compactTitle ? c.species : '', regions.length > 1 ? 'WMU ' + c.mu : ''].filter(Boolean);
+          const compactMeta = compactLocation.join(' · ');
+          const compactSuccess = succStr || '—';
+          return `<div class="fm-card ${cls}" role="button" tabindex="0" onclick="${click}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="${fullMapEscapeHtml([c.species,c.class,areaLabel,c.season,oddsStr+' draw odds',succStr?succStr+' success, '+c.successBasis:'No success data'].filter(Boolean).join(', '))}" style="cursor:pointer">
+            <div class="fm-card-top"><div class="fm-card-identity"><div class="fm-mobile-row-copy" hidden><div class="fm-mobile-row-title">${fullMapEscapeHtml(compactTitle)}</div><div class="fm-mobile-row-meta">${fullMapEscapeHtml(compactMeta)}</div></div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds-context"><div class="fm-card-odds ${cls}">${oddsStr}</div>${!c.isNew && c.odds != null ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.oddsBasis)}</div>` : ''}</div><div class="fm-comparison-success" hidden title="${fullMapEscapeHtml(succStr?c.successBasis:'No harvest success data')}"><span class="fm-mobile-row-success">${fullMapEscapeHtml(compactSuccess)}</span>${succStr&&c.successBasis?'<small>'+fullMapEscapeHtml(c.successBasis.replace('reported ','').replace(' harvest',''))+'</small>':''}</div></div>
             <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success · ${fullMapEscapeHtml(c.successBasis)}</span>`:`<span class="fm-card-success fill-none">No success data</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}</div>
           </div>`;
         }).join('');
