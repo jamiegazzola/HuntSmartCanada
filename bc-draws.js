@@ -737,7 +737,7 @@ function setSort(mode) {
   document.getElementById('sortOddsBtn').classList.toggle('active', mode==='odds');
   const ssBtn = document.getElementById('sortSuccessBtn');
   if (ssBtn) ssBtn.classList.toggle('active', mode==='success');
-  document.getElementById('sortSeasonBtn').classList.toggle('active', mode==='season');
+  document.getElementById('sortSeasonBtn')?.classList.toggle('active', mode==='season');
   applyFilters();
 }
 

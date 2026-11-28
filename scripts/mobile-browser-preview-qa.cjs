@@ -267,6 +267,26 @@ async function mobile(browser, w, h) {
   await image(page, w + '-draws');
 
   if (w === 390) {
+    await page.evaluate(()=>filterBySpecies('Mountain Goat'));
+    const draws = page.locator('#cardsGrid > .card');
+    const count = await page.evaluate(()=>Math.min(filtered.length, 300));
+    assert(count > 30, 'Mountain Goat results should exercise chunked rendering');
+    const waitForDraws = () => page.waitForFunction(expected =>
+      document.querySelectorAll('#cardsGrid > .card').length === expected, count);
+    const displayedHarvest = () => draws.evaluateAll(cards => cards.map(card =>
+      Number.parseInt(card.querySelector('.fill-pct')?.textContent ?? '-1', 10)));
+    await waitForDraws();
+    const oddsOrder = await displayedHarvest();
+    const successOrder = [...oddsOrder].sort((a,b)=>b-a);
+    assert.notDeepEqual(oddsOrder, successOrder, 'Test needs a different order for each sort');
+    await page.locator('#sortSuccessBtn').click();
+    await waitForDraws();
+    assert.deepEqual(await displayedHarvest(), successOrder, 'Success Rate must sort the displayed harvest percentages');
+    await page.locator('#sortOddsBtn').click();
+    await waitForDraws();
+    assert.deepEqual(await displayedHarvest(), oddsOrder, 'Best Odds must restore the odds ordering');
+    await page.evaluate(()=>clearFilter('species'));
+
     await page.waitForFunction(()=>filtered.some(r=>r?.writeup)&&document.querySelector('#cardsGrid .hs-bc-terrain-panel .tc-body'),null,{timeout:30000});
     const cardIndex = await page.evaluate(() => filtered.findIndex((r,i) => r && r.Code && r.MU && r.Zone && r.writeup && document.getElementById('expbtn-'+i)));
     assert(cardIndex >= 0, 'No BC LEH hunt card available to test its map');
