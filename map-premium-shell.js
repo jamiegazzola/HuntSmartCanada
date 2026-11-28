@@ -420,6 +420,7 @@
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-goto-btn,
   body #mapPage.hs-premium-map #fullMapResultsDrawer:has(.fm-no-results) .fullmap-results-sort-row,
   body #mapPage.hs-premium-map #fullMapResultsDrawer:has(.fm-no-results) .fullmap-leh-species-wrap,
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-leh-species-wrap.hs-leh-species-synced,
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fullmap-leh-species-wrap[style*="display: none"] {
     display: none !important;
   }
@@ -452,7 +453,7 @@
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card {
     flex: 0 0 auto !important;
     gap: 3px !important;
-    padding: 7px 4px !important;
+    padding: 5px 2px !important;
     margin: 0 !important;
     min-height: 44px !important;
     background: transparent !important;
@@ -463,12 +464,60 @@
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card:last-child {
     border-bottom: 0 !important;
   }
+  /* Keep all source data and detail links, but remove repeated species/WMU
+     labels from the selected-species mobile list. Desktop cards are unchanged. */
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-identity {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-species,
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-meta,
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-bottom {
+    display: none !important;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-copy {
+    display: block !important;
+    min-width: 0;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-title {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: #f4f7f4 !important;
+    overflow-wrap: anywhere;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-meta,
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success {
+    color: rgba(236,241,237,.66) !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-meta:empty {
+    display: none !important;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success.fill-high { color: var(--green) !important; }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success.fill-mid { color: var(--yellow) !important; }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success.fill-low { color: var(--red) !important; }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-top {
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-odds-context {
+    flex: 0 0 auto !important;
+    text-align: right !important;
+    max-width: 38% !important;
+  }
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-odds {
-    font-size: 17px !important;
+    font-size: 16px !important;
     font-variant-numeric: tabular-nums;
   }
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-card-basis {
     font-size: 9px !important;
+    line-height: 1.15 !important;
+    margin: 2px 0 0 !important;
+  }
+  body:has(#mapPage.hs-premium-results-open) #hsFullMapTooltip {
+    display: none !important;
   }
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-no-results {
     padding: 14px 4px !important;
@@ -725,6 +774,7 @@
   function install() {
     refreshShell();
     window.__HUNTSMART_COMPACT_MAP_RESULTS__ = true;
+    window.__HUNTSMART_COMPACT_MAP_ROWS__ = true;
     setTimeout(refreshShell, 200);
     setTimeout(refreshShell, 700);
     window.addEventListener('resize', function () { setTimeout(syncDrawerState, 0); });

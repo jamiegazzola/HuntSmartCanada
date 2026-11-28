@@ -1042,6 +1042,7 @@ let _mapTooltipEl = null;
 function _ensureMapTooltip() {
   if (!_mapTooltipEl) {
     _mapTooltipEl = document.createElement('div');
+    _mapTooltipEl.id = 'hsFullMapTooltip';
     _mapTooltipEl.style.cssText = 'position:fixed;z-index:9000;pointer-events:none;background:#1a1a1a;border:1px solid #3a3a3a;border-radius:8px;padding:7px 12px;font-size:12px;color:#e8e8e8;box-shadow:0 4px 16px rgba(0,0,0,.6);white-space:nowrap';
     document.body.appendChild(_mapTooltipEl);
   }
@@ -1872,7 +1873,10 @@ function fullMapUpdateLEHSpeciesDropdown() {
       }).join('');
     sel.value = current;
   }
-  if (wrap) wrap.style.display = 'flex';
+  if (wrap) {
+    wrap.style.display = 'flex';
+    wrap.classList.toggle('hs-leh-species-synced', !!selectedNorm && current === selectedNorm);
+  }
 
   if (!current) _removeLEHLayers();
   else fullMapShowLEHForMUs(mus);
@@ -2176,8 +2180,12 @@ function fullMapShowResults() {
           const succCls = c.success!=null?(c.success>=(fullMapProvince==='BC'?40:50)?'fill-high':c.success>=(fullMapProvince==='BC'?20:25)?'fill-mid':'fill-low'):'fill-none';
           const click = c._type==='BC'?`openBCDrawDetailFromMap('${c.code}','${c.mu}')`:`openABDrawDetailFromMap('${c.code}','${c.mu}')`;
           const areaLabel = c._type === 'BC' ? (c.zone ? `Zone ${c.zone}` : 'Zone —') : (c.code || 'Draw');
+          const compactTitle = [c._type === 'BC' && c.zone ? areaLabel : '', c.class || c.species].filter(Boolean).join(' · ');
+          const compactLocation = [!fullMapSelectedSpecies ? c.species : '', regions.length > 1 ? 'WMU ' + c.mu : ''].filter(Boolean);
+          const compactMeta = [...compactLocation, c.season && c.season !== '1' ? c.season : ''].filter(Boolean).join(' · ');
+          const compactSuccess = succStr ? succStr + ' success · ' + c.successBasis : 'No success data';
           return `<div class="fm-card ${cls}" onclick="${click}" style="cursor:pointer">
-            <div class="fm-card-top"><div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds-context"><div class="fm-card-odds ${cls}">${oddsStr}</div>${!c.isNew && c.odds != null ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.oddsBasis)}</div>` : ''}</div></div>
+            <div class="fm-card-top"><div class="fm-card-identity"><div class="fm-mobile-row-copy" hidden><div class="fm-mobile-row-title">${fullMapEscapeHtml(compactTitle)}</div><div class="fm-mobile-row-meta">${fullMapEscapeHtml(compactMeta)}</div><div class="fm-mobile-row-success ${succCls}">${fullMapEscapeHtml(compactSuccess)}</div></div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds-context"><div class="fm-card-odds ${cls}">${oddsStr}</div>${!c.isNew && c.odds != null ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.oddsBasis)}</div>` : ''}</div></div>
             <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success · ${fullMapEscapeHtml(c.successBasis)}</span>`:`<span class="fm-card-success fill-none">No success data</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}</div>
           </div>`;
         }).join('');

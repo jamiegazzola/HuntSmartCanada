@@ -45,7 +45,8 @@ jobs:
                 await page.waitForFunction(() =>
                   !!window.__HUNTSMART_INTERACTIVE_MAP__ &&
                   !!window.__HUNTSMART_PREMIUM_MAP_SHELL__ &&
-                  !!window.__HUNTSMART_COMPACT_MAP_RESULTS__,
+                  !!window.__HUNTSMART_COMPACT_MAP_RESULTS__ &&
+                  !!window.__HUNTSMART_COMPACT_MAP_ROWS__,
                   null,
                   { timeout: 30000 }
                 );
@@ -181,6 +182,21 @@ jobs:
                 assert(Number.isFinite(state.tabbarTop) && state.drawer.bottom <= state.tabbarTop &&
                   state.tabbarTop - state.drawer.bottom <= 20, 'Mobile card must not overlap navigation.');
 
+                await page.evaluate(() => {
+                  const sheep = _fullMapAllSpecies().find(s => /bighorn sheep/i.test(s));
+                  if (!sheep) throw new Error('Bighorn sheep data missing');
+                  fullMapSetSpecies(sheep);
+                  const tip = _ensureMapTooltip();
+                  tip.style.display = 'block';
+                });
+                await page.waitForFunction(() =>
+                  document.querySelector('#fullMapResultsGrid .fm-mobile-row-title')?.getClientRects().length);
+                assert(await page.locator('#fullMapResultsGrid .fm-mobile-row-title').first().isVisible(), 'Compact hunt label is hidden.');
+                assert(!(await page.locator('#fullMapResultsGrid .fm-card-species').first().isVisible()), 'Repeated species label is still visible.');
+                assert(!(await page.locator('#fullMapLEHSpeciesWrap').isVisible()), 'Redundant LEH zone species selector is visible.');
+                assert(!(await page.locator('#hsFullMapTooltip').isVisible()), 'Map tooltip can cover results.');
+                const firstRow = await page.locator('#fullMapResultsGrid .fm-card').first().boundingBox();
+                assert(firstRow && firstRow.height <= 64, 'Compact hunt row is too tall.');
                 const close = page.locator('#fullMapResultsDrawer .fullmap-close-results');
                 const closeBox = await close.boundingBox();
                 assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, 'Close target is smaller than 44px.');
