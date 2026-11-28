@@ -44,7 +44,8 @@ jobs:
                 });
                 await page.waitForFunction(() =>
                   !!window.__HUNTSMART_INTERACTIVE_MAP__ &&
-                  !!window.__HUNTSMART_PREMIUM_MAP_SHELL__,
+                  !!window.__HUNTSMART_PREMIUM_MAP_SHELL__ &&
+                  !!window.__HUNTSMART_COMPACT_MAP_RESULTS__,
                   null,
                   { timeout: 30000 }
                 );
@@ -174,41 +175,54 @@ jobs:
                 assert(state.layers && state.layers.display !== 'none', 'Desktop Layers button is not visible.');
               } else {
                 assert(/hs-drawer-open/.test(state.drawerClasses), 'Mobile inspector did not enter drawer-open state.');
-                assert(/is-collapsed/.test(state.drawerClasses), 'Mobile inspector should open as a compact peek sheet.');
-                assert(state.drawer.width >= viewport.width - 2, `Mobile sheet is not full width: ${state.drawer.width}`);
-                assert(state.drawer.height >= 116 && state.drawer.height <= 140, `Mobile peek height is wrong: ${state.drawer.height}`);
-                // The browser map now ends at the top of the fixed tab bar.
-                // A drawer reaching the physical screen bottom would cover navigation.
-                assert(Number.isFinite(state.tabbarTop) &&
-                  Math.abs(state.drawer.bottom - state.tabbarTop) <= 8,
-                  `Mobile sheet must meet navigation without overlap: ${JSON.stringify({drawer:state.drawer,tabbarTop:state.tabbarTop})}`);
-                assert(state.controls && state.controls.bottom <= state.drawer.top - 6, `Mobile 3D/+/- controls overlap sheet: ${JSON.stringify({ controls:state.controls, drawer:state.drawer })}`);
+                assert(!/is-collapsed/.test(state.drawerClasses), 'Mobile card should display draws immediately.');
+                assert(state.drawer.width >= viewport.width - 24 && state.drawer.width <= viewport.width - 8, 'Mobile card should have small map margins.');
+                assert(state.drawer.height > 100 && state.drawer.height <= state.map.height * 0.65, 'Mobile card should leave the map visible.');
+                assert(Number.isFinite(state.tabbarTop) && state.drawer.bottom <= state.tabbarTop &&
+                  state.tabbarTop - state.drawer.bottom <= 20, 'Mobile card must not overlap navigation.');
 
-                await page.evaluate(() => document.getElementById('fullMapResultsDrawer')?.classList.remove('is-collapsed'));
-                await page.waitForTimeout(250);
-                const expanded = await page.evaluate(() => {
-                  const rect = (el) => {
-                    if (!el) return null;
-                    const r = el.getBoundingClientRect();
-                    const s = getComputedStyle(el);
-                    return {
-                      left:r.left, right:r.right, top:r.top, bottom:r.bottom,
-                      width:r.width, height:r.height,
-                      opacity:Number(s.opacity || 1)
-                    };
-                  };
-                  return {
-                    drawer:rect(document.getElementById('fullMapResultsDrawer')),
-                    controls:rect(document.getElementById('hsBrCluster')),
-                    rail:rect(document.getElementById('hsRail')),
-                    pageExpanded:document.getElementById('mapPage').classList.contains('hs-premium-results-expanded')
-                  };
+                const close = page.locator('#fullMapResultsDrawer .fullmap-close-results');
+                const closeBox = await close.boundingBox();
+                assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, 'Close target is smaller than 44px.');
+                assert(await page.locator('#fullMapResultsGrid .fm-card-odds').first().isVisible(), 'Draw odds are hidden.');
+                const odds = await page.locator('#fullMapResultsGrid .fm-card-odds').allTextContents();
+                assert(odds.some(value => /%$/.test(value.trim())), 'No percentage odds were displayed.');
+                assert(odds.every(value => /^(?:[0-9.]+%|NEW|No data)$/.test(value.trim())), 'Odds are not consistently percentages.');
+                await close.tap();
+                await page.waitForFunction(() => {
+                  const d = document.getElementById('fullMapResultsDrawer');
+                  return getComputedStyle(d).display === 'none' && !d.classList.contains('hs-drawer-open') &&
+                    !document.getElementById('mapPage').classList.contains('hs-premium-results-open') &&
+                    fullMapSelRegions.size === 0;
+                }, null, { timeout:5000 });
+
+                await selectWMU(page, '3-17');
+                await page.locator('#fmSortSuccess').tap();
+                assert(await page.locator('#fullMapResultsGrid .fm-card').first().isVisible(), 'Sorting hid the draw results.');
+                await close.tap();
+                await page.waitForFunction(() => getComputedStyle(document.getElementById('fullMapResultsDrawer')).display === 'none');
+
+                await selectWMU(page, '3-17');
+                await page.evaluate(() => {
+                  const header = document.querySelector('#fullMapResultsDrawer .fullmap-results-header');
+                  const makeTouch = (y) => new Touch({ identifier:1, target:header, clientX:30, clientY:y });
+                  header.dispatchEvent(new TouchEvent('touchstart', { bubbles:true, touches:[makeTouch(50)] }));
+                  header.dispatchEvent(new TouchEvent('touchend', { bubbles:true, changedTouches:[makeTouch(120)] }));
                 });
-                fs.writeFileSync(`premium-map-shell-expanded-${viewport.width}.json`, JSON.stringify(expanded, null, 2));
-                assert(expanded.drawer.height >= 300, `Expanded mobile sheet is too short: ${expanded.drawer.height}`);
-                assert(expanded.pageExpanded, 'Expanded mobile state class is missing.');
-                if (expanded.controls) assert(expanded.controls.opacity <= 0.05, 'Mobile navigation controls should fade while sheet is expanded.');
-                if (expanded.rail) assert(expanded.rail.opacity <= 0.05, 'Mobile utility rail should fade while sheet is expanded.');
+                await page.waitForFunction(() => getComputedStyle(document.getElementById('fullMapResultsDrawer')).display === 'none');
+
+                await page.evaluate(() => {
+                  fullMapSelectedSpecies = '__no_matching_draws__';
+                  fullMapSelRegions.add('3-17');
+                  fullMapShowResults();
+                });
+                await page.waitForSelector('#fullMapResultsGrid .fm-no-results');
+                const emptyHeight = (await page.locator('#fullMapResultsDrawer').boundingBox()).height;
+                assert(emptyHeight < state.drawer.height, 'Empty drawer did not shrink.');
+                await close.tap();
+                await page.waitForFunction(() => getComputedStyle(document.getElementById('fullMapResultsDrawer')).display === 'none');
+                await page.evaluate(() => fullMapSelectedSpecies = '');
+
               }
 
               assert(!errors.length, `Page errors: ${errors.join(' | ')}`);
