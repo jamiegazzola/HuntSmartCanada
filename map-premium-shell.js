@@ -495,6 +495,11 @@
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-meta:empty {
     display: none !important;
   }
+  body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success.fill-high { color: var(--green) !important; }
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success.fill-mid { color: var(--yellow) !important; }
   body #mapPage.hs-premium-map #fullMapResultsDrawer .fm-mobile-row-success.fill-low { color: var(--red) !important; }

@@ -40,7 +40,7 @@ jobs:
 
           async function load(page) {
             await page.goto(`${process.env.URL}?detail-qa=${Date.now()}`, { waitUntil:'domcontentloaded', timeout:30000 });
-            await page.waitForFunction(() => typeof openDrawDetailByKey === 'function', null, { timeout:30000 });
+            await page.waitForFunction(() => typeof openDrawDetailByKey === 'function' && window.__HS_FAST_DETAIL__, null, { timeout:30000 });
             await page.waitForFunction(() => typeof DATA !== 'undefined' && Array.isArray(DATA) && DATA.length > 100, null, { timeout:30000 });
           }
 
@@ -48,10 +48,14 @@ jobs:
             const found = await page.evaluate(() => {
               const r = DATA.find(x => String(x.Code) === '6039' && String(x.MU) === '6-20');
               if (!r) return false;
+              const start = performance.now();
               openDrawDetailByKey(r.Code, r.MU);
-              return true;
+              return {elapsed:performance.now()-start, interactive:!!_lehCardMaps.ddPremiumMap};
             });
             assert(found, 'Target BC draw 6039 / MU 6-20 not found');
+            assert(found.elapsed < 1000, 'Synchronous detail open exceeded 1 second: '+found.elapsed);
+            assert(!found.interactive, 'Detail launched a second WebGL map during navigation');
+            console.log('DETAIL_OPEN_MS',found.elapsed);
             await page.waitForFunction(() => {
               const p = document.getElementById('drawDetailPage');
               return !!(p && p.getClientRects().length && getComputedStyle(p).display !== 'none');
@@ -109,6 +113,8 @@ jobs:
             assert(s.mapPanel && s.terrain && s.terrainText && s.history, `${name}: map-first field context missing`);
             assert(s.history.top >= Math.max(s.mapPanel.bottom,s.terrain.bottom)-2, `${name}: charts precede field context`);
             assert(name==='desktop' ? Math.abs(s.mapPanel.top-s.terrain.top)<4 && s.mapPanel.width>s.terrain.width : s.mapPanel.bottom<=s.terrain.top+2, `${name}: field context not responsive`);
+            assert(s.hero && s.hero.height < 160, `${name}: oversized header`);
+            if(name==='mobile')assert(s.map.top < 430, `${name}: map starts too low: ${s.map.top}`);
             assert(s.hasMap && s.map && s.map.height >= 250, `${name}: interactive hunt map missing/collapsed`);
             assert(s.hasOpenMap, `${name}: Open full map action missing`);
             assert(s.hasSources && s.sourceLinks.length >= 3, `${name}: official source section incomplete`);
