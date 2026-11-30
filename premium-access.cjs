@@ -15,7 +15,7 @@ function createResearchAccess({db,resolveResource,environment,clock=Date.now}) {
   if (!db || typeof resolveResource !== "function" || !["SANDBOX","PRODUCTION"].includes(environment)) throw new Error("Invalid access service configuration");
   const ledgerCollection=environment==="SANDBOX"?"premiumResearchSandbox":"premiumResearch";
   const entitlementCollection=environment==="SANDBOX"?"billingEntitlementsSandbox":"billingEntitlements";
-  const limit=10;
+  const limit=25;
   return async function authorize({uid,request,action="check"}) {
     // uid must originate from verified Firebase Authentication, never request JSON.
     if (typeof uid!=="string" || !uid || uid.includes("/") || uid.length>128 || uid==="." || uid==="..") throw new Error("Authenticated user required");

@@ -1,7 +1,7 @@
 # Metered premium research — isolated implementation phase 1
 
 ## Approved interaction
-- Ten lifetime complimentary research unlocks per authenticated account.
+- Twenty-five lifetime complimentary research unlocks per authenticated account.
 - Each hunt's historical harvest and detailed zone map share one canonical hunt key.
 - Species distribution detail, harvest map and hunter-density map each use one key per species and province.
 - Browsing, basic range, basic odds, regulatory information, revisits, panning, zoom and refresh are free.
