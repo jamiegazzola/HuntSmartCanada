@@ -14,8 +14,8 @@ export const BILLING_CONFIG = Object.freeze({
   previewGrantsAccess: true,
 
   // Fallback display prices while the RevenueCat Offering is not connected.
-  monthlyPriceCad: 7.99,
-  annualPriceCad: 49.99,
+  monthlyPriceCad: 3.49,
+  annualPriceCad: 24.99,
 
   // Pinned browser SDK build. Keep this version explicit so preview behavior is reproducible.
   revenueCatSdkUrl: "https://unpkg.com/@revenuecat/purchases-js@1.59.0"

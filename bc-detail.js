@@ -99,6 +99,7 @@ function renderDrawDetailPage() {
   const page = document.getElementById('drawDetailPage');
   if (!page || !_drawDetailData) return;
   const { type, data: d } = _drawDetailData;
+  const previewLocked=window.HSResearchPreview?.locked(type,d)||false;
 
   const defaultBackPage = type === 'BC' ? 'draws' : 'abDraws';
   const backLabel = window.__drawDetailReturnPage === 'map' ? '← Back to map' : '← Back to draws';
@@ -232,6 +233,7 @@ function renderDrawDetailPage() {
           <div class="dd-odds-sub">${c.personalOdds!==null?c.userPts+' pt odds':'Draw Odds'}</div>
         </div>
       </div>
+      ${window.HSResearchPreview?.panel(type,c)||""}
       <div class="dd-grid">
         <div class="dd-card">
           <div class="dd-card-title">Hunt Details</div>
@@ -250,13 +252,13 @@ function renderDrawDetailPage() {
           <div class="dd-rows">
             <div class="dd-row"><span class="dd-lbl">Latest Odds (${c.latestYear})</span><span class="dd-val">${abFmt(c.latestOdds)}</span></div>
             ${c.personalOdds!==null?`<div class="dd-row"><span class="dd-lbl">Observed odds (${abDrawOddsBasis(c)})</span><span class="dd-val" style="color:#4ade80">${abFmt(c.personalOdds)}</span></div>`:''}
-            <div class="dd-row"><span class="dd-lbl">Harvest Success (10yr avg)</span><span class="dd-val ${histAvgCls}-text">${histAvgFmt}</span></div>
-            ${c.harvestSuccess!==null?`<div class="dd-row"><span class="dd-lbl">2024 Special Licence Success</span><span class="dd-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${abFmt(c.harvestSuccess)}</span></div>`:''}
+            ${previewLocked?'<div class="dd-row"><span class="dd-lbl">Harvest success</span><span class="dd-val">Locked in test mode</span></div>':`<div class="dd-row"><span class="dd-lbl">Harvest Success (10yr avg)</span><span class="dd-val ${histAvgCls}-text">${histAvgFmt}</span></div>`}
+            ${!previewLocked&&c.harvestSuccess!==null?`<div class="dd-row"><span class="dd-lbl">2024 Special Licence Success</span><span class="dd-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${abFmt(c.harvestSuccess)}</span></div>`:''}
           </div>
         </div>
       </div>
       ${oddsChartHtml?`<div class="dd-chart-section"><div class="dd-card-title">Draw Odds History</div>${hasPersonalDD?`<div style="font-size:10px;font-weight:600;color:#4a7fd4;margin-bottom:4px;letter-spacing:.03em">★ Showing odds at your priority point level (${c.userPts} pts)</div>`:''}${oddsChartHtml}<div class="chart-label" style="margin-top:6px">Actual draw success % (excl. ${c.latestYear}) · <span style="color:#4a7fd4">- - -</span> ${abFmt(wavgDD)} avg</div></div>`:''}
-      ${harvestChart}
+      ${previewLocked?"":harvestChart}
       ${c.ptBreakdown.length>0?`<div class="dd-card" style="margin-top:16px">
         <div class="dd-card-title">Point Level Breakdown — ${c.latestYear}</div>
         <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px">

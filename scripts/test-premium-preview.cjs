@@ -1,0 +1,5 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {createPreviewLedger}=require("../premium-research-preview.js");
+const store=new Map(),storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+let a=createPreviewLedger(storage);assert.equal(a.state("BC:0").remaining,25);assert.equal(a.unlock("BC:0").remaining,24);assert.equal(a.unlock("BC:0").remaining,24);for(let i=1;i<25;i++)assert.equal(a.unlock("AB:"+i).allowed,true);assert.deepEqual(a.unlock("BC:26"),{allowed:false,remaining:0});assert.deepEqual(a.state("BC:0"),{allowed:true,remaining:0});a=createPreviewLedger(storage);assert.equal(a.state("BC:0").allowed,true);assert.equal(a.state("AB:24").remaining,0);a.reset();assert.equal(a.state("BC:0").remaining,25);assert.equal(a.state("BC:0").allowed,false);const blocked=createPreviewLedger({getItem(){throw Error("blocked")},setItem(){throw Error("blocked")},removeItem(){throw Error("blocked")}});assert.equal(blocked.unlock("BC:x").remaining,24);assert.equal(blocked.unlock("BC:x").remaining,24);console.log("Preview ledger checks passed");
