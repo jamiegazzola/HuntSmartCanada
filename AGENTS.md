@@ -17,3 +17,6 @@ These instructions apply to human and AI-assisted development. Optimize Netlify 
 - Preserve BC and Alberta data separation, existing UI conventions, and map/LEH/GOS behavior.
 - The Release Preflight workflow builds the actual Netlify preview command in GitHub CI and performs local HTTP asset checks; this does not deploy anything. The Mobile Browser and Distribution QA workflow runs comprehensive Chromium/WebKit journeys for relevant PRs and can be dispatched when a significant release requires a full production check.
 - Run the existing targeted production QA for the affected areas (e.g., mobile, map, PWA, hunt details). For full map production audit, run on the app release commit rather than a later workflow-only commit. For protected species data, verify the authorized production path and keep private data private; local preview builds are not a substitute for production-only integration.
+
+## HuntSmart specialist agents
+- For multi-agent improvement work, follow `.codex/HUNTSMART-POLISH.md` and the project agents in `.codex/agents/`. The parent agent owns implementation; specialists investigate and independently review. Delegate only relevant roles, at most three concurrent agents. Coordinate with the existing weekday improvement loop, keep findings sanitized, preserve release policy and require explicit approval for production changes.
