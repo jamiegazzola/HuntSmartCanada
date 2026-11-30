@@ -23,6 +23,11 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Premium research allowances and sandbox entitlements are server-owned.
+    match /premiumResearch/{uid} { allow read, write: if false; }
+    match /premiumResearchSandbox/{uid} { allow read, write: if false; }
+    match /billingEntitlementsSandbox/{uid} { allow read, write: if false; }
+
     // ── RevenueCat webhook idempotency records ──
     match /revenuecatEvents/{eventId} {
       allow read, write: if false;
