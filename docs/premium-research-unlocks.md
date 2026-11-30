@@ -15,7 +15,7 @@
 Run `node scripts/test-premium-access.cjs` for the policy tests; the mock serializes transactions to exercise simultaneous requests. Actual Firestore contention and rules must additionally be tested in an emulator before any deployment.
 
 ## Deliberately not enabled
-This branch does not export a callable endpoint, alter client behavior, activate billing or deploy rules. Current production remains free. This is a service foundation, not a complete paywall. There are public harvest values in draws.json, Alberta data and built app assets, zone geometry in public assets, and multiple display paths (map inspector, hunt detail, search cards, compare, saved data, public research pages). The species viewer also has a separate existing access mechanism. Simply obscuring sections will not protect these assets.
+This branch does not export a callable endpoint, activate billing or deploy rules; an explicitly opt-in browser test alters hunt-detail presentation only. Current production remains free. This is a service foundation, not a complete paywall. There are public harvest values in draws.json, Alberta data and built app assets, zone geometry in public assets, and multiple display paths (map inspector, hunt detail, search cards, compare, saved data, public research pages). The species viewer also has a separate existing access mechanism. Simply obscuring sections will not protect these assets.
 
 ## Next integration work
 1. Build a trusted canonical catalogue from existing BC and AB identities (including seasonal draw identity where applicable), inventory all data deliveries, classify approved free vs premium fields, and prevent premium leakage from public assets, cache/service worker, and other routes. Preserve publicly available official regulatory boundary descriptions.
@@ -25,3 +25,6 @@ This branch does not export a callable endpoint, alter client behavior, activate
 5. Verify desktop/mobile/PWA, real Firestore emulator contention/rules, protected asset requests, and checkout. Obtain explicit production approval before release.
 
 No production data is written by the tests. Do not merge this branch or enable payments before protected resource serving is implemented and verified.
+
+## Opt-in main-site usability test
+`/?premium-test=1` enables a **browser-only** BC/AB hunt-detail experiment. No account credit ledger or checkout is activated. The counter persists locally, and reset affects only the preview key. Existing non-test sessions are unchanged. BC zone map and harvest statistics are visually gated together; AB harvest statistics are gated (the AB detail has no embedded zone map). Distribution and map-wide gates remain unimplemented. This preview is not access control; data is still public. Do not use it to enforce payments.
