@@ -71,6 +71,35 @@ for file in "${FILES[@]}"; do
   cp -p "$file" "site/$file"
 done
 
+# Alberta source assets must be generated from the reviewed 2026 shapefile.
+# Prefer a pre-generated directory; only fetch the pinned source on a fresh preview build.
+if [ ! -s ab-hunt-zones/index.json ]; then
+  AB_TMP="$(mktemp -d)"
+  AB_SOURCE="${HS_AB_SOURCE_ZIP:-$AB_TMP/SpecialHuntingLicenseDrawAlberta.zip}"
+  if [ ! -s "$AB_SOURCE" ]; then
+    curl --fail --location --retry 2 --connect-timeout 15 --max-time 120 \
+      'https://extranet.gov.ab.ca/srd/geodiscover/srd_pub/biota/FishAndWildlife/SpecialHuntingLicenseDrawAlberta.zip' -o "$AB_SOURCE"
+  fi
+  python3 -m venv "$AB_TMP/venv"
+  "$AB_TMP/venv/bin/pip" install --disable-pip-version-check 'pyshp==2.3.1' 'shapely==2.1.2' 'pyproj==3.7.2'
+  "$AB_TMP/venv/bin/python" scripts/import-ab-hunt-zones.py "$AB_SOURCE" ab-hunt-zones
+  rm -rf "$AB_TMP"
+fi
+python3 - <<'PY_AB_ZONES'
+import json
+from pathlib import Path
+root=Path('ab-hunt-zones')
+index=json.loads((root/'index.json').read_text())
+assert index['metadata']['edition']==2026
+assert index['metadata']['sourceSha256']=='f6f1f6ad1b0ffad53bca54548f5a2e8642fdbffbf77fbed009ea6e0c99c6efb0'
+assert len(index['choices'])==977
+for key,entry in index['choices'].items():
+    assert entry['file']==key+'.geojson'
+    assert (root/entry['file']).is_file()
+PY_AB_ZONES
+cp -R ab-hunt-zones site/ab-hunt-zones
+node --check site/ab-cards.js
+
 for image in images/hero-bg.jpg images/filter-bg.jpg images/logo.png; do
   test -f "$image" || { echo "Missing required image: $image" >&2; exit 1; }
   cp -p "$image" "site/$image"
@@ -96,7 +125,7 @@ BASE = 'https://huntsmartcanada.ca'
 index = Path('site/index.html')
 maps = Path('site/maps.js')
 
-html = index.read_text(encoding='utf-8')
+html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261130abzones1')
 js = maps.read_text(encoding='utf-8')
 
 # Current stable Mapbox GL JS runtime.
