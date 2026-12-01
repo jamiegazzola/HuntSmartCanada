@@ -881,6 +881,7 @@ function toggleSavedCard(key) {
 
 // Builds expand HTML for a BC draw — used by both draw cards and saved cards
 function buildBCExpandHTML(r, idPrefix) {
+  const previewLocked=window.HSResearchPreview?.locked('BC',r)||false;
   const drawOdds = getBCDrawOdds(r);
   const pct = fmt(drawOdds.pct);
   const fr  = computeHarvestAvg(r.yearly_fill_rates);
@@ -901,7 +902,7 @@ function buildBCExpandHTML(r, idPrefix) {
           '</div>';
       })();
 
-  const harvestChartHTML = fr!=null && Object.keys(r.yearly_fill_rates||{}).length>1
+  const harvestChartHTML = !previewLocked && fr!=null && Object.keys(r.yearly_fill_rates||{}).length>1
     ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
         ${buildGreenBarChart(Object.fromEntries(Object.entries(r.yearly_fill_rates||{}).map(([y,v])=>[y,parseFloat(v)*100])), 'bc'+idPrefix, 'Harvest success % by year · AVG ' + (fr !== null ? fr + '%' : '—'))}
       </div>` : '';
@@ -914,7 +915,8 @@ function buildBCExpandHTML(r, idPrefix) {
     <h3 class="hs-bc-section-title">Terrain &amp; Access</h3>
     <div class="writeup-body tc-card">
       ${terrain ? `<div class="tc-section"><div class="tc-section-label">Terrain &amp; conditions</div><div class="tc-body">${escapeField(terrain)}</div></div>` : ''}
-      ${access ? `<div class="tc-section"><div class="tc-section-label">Access &amp; what to expect</div><div class="tc-body">${escapeField(access)}</div></div>` : ''}
+      ${!previewLocked && access ? `<div class="tc-section"><div class="tc-section-label">Access &amp; what to expect</div><div class="tc-body">${escapeField(access)}</div></div>` : ''}
+      ${previewLocked?'<div class="tc-section"><p class="tc-body">Additional access and harvest context unlocks with hunt research.</p></div>':""}
       ${!terrain && !access ? '<div class="tc-section"><p class="tc-body">Terrain and access information is not available for this hunt.</p></div>' : ''}
     </div>
   </section>`;
@@ -956,7 +958,8 @@ function buildBCExpandHTML(r, idPrefix) {
     </div>`;
 
     return `
-    ${mapHTML}${writeupHTML}${notesHTML}
+    ${window.HSResearchPreview?.panel("BC",r)||""}
+    ${previewLocked?'<div class="hs-bc-zone-panel" style="padding:20px;border:1px solid var(--border);border-radius:8px"><strong>Zone map locked</strong><p>Unlock hunt research to view this zone map and harvest history.</p></div>':mapHTML}${writeupHTML}${notesHTML}
     <div class="expand-grid">
       <div class="ei"><div class="ei-label">Full MU</div><div class="ei-val">${r.MU}</div></div>
       <div class="ei"><div class="ei-label">Draw Code</div><div class="ei-val">${r.Code}</div></div>
@@ -964,7 +967,7 @@ function buildBCExpandHTML(r, idPrefix) {
       <div class="ei"><div class="ei-label">Season</div><div class="ei-val">${r.Season}</div></div>
       <div class="ei"><div class="ei-label">${drawOdds.basis}</div><div class="ei-val">${pct}</div></div>
       <div class="ei"><div class="ei-label">Tags Available</div><div class="ei-val">${r.Tags}</div></div>
-      ${r.fill_rate_alltime!=null?`<div class="ei"><div class="ei-label">Harvest Success (all-time)</div><div class="ei-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:10px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></div></div>`:''}
+      ${!previewLocked&&r.fill_rate_alltime!=null?`<div class="ei"><div class="ei-label">Harvest Success (all-time)</div><div class="ei-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:10px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></div></div>`:''}
     </div>
     ${oddsChartHTML}${harvestChartHTML}`;
 }
@@ -994,7 +997,7 @@ function renderCards() {
         <div>
           <div class="card-species">${r.Species}</div>
           <div class="card-class">${r.Class}${r.Zone?' &nbsp;·&nbsp; Zone '+r.Zone:''}</div>
-          ${fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`}
+          ${window.HSResearchPreview?.badge("BC",r,fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)??(fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)}
         </div>
         <div class="odds-badge">
           <div class="odds-pct">${pct}</div>

@@ -197,6 +197,7 @@ function abToggleSavedCard(key) {
 
 // Like abFillExpandContent but targets saved-card-specific IDs
 function abFillSavedExpandContent(key, c) {
+  const previewLocked=window.HSResearchPreview?.locked('AB',c)||false;
   const el = document.getElementById('saved-ab-exp-' + key);
   if (!el || el.dataset.filled) return;
   el.dataset.filled = '1';
@@ -258,15 +259,16 @@ function abFillSavedExpandContent(key, c) {
   const minPtsLabel  = c.minPtsToDraw !== null ? `<div class="ei"><div class="ei-label">Min pts (${c.latestYear})</div><div class="ei-val">${c.minPtsToDraw} pts</div></div>` : '';
 
   el.innerHTML = `
+    ${window.HSResearchPreview?.panel("AB",c)||""}
     <div class="expand-grid">
       <div class="ei"><div class="ei-label">Draw</div><div class="ei-val">${c.draw}</div></div>
       <div class="ei"><div class="ei-label">WMU</div><div class="ei-val">${c.wmu}</div></div>
       <div class="ei"><div class="ei-label">Latest Odds (${c.latestYear})</div><div class="ei-val">${abFmt(c.latestOdds)}</div></div>
       <div class="ei"><div class="ei-label">Quota (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
       ${seasonLine}${minPtsLabel}
-      ${c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}</div></div>` : ''}
+      ${!previewLocked&&c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}</div></div>` : ''}
     </div>
-    ${oddsChart}${elkH}${mooseH}${muleDeerH}${antelopeH}${wtDeerH}${ptTable}`;
+    ${oddsChart}${previewLocked?"":elkH+mooseH+muleDeerH+antelopeH+wtDeerH}${ptTable}`;
 }
 
 function abRenderCards(cards) {
@@ -331,7 +333,7 @@ function abRenderCards(cards) {
     <div style="flex:1;min-width:0">
       <div class="card-species">${c.species}</div>
       <div class="card-class">${abClassLabel}&nbsp;·&nbsp;WMU ${c.wmu}</div>
-      ${harvestBadgeVisible}
+      ${window.HSResearchPreview?.badge("AB",c,harvestBadgeVisible)??harvestBadgeVisible}
       ${threshBadge}
     </div>
     <div class="odds-badge" style="flex-shrink:0" data-tooltip="${isPersonal ? 'Observed share drawn at the priority level shown.' : 'Observed share of applicants drawn in the most recent year in the dataset.'}">
@@ -399,6 +401,7 @@ function abRenderCards(cards) {
 
 // ── Lazy expand content — only built when a card is actually opened ──
 function abFillExpandContent(idx, c) {
+  const previewLocked=window.HSResearchPreview?.locked('AB',c)||false;
   const el = document.getElementById('ab-expand-' + idx);
   if (!el || el.dataset.filled) return; // already filled
   el.dataset.filled = '1';
@@ -480,18 +483,19 @@ function abFillExpandContent(idx, c) {
     ? `<div class="ei"><div class="ei-label">Season</div><div class="ei-val">${c.season}</div></div>` : '';
 
   el.innerHTML = `
+    ${window.HSResearchPreview?.panel("AB",c)||""}
     <div class="expand-grid">
       <div class="ei"><div class="ei-label">Draw Code</div><div class="ei-val">${c.draw}</div></div>
       <div class="ei"><div class="ei-label">WMU</div><div class="ei-val">${c.wmu}</div></div>
       <div class="ei"><div class="ei-label">Quota (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
       ${seasonLine}${minPtsLabel}
-      ${c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">2024 Special Licence Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}${c.harvestParticipants ? ` <span style="font-size:10px;font-weight:400;color:var(--text-muted)">(${c.harvestParticipants.toLocaleString()} tags)</span>` : ''}</div></div>` : ''}
+      ${!previewLocked&&c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">2024 Special Licence Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}${c.harvestParticipants ? ` <span style="font-size:10px;font-weight:400;color:var(--text-muted)">(${c.harvestParticipants.toLocaleString()} tags)</span>` : ''}</div></div>` : ''}
       ${userPtsLabel}
     </div>
-    ${elkH}${mooseH}${muleDeerH}${antelopeH}${wtDeerH}${bisonH}${ptTable}${oddsChart}
+    ${previewLocked?"":elkH+mooseH+muleDeerH+antelopeH+wtDeerH+bisonH}${ptTable}${oddsChart}
     ${(() => {
       const wu = getABTerrain(c.species, c.wmu);
-      if (!wu) return '';
+      if (previewLocked || !wu) return '';
       const cleanText = t => (t||'').replace(/\u2014/g,'-').replace(/\u2013/g,'-').replace(/\u2018|\u2019/g,"'").replace(/\u201C|\u201D/g,'"');
       const parts = wu.split('|||');
       const terrainTxt = cleanText(parts[0]);
