@@ -40,12 +40,42 @@ function abRemoveSaved(key) {
 }
 
 function abDrawOddsBasis(card) {
-  if (!card.personalRow) return `${card.latestYear} draw odds`;
+  const pooled = card.latestChoices?.length > 1 ? ' · pooled choices' : '';
+  if (!card.personalRow) return `${card.latestYear} draw odds${pooled}`;
   const points = card.personalRow.pointBalance;
-  return `${card.latestYear} · ${points} pt${points === 1 ? '' : 's'}${points === card.userPts ? '' : ' (nearest lower)'}`;
+  return `${card.latestYear} · ${points} pt${points === 1 ? '' : 's'}${points === card.userPts ? '' : ' (nearest lower)'}${pooled}`;
 }
 
 // ── BUILD AGGREGATED CARDS ──
+// Preserve the existing saved-card identity while retaining individual draw choices.
+// The original statistics remain a historical WMU/category aggregate, not a specific choice.
+function abHistoricalChoices(rows) {
+  const choices = new Map();
+  for (const r of rows) {
+    const match = String(r.huntCode || '').match(/^\s*(\d{3})(?:\s|$)/);
+    if (!match) continue;
+    const choice = match[1];
+    let g = choices.get(choice);
+    if (!g) { g = { choice, label: r.huntCode, labelYear:r.year, years: new Map() }; choices.set(choice, g); }
+    if(r.year >= g.labelYear){g.label=r.huntCode;g.labelYear=r.year;}
+    let y = g.years.get(r.year);
+    if (!y) { y = {year:r.year, quota:0, seasons:new Set(), points:new Map()}; g.years.set(r.year,y); }
+    y.quota = Math.max(y.quota, Number(r.quota)||0);
+    if (r.season && r.season !== '1') y.seasons.add(r.season);
+    const p = Number(r.pointBalance);
+    if (!Number.isInteger(p) || p < 0) continue;
+    const v = y.points.get(p) || {pointBalance:p,totalApplicants:0,drawApplicants:0};
+    v.totalApplicants += Number(r.totalApplicants)||0;
+    v.drawApplicants += Number(r.drawApplicants)||0;
+    y.points.set(p,v);
+  }
+  return [...choices.values()].map(g=>({choice:g.choice,label:g.label,years:[...g.years.values()].sort((a,b)=>a.year-b.year).map(y=>{
+    const points=[...y.points.values()].sort((a,b)=>a.pointBalance-b.pointBalance);
+    const total=points.reduce((s,p)=>s+p.totalApplicants,0), drawn=points.reduce((s,p)=>s+p.drawApplicants,0);
+    return {year:y.year,quota:y.quota,seasons:[...y.seasons],points,total,drawn,minPriority:points.find(p=>p.drawApplicants>0)?.pointBalance??null};
+  })})).sort((a,b)=>a.choice.localeCompare(b.choice));
+}
+
 function buildABCards() {
   if (_abAllCardsCache) return _abAllCardsCache;
   const groups = {};
@@ -132,7 +162,15 @@ function buildABCards() {
     const yearlyOddsObj = {};
     histYears.forEach(h => { yearlyOddsObj[h.year] = h.odds; });
 
-    const successRate = latestOdds / 100;
+    const historicalChoices = abHistoricalChoices(g.rows);
+    const latestChoices = historicalChoices.filter(ch=>ch.years.some(y=>y.year===latestYear&&y.quota>0));
+    const yearlyPersonalOddsObj = {};
+    if (Number.isInteger(userPts) && userPts >= 0) for (const y of years) {
+      const rows = byYear[y].rows.filter(row=>Number(row.pointBalance)===userPts);
+      const total = rows.reduce((s,row)=>s+(Number(row.totalApplicants)||0),0);
+      const drawn = rows.reduce((s,row)=>s+(Number(row.drawApplicants)||0),0);
+      if(total>0) yearlyPersonalOddsObj[y] = 100*drawn/total;
+    }
     const harvestKey = `${g.species}||${g.draw}||${g.wmu}`;
     const harvestRec = (AB_HARVEST && harvestKey in AB_HARVEST) ? AB_HARVEST[harvestKey] : null;
     const harvestSuccess = harvestRec !== null ? harvestRec.pct : null;
@@ -142,7 +180,7 @@ function buildABCards() {
       species: g.species, wmu: g.wmu, draw: g.draw,
       season: latestAgg.season, quota: latestAgg.quota,
       latestYear, latestOdds, personalOdds, personalRow,
-      avgOdds: wavg, histYears, yearlyOddsObj,
+      avgOdds: wavg, histYears, yearlyOddsObj, yearlyPersonalOddsObj, historicalChoices, latestChoices,
       minPtsToDraw, ptBreakdown,
       thresholdStatus, priorityKey, userPts,
       numYears: years.length,
@@ -171,7 +209,7 @@ function abToggleCard(idx) {
   const btn = document.getElementById('ab-expbtn-' + idx);
   if (!el) return;
   const open = el.classList.contains('open');
-  if (open) { el.classList.remove('open'); if (btn) btn.textContent = '▾ Show details'; }
+  if (open) { el.classList.remove('open'); if (btn) btn.textContent = '▾ Hunt details & boundary'; }
   else {
     const c = abLastFilteredCards[idx];
     if (c) abFillExpandContent(idx, c);
@@ -184,7 +222,7 @@ function abToggleSavedCard(key) {
   const btn = document.getElementById('saved-ab-expbtn-' + key);
   if (!el) return;
   const open = el.classList.contains('open');
-  if (open) { el.classList.remove('open'); if (btn) btn.textContent = '▾ Show details'; }
+  if (open) { el.classList.remove('open'); if (btn) btn.textContent = '▾ Hunt details & boundary'; }
   else {
     // Fill lazily on first open
     if (!el.dataset.filled) {
@@ -264,14 +302,37 @@ function abFillSavedExpandContent(key, c) {
       <div class="ei"><div class="ei-label">Draw</div><div class="ei-val">${c.draw}</div></div>
       <div class="ei"><div class="ei-label">WMU</div><div class="ei-val">${c.wmu}</div></div>
       <div class="ei"><div class="ei-label">Latest Odds (${c.latestYear})</div><div class="ei-val">${abFmt(c.latestOdds)}</div></div>
-      <div class="ei"><div class="ei-label">Quota (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
+      <div class="ei"><div class="ei-label">${c.latestChoices?.length>1?"Largest choice quota":"Quota"} (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
       ${seasonLine}${minPtsLabel}
       ${!previewLocked&&c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}</div></div>` : ''}
     </div>
     ${oddsChart}${previewLocked?"":elkH+mooseH+muleDeerH+antelopeH+wtDeerH}${ptTable}`;
 }
 
+
+function abCardEscape(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function abCardPct(n){return n==null||!Number.isFinite(Number(n))?'—':Number(n).toFixed(1).replace(/\.0$/,'')+'%';}
+function abCompactSummary(c) {
+  const e=abCardEscape, choices=c.latestChoices||[], multi=choices.length>1, year=c.latestYear||'Historical';
+  const displayOdds=c.personalOdds??c.latestOdds;
+  const wmuh=computeABHarvestAvgCached(c.species,c.wmu);
+  const specific=!multi&&c.harvestSuccess!=null&&Number.isFinite(Number(c.harvestSuccess));
+  const harvest=specific?abCardPct(c.harvestSuccess):abCardPct(wmuh);
+  const harvestLabel=specific?'2024 draw harvest':'WMU harvest avg';
+  const harvestHTML='<span class="hs-ab-stat-value">'+e(harvest)+'</span>';
+  const badgeHTML=window.HSResearchPreview?.badge('AB',c,harvestHTML)??harvestHTML;
+  const quota=multi?'Multiple':c.quota??'—';
+  const season=multi?'Multiple historical seasons':(c.season&&c.season!=='1'?c.season:'Historical season unavailable');
+  const title=(c.draw||c.species||'Hunt').replace(/ Draw$/i,'');
+  const points=Number.isInteger(c.userPts)&&c.userPts>=0?c.userPts+' pts':'Not set';
+  const choiceText=choices.length===1?'Choice '+choices[0].choice:choices.length>1?choices.length+' choices':'Special Licence';
+  const pill=typeof renderDriveTimePill==='function'?renderDriveTimePill('AB',c.wmu):'';
+  return '<div class="hs-ab-summary"><div class="hs-ab-heading"><div class="hs-ab-identity"><div class="hs-ab-kicker">Alberta · '+e(choiceText)+'</div><div class="card-species">'+e(title)+'</div><div class="card-class">WMU '+e(c.wmu)+'</div></div><div class="hs-ab-odds"><strong class="'+abOddsClass(displayOdds)+'">'+e(abCardPct(displayOdds))+'</strong><span>'+e(abDrawOddsBasis(c))+'</span></div></div><div class="hs-ab-stats"><div><span>'+e(harvestLabel)+'</span>'+badgeHTML+'</div><div><span>Lowest drawn priority</span><strong>'+e(c.minPtsToDraw==null?'—':c.minPtsToDraw+' pts')+'</strong></div><div><span>'+e(year)+' quota</span><strong>'+e(quota)+'</strong></div></div><div class="hs-ab-card-context"><span>Your priority: <b>'+e(points)+'</b></span><span>'+e(year)+' data</span></div><div class="hs-ab-season"><span>'+e(season)+'</span>'+pill+'</div></div>';
+}
+
+let abRenderGeneration=0;
 function abRenderCards(cards) {
+  const generation=++abRenderGeneration;
   const grid = document.getElementById('abCardsGrid');
   if (!grid) return;
   const countEl = document.getElementById('abCountDisplay');
@@ -298,66 +359,10 @@ function abRenderCards(cards) {
     return;
   }
 
-  // ── Build card shell HTML (no expand content — rendered lazily on open) ──
-  function buildAbCardShell(c, i) {
-    const displayOdds = c.personalOdds !== null ? c.personalOdds : c.latestOdds;
-    const cls = abOddsClass(displayOdds);
-    const isPersonal = c.personalOdds !== null;
-
-    const histAvg = computeABHarvestAvgCached(c.species, c.wmu);
-    const histAvgFmt = histAvg !== null ? histAvg + '%' : null;
-    const histAvgCls = histAvg !== null ? (histAvg >= 50 ? 'fill-high' : histAvg >= 25 ? 'fill-mid' : 'fill-low') : null;
-    const harvestBadgeVisible = histAvgFmt !== null
-      ? `<span class="fill-badge ${histAvgCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over the last 3 years of AB data."><span class="fill-pct">${histAvgFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-      : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`;
-
-    const threshBadge = (() => {
-      if (!abProfile) return '';
-      const colors = { above:'#4ade80', at:'#facc15', below:'#f87171', no_data:'#6b7a8d', no_profile:'#6b7a8d' };
-      const labels = { above:'Above Point Threshold', at:'At Point Threshold', below:'Below Point Threshold', no_data:'No threshold data', no_profile:'Set your pts' };
-      const col = colors[c.thresholdStatus] || '#6b7a8d';
-      const lbl = labels[c.thresholdStatus] || '';
-      return `<span style="font-size:10px;font-weight:600;color:${col};margin-top:3px;display:block">${lbl}</span>`;
-    })();
-
-    const abClassLabel = (() => {
-      const d = (c.draw || '').toLowerCase();
-      if (d.includes('antlerless') || d.includes('cow')) return 'Antlerless';
-      if (d.includes('antlered') || d.includes('bull')) return 'Antlered';
-      return 'Any';
-    })();
-
-    return `<div class="card ${cls}" style="position:relative;cursor:pointer" data-abidx="${i}" onclick="abToggleCard(${i})">
-  <button class="star-btn ${abIsStarred(c) ? 'starred' : ''}" data-abidx="${i}" onclick="event.stopPropagation();abToggleStar(${i})" title="Save draw" style="${abIsStarred(c) ? '' : 'opacity:.55'}">★</button>
-  <div class="card-header">
-    <div style="flex:1;min-width:0">
-      <div class="card-species">${c.species}</div>
-      <div class="card-class">${abClassLabel}&nbsp;·&nbsp;WMU ${c.wmu}</div>
-      ${window.HSResearchPreview?.badge("AB",c,harvestBadgeVisible)??harvestBadgeVisible}
-      ${threshBadge}
-    </div>
-    <div class="odds-badge" style="flex-shrink:0" data-tooltip="${isPersonal ? 'Observed share drawn at the priority level shown.' : 'Observed share of applicants drawn in the most recent year in the dataset.'}">
-      <div class="odds-pct">${abFmt(displayOdds)}</div>
-      <div class="odds-ratio">${abDrawOddsBasis(c)}</div>
-    </div>
-  </div>
-  <div class="card-info">
-    <div class="ci"><div class="ci-label">Draw</div><div class="ci-val hl">${c.draw}</div></div>
-    <div class="ci"><div class="ci-label">WMU</div><div class="ci-val">${c.wmu}</div></div>
-    ${c.season && c.season !== '1' ? `<div class="ci"><div class="ci-label">Season</div><div class="ci-val">${c.season}</div></div>` : ''}
-    ${c.minPtsToDraw !== null ? `<div class="ci"><div class="ci-label">Min Pts (${c.latestYear})</div><div class="ci-val">${c.minPtsToDraw} pts</div></div>` : ''}
-    ${(function(){ var pill=typeof renderDriveTimePill==='function'?renderDriveTimePill('AB',c.wmu):''; return pill?'<div class="ci ci-drive">'+pill+'</div>':''; })()}
-  </div>
-  <div class="card-footer">
-    <div class="cf-item" style="min-width:0;flex:1;overflow:hidden">
-      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.season && c.season !== '1' ? c.season : 'Season varies'}</span>
-    </div>
-    <div style="flex-shrink:0">${typeof renderDriveTimePill === 'function' ? renderDriveTimePill('AB', c.wmu) : ''}</div>
-  </div>
-  <button class="expand-toggle" id="ab-expbtn-${i}" onclick="event.stopPropagation();abToggleCard(${i})">▾ Show details</button>
-  <div class="card-expand" id="ab-expand-${i}"><div class="ab-expand-placeholder" style="padding:12px;color:var(--text-muted);font-size:12px">Loading details…</div></div>
-</div>`;
+  // Collapsed cards stay lightweight; no geometry or maps are loaded here.
+  function buildAbCardShell(c,i){
+    const cls=abOddsClass(c.personalOdds??c.latestOdds);
+    return '<div class="card '+cls+' hs-ab-compact" style="position:relative;cursor:pointer" data-abidx="'+i+'" onclick="abToggleCard('+i+')"><button type="button" class="star-btn '+(abIsStarred(c)?'starred':'')+'" data-abidx="'+i+'" onclick="event.stopPropagation();abToggleStar('+i+')" aria-label="Save draw" title="Save draw">★</button>'+abCompactSummary(c)+'<button type="button" class="expand-toggle" id="ab-expbtn-'+i+'" aria-expanded="false" aria-controls="ab-expand-'+i+'" onclick="event.stopPropagation();abToggleCard('+i+')">▾ Hunt details &amp; boundary</button><div class="card-expand" id="ab-expand-'+i+'"><div class="ab-expand-placeholder">Loading details…</div></div></div>';
   }
 
   // ── Chunked render — paint first 30 cards immediately, rest in batches ──
@@ -368,7 +373,7 @@ function abRenderCards(cards) {
   if (cards.length > CHUNK) {
     let offset = CHUNK;
     function renderNextChunk() {
-      if (offset >= cards.length) return;
+      if (generation!==abRenderGeneration||offset >= cards.length) return;
       const batch = cards.slice(offset, offset + CHUNK);
       const frag = document.createDocumentFragment();
       const tmp = document.createElement('div');
@@ -386,6 +391,7 @@ function abRenderCards(cards) {
     grid.style.gridTemplateColumns = '1fr';
     // In list mode expand all cards lazily
     requestAnimationFrame(() => {
+      if(generation!==abRenderGeneration)return;
       cards.forEach((c, i) => {
         const el = document.getElementById('ab-expand-' + i);
         if (el) {
@@ -478,7 +484,7 @@ function abFillExpandContent(idx, c) {
       : `<div class="ei"><div class="ei-label">Your Priority</div><div class="ei-val" style="color:var(--text-muted)">Not set — <a href="#" onclick="event.stopPropagation();event.preventDefault();showPage('abProfile')" style="color:#4a7fd4">edit profile</a></div></div>`)
     : '';
   const minPtsLabel = c.minPtsToDraw !== null
-    ? `<div class="ei"><div class="ei-label">Min pts to draw (${c.latestYear})</div><div class="ei-val">${c.minPtsToDraw} pts</div></div>` : '';
+    ? `<div class="ei"><div class="ei-label">Lowest drawn priority (${c.latestYear})</div><div class="ei-val">${c.minPtsToDraw} pts</div></div>` : '';
   const seasonLine = c.season && c.season !== '1'
     ? `<div class="ei"><div class="ei-label">Season</div><div class="ei-val">${c.season}</div></div>` : '';
 
@@ -487,7 +493,7 @@ function abFillExpandContent(idx, c) {
     <div class="expand-grid">
       <div class="ei"><div class="ei-label">Draw Code</div><div class="ei-val">${c.draw}</div></div>
       <div class="ei"><div class="ei-label">WMU</div><div class="ei-val">${c.wmu}</div></div>
-      <div class="ei"><div class="ei-label">Quota (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
+      <div class="ei"><div class="ei-label">${c.latestChoices?.length>1?"Largest choice quota":"Quota"} (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
       ${seasonLine}${minPtsLabel}
       ${!previewLocked&&c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">2024 Special Licence Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}${c.harvestParticipants ? ` <span style="font-size:10px;font-weight:400;color:var(--text-muted)">(${c.harvestParticipants.toLocaleString()} tags)</span>` : ''}</div></div>` : ''}
       ${userPtsLabel}
@@ -689,7 +695,7 @@ function abToggleView() {
     document.querySelectorAll('#abCardsGrid .card-expand').forEach((el, i) => {
       el.classList.remove('open');
       const btn2 = document.getElementById('ab-expbtn-' + i);
-      if (btn2) btn2.textContent = '▾ Show details';
+      if (btn2) btn2.textContent = '▾ Hunt details & boundary';
     });
   }
 }
@@ -738,3 +744,274 @@ function renderAbProfileBanner() {
   }
 }
 
+
+
+
+/* Alberta compact cards + map-first, choice-specific research. */
+(function(){
+ 'use strict';
+ if(typeof document==='undefined'||typeof window==='undefined')return;
+ const codes={'antelope archery':10,'non trophy antelope':11,'trophy antelope':12,'antlered mule deer':13,'antlerless mule deer':14,'antlered white tailed deer':15,'antlerless white tailed deer':16,'camp wainwright deer':17,'antlered elk':18,'antlerless elk':19,'wmu 300 elk':21,'antlerless moose':27,'calf moose':28,'non trophy sheep':29,'wmu 410 trophy sheep':30,'nr trophy sheep':31,'wild turkey':32,'antlered moose':33,'wmu 437 trophy sheep':34,'mountain goat':35,'wmu 408 trophy sheep':36,'wmu 444/446 trophy sheep':37,'wmu 438 trophy sheep':38,'wmu 212 antlerless elk':40,'either sex elk':41};
+ const category=s=>codes[String(s||'').toLowerCase().replace(/-/g,' ').replace(/\s+draw$/,'').replace(/\s+/g,' ').trim()];
+ const root='/ab-hunt-zones/';
+ let indexPromise=null, active=null, sequence=0, serial=0;
+ const byPanel=new WeakMap();
+ const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
+ function index(){return indexPromise||(indexPromise=fetch(root+'index.json').then(r=>{if(!r.ok)throw Error('Boundary index unavailable');return r.json()}).then(x=>{if(x.metadata?.edition!==2026||!x.choices)throw Error('Unreviewed boundary dataset');return x}).catch(e=>{indexPromise=null;throw e}))}
+ function historyFor(c){if(c.latestChoices?.length)return c.latestChoices;return buildABCards().find(x=>x.species===c.species&&x.draw===c.draw&&x.wmu===c.wmu)?.latestChoices||[]}
+ function observed(y,p){const row=y?.points.find(v=>v.pointBalance===p&&v.totalApplicants>0);return row?{pct:100*row.drawApplicants/row.totalApplicants,...row}:null}
+ function visible(el){return el.isConnected&&el.getClientRects().length>0&&el.offsetWidth>0}
+ function button(text,handler){const b=node('button',text);b.type='button';if(handler)b.addEventListener('click',handler);return b}
+ function closeActive(){
+   if(!active)return;
+   const a=active;active=null;a.observer?.disconnect();a.resize?.disconnect();
+   if(a.fullscreen)a.fullscreen(false);
+   try{a.map.remove()}catch(e){}
+   a.live.replaceChildren();a.live.hidden=true;a.static.hidden=false;a.controls(false);
+ }
+ function clearFor(panel){if(active?.panel===panel){++sequence;closeActive()}}
+ function drawStatic(target,geo,bbox){
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),W=480,H=260;
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('role','img');svg.setAttribute('aria-label','Official 2026 hunt boundary outline');
+   const [x0,y0,x1,y1]=bbox,cos=Math.cos((y0+y1)*Math.PI/360),spanX=(x1-x0)*cos,spanY=y1-y0;
+   const scale=Math.min((W-48)/Math.max(spanX,.00001),(H-44)/Math.max(spanY,.00001)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+   const pos=([x,y])=>[(W/2+(x-cx)*cos*scale).toFixed(1),(H/2-(y-cy)*scale).toFixed(1)];
+   for(const f of geo.features){const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;const d=polys.flatMap(p=>p.map(r=>r.map((pt,i)=>(i?'L':'M')+pos(pt).join(' ')).join(' ')+' Z')).join(' ');const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill','#c0ab66');path.setAttribute('fill-opacity','.22');path.setAttribute('fill-rule','evenodd');path.setAttribute('stroke','#e5bd52');path.setAttribute('stroke-width','1.5');path.setAttribute('stroke-linejoin','round');svg.append(path)}
+   target.replaceChildren(svg);
+ }
+ const css=node('style');css.textContent=`
+ .card.hs-ab-compact{min-width:0;padding:0;container-type:inline-size;container-name:hs-ab-card}.hs-ab-compact>.card-expand{padding:12px 14px 14px;margin-top:0}.hs-ab-compact>.expand-toggle{border-top:1px solid var(--border);padding:10px 4px}.hs-ab-compact>.saved-card-select-bar{margin:0 12px 10px}.hs-ab-compact .star-btn{top:11px;right:10px;z-index:2}.hs-ab-summary{padding:14px 14px 8px;min-width:0}.hs-ab-heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding-right:30px}.hs-ab-identity{min-width:0}.hs-ab-kicker{font-size:11px;color:var(--text-muted);margin-bottom:4px}.hs-ab-identity .card-species{font-family:"DM Sans",sans-serif;font-size:20px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}.hs-ab-identity .card-class{margin-top:4px;font-size:13px;color:var(--text-secondary)}.hs-ab-odds{text-align:right;min-width:70px;max-width:45%}.hs-ab-odds strong{display:block;font-size:27px;line-height:1.05;font-variant-numeric:tabular-nums}.hs-ab-odds strong.green{color:#4ade80}.hs-ab-odds strong.yellow{color:#facc65}.hs-ab-odds strong.red{color:#f87171}.hs-ab-odds span{display:block;font-size:11px;line-height:1.35;color:var(--text-muted);margin-top:4px}.hs-ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid var(--border);margin:12px 0 8px;padding:10px 0}.hs-ab-stats>div{min-width:0}.hs-ab-stats>div:not(:first-child){border-left:1px solid var(--border);padding-left:8px}.hs-ab-stats>div>span:first-child{font-size:11px;color:var(--text-muted);display:block;line-height:1.35;min-height:27px}.hs-ab-stats strong,.hs-ab-stat-value{font-size:17px;font-weight:700;display:block;line-height:1.2;color:var(--text-primary);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hs-ab-card-context,.hs-ab-season{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--text-secondary);line-height:1.4}.hs-ab-season{margin-top:7px}.hs-ab-season>span:first-child{min-width:0;overflow-wrap:anywhere}.hs-ab-card-context b{font-weight:650;color:var(--text-primary)}.hs-ab-compact .expand-toggle{min-height:42px;font-size:13px}.hs-ab-research{margin:8px 0 14px;min-width:0;cursor:default}.hs-ab-research h3{font-size:16px;line-height:1.35;margin:0 0 8px;color:var(--text-primary)}.hs-ab-research p{font-size:13px;line-height:1.5;color:var(--text-secondary);margin:7px 0;overflow-wrap:anywhere}.hs-ab-research select,.hs-ab-research button{min-height:44px;border:1px solid var(--border);border-radius:7px;padding:8px 10px;background:var(--bg-secondary,#161a17);color:var(--text-primary);font:inherit;font-size:12px;max-width:100%}.hs-ab-research button:disabled{opacity:.45;cursor:default}.hs-ab-research button[aria-pressed=true]{border-color:#7aa48b;color:#9fd3aa}.hs-ab-research label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-secondary);margin:10px 0}.hs-ab-research select{flex:1;min-width:0}.hs-ab-field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.hs-ab-pane{border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0;background:var(--bg-secondary)}.hs-ab-map-frame{position:relative;isolation:isolate;height:270px;width:100%;border-radius:8px;background:#1a261e;overflow:hidden}.hs-ab-static,.hs-ab-live{position:absolute;inset:0;width:100%;height:100%}.hs-ab-static{display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(0deg,#1b281f 0,#1b281f 24px,#34463a 25px),repeating-linear-gradient(90deg,transparent 0,transparent 24px,#34463a 25px)}.hs-ab-static svg{width:100%;height:100%}.hs-ab-static[hidden],.hs-ab-live[hidden]{display:none!important}.hs-ab-map-tools{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 0}.hs-ab-map-tools button{flex:1;padding:7px;white-space:nowrap}.hs-ab-status{min-height:20px}.hs-ab-source{font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5}.hs-ab-source a,.hs-ab-research a{color:#83b6e7}.hs-ab-analytics{margin-top:12px}.hs-ab-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.hs-ab-tile{border:1px solid var(--border);border-radius:7px;padding:9px;font-size:11px;line-height:1.3;color:var(--text-secondary);overflow-wrap:anywhere}.hs-ab-tile strong{display:block;font-size:18px;color:var(--text-primary);margin-top:5px;font-variant-numeric:tabular-nums}.hs-ab-observed{padding:11px;border:1px solid var(--border);background:var(--bg-primary,#171d18);border-radius:8px;margin:8px 0}.hs-ab-observed strong{font-size:23px;color:#e6c665;display:block;font-variant-numeric:tabular-nums}.hs-ab-bars{display:grid;gap:6px;margin:10px 0}.hs-ab-bar{display:grid;grid-template-columns:40px minmax(0,1fr) 48px;align-items:center;gap:7px;font-size:12px;color:var(--text-secondary)}.hs-ab-track{background:var(--border,#344239);height:8px;border-radius:3px;overflow:hidden}.hs-ab-track i{display:block;height:100%;background:#6e9c7a;border-radius:3px}.hs-ab-bar.selected{color:#e6c665}.hs-ab-bar.selected i{background:#e6c665}.hs-ab-research table{width:100%;font-size:12px;border-collapse:collapse}.hs-ab-research td,.hs-ab-research th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}.hs-ab-research details,.hs-ab-legacy{margin:12px 0}.hs-ab-research summary,.hs-ab-legacy>summary{cursor:pointer;font-size:13px;font-weight:650;padding:10px 0;color:var(--text-primary)}.hs-ab-map-full{position:fixed!important;inset:0!important;z-index:99999!important;border-radius:0!important;background:#131914!important;padding:10px!important;display:flex!important;flex-direction:column!important}.hs-ab-map-full .hs-ab-map-frame{flex:1;min-height:0;height:auto}.hs-ab-map-full .hs-ab-map-tools{order:-1;margin:0 0 8px}.hs-ab-map-full .hs-ab-status,.hs-ab-map-full h3,.hs-ab-map-full .hs-ab-source{display:none}body.hs-ab-full-open{overflow:hidden!important}
+ @media(min-width:900px){#abCardsGrid .hs-ab-compact.hs-ab-expanded,#savedCardsGrid .hs-ab-compact.hs-ab-expanded{grid-column:1/-1}#drawDetailPage .hs-ab-field-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#drawDetailPage .hs-ab-map-frame{height:340px}}
+ @container hs-ab-card (min-width:650px){.hs-ab-field-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.hs-ab-map-frame{height:340px}}
+ @media(max-width:480px){.hs-ab-summary{padding:12px 11px 7px}.hs-ab-heading{padding-right:27px}.hs-ab-identity .card-species{font-size:18px}.hs-ab-odds strong{font-size:24px}.hs-ab-stats{gap:5px}.hs-ab-stats>div:not(:first-child){padding-left:6px}.hs-ab-stats strong,.hs-ab-stat-value{font-size:16px}.hs-ab-pane{padding:10px}.hs-ab-map-frame{height:245px}.hs-ab-map-tools button{font-size:11px}.hs-ab-tile{padding:7px}.hs-ab-tile strong{font-size:16px}}
+ `;
+ document.head.append(css);
+ function mount(parent,c,detail){
+   if(!parent||parent.querySelector('.hs-ab-research'))return;
+   const panel=node('section',null,'hs-ab-research');
+   panel.addEventListener('click',e=>e.stopPropagation());
+   const credit=parent.querySelector('.hs-preview-credit');
+   function insert(){if(credit)credit.after(panel);else if(detail){const hero=parent.querySelector('.dd-hero');if(hero)hero.after(panel);else parent.prepend(panel)}else parent.prepend(panel)}
+   if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and harvest information.'));insert();return}
+   const choices=historyFor(c),code=category(c.draw);
+   if(!choices.length||!code){
+     panel.append(node('h3','Hunt boundary'),node('p','No verified draw-choice identifier is available for this historical hunt.'));insert();
+     if(!choices.length&&typeof loadABData==='function'&&typeof AB_DATA!=='undefined'&&!AB_DATA.length)loadABData().then(()=>{if(panel.isConnected){panel.remove();mount(parent,c,detail)}}).catch(()=>{});return;
+   }
+   const choiceLabel=node('label','Draw choice'),select=node('select');select.setAttribute('aria-label','Draw choice');
+   for(const ch of choices){const opt=node('option',ch.label||ch.choice);opt.value=ch.choice;select.append(opt)}
+   choiceLabel.append(select);panel.append(choiceLabel);
+   const fields=node('div',null,'hs-ab-field-grid'),mapPane=node('section',null,'hs-ab-pane'),field=node('section',null,'hs-ab-pane');fields.append(mapPane,field);panel.append(fields);
+   mapPane.append(node('h3','Hunt zone · 2026'));
+   const frame=node('div',null,'hs-ab-map-frame'),staticEl=node('div',null,'hs-ab-static'),live=node('div',null,'hs-ab-live');live.hidden=true;staticEl.append(node('p','Select a hunt boundary to load its map.'));frame.append(staticEl,live);mapPane.append(frame);
+   const status=node('p','Official Alberta Special Licence boundary.','hs-ab-status');status.setAttribute('role','status');mapPane.append(status);
+   const tools=node('div',null,'hs-ab-map-tools'),load=button('Open map',()=>requestBoundary(true)),sat=button('Satellite'),topo=button('Topo'),terrain=button('3D'),expand=button('Full screen');
+   for(const b of [sat,topo,terrain])b.setAttribute('aria-pressed','false');
+   tools.append(load,sat,topo,terrain,expand);mapPane.append(tools);
+   const source=node('div',null,'hs-ab-source'),link=node('a','Official Alberta boundary data');link.href='https://open.alberta.ca/opendata/gda-7383f3fd-bc20-4448-8f15-d9969c291a73';link.target='_blank';link.rel='noopener noreferrer';source.append(link);mapPane.append(source);
+   field.append(node('h3','Terrain & access'));
+   const wu=typeof getABTerrain==='function'?getABTerrain(c.species,c.wmu):'';
+   if(wu){const [t,a]=String(wu).split('|||');for(const [name,v] of [['Terrain & conditions',t],['Access & what to expect',a]])if(v){const sub=node('p',null);sub.append(node('strong',name));field.append(sub,node('p',v.trim()))}}
+   else field.append(node('p','Terrain and access descriptions are not available for this hunt.'));
+   field.append(node('p','Access information is WMU-level context, not a guarantee of public access.'));
+   for(const [label,url] of [['Official public land recreation maps','https://www.alberta.ca/public-land-recreation-maps'],['Agricultural lease access and contact conditions','https://www.alberta.ca/recreation-on-agricultural-public-land-user-responsibilities']]){
+     const p=node('p'),a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);field.append(p);
+   }
+   field.append(node('p','Confirm leaseholder contact requirements, restrictions and landowner permission before entering.'));
+   const desc=node('p','Boundary description will appear here.');field.append(node('h3','Boundary & regulations'),desc);
+   const reg=node('a','Current Alberta hunting regulations');reg.href='https://www.alberta.ca/fishing-hunting-and-trapping-regulations';reg.target='_blank';reg.rel='noopener noreferrer';field.append(reg);
+   const guide=node('a','2026 Alberta draw booklet');guide.href='https://www.albertaregulations.ca/hunting-draws-pdf.html';guide.target='_blank';guide.rel='noopener noreferrer';const guideP=node('p');guideP.append(guide);field.append(guideP);
+   field.append(node('p','Check current regulations, amendments and land access before hunting. Historical dates and quotas are not current legal authorization.'));
+   const analytics=node('section',null,'hs-ab-pane hs-ab-analytics');panel.append(analytics);
+   function controls(enabled){sat.disabled=topo.disabled=terrain.disabled=!enabled;load.textContent=enabled?'Reload map':'Open map';if(!enabled){sat.setAttribute('aria-pressed','false');topo.setAttribute('aria-pressed','false');terrain.setAttribute('aria-pressed','false')}}
+   controls(false);
+   let full=false,home=null,placeholder=null;
+   function fullscreen(on){
+     if(on===full)return;
+     full=on;
+     if(on){home=mapPane.parentNode;placeholder=node('div');placeholder.style.height=mapPane.offsetHeight+'px';home.insertBefore(placeholder,mapPane);document.body.append(mapPane);mapPane.classList.add('hs-ab-map-full','hs-ab-research');document.body.classList.add('hs-ab-full-open');expand.textContent='Close full screen';document.addEventListener('keydown',esc)}
+     else{mapPane.classList.remove('hs-ab-map-full','hs-ab-research');document.body.classList.remove('hs-ab-full-open');if(placeholder?.parentNode)placeholder.replaceWith(mapPane);else mapPane.remove();expand.textContent='Full screen';document.removeEventListener('keydown',esc)}
+     requestAnimationFrame(()=>active?.panel===panel&&active.map.resize());
+   }
+   function esc(e){if(e.key==='Escape')fullscreen(false)}
+   expand.addEventListener('click',()=>{if(!full&&active?.panel!==panel){requestBoundary(true)}fullscreen(!full)});
+   function renderAnalytics(){
+     analytics.replaceChildren();
+     const ch=choices.find(x=>x.choice===select.value),years=ch?.years||[],y=years.find(v=>v.year===c.latestYear);
+     analytics.append(node('h3','Priority point analysis'));
+     if(!y){analytics.append(node('p','No historical draw data available for this choice.'));return}
+     analytics.append(node('p','Choice '+ch.choice+' · '+y.year+' observed results'));
+     const tiles=node('div',null,'hs-ab-tiles');
+     for(const [label,value] of [['Overall draw odds',y.total?abCardPct(100*y.drawn/y.total):'—'],['Lowest drawn priority',y.minPriority==null?'—':y.minPriority+' pts'],['Historical quota',String(y.quota)]]){const tile=node('div',label,'hs-ab-tile');tile.append(node('strong',value));tiles.append(tile)}
+     analytics.append(tiles);if(y.seasons.length)analytics.append(node('p','Historical season: '+y.seasons.join(' · ')));
+     const label=node('label','Explore priority points'),points=node('select');points.setAttribute('aria-label','Priority points');
+     const levels=[...new Set(years.flatMap(v=>v.points.map(p=>p.pointBalance)))].sort((a,b)=>a-b);
+     const max=Math.max(0,...levels,Number.isInteger(c.userPts)?c.userPts:0);
+     for(let p=0;p<=Math.min(max,100);p++){const opt=node('option',p+' points');opt.value=String(p);points.append(opt)}
+     if(Number.isInteger(c.userPts)&&c.userPts>=0&&c.userPts<=max)points.value=String(c.userPts);
+     label.append(points);analytics.append(label);
+     const result=node('div',null,'hs-ab-observed');result.setAttribute('role','status');analytics.append(result);
+     const bars=node('div',null,'hs-ab-bars');analytics.append(node('h3','Draw odds by priority · '+y.year),bars);
+     const history=node('details');history.open=true;history.append(node('summary','Historical draw odds & priority thresholds'));
+     const chart=node('div');history.append(chart);
+     const overall=Object.fromEntries(years.filter(v=>v.total>0).map(v=>[v.year,100*v.drawn/v.total]));
+     if(Object.keys(overall).length>=2&&typeof buildOddsLineChart==='function'){chart.innerHTML=buildOddsLineChart(overall,'abchoice_'+(++serial),null,'Overall draw odds by year')}
+     const table=node('table'),head=node('tr');for(const t of ['Year','Lowest priority','Overall odds','Selected points'])head.append(node('th',t));const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');table.append(tbody);history.append(table);analytics.append(history);
+     function update(){
+       const p=Number(points.value),v=observed(y,p);result.replaceChildren(node('strong',v?abCardPct(v.pct):'—'),node('p',v?v.drawApplicants+' of '+v.totalApplicants+' applicants drawn at '+p+' points. Historical observation, not a forecast.':'No observed applicants at this priority in '+y.year+'.'));
+       bars.replaceChildren();const plotted=y.points.filter(x=>x.totalApplicants>0);for(const row of plotted){const value=100*row.drawApplicants/row.totalApplicants,bar=node('div',null,'hs-ab-bar'+(row.pointBalance===p?' selected':'')),track=node('div',null,'hs-ab-track'),fill=node('i');fill.style.width=Math.max(0,Math.min(100,value))+'%';track.append(fill);bar.append(node('span','P'+row.pointBalance),track,node('span',abCardPct(value)));bars.append(bar)}
+       tbody.replaceChildren();for(const yr of [...years].reverse()){const row=node('tr'),val=observed(yr,p);for(const t of [yr.year,yr.minPriority??'—',yr.total?abCardPct(100*yr.drawn/yr.total):'—',val?abCardPct(val.pct):'—'])row.append(node('td',String(t)));tbody.append(row)}
+     }
+     points.addEventListener('change',update);update();
+     const harvest=node('section',null,'hs-ab-analytics');harvest.append(node('h3','Harvest success'));
+     const wmuAvg=computeABHarvestAvgCached(c.species,c.wmu);
+     const harvestTiles=node('div',null,'hs-ab-tiles');
+     for(const [title,value] of [['2024 licence/WMU harvest',choices.length===1?abCardPct(c.harvestSuccess):'See WMU context'],['WMU historical average',abCardPct(wmuAvg)]]){const t=node('div',title,'hs-ab-tile');t.append(node('strong',value));harvestTiles.append(t)}harvest.append(harvestTiles);
+     const s=String(c.species).toLowerCase();let data=s==='elk'?AB_ELK_HISTORY?.[c.wmu]:s==='moose'?AB_MOOSE_HISTORY?.[c.wmu]:s==='mule deer'?AB_MULEDEER_HISTORY?.[c.wmu]:s==='antelope'?AB_ANTELOPE_HISTORY?.[c.wmu]:s==='white-tailed deer'?AB_WTDEER_HISTORY?.[c.wmu]:null;
+     if(data){const entries=Object.entries(data).filter(([yr,v])=>String(yr).slice(0,4)<'2025'&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100).sort((a,b)=>+a[0]-+b[0]).slice(-10);if(entries.length>1&&typeof buildGreenBarChart==='function'){const h=node('div');h.innerHTML=buildGreenBarChart(Object.fromEntries(entries),'abchoice_h_'+(++serial),'WMU harvest success % by year');harvest.append(h)}}
+     harvest.append(node('p','WMU harvest history can include other licence types. It is not draw-specific unless the source matches that licence and WMU.'));analytics.append(harvest);
+   }
+   let request=0,cached=null;
+   async function requestBoundary(interactive=false){
+     const version=++request,selected=select.value,key=code+'-'+selected;
+     if(active?.panel===panel)closeActive();
+     const globalVersion=interactive?++sequence:sequence;
+     if(interactive)closeActive();
+     load.disabled=true;status.textContent='Loading official boundary…';desc.textContent='';controls(false);
+     try{
+       let entry,geo;
+       if(cached?.key===key){({entry,geo}=cached)}else{
+         const data=await index();entry=data.choices[key];
+         if(version!==request||!panel.isConnected)return;
+         if(!entry){staticEl.replaceChildren(node('p','No matching 2026 boundary'));status.textContent='No matching 2026 boundary for this historical choice. It may have changed or closed.';return}
+         if(!/^\d+-\d{3}\.geojson$/.test(entry.file)||entry.file!==key+'.geojson')throw Error('Invalid boundary reference');
+         const response=await fetch(root+entry.file);if(!response.ok)throw Error('Map asset unavailable');geo=await response.json();
+         if(version!==request||!panel.isConnected)return;
+         if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==code||f.properties?.drawChoice!==selected||!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw Error('Boundary identity mismatch');
+         cached={key,entry,geo};
+       }
+       drawStatic(staticEl,geo,entry.bbox);staticEl.hidden=false;live.hidden=true;status.textContent='Official 2026 boundary · '+entry.areas.join(', ');desc.textContent=(entry.descriptions||[]).join(' · ');
+       if(!interactive||version!==request||globalVersion!==sequence||!visible(panel))return;
+       if(typeof ensureHuntMapLibrary==='function')await ensureHuntMapLibrary();
+       if(version!==request||globalVersion!==sequence||!visible(panel))return;
+       const token=typeof MAPBOX_TOKEN!=='undefined'?MAPBOX_TOKEN:'';
+       if(!token||!window.mapboxgl?.Map){status.textContent+=' · interactive map unavailable';return}
+       mapboxgl.accessToken=token;live.hidden=false;
+       const styles={satellite:'mapbox://styles/mapbox/standard-satellite',topo:'mapbox://styles/mapbox/outdoors-v12'};
+       const bounds=[[entry.bbox[0],entry.bbox[1]],[entry.bbox[2],entry.bbox[3]]];
+       const map=new mapboxgl.Map({container:live,style:styles.satellite,bounds,fitBoundsOptions:{padding:24,maxZoom:12,duration:0},scrollZoom:false,attributionControl:true});
+       const a={map,panel,live,static:staticEl,controls,fullscreen,observer:null,resize:null};active=a;
+       let currentStyle='satellite',is3D=false;
+       const paint=()=>{if(active!==a)return;if(!map.getSource('ab-choice'))map.addSource('ab-choice',{type:'geojson',data:geo});if(!map.getLayer('ab-choice-fill'))map.addLayer({id:'ab-choice-fill',type:'fill',source:'ab-choice',paint:{'fill-color':'#e5bd52','fill-opacity':.12}});if(!map.getLayer('ab-choice-line'))map.addLayer({id:'ab-choice-line',type:'line',source:'ab-choice',paint:{'line-color':'#e5bd52','line-width':2.5}});if(is3D)applyTerrain(true)};
+       function applyTerrain(on){if(active!==a)return;try{if(on){if(!map.getSource('ab-dem'))map.addSource('ab-dem',{type:'raster-dem',url:'mapbox://mapbox.mapbox-terrain-dem-v1',tileSize:512,maxzoom:14});map.setTerrain({source:'ab-dem',exaggeration:1.3});map.easeTo({pitch:55,duration:250})}else{map.setTerrain(null);map.easeTo({pitch:0,duration:250})}}catch(e){status.textContent='Terrain unavailable for this map style.';is3D=false;terrain.setAttribute('aria-pressed','false')}}
+       map.addControl(new mapboxgl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new mapboxgl.ScaleControl(),'bottom-left');
+       map.on('style.load',()=>{try{paint()}catch(e){status.textContent='Boundary overlay unavailable; consult official source.'}});
+       map.once('load',()=>{if(active!==a)return;try{paint();staticEl.hidden=true;controls(true);sat.setAttribute('aria-pressed','true');map.resize()}catch(e){closeActive();status.textContent='Interactive map unavailable; outline retained.'}});
+       function switchStyle(style){if(active!==a||currentStyle===style)return;currentStyle=style;map.setStyle(styles[style]);sat.setAttribute('aria-pressed',String(style==='satellite'));topo.setAttribute('aria-pressed',String(style==='topo'))}
+       sat.onclick=()=>switchStyle('satellite');topo.onclick=()=>switchStyle('topo');terrain.onclick=()=>{is3D=!is3D;terrain.setAttribute('aria-pressed',String(is3D));applyTerrain(is3D)};
+       const timer=setTimeout(()=>{if(active===a&&!map.loaded()){closeActive();status.textContent='Interactive map did not finish loading; official outline retained.'}},18000);
+       map.once('load',()=>clearTimeout(timer));map.once('remove',()=>clearTimeout(timer));
+       a.resize=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(active===a)map.resize()}):null;a.resize?.observe(frame);
+       a.observer=new MutationObserver(()=>{if(active===a&&(!panel.isConnected||!visible(panel)))clearFor(panel)});a.observer.observe(document.body,{childList:true,subtree:true});for(let el=panel;el&&el!==document.body;el=el.parentElement)a.observer.observe(el,{attributes:true,attributeFilter:['class','style','hidden']});
+     }catch(e){if(version===request){clearFor(panel);status.textContent='Boundary or interactive map unavailable. Retry or consult the official source.'}}
+     finally{if(version===request)load.disabled=false}
+   }
+   select.addEventListener('change',()=>{++request;clearFor(panel);cached=null;staticEl.replaceChildren(node('p','Loading boundary…'));renderAnalytics();requestBoundary(true)});
+   renderAnalytics();insert();byPanel.set(panel,{start:()=>requestBoundary(true),close:()=>{++request;clearFor(panel);fullscreen(false)}});
+   // Preserve legacy aggregate and source detail rather than conflating it with a selected choice.
+   if(!detail){
+     const legacy=[...parent.children].filter(el=>el!==panel&&el!==credit);
+     if(legacy.length){const disclosure=node('details',null,'hs-ab-legacy');disclosure.append(node('summary','Additional historical WMU & licence data'));for(const el of legacy)disclosure.append(el);parent.append(disclosure)}
+   }
+ }
+ function start(parent){const panel=parent?.querySelector('.hs-ab-research');const entry=panel&&byPanel.get(panel);if(entry)requestAnimationFrame(()=>{if(visible(panel))entry.start()})}
+ function stop(parent){const panel=parent?.querySelector('.hs-ab-research');byPanel.get(panel)?.close()}
+
+ // Main hunting map: a draw choice, not a WMU approximation. Keep the
+ // existing card entitlement and fetch a single geometry only on selection.
+ function initABMainMapChoices(){
+   if(typeof fullMapShowResults!=='function'||typeof fullMapHideResults!=='function'||typeof fullMapSetProvince!=='function')return;
+   if(window.__hsABMainMapChoices)return;window.__hsABMainMapChoices=true;
+   const SOURCE='hs-ab-official-choice',FILL=SOURCE+'-fill',LINE=SOURCE+'-line';
+   let selected=null,version=0,control=null,selector=null,status=null,open=null;
+   function removeOverlay(){
+     ++version;const old=selected;selected=null;
+     if(!old?.map)return;
+     try{old.map.off('style.load',old.restore);old.map.off('idle',old.restore);if(old.map.getLayer(LINE))old.map.removeLayer(LINE);if(old.map.getLayer(FILL))old.map.removeLayer(FILL);if(old.map.getSource(SOURCE))old.map.removeSource(SOURCE)}catch(e){}
+   }
+   function reset(){removeOverlay();if(selector)selector.value='';if(status)status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';if(open)open.hidden=true}
+   function clear(){reset();control?.remove();control=selector=status=open=null}
+   function candidates(){
+     if(fullMapProvince!=='AB'||!fullMapSelRegions.size)return [];
+     const regions=[...fullMapSelRegions],result=new Map();
+     for(const c of buildABCards()){
+       if(!c||!regions.some(id=>abCardMatchesWMU(c,id))||!_fullMapDrawMatchesSpeciesName(c.species))continue;
+       const code=category(c.draw);if(!code)continue;
+       for(const ch of historyFor(c)){
+         const key=code+'-'+ch.choice;
+         // The same geometry may appear in multiple WMU groups. Keep a card
+         // whose research is already unlocked when one exists.
+         if(!result.has(key)||window.HSResearchPreview?.locked('AB',result.get(key).card)&&!window.HSResearchPreview?.locked('AB',c))
+           result.set(key,{key,code,choice:ch.choice,card:c,label:(c.draw||c.species).replace(/ Draw$/i,'')+' · '+ch.choice+' · WMU '+c.wmu});
+       }
+     }
+     return [...result.values()].sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}));
+   }
+   function paint(record,fit){
+     const map=record.map;
+     if(selected!==record||fullMapProvince!=='AB'||fullMapInstance!==map)return;
+     if(!map.isStyleLoaded())return;
+     if(!map.getSource(SOURCE))map.addSource(SOURCE,{type:'geojson',data:record.geo});
+     if(!map.getLayer(FILL))map.addLayer({id:FILL,type:'fill',source:SOURCE,paint:{'fill-color':'#e5bd52','fill-opacity':.16}});
+     if(!map.getLayer(LINE))map.addLayer({id:LINE,type:'line',source:SOURCE,paint:{'line-color':'#e5bd52','line-width':3}});
+     if(fit||record.needsFit){const b=record.entry.bbox;record.needsFit=false;map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:55,maxZoom:12,duration:500})}
+   }
+   async function choose(item){
+     removeOverlay();if(open)open.hidden=true;
+     if(!item){status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';return}
+     if(window.HSResearchPreview?.locked('AB',item.card)){
+       status.textContent='Unlock this hunt’s research to view its official boundary.';open.hidden=false;
+       open.onclick=()=>openABDrawDetailFromMap(item.card.draw,item.card.wmu);return;
+     }
+     const request=version,map=fullMapInstance;if(!map){status.textContent='Map is not ready. Select again after it loads.';return}status.textContent='Loading official 2026 boundary…';
+     try{
+       const catalog=await index(),entry=catalog.choices[item.key];
+       if(request!==version||!control?.isConnected||fullMapInstance!==map||fullMapProvince!=='AB')return;
+       if(!entry){status.textContent='No matching 2026 boundary for this historical choice. It may have changed or closed.';return}
+       if(entry.file!==item.key+'.geojson'||!/^\d+-\d{3}\.geojson$/.test(entry.file))throw Error('Invalid boundary reference');
+       const res=await fetch(root+entry.file);if(!res.ok)throw Error('Boundary unavailable');const geo=await res.json();
+       if(request!==version||!control?.isConnected||fullMapInstance!==map||fullMapProvince!=='AB')return;
+       if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==item.code||f.properties?.drawChoice!==item.choice||!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw Error('Boundary identity mismatch');
+       const record={...item,map,entry,geo,restore:null,needsFit:true};record.restore=()=>{try{if(record.needsFit||!map.getSource(SOURCE))paint(record,false)}catch(e){if(selected===record&&status)status.textContent='Boundary could not be restored on this basemap.'}};
+       selected=record;map.on('style.load',record.restore);map.on('idle',record.restore);paint(record,true);
+       status.textContent='Official 2026 boundary · '+entry.areas.join(', ')+' · Check current regulations and access.';
+     }catch(e){if(request===version&&status){removeOverlay();status.textContent='Boundary unavailable. Select again to retry.'}}
+   }
+   function refresh(){
+     if(fullMapProvince!=='AB'||!fullMapSelRegions.size){clear();return}
+     const grid=document.getElementById('fullMapResultsGrid');if(!grid)return;
+     const items=candidates();if(!items.length){clear();return}
+     const prior=selector?.value||'';
+     if(!control||!control.isConnected){
+       control=node('section',null,'hs-ab-research hs-ab-main-choices');control.style.cssText='padding:8px 12px;margin:0;border-bottom:1px solid var(--border);flex-shrink:0';
+       const label=node('label','Official hunt zone · 2026');label.style.margin='0';selector=node('select');selector.setAttribute('aria-label','Alberta official hunt zone');label.append(selector);control.append(label);
+       status=node('p','Select a historical draw choice to show its matching official 2026 boundary.');status.setAttribute('role','status');status.style.margin='4px 0';control.append(status);
+       open=button('Open hunt research');open.hidden=true;control.append(open);grid.before(control);
+     }
+     selector.replaceChildren(node('option','Choose draw choice'));selector.firstChild.value='';
+     for(const item of items){const opt=node('option',item.label);opt.value=item.key;selector.append(opt)}
+     if(items.some(i=>i.key===prior)){selector.value=prior;if(selected&&selected.key!==prior)reset()}
+     else reset();
+     selector.onchange=()=>choose(items.find(i=>i.key===selector.value));
+   }
+   const show=fullMapShowResults;fullMapShowResults=function(...args){const result=show.apply(this,args);refresh();return result};
+   const hide=fullMapHideResults;fullMapHideResults=function(...args){clear();return hide.apply(this,args)};
+   const province=fullMapSetProvince;fullMapSetProvince=function(p){if(p!==fullMapProvince)clear();return province.call(this,p)};
+ }
+ if(typeof fullMapShowResults!=='function'||document.readyState==='loading')document.addEventListener('DOMContentLoaded',initABMainMapChoices,{once:true});else initABMainMapChoices();
+ const baseFill=abFillExpandContent;abFillExpandContent=function(idx,c){baseFill(idx,c);mount(document.getElementById('ab-expand-'+idx),c,false)};
+ const baseSaved=abFillSavedExpandContent;abFillSavedExpandContent=function(key,c){baseSaved(key,c);mount(document.getElementById('saved-ab-exp-'+key),c,false)};
+ const baseToggle=abToggleCard;abToggleCard=function(idx){const el=document.getElementById('ab-expand-'+idx),was=el?.classList.contains('open');baseToggle(idx);const btn=document.getElementById('ab-expbtn-'+idx);btn?.setAttribute('aria-expanded',String(!was));el?.closest('.hs-ab-compact')?.classList.toggle('hs-ab-expanded',!was);if(was)stop(el);else start(el)};
+ const baseSavedToggle=abToggleSavedCard;abToggleSavedCard=function(key){const el=document.getElementById('saved-ab-exp-'+key),was=el?.classList.contains('open');baseSavedToggle(key);const btn=document.getElementById('saved-ab-expbtn-'+key);btn?.setAttribute('aria-expanded',String(!was));el?.closest('.hs-ab-compact')?.classList.toggle('hs-ab-expanded',!was);if(was)stop(el);else start(el)};
+ const baseDetail=renderDrawDetailPage;renderDrawDetailPage=function(){baseDetail();if(typeof _drawDetailData!=='undefined'&&_drawDetailData?.type==='AB'){const p=document.querySelector('#drawDetailPage .draw-detail-wrap');mount(p,_drawDetailData.data,true);start(p)}};
+})();
