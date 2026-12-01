@@ -1,0 +1,33 @@
+# Alberta terrain and access: first source-reviewed batch (2026-12-01)
+
+Scope: 112 distinct species + WMU keys drawn from the existing matched 2024 harvest dataset, across 34 WMUs. This is a first batch, NOT full Alberta coverage; 406 of the 518 matched harvest keys remain without a description. The harvest-key list is not the entire historical draw catalogue. No historical or legal access claims are inferred from a species record.
+
+The two paragraphs use the existing `Terrain & conditions|||Access & what to expect` contract. Terrain descriptions are broad regional geography, not measured elevation, land cover percentages or animal distributions. PLUZ associations are from the 2026 hunting regulations; statements apply only where the legal boundaries overlap. Habitat context is general species ecology, not evidence of current presence or a location recommendation. No route is guaranteed open. Grouped historical units remain unfilled until specifically reviewed. Sources do not establish access across every parcel. Local topographic and ownership review is a future refinement.
+
+## Sources
+- [Official WMU maps and legal descriptions](https://www.alberta.ca/wildlife-management-units)
+- [2026 hunting regulations: restricted areas and PLUZ-to-WMU associations](https://www.albertaregulations.ca/huntingregs/genregs.html)
+- [Official WMU series and regional classifications](https://www.albertaregulations.ca/huntingregs/season-wmus.html)
+- [Public land recreation maps](https://www.alberta.ca/public-land-recreation-maps)
+- [Agricultural public land user responsibilities](https://www.alberta.ca/recreation-on-agricultural-public-land-user-responsibilities)
+- [Livingstone–Porcupine Hills land footprint plan](https://www.alberta.ca/livingstone-porcupine-hills-land-footprint-management-plan)
+- [Bighorn Backcountry maps](https://www.alberta.ca/bighorn-backcountry-overview)
+- [Natural regions and subregions data](https://open.canada.ca/data/en/dataset/ee40ba5f-5bbb-431e-86b9-63a818e0c8d3) (identified for future spatial overlays; not intersected for this batch)
+- https://www.alberta.ca/athabasca-ranch
+- https://www.alberta.ca/blackstone-wapiabi
+- https://www.alberta.ca/brule-lake
+- https://www.alberta.ca/cataract-creek-snow-vehicle
+- https://www.alberta.ca/coal-branch
+- https://www.alberta.ca/dormer-sheep
+- https://www.alberta.ca/ghost
+- https://www.alberta.ca/holmes-crossing
+- https://www.alberta.ca/job-cline
+- https://www.alberta.ca/kananaskis
+- https://www.alberta.ca/kiska-willson
+- https://www.alberta.ca/livingstone
+- https://www.alberta.ca/panther-corners
+- https://www.alberta.ca/porcupine-hills
+- https://www.alberta.ca/sibbald-snow-vehicle
+- https://www.alberta.ca/whitecourt-sandhills
+
+WMU geography checked against the repository's simplified WMU geometry parts. These summaries are planning context and never a substitute for current official regulations or parcel-level access confirmation. No proprietary data or restricted wildlife-sensitivity polygons were imported.

@@ -50,6 +50,7 @@ FILES=(
   "sync.js"
   "draws.json"
   "writeups.json"
+  "ab_terrain.json"
   "leh_zones.json"
   "leh_sheep_zones.json"
   "historical_wildfires_simplified_50m.geojson"
