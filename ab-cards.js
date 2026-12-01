@@ -937,7 +937,7 @@ function renderAbProfileBanner() {
    function removeOverlay(){
      ++version;const old=selected;selected=null;
      if(!old?.map)return;
-     try{old.map.off('style.load',old.restore);if(old.map.getLayer(LINE))old.map.removeLayer(LINE);if(old.map.getLayer(FILL))old.map.removeLayer(FILL);if(old.map.getSource(SOURCE))old.map.removeSource(SOURCE)}catch(e){}
+     try{old.map.off('style.load',old.restore);old.map.off('idle',old.restore);if(old.map.getLayer(LINE))old.map.removeLayer(LINE);if(old.map.getLayer(FILL))old.map.removeLayer(FILL);if(old.map.getSource(SOURCE))old.map.removeSource(SOURCE)}catch(e){}
    }
    function reset(){removeOverlay();if(selector)selector.value='';if(status)status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';if(open)open.hidden=true}
    function clear(){reset();control?.remove();control=selector=status=open=null}
@@ -964,7 +964,7 @@ function renderAbProfileBanner() {
      if(!map.getSource(SOURCE))map.addSource(SOURCE,{type:'geojson',data:record.geo});
      if(!map.getLayer(FILL))map.addLayer({id:FILL,type:'fill',source:SOURCE,paint:{'fill-color':'#e5bd52','fill-opacity':.16}});
      if(!map.getLayer(LINE))map.addLayer({id:LINE,type:'line',source:SOURCE,paint:{'line-color':'#e5bd52','line-width':3}});
-     if(fit){const b=record.entry.bbox;map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:55,maxZoom:12,duration:500})}
+     if(fit||record.needsFit){const b=record.entry.bbox;record.needsFit=false;map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:55,maxZoom:12,duration:500})}
    }
    async function choose(item){
      removeOverlay();if(open)open.hidden=true;
@@ -973,7 +973,7 @@ function renderAbProfileBanner() {
        status.textContent='Unlock this hunt’s research to view its official boundary.';open.hidden=false;
        open.onclick=()=>openABDrawDetailFromMap(item.card.draw,item.card.wmu);return;
      }
-     const request=version,map=fullMapInstance;status.textContent='Loading official 2026 boundary…';
+     const request=version,map=fullMapInstance;if(!map){status.textContent='Map is not ready. Select again after it loads.';return}status.textContent='Loading official 2026 boundary…';
      try{
        const catalog=await index(),entry=catalog.choices[item.key];
        if(request!==version||!control?.isConnected||fullMapInstance!==map||fullMapProvince!=='AB')return;
@@ -982,8 +982,8 @@ function renderAbProfileBanner() {
        const res=await fetch(root+entry.file);if(!res.ok)throw Error('Boundary unavailable');const geo=await res.json();
        if(request!==version||!control?.isConnected||fullMapInstance!==map||fullMapProvince!=='AB')return;
        if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==item.code||f.properties?.drawChoice!==item.choice||!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw Error('Boundary identity mismatch');
-       const record={...item,map,entry,geo,restore:null};record.restore=()=>{try{paint(record,false)}catch(e){if(selected===record&&status)status.textContent='Boundary could not be restored on this basemap.'}};
-       selected=record;map.on('style.load',record.restore);paint(record,true);
+       const record={...item,map,entry,geo,restore:null,needsFit:true};record.restore=()=>{try{if(record.needsFit||!map.getSource(SOURCE))paint(record,false)}catch(e){if(selected===record&&status)status.textContent='Boundary could not be restored on this basemap.'}};
+       selected=record;map.on('style.load',record.restore);map.on('idle',record.restore);paint(record,true);
        status.textContent='Official 2026 boundary · '+entry.areas.join(', ')+' · Check current regulations and access.';
      }catch(e){if(request===version&&status){removeOverlay();status.textContent='Boundary unavailable. Select again to retry.'}}
    }
@@ -1008,7 +1008,7 @@ function renderAbProfileBanner() {
    const hide=fullMapHideResults;fullMapHideResults=function(...args){clear();return hide.apply(this,args)};
    const province=fullMapSetProvince;fullMapSetProvince=function(p){if(p!==fullMapProvince)clear();return province.call(this,p)};
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initABMainMapChoices,{once:true});else initABMainMapChoices();
+ if(typeof fullMapShowResults!=='function'||document.readyState==='loading')document.addEventListener('DOMContentLoaded',initABMainMapChoices,{once:true});else initABMainMapChoices();
  const baseFill=abFillExpandContent;abFillExpandContent=function(idx,c){baseFill(idx,c);mount(document.getElementById('ab-expand-'+idx),c,false)};
  const baseSaved=abFillSavedExpandContent;abFillSavedExpandContent=function(key,c){baseSaved(key,c);mount(document.getElementById('saved-ab-exp-'+key),c,false)};
  const baseToggle=abToggleCard;abToggleCard=function(idx){const el=document.getElementById('ab-expand-'+idx),was=el?.classList.contains('open');baseToggle(idx);const btn=document.getElementById('ab-expbtn-'+idx);btn?.setAttribute('aria-expanded',String(!was));el?.closest('.hs-ab-compact')?.classList.toggle('hs-ab-expanded',!was);if(was)stop(el);else start(el)};
