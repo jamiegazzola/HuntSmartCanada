@@ -112,6 +112,42 @@ async function assertDetailMapFirst(page,desktop) {
   await page.evaluate(()=>showPage('draws'));
 }
 
+
+async function assertABCard(page,desktop){
+  await show(page,'abDraws','#abDrawsPage');
+  await page.waitForFunction(()=>typeof AB_DATA!=='undefined'&&AB_DATA.length>0&&document.querySelector('#abCardsGrid .hs-ab-compact'),null,{timeout:45000});
+  // Exercise existing public filters; no authentication or production data writes.
+  await page.evaluate(()=>{abResetAll();abSelectWMU('509');if(!abSelSpecies.has('Elk'))abToggleSpecies('Elk')});
+  const card=page.locator('#abCardsGrid .hs-ab-compact').filter({has:page.locator('.hs-ab-identity .card-species',{hasText:/^Antlered Elk$/})}).first();
+  await card.waitFor({state:'visible',timeout:30000});
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/11%/);
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/3 pts/);
+  await image(page,(desktop?'desktop':'390')+'-ab-compact');
+  await card.locator('.expand-toggle').click();
+  const panel=card.locator('.hs-ab-research');
+  await panel.locator('.hs-ab-static svg').waitFor({state:'attached',timeout:30000});
+  assert.match(await panel.locator('.hs-ab-status').innerText(),/509/);
+  const selector=panel.getByRole('combobox',{name:'Priority points'});
+  await selector.selectOption('3');
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/17\.6%/);
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/6 of 34/);
+  await selector.selectOption('4');
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/100%/);
+  const layout=await panel.evaluate(el=>{const r=s=>{const b=el.querySelector(s).getBoundingClientRect();return {x:b.x,y:b.y,b:b.bottom,w:b.width}};return {map:r('.hs-ab-field-grid>section:first-child'),field:r('.hs-ab-field-grid>section:last-child'),analytics:r('.hs-ab-pane.hs-ab-analytics'),width:el.clientWidth}});
+  assert(layout.analytics.y>=Math.max(layout.map.b,layout.field.b)-2,'Alberta analytics must follow field context '+JSON.stringify(layout));
+  if(layout.width>=650&&desktop)assert(Math.abs(layout.map.y-layout.field.y)<3&&layout.map.x<layout.field.x,'AB desktop map must precede terrain '+JSON.stringify(layout));
+  else assert(layout.map.b<=layout.field.y+2,'AB mobile map must precede terrain '+JSON.stringify(layout));
+  await image(page,(desktop?'desktop':'390')+'-ab-expanded');
+  await panel.getByRole('button',{name:'Full screen',exact:true}).click();
+  await page.locator('.hs-ab-map-full').waitFor({state:'visible'});
+  await page.locator('.hs-ab-map-full').getByRole('button',{name:'Close full screen'}).click();
+  assert.equal(await page.locator('.hs-ab-map-full').count(),0);
+  await card.locator('.expand-toggle').click();
+  assert.equal(await card.locator('.expand-toggle').getAttribute('aria-expanded'),'false');
+  await inspect(page,(desktop?'desktop':'390')+' Alberta cards');
+  console.log('ALBERTA_CARD_QA',JSON.stringify(layout));
+}
+
 async function mobile(browser, w, h) {
   const context = await browser.newContext({
     viewport:{width:w,height:h}, screen:{width:w,height:h},
@@ -457,6 +493,7 @@ async function mobile(browser, w, h) {
     console.log('GOS_MAP_DIAGNOSTICS', JSON.stringify(status));
     await image(page, '390-gos-after-wait');
   }
+  if(w===390)await assertABCard(page,false);
   const fatalErrors = errors.filter(e => /SyntaxError|ReferenceError|TypeError/i.test(e));
   assert(fatalErrors.length === 0, w + ' mobile JavaScript errors: ' + fatalErrors.join(' | '));
   await context.close();
@@ -541,6 +578,7 @@ async function desktop(browser) {
     await show(page,route,id);
     await inspect(page,'desktop '+slug);
     await image(page,'desktop-'+slug);
+    if(route==='abDraws')await assertABCard(page,true);
     if(route==='draws') {
       await page.waitForFunction(()=>filtered.some(r=>r?.writeup)&&document.querySelector('#cardsGrid .hs-bc-terrain-panel .tc-body'),null,{timeout:30000});
       const index=await page.evaluate(()=>filtered.findIndex((r,i)=>r?.writeup&&r?.MU&&document.getElementById('expbtn-'+i)));

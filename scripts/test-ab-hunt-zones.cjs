@@ -32,3 +32,18 @@ for(const c of cards)for(const ch of c.latestChoices){
 }
 assert(matched>=850,'Unexpected reduction in official boundary coverage');
 console.log(JSON.stringify({cards:cards.length,matched,missing,officialChoices:Object.keys(index.choices).length},null,2));
+
+const elk=cards.find(c=>c.wmu==='509'&&c.draw==='Antlered Elk Draw');
+assert(elk);
+assert.equal(elk.latestChoices.length,1);
+const elk2024=elk.latestChoices[0].years.find(y=>y.year===2024);
+assert.equal(elk2024.quota,25);
+assert.equal(elk2024.total,270);
+assert.equal(elk2024.drawn,25);
+assert.equal(elk2024.minPriority,3);
+assert.deepEqual(elk2024.points.find(p=>p.pointBalance===3),{pointBalance:3,totalApplicants:34,drawApplicants:6});
+const shape=JSON.parse(fs.readFileSync('ab-hunt-zones/18-509.geojson','utf8'));
+assert.equal(shape.features[0].properties.drawChoice,'509');
+assert.equal(shape.features[0].properties.drawCode,18);
+assert.deepEqual(shape.features[0].properties.areas,['509']);
+console.log('PASS: WMU 509 official boundary and source data');
