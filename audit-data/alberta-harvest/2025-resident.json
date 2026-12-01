@@ -1,0 +1,6388 @@
+{
+  "edition": 2025,
+  "scope": "Estimated resident harvest; includes general and special licences. Source rounded estimates; no recomputation.",
+  "license": "Open Government Licence - Alberta",
+  "species": {
+    "white_tailed_deer": {
+      "source": {
+        "url": "https://open.alberta.ca/dataset/ff9d4f51-c0dc-48e6-9d8a-7a43301804e1/resource/822fabc0-b308-4139-8468-d472601c6e16/download/fp-hunter-harvest-report-white-tailed-deer-2025.pdf",
+        "sha256": "741f1016b8d825c99631deb3f30053335709d0bd33adb64592311841c748fb99",
+        "pages": 5
+      },
+      "records": [
+        {
+          "year": 2025,
+          "wmu": "102",
+          "male": 70,
+          "female": 7,
+          "young": 0,
+          "total": 76,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "104",
+          "male": 68,
+          "female": 30,
+          "young": 2,
+          "total": 100,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "106",
+          "male": 125,
+          "female": 52,
+          "young": 1,
+          "total": 178,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "108",
+          "male": 434,
+          "female": 63,
+          "young": 5,
+          "total": 502,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "110",
+          "male": 378,
+          "female": 121,
+          "young": 15,
+          "total": 514,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "112",
+          "male": 131,
+          "female": 44,
+          "young": 3,
+          "total": 177,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "116",
+          "male": 93,
+          "female": 13,
+          "young": 0,
+          "total": 106,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "118",
+          "male": 50,
+          "female": 2,
+          "young": 0,
+          "total": 53,
+          "success_rate_percent": 8
+        },
+        {
+          "year": 2025,
+          "wmu": "119",
+          "male": 80,
+          "female": 20,
+          "young": 0,
+          "total": 100,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "124",
+          "male": 75,
+          "female": 25,
+          "young": 0,
+          "total": 99,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "128",
+          "male": 121,
+          "female": 32,
+          "young": 4,
+          "total": 158,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "130",
+          "male": 119,
+          "female": 34,
+          "young": 1,
+          "total": 154,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "132",
+          "male": 135,
+          "female": 27,
+          "young": 1,
+          "total": 164,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "134",
+          "male": 80,
+          "female": 18,
+          "young": 0,
+          "total": 99,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "136",
+          "male": 61,
+          "female": 26,
+          "young": 1,
+          "total": 88,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "138",
+          "male": 52,
+          "female": 14,
+          "young": 0,
+          "total": 66,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "140",
+          "male": 41,
+          "female": 22,
+          "young": 1,
+          "total": 65,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "142",
+          "male": 25,
+          "female": 7,
+          "young": 1,
+          "total": 34,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "144",
+          "male": 16,
+          "female": 9,
+          "young": 0,
+          "total": 25,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "148",
+          "male": 51,
+          "female": 19,
+          "young": 0,
+          "total": 70,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "150",
+          "male": 17,
+          "female": 0,
+          "young": 0,
+          "total": 17,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "151",
+          "male": 16,
+          "female": 1,
+          "young": 0,
+          "total": 17,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "152",
+          "male": 113,
+          "female": 19,
+          "young": 1,
+          "total": 133,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "156",
+          "male": 134,
+          "female": 24,
+          "young": 0,
+          "total": 158,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "158",
+          "male": 53,
+          "female": 8,
+          "young": 0,
+          "total": 61,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "160",
+          "male": 115,
+          "female": 22,
+          "young": 0,
+          "total": 137,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "162",
+          "male": 31,
+          "female": 3,
+          "young": 0,
+          "total": 34,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "163",
+          "male": 37,
+          "female": 5,
+          "young": 0,
+          "total": 42,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "164",
+          "male": 56,
+          "female": 13,
+          "young": 2,
+          "total": 71,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "166",
+          "male": 166,
+          "female": 19,
+          "young": 2,
+          "total": 187,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "200",
+          "male": 48,
+          "female": 22,
+          "young": 2,
+          "total": 72,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "202",
+          "male": 71,
+          "female": 66,
+          "young": 9,
+          "total": 146,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "203",
+          "male": 84,
+          "female": 17,
+          "young": 4,
+          "total": 106,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "204",
+          "male": 145,
+          "female": 95,
+          "young": 4,
+          "total": 243,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "206",
+          "male": 118,
+          "female": 73,
+          "young": 7,
+          "total": 198,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "208",
+          "male": 197,
+          "female": 123,
+          "young": 4,
+          "total": 324,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "210",
+          "male": 168,
+          "female": 14,
+          "young": 1,
+          "total": 184,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "212",
+          "male": 97,
+          "female": 10,
+          "young": 0,
+          "total": 107,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "214",
+          "male": 309,
+          "female": 174,
+          "young": 14,
+          "total": 497,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "216",
+          "male": 179,
+          "female": 39,
+          "young": 3,
+          "total": 222,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "220",
+          "male": 319,
+          "female": 202,
+          "young": 18,
+          "total": 539,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "221",
+          "male": 115,
+          "female": 43,
+          "young": 3,
+          "total": 161,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "222",
+          "male": 107,
+          "female": 61,
+          "young": 3,
+          "total": 170,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "224",
+          "male": 281,
+          "female": 136,
+          "young": 11,
+          "total": 428,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "226",
+          "male": 130,
+          "female": 49,
+          "young": 2,
+          "total": 181,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "228",
+          "male": 169,
+          "female": 86,
+          "young": 11,
+          "total": 266,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "230",
+          "male": 170,
+          "female": 63,
+          "young": 9,
+          "total": 241,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "232",
+          "male": 112,
+          "female": 46,
+          "young": 0,
+          "total": 158,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "234",
+          "male": 91,
+          "female": 29,
+          "young": 5,
+          "total": 125,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "236",
+          "male": 121,
+          "female": 40,
+          "young": 0,
+          "total": 161,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "238",
+          "male": 118,
+          "female": 54,
+          "young": 7,
+          "total": 179,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "240",
+          "male": 97,
+          "female": 46,
+          "young": 0,
+          "total": 144,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "242",
+          "male": 263,
+          "female": 169,
+          "young": 14,
+          "total": 446,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "243",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "244",
+          "male": 98,
+          "female": 41,
+          "young": 12,
+          "total": 151,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "246",
+          "male": 159,
+          "female": 86,
+          "young": 8,
+          "total": 253,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "247",
+          "male": 78,
+          "female": 3,
+          "young": 0,
+          "total": 81,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "248",
+          "male": 47,
+          "female": 36,
+          "young": 3,
+          "total": 86,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "250",
+          "male": 278,
+          "female": 47,
+          "young": 2,
+          "total": 326,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "252",
+          "male": 129,
+          "female": 25,
+          "young": 2,
+          "total": 156,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "254",
+          "male": 161,
+          "female": 43,
+          "young": 0,
+          "total": 204,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "256",
+          "male": 160,
+          "female": 23,
+          "young": 2,
+          "total": 184,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "258",
+          "male": 285,
+          "female": 249,
+          "young": 34,
+          "total": 568,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "260",
+          "male": 246,
+          "female": 154,
+          "young": 7,
+          "total": 407,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "300",
+          "male": 254,
+          "female": 379,
+          "young": 16,
+          "total": 649,
+          "success_rate_percent": 47
+        },
+        {
+          "year": 2025,
+          "wmu": "302",
+          "male": 207,
+          "female": 63,
+          "young": 2,
+          "total": 272,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "303",
+          "male": 35,
+          "female": 22,
+          "young": 0,
+          "total": 57,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "304",
+          "male": 199,
+          "female": 209,
+          "young": 32,
+          "total": 440,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "305",
+          "male": 121,
+          "female": 161,
+          "young": 18,
+          "total": 300,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "306",
+          "male": 96,
+          "female": 24,
+          "young": 5,
+          "total": 125,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "308",
+          "male": 138,
+          "female": 67,
+          "young": 8,
+          "total": 213,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "310",
+          "male": 132,
+          "female": 59,
+          "young": 2,
+          "total": 192,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "312",
+          "male": 491,
+          "female": 148,
+          "young": 9,
+          "total": 648,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "314",
+          "male": 533,
+          "female": 188,
+          "young": 12,
+          "total": 733,
+          "success_rate_percent": 35
+        },
+        {
+          "year": 2025,
+          "wmu": "316",
+          "male": 155,
+          "female": 73,
+          "young": 2,
+          "total": 230,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "318",
+          "male": 467,
+          "female": 192,
+          "young": 5,
+          "total": 664,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "320",
+          "male": 235,
+          "female": 70,
+          "young": 10,
+          "total": 316,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "322",
+          "male": 210,
+          "female": 62,
+          "young": 4,
+          "total": 276,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "324",
+          "male": 415,
+          "female": 112,
+          "young": 0,
+          "total": 527,
+          "success_rate_percent": 46
+        },
+        {
+          "year": 2025,
+          "wmu": "326",
+          "male": 181,
+          "female": 75,
+          "young": 3,
+          "total": 260,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "328",
+          "male": 317,
+          "female": 119,
+          "young": 5,
+          "total": 441,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "330",
+          "male": 568,
+          "female": 180,
+          "young": 15,
+          "total": 764,
+          "success_rate_percent": 47
+        },
+        {
+          "year": 2025,
+          "wmu": "332",
+          "male": 681,
+          "female": 716,
+          "young": 61,
+          "total": 1458,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "334",
+          "male": 242,
+          "female": 179,
+          "young": 18,
+          "total": 439,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "336",
+          "male": 534,
+          "female": 127,
+          "young": 11,
+          "total": 672,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "337",
+          "male": 539,
+          "female": 126,
+          "young": 5,
+          "total": 669,
+          "success_rate_percent": 39
+        },
+        {
+          "year": 2025,
+          "wmu": "338",
+          "male": 495,
+          "female": 101,
+          "young": 7,
+          "total": 603,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "339",
+          "male": 164,
+          "female": 52,
+          "young": 2,
+          "total": 217,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "340",
+          "male": 194,
+          "female": 43,
+          "young": 2,
+          "total": 239,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "342",
+          "male": 88,
+          "female": 13,
+          "young": 0,
+          "total": 101,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "344",
+          "male": 174,
+          "female": 47,
+          "young": 2,
+          "total": 223,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "346",
+          "male": 520,
+          "female": 98,
+          "young": 2,
+          "total": 620,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "347",
+          "male": 94,
+          "female": 23,
+          "young": 2,
+          "total": 118,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "348",
+          "male": 746,
+          "female": 229,
+          "young": 11,
+          "total": 986,
+          "success_rate_percent": 47
+        },
+        {
+          "year": 2025,
+          "wmu": "349",
+          "male": 276,
+          "female": 65,
+          "young": 7,
+          "total": 348,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "350",
+          "male": 476,
+          "female": 751,
+          "young": 56,
+          "total": 1284,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "351",
+          "male": 63,
+          "female": 104,
+          "young": 3,
+          "total": 169,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "352",
+          "male": 58,
+          "female": 81,
+          "young": 0,
+          "total": 139,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "353",
+          "male": 174,
+          "female": 363,
+          "young": 30,
+          "total": 567,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "354",
+          "male": 59,
+          "female": 21,
+          "young": 2,
+          "total": 82,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "355",
+          "male": 20,
+          "female": 19,
+          "young": 2,
+          "total": 41,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "356",
+          "male": 167,
+          "female": 40,
+          "young": 2,
+          "total": 209,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "357",
+          "male": 551,
+          "female": 341,
+          "young": 13,
+          "total": 905,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "358",
+          "male": 126,
+          "female": 152,
+          "young": 5,
+          "total": 284,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "359",
+          "male": 183,
+          "female": 170,
+          "young": 5,
+          "total": 359,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "360",
+          "male": 430,
+          "female": 300,
+          "young": 16,
+          "total": 746,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "400",
+          "male": 139,
+          "female": 31,
+          "young": 2,
+          "total": 171,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "402",
+          "male": 68,
+          "female": 25,
+          "young": 2,
+          "total": 94,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "404",
+          "male": 13,
+          "female": 6,
+          "young": 0,
+          "total": 19,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "406",
+          "male": 36,
+          "female": 18,
+          "young": 0,
+          "total": 54,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "408",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "410",
+          "male": 16,
+          "female": 5,
+          "young": 0,
+          "total": 21,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "412",
+          "male": 89,
+          "female": 31,
+          "young": 2,
+          "total": 121,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "414",
+          "male": 29,
+          "female": 9,
+          "young": 0,
+          "total": 39,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "416",
+          "male": 28,
+          "female": 9,
+          "young": 0,
+          "total": 37,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "417",
+          "male": 50,
+          "female": 20,
+          "young": 0,
+          "total": 70,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "418",
+          "male": 18,
+          "female": 3,
+          "young": 0,
+          "total": 21,
+          "success_rate_percent": 35
+        },
+        {
+          "year": 2025,
+          "wmu": "420",
+          "male": 30,
+          "female": 0,
+          "young": 0,
+          "total": 30,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "422",
+          "male": 2,
+          "female": 2,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "426",
+          "male": 0,
+          "female": 2,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "428",
+          "male": 2,
+          "female": 2,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "429",
+          "male": 82,
+          "female": 31,
+          "young": 2,
+          "total": 115,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "430",
+          "male": 7,
+          "female": 2,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "432",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "434",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 8
+        },
+        {
+          "year": 2025,
+          "wmu": "436",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "437",
+          "male": 12,
+          "female": 8,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "438",
+          "male": 32,
+          "female": 3,
+          "young": 2,
+          "total": 37,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "439",
+          "male": 24,
+          "female": 0,
+          "young": 0,
+          "total": 24,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "440",
+          "male": 13,
+          "female": 36,
+          "young": 3,
+          "total": 52,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "441",
+          "male": 25,
+          "female": 15,
+          "young": 3,
+          "total": 43,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "442",
+          "male": 2,
+          "female": 3,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "444",
+          "male": 11,
+          "female": 19,
+          "young": 0,
+          "total": 30,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "445",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "446",
+          "male": 23,
+          "female": 11,
+          "young": 0,
+          "total": 34,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "500",
+          "male": 167,
+          "female": 54,
+          "young": 0,
+          "total": 221,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "501",
+          "male": 253,
+          "female": 60,
+          "young": 3,
+          "total": 315,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "502",
+          "male": 419,
+          "female": 93,
+          "young": 9,
+          "total": 520,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "503",
+          "male": 335,
+          "female": 62,
+          "young": 0,
+          "total": 397,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "504",
+          "male": 147,
+          "female": 31,
+          "young": 4,
+          "total": 182,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "505",
+          "male": 154,
+          "female": 18,
+          "young": 0,
+          "total": 172,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "506",
+          "male": 224,
+          "female": 62,
+          "young": 0,
+          "total": 286,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "507",
+          "male": 624,
+          "female": 96,
+          "young": 14,
+          "total": 734,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "508",
+          "male": 379,
+          "female": 42,
+          "young": 6,
+          "total": 427,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "509",
+          "male": 295,
+          "female": 67,
+          "young": 2,
+          "total": 363,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "510",
+          "male": 518,
+          "female": 166,
+          "young": 7,
+          "total": 691,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "511",
+          "male": 316,
+          "female": 93,
+          "young": 3,
+          "total": 412,
+          "success_rate_percent": 46
+        },
+        {
+          "year": 2025,
+          "wmu": "512",
+          "male": 254,
+          "female": 65,
+          "young": 3,
+          "total": 322,
+          "success_rate_percent": 39
+        },
+        {
+          "year": 2025,
+          "wmu": "514",
+          "male": 197,
+          "female": 66,
+          "young": 7,
+          "total": 269,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "515",
+          "male": 315,
+          "female": 81,
+          "young": 3,
+          "total": 399,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "516",
+          "male": 66,
+          "female": 39,
+          "young": 2,
+          "total": 107,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "517",
+          "male": 56,
+          "female": 18,
+          "young": 0,
+          "total": 74,
+          "success_rate_percent": 51
+        },
+        {
+          "year": 2025,
+          "wmu": "518",
+          "male": 63,
+          "female": 17,
+          "young": 0,
+          "total": 80,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "519",
+          "male": 167,
+          "female": 31,
+          "young": 0,
+          "total": 198,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "520",
+          "male": 42,
+          "female": 20,
+          "young": 0,
+          "total": 62,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "521",
+          "male": 371,
+          "female": 92,
+          "young": 0,
+          "total": 463,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "522",
+          "male": 211,
+          "female": 59,
+          "young": 0,
+          "total": 270,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "523",
+          "male": 354,
+          "female": 60,
+          "young": 2,
+          "total": 416,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "524",
+          "male": 13,
+          "female": 3,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "525",
+          "male": 31,
+          "female": 9,
+          "young": 0,
+          "total": 39,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "526",
+          "male": 329,
+          "female": 91,
+          "young": 0,
+          "total": 420,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "527",
+          "male": 305,
+          "female": 57,
+          "young": 4,
+          "total": 367,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "528",
+          "male": 49,
+          "female": 12,
+          "young": 0,
+          "total": 62,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "529",
+          "male": 47,
+          "female": 20,
+          "young": 0,
+          "total": 67,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "530",
+          "male": 22,
+          "female": 7,
+          "young": 0,
+          "total": 30,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "531",
+          "male": 9,
+          "female": 7,
+          "young": 0,
+          "total": 17,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "532",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "534",
+          "male": 9,
+          "female": 2,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "535",
+          "male": 108,
+          "female": 30,
+          "young": 2,
+          "total": 140,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "536",
+          "male": 13,
+          "female": 3,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "537",
+          "male": 30,
+          "female": 2,
+          "young": 3,
+          "total": 34,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "539",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "540",
+          "male": 14,
+          "female": 2,
+          "young": 2,
+          "total": 18,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "541",
+          "male": 8,
+          "female": 3,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "542",
+          "male": 29,
+          "female": 9,
+          "young": 0,
+          "total": 38,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "544",
+          "male": 76,
+          "female": 16,
+          "young": 0,
+          "total": 92,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "728/730",
+          "male": 148,
+          "female": 135,
+          "young": 0,
+          "total": 283,
+          "success_rate_percent": 73
+        },
+        {
+          "year": 2025,
+          "wmu": "841",
+          "male": 30,
+          "female": 7,
+          "young": 0,
+          "total": 37,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "936",
+          "male": 8,
+          "female": 0,
+          "young": 2,
+          "total": 10,
+          "success_rate_percent": 10
+        }
+      ]
+    },
+    "mule_deer": {
+      "source": {
+        "url": "https://open.alberta.ca/dataset/4890f1c4-1f55-44be-8f1f-f8ef027bd18f/resource/f9d766a6-f4c6-4266-86c7-7e0bdeec66e4/download/fp-hunter-harvest-report-mule-deer-2025.pdf",
+        "sha256": "b8c23a1f689439be519e3ad3c649abc112cd519ec4e6e0b4eef8d49f8e98d5bb",
+        "pages": 5
+      },
+      "records": [
+        {
+          "year": 2025,
+          "wmu": "102",
+          "male": 53,
+          "female": 12,
+          "young": 1,
+          "total": 66,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "104",
+          "male": 31,
+          "female": 36,
+          "young": 4,
+          "total": 71,
+          "success_rate_percent": 67
+        },
+        {
+          "year": 2025,
+          "wmu": "106",
+          "male": 17,
+          "female": 33,
+          "young": 0,
+          "total": 50,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "108",
+          "male": 108,
+          "female": 69,
+          "young": 6,
+          "total": 185,
+          "success_rate_percent": 61
+        },
+        {
+          "year": 2025,
+          "wmu": "110",
+          "male": 60,
+          "female": 69,
+          "young": 3,
+          "total": 132,
+          "success_rate_percent": 59
+        },
+        {
+          "year": 2025,
+          "wmu": "112",
+          "male": 17,
+          "female": 37,
+          "young": 1,
+          "total": 55,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "116",
+          "male": 73,
+          "female": 37,
+          "young": 5,
+          "total": 116,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "118",
+          "male": 58,
+          "female": 37,
+          "young": 9,
+          "total": 105,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "119",
+          "male": 42,
+          "female": 15,
+          "young": 4,
+          "total": 61,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "124",
+          "male": 41,
+          "female": 19,
+          "young": 0,
+          "total": 60,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "128",
+          "male": 48,
+          "female": 41,
+          "young": 3,
+          "total": 91,
+          "success_rate_percent": 68
+        },
+        {
+          "year": 2025,
+          "wmu": "130",
+          "male": 63,
+          "female": 51,
+          "young": 4,
+          "total": 118,
+          "success_rate_percent": 72
+        },
+        {
+          "year": 2025,
+          "wmu": "132",
+          "male": 30,
+          "female": 50,
+          "young": 3,
+          "total": 83,
+          "success_rate_percent": 59
+        },
+        {
+          "year": 2025,
+          "wmu": "134",
+          "male": 30,
+          "female": 38,
+          "young": 1,
+          "total": 70,
+          "success_rate_percent": 64
+        },
+        {
+          "year": 2025,
+          "wmu": "136",
+          "male": 19,
+          "female": 30,
+          "young": 1,
+          "total": 50,
+          "success_rate_percent": 59
+        },
+        {
+          "year": 2025,
+          "wmu": "138",
+          "male": 22,
+          "female": 33,
+          "young": 0,
+          "total": 55,
+          "success_rate_percent": 77
+        },
+        {
+          "year": 2025,
+          "wmu": "140",
+          "male": 11,
+          "female": 9,
+          "young": 1,
+          "total": 21,
+          "success_rate_percent": 71
+        },
+        {
+          "year": 2025,
+          "wmu": "142",
+          "male": 7,
+          "female": 7,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "144",
+          "male": 7,
+          "female": 1,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "148",
+          "male": 10,
+          "female": 11,
+          "young": 0,
+          "total": 21,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "150",
+          "male": 14,
+          "female": 4,
+          "young": 0,
+          "total": 19,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "151",
+          "male": 3,
+          "female": 10,
+          "young": 3,
+          "total": 17,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "152",
+          "male": 31,
+          "female": 19,
+          "young": 1,
+          "total": 51,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "156",
+          "male": 90,
+          "female": 43,
+          "young": 4,
+          "total": 137,
+          "success_rate_percent": 62
+        },
+        {
+          "year": 2025,
+          "wmu": "158",
+          "male": 97,
+          "female": 30,
+          "young": 3,
+          "total": 129,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "160",
+          "male": 91,
+          "female": 40,
+          "young": 5,
+          "total": 135,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "162",
+          "male": 7,
+          "female": 12,
+          "young": 0,
+          "total": 19,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "163",
+          "male": 25,
+          "female": 15,
+          "young": 0,
+          "total": 40,
+          "success_rate_percent": 35
+        },
+        {
+          "year": 2025,
+          "wmu": "164",
+          "male": 31,
+          "female": 29,
+          "young": 0,
+          "total": 61,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "166",
+          "male": 60,
+          "female": 25,
+          "young": 1,
+          "total": 87,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "200",
+          "male": 28,
+          "female": 31,
+          "young": 3,
+          "total": 62,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "202",
+          "male": 57,
+          "female": 13,
+          "young": 3,
+          "total": 72,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "203",
+          "male": 34,
+          "female": 21,
+          "young": 0,
+          "total": 55,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "204",
+          "male": 66,
+          "female": 47,
+          "young": 1,
+          "total": 114,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "206",
+          "male": 28,
+          "female": 29,
+          "young": 0,
+          "total": 57,
+          "success_rate_percent": 44
+        },
+        {
+          "year": 2025,
+          "wmu": "208",
+          "male": 79,
+          "female": 52,
+          "young": 3,
+          "total": 133,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "210",
+          "male": 83,
+          "female": 53,
+          "young": 2,
+          "total": 137,
+          "success_rate_percent": 62
+        },
+        {
+          "year": 2025,
+          "wmu": "212",
+          "male": 70,
+          "female": 13,
+          "young": 0,
+          "total": 84,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "214",
+          "male": 74,
+          "female": 67,
+          "young": 3,
+          "total": 143,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "216",
+          "male": 28,
+          "female": 20,
+          "young": 1,
+          "total": 49,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "220",
+          "male": 86,
+          "female": 48,
+          "young": 0,
+          "total": 134,
+          "success_rate_percent": 46
+        },
+        {
+          "year": 2025,
+          "wmu": "221",
+          "male": 15,
+          "female": 13,
+          "young": 0,
+          "total": 28,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "222",
+          "male": 12,
+          "female": 14,
+          "young": 1,
+          "total": 27,
+          "success_rate_percent": 44
+        },
+        {
+          "year": 2025,
+          "wmu": "224",
+          "male": 6,
+          "female": 9,
+          "young": 0,
+          "total": 15,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "226",
+          "male": 4,
+          "female": 5,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "228",
+          "male": 25,
+          "female": 27,
+          "young": 3,
+          "total": 54,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "230",
+          "male": 61,
+          "female": 15,
+          "young": 1,
+          "total": 77,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "232",
+          "male": 27,
+          "female": 40,
+          "young": 13,
+          "total": 81,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "234",
+          "male": 13,
+          "female": 17,
+          "young": 0,
+          "total": 30,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "236",
+          "male": 17,
+          "female": 26,
+          "young": 4,
+          "total": 49,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "238",
+          "male": 25,
+          "female": 25,
+          "young": 1,
+          "total": 51,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "240",
+          "male": 12,
+          "female": 11,
+          "young": 2,
+          "total": 25,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "242",
+          "male": 7,
+          "female": 7,
+          "young": 1,
+          "total": 17,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "244",
+          "male": 15,
+          "female": 4,
+          "young": 1,
+          "total": 20,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "246",
+          "male": 9,
+          "female": 11,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "247",
+          "male": 21,
+          "female": 3,
+          "young": 0,
+          "total": 23,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "248",
+          "male": 38,
+          "female": 3,
+          "young": 0,
+          "total": 40,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "250",
+          "male": 32,
+          "female": 9,
+          "young": 2,
+          "total": 43,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "252",
+          "male": 30,
+          "female": 11,
+          "young": 1,
+          "total": 42,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "254",
+          "male": 32,
+          "female": 19,
+          "young": 0,
+          "total": 51,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "256",
+          "male": 27,
+          "female": 32,
+          "young": 6,
+          "total": 65,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "258",
+          "male": 38,
+          "female": 23,
+          "young": 0,
+          "total": 62,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "260",
+          "male": 10,
+          "female": 23,
+          "young": 1,
+          "total": 34,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "300",
+          "male": 69,
+          "female": 17,
+          "young": 1,
+          "total": 87,
+          "success_rate_percent": 61
+        },
+        {
+          "year": 2025,
+          "wmu": "302",
+          "male": 27,
+          "female": 30,
+          "young": 4,
+          "total": 60,
+          "success_rate_percent": 52
+        },
+        {
+          "year": 2025,
+          "wmu": "303",
+          "male": 2,
+          "female": 12,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "304",
+          "male": 98,
+          "female": 73,
+          "young": 8,
+          "total": 178,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "305",
+          "male": 154,
+          "female": 106,
+          "young": 1,
+          "total": 261,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "306",
+          "male": 36,
+          "female": 25,
+          "young": 3,
+          "total": 65,
+          "success_rate_percent": 60
+        },
+        {
+          "year": 2025,
+          "wmu": "308",
+          "male": 7,
+          "female": 16,
+          "young": 1,
+          "total": 25,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "310",
+          "male": 34,
+          "female": 28,
+          "young": 0,
+          "total": 62,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "312",
+          "male": 42,
+          "female": 34,
+          "young": 4,
+          "total": 79,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "314",
+          "male": 25,
+          "female": 35,
+          "young": 1,
+          "total": 61,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "316",
+          "male": 16,
+          "female": 0,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "318",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "320",
+          "male": 6,
+          "female": 3,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "322",
+          "male": 10,
+          "female": 7,
+          "young": 1,
+          "total": 18,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "324",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "326",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 4
+        },
+        {
+          "year": 2025,
+          "wmu": "328",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "330",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "332",
+          "male": 11,
+          "female": 2,
+          "young": 0,
+          "total": 13,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "334",
+          "male": 17,
+          "female": 8,
+          "young": 0,
+          "total": 25,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "336",
+          "male": 31,
+          "female": 25,
+          "young": 4,
+          "total": 60,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "337",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "338",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "339",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "340",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "342",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "344",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 57
+        },
+        {
+          "year": 2025,
+          "wmu": "346",
+          "male": 14,
+          "female": 0,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "347",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "348",
+          "male": 27,
+          "female": 27,
+          "young": 1,
+          "total": 56,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "349",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "350",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "351",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "352",
+          "male": 58,
+          "female": 0,
+          "young": 0,
+          "total": 58,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "353",
+          "male": 124,
+          "female": 0,
+          "young": 0,
+          "total": 124,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "354",
+          "male": 2,
+          "female": 3,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "355",
+          "male": 61,
+          "female": 0,
+          "young": 0,
+          "total": 61,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "356",
+          "male": 14,
+          "female": 0,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "357",
+          "male": 39,
+          "female": 48,
+          "young": 1,
+          "total": 88,
+          "success_rate_percent": 49
+        },
+        {
+          "year": 2025,
+          "wmu": "358",
+          "male": 8,
+          "female": 13,
+          "young": 0,
+          "total": 21,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "359",
+          "male": 61,
+          "female": 33,
+          "young": 0,
+          "total": 94,
+          "success_rate_percent": 66
+        },
+        {
+          "year": 2025,
+          "wmu": "360",
+          "male": 5,
+          "female": 6,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 35
+        },
+        {
+          "year": 2025,
+          "wmu": "400",
+          "male": 17,
+          "female": 4,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 35
+        },
+        {
+          "year": 2025,
+          "wmu": "402",
+          "male": 0,
+          "female": 3,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 4
+        },
+        {
+          "year": 2025,
+          "wmu": "404",
+          "male": 7,
+          "female": 1,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "406",
+          "male": 25,
+          "female": 13,
+          "young": 0,
+          "total": 37,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "408",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "410",
+          "male": 15,
+          "female": 8,
+          "young": 0,
+          "total": 23,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "412",
+          "male": 8,
+          "female": 0,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "414",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "416",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "417",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 8
+        },
+        {
+          "year": 2025,
+          "wmu": "418",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "420",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "422",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "426",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "428",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "429",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "430",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "432",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "434",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "436",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "437",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "438",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "439",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "440",
+          "male": 18,
+          "female": 0,
+          "young": 0,
+          "total": 18,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "441",
+          "male": 27,
+          "female": 0,
+          "young": 0,
+          "total": 27,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "442",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "444",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 4
+        },
+        {
+          "year": 2025,
+          "wmu": "445",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "446",
+          "male": 18,
+          "female": 0,
+          "young": 0,
+          "total": 18,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "500",
+          "male": 12,
+          "female": 11,
+          "young": 0,
+          "total": 23,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "501",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "502",
+          "male": 13,
+          "female": 20,
+          "young": 1,
+          "total": 34,
+          "success_rate_percent": 52
+        },
+        {
+          "year": 2025,
+          "wmu": "503",
+          "male": 3,
+          "female": 8,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "504",
+          "male": 4,
+          "female": 4,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "505",
+          "male": 28,
+          "female": 14,
+          "young": 1,
+          "total": 43,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "506",
+          "male": 5,
+          "female": 3,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "507",
+          "male": 22,
+          "female": 13,
+          "young": 0,
+          "total": 34,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "508",
+          "male": 30,
+          "female": 24,
+          "young": 3,
+          "total": 56,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "509",
+          "male": 3,
+          "female": 9,
+          "young": 1,
+          "total": 13,
+          "success_rate_percent": 43
+        },
+        {
+          "year": 2025,
+          "wmu": "510",
+          "male": 11,
+          "female": 5,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "511",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "512",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "514",
+          "male": 10,
+          "female": 0,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "515",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "516",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "517",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "518",
+          "male": 5,
+          "female": 3,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "519",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "520",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "521",
+          "male": 18,
+          "female": 11,
+          "young": 1,
+          "total": 30,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "522",
+          "male": 57,
+          "female": 34,
+          "young": 3,
+          "total": 94,
+          "success_rate_percent": 59
+        },
+        {
+          "year": 2025,
+          "wmu": "523",
+          "male": 51,
+          "female": 12,
+          "young": 0,
+          "total": 64,
+          "success_rate_percent": 55
+        },
+        {
+          "year": 2025,
+          "wmu": "524",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "525",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "526",
+          "male": 123,
+          "female": 46,
+          "young": 1,
+          "total": 171,
+          "success_rate_percent": 64
+        },
+        {
+          "year": 2025,
+          "wmu": "527",
+          "male": 74,
+          "female": 41,
+          "young": 0,
+          "total": 115,
+          "success_rate_percent": 59
+        },
+        {
+          "year": 2025,
+          "wmu": "528",
+          "male": 13,
+          "female": 0,
+          "young": 0,
+          "total": 13,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "529",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "530",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "531",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "532",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "534",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "535",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "536",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "537",
+          "male": 0,
+          "female": 4,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "539",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "540",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "541",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "542",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "544",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "841",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        }
+      ]
+    },
+    "elk": {
+      "source": {
+        "url": "https://open.alberta.ca/dataset/f9fa700a-e40f-4b14-92ff-287bada5b14c/resource/f9e0c6e9-72d9-4f60-baec-63ad6c2b9d71/download/fp-hunter-harvest-report-elk-2025.pdf",
+        "sha256": "70ad317ef641816ff5fc3a3884159ed985e7eb3a698de390a8e75d751c62f61f",
+        "pages": 5
+      },
+      "records": [
+        {
+          "year": 2025,
+          "wmu": "102",
+          "male": 6,
+          "female": 24,
+          "young": 4,
+          "total": 35,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "104",
+          "male": 6,
+          "female": 3,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 46
+        },
+        {
+          "year": 2025,
+          "wmu": "106",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "108",
+          "male": 22,
+          "female": 90,
+          "young": 6,
+          "total": 120,
+          "success_rate_percent": 72
+        },
+        {
+          "year": 2025,
+          "wmu": "110",
+          "male": 0,
+          "female": 2,
+          "young": 1,
+          "total": 4,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "112",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "116",
+          "male": 7,
+          "female": 0,
+          "young": 0,
+          "total": 7,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "116/118/119",
+          "male": 2,
+          "female": 16,
+          "young": 0,
+          "total": 18,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "116/118/119/624",
+          "male": 4,
+          "female": 24,
+          "young": 3,
+          "total": 35,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "118",
+          "male": 22,
+          "female": 0,
+          "young": 0,
+          "total": 22,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "119",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "124/128/142/144/148/150",
+          "male": 27,
+          "female": 25,
+          "young": 13,
+          "total": 65,
+          "success_rate_percent": 46
+        },
+        {
+          "year": 2025,
+          "wmu": "130",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "132",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "132/136/138",
+          "male": 4,
+          "female": 6,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 77
+        },
+        {
+          "year": 2025,
+          "wmu": "134",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "136",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "138",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "140",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "151",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "151/152",
+          "male": 11,
+          "female": 16,
+          "young": 4,
+          "total": 31,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "152",
+          "male": 2,
+          "female": 4,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "156",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "156/158/160",
+          "male": 0,
+          "female": 2,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "158",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "160",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "162",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "162/163/164/166",
+          "male": 13,
+          "female": 24,
+          "young": 0,
+          "total": 37,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "163",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "164",
+          "male": 4,
+          "female": 2,
+          "young": 2,
+          "total": 7,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "166",
+          "male": 9,
+          "female": 2,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 8
+        },
+        {
+          "year": 2025,
+          "wmu": "200",
+          "male": 13,
+          "female": 0,
+          "young": 0,
+          "total": 13,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "200/202/203/232/234",
+          "male": 41,
+          "female": 176,
+          "young": 23,
+          "total": 240,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "202",
+          "male": 20,
+          "female": 2,
+          "young": 0,
+          "total": 22,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "203",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "204",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "204/228/230",
+          "male": 0,
+          "female": 1,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "206",
+          "male": 0,
+          "female": 2,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "206/222/226/244/246",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "208",
+          "male": 20,
+          "female": 2,
+          "young": 0,
+          "total": 22,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "208/210/220",
+          "male": 8,
+          "female": 16,
+          "young": 2,
+          "total": 25,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "210",
+          "male": 0,
+          "female": 2,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "212",
+          "male": 66,
+          "female": 50,
+          "young": 19,
+          "total": 135,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "214",
+          "male": 33,
+          "female": 5,
+          "young": 0,
+          "total": 38,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "214/314",
+          "male": 0,
+          "female": 126,
+          "young": 5,
+          "total": 132,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "216",
+          "male": 27,
+          "female": 2,
+          "young": 0,
+          "total": 29,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "216/320",
+          "male": 0,
+          "female": 68,
+          "young": 5,
+          "total": 73,
+          "success_rate_percent": 48
+        },
+        {
+          "year": 2025,
+          "wmu": "220",
+          "male": 5,
+          "female": 5,
+          "young": 2,
+          "total": 13,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "221",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 2
+        },
+        {
+          "year": 2025,
+          "wmu": "221/322",
+          "male": 0,
+          "female": 11,
+          "young": 1,
+          "total": 12,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "222",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "224",
+          "male": 20,
+          "female": 16,
+          "young": 0,
+          "total": 36,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "226",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "228",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "230",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "232",
+          "male": 13,
+          "female": 2,
+          "young": 0,
+          "total": 15,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "234",
+          "male": 36,
+          "female": 13,
+          "young": 4,
+          "total": 53,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "236",
+          "male": 5,
+          "female": 4,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "236/238/256",
+          "male": 11,
+          "female": 22,
+          "young": 4,
+          "total": 37,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "238",
+          "male": 7,
+          "female": 0,
+          "young": 0,
+          "total": 7,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "240",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "240/242",
+          "male": 4,
+          "female": 11,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 39
+        },
+        {
+          "year": 2025,
+          "wmu": "242",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "244",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "246",
+          "male": 11,
+          "female": 9,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "247",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "248",
+          "male": 5,
+          "female": 5,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "250",
+          "male": 1,
+          "female": 9,
+          "young": 4,
+          "total": 14,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "252",
+          "male": 4,
+          "female": 2,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "252/254/258/260",
+          "male": 4,
+          "female": 21,
+          "young": 6,
+          "total": 30,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "254",
+          "male": 15,
+          "female": 2,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "256",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "258",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "260",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "300A",
+          "male": 11,
+          "female": 27,
+          "young": 2,
+          "total": 41,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "300B",
+          "male": 12,
+          "female": 18,
+          "young": 1,
+          "total": 31,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "302",
+          "male": 53,
+          "female": 82,
+          "young": 6,
+          "total": 141,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "303",
+          "male": 4,
+          "female": 25,
+          "young": 0,
+          "total": 29,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "304",
+          "male": 120,
+          "female": 127,
+          "young": 14,
+          "total": 261,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "305",
+          "male": 137,
+          "female": 105,
+          "young": 4,
+          "total": 249,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "306",
+          "male": 47,
+          "female": 43,
+          "young": 2,
+          "total": 93,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "308",
+          "male": 87,
+          "female": 90,
+          "young": 7,
+          "total": 184,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "310",
+          "male": 29,
+          "female": 65,
+          "young": 3,
+          "total": 97,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "312",
+          "male": 175,
+          "female": 111,
+          "young": 6,
+          "total": 292,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "314",
+          "male": 102,
+          "female": 9,
+          "young": 0,
+          "total": 111,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "316",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "318",
+          "male": 25,
+          "female": 4,
+          "young": 0,
+          "total": 29,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "320",
+          "male": 60,
+          "female": 0,
+          "young": 0,
+          "total": 60,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "322",
+          "male": 16,
+          "female": 2,
+          "young": 0,
+          "total": 18,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "324",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 2
+        },
+        {
+          "year": 2025,
+          "wmu": "326",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 1
+        },
+        {
+          "year": 2025,
+          "wmu": "328",
+          "male": 13,
+          "female": 0,
+          "young": 0,
+          "total": 13,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "330",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 2
+        },
+        {
+          "year": 2025,
+          "wmu": "332",
+          "male": 62,
+          "female": 43,
+          "young": 10,
+          "total": 115,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "334",
+          "male": 13,
+          "female": 9,
+          "young": 5,
+          "total": 27,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "336",
+          "male": 49,
+          "female": 36,
+          "young": 4,
+          "total": 89,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "337",
+          "male": 5,
+          "female": 8,
+          "young": 3,
+          "total": 17,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "338",
+          "male": 22,
+          "female": 7,
+          "young": 1,
+          "total": 30,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "339",
+          "male": 18,
+          "female": 0,
+          "young": 0,
+          "total": 18,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "340",
+          "male": 18,
+          "female": 2,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "342",
+          "male": 2,
+          "female": 2,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 3
+        },
+        {
+          "year": 2025,
+          "wmu": "344",
+          "male": 55,
+          "female": 1,
+          "young": 0,
+          "total": 56,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "346",
+          "male": 95,
+          "female": 30,
+          "young": 0,
+          "total": 124,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "347",
+          "male": 20,
+          "female": 0,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 8
+        },
+        {
+          "year": 2025,
+          "wmu": "348",
+          "male": 42,
+          "female": 14,
+          "young": 1,
+          "total": 57,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "349",
+          "male": 11,
+          "female": 0,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "350",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 2
+        },
+        {
+          "year": 2025,
+          "wmu": "351",
+          "male": 11,
+          "female": 0,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "352",
+          "male": 22,
+          "female": 12,
+          "young": 0,
+          "total": 34,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "353",
+          "male": 44,
+          "female": 19,
+          "young": 3,
+          "total": 65,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "354",
+          "male": 51,
+          "female": 9,
+          "young": 0,
+          "total": 60,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "355",
+          "male": 11,
+          "female": 5,
+          "young": 1,
+          "total": 17,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "356",
+          "male": 144,
+          "female": 25,
+          "young": 2,
+          "total": 171,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "357",
+          "male": 262,
+          "female": 317,
+          "young": 41,
+          "total": 625,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "358",
+          "male": 219,
+          "female": 188,
+          "young": 17,
+          "total": 426,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "359",
+          "male": 293,
+          "female": 364,
+          "young": 60,
+          "total": 720,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "360",
+          "male": 149,
+          "female": 253,
+          "young": 50,
+          "total": 455,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "400",
+          "male": 47,
+          "female": 0,
+          "young": 0,
+          "total": 47,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "402",
+          "male": 53,
+          "female": 2,
+          "young": 2,
+          "total": 56,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "404",
+          "male": 7,
+          "female": 0,
+          "young": 0,
+          "total": 7,
+          "success_rate_percent": 10
+        },
+        {
+          "year": 2025,
+          "wmu": "406",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "408",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "410",
+          "male": 7,
+          "female": 2,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "412",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "414",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "416",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "417",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "418",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "420",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "422",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "426",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "428",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "429",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "430",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "432",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "434",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "436",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "437",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "438",
+          "male": 5,
+          "female": 2,
+          "young": 0,
+          "total": 7,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "439",
+          "male": 2,
+          "female": 4,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 8
+        },
+        {
+          "year": 2025,
+          "wmu": "440",
+          "male": 13,
+          "female": 0,
+          "young": 0,
+          "total": 13,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "441",
+          "male": 2,
+          "female": 2,
+          "young": 2,
+          "total": 5,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "442",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "444",
+          "male": 5,
+          "female": 1,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "445",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "446",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "500",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 3
+        },
+        {
+          "year": 2025,
+          "wmu": "501",
+          "male": 2,
+          "female": 3,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 12
+        },
+        {
+          "year": 2025,
+          "wmu": "502",
+          "male": 4,
+          "female": 3,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "503",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "504",
+          "male": 4,
+          "female": 1,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 5
+        },
+        {
+          "year": 2025,
+          "wmu": "505",
+          "male": 16,
+          "female": 9,
+          "young": 0,
+          "total": 25,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "506",
+          "male": 18,
+          "female": 11,
+          "young": 2,
+          "total": 33,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "507",
+          "male": 38,
+          "female": 18,
+          "young": 2,
+          "total": 58,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "508",
+          "male": 24,
+          "female": 25,
+          "young": 0,
+          "total": 49,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "509",
+          "male": 7,
+          "female": 16,
+          "young": 2,
+          "total": 26,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "510",
+          "male": 36,
+          "female": 34,
+          "young": 12,
+          "total": 83,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "511",
+          "male": 0,
+          "female": 1,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 2
+        },
+        {
+          "year": 2025,
+          "wmu": "512",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "514",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "515",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "516",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "517",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "520",
+          "male": 33,
+          "female": 12,
+          "young": 0,
+          "total": 45,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "521",
+          "male": 253,
+          "female": 201,
+          "young": 24,
+          "total": 482,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "522",
+          "male": 271,
+          "female": 430,
+          "young": 57,
+          "total": 760,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "523",
+          "male": 151,
+          "female": 224,
+          "young": 27,
+          "total": 405,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "524",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 6
+        },
+        {
+          "year": 2025,
+          "wmu": "525",
+          "male": 11,
+          "female": 0,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "526",
+          "male": 206,
+          "female": 191,
+          "young": 24,
+          "total": 423,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "527",
+          "male": 168,
+          "female": 190,
+          "young": 34,
+          "total": 393,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "528",
+          "male": 16,
+          "female": 5,
+          "young": 1,
+          "total": 23,
+          "success_rate_percent": 18
+        },
+        {
+          "year": 2025,
+          "wmu": "535",
+          "male": 25,
+          "female": 8,
+          "young": 0,
+          "total": 34,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "537",
+          "male": 22,
+          "female": 14,
+          "young": 0,
+          "total": 36,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "544",
+          "male": 9,
+          "female": 0,
+          "young": 2,
+          "total": 11,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "728/730",
+          "male": 3,
+          "female": 7,
+          "young": 3,
+          "total": 13,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "732",
+          "male": 18,
+          "female": 239,
+          "young": 63,
+          "total": 320,
+          "success_rate_percent": 98
+        },
+        {
+          "year": 2025,
+          "wmu": "936",
+          "male": 7,
+          "female": 12,
+          "young": 0,
+          "total": 19,
+          "success_rate_percent": 31
+        }
+      ]
+    },
+    "moose": {
+      "source": {
+        "url": "https://open.alberta.ca/dataset/b6104543-ef82-46e1-9f1b-6cf9dc41fb0e/resource/745d4be7-6623-416a-af32-26b813dccb4a/download/fp-hunter-harvest-report-moose-2025.pdf",
+        "sha256": "a70827405158deb088827feb18eeb896c8f81c9356ca78cb8eeb18e70f96a7c4",
+        "pages": 5
+      },
+      "records": [
+        {
+          "year": 2025,
+          "wmu": "102",
+          "male": 0,
+          "female": 2,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 100
+        },
+        {
+          "year": 2025,
+          "wmu": "116",
+          "male": 3,
+          "female": 4,
+          "young": 0,
+          "total": 7,
+          "success_rate_percent": 73
+        },
+        {
+          "year": 2025,
+          "wmu": "118",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "119",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "124",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "148",
+          "male": 0,
+          "female": 1,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "150",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "151",
+          "male": 7,
+          "female": 9,
+          "young": 0,
+          "total": 17,
+          "success_rate_percent": 54
+        },
+        {
+          "year": 2025,
+          "wmu": "152",
+          "male": 2,
+          "female": 4,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "156",
+          "male": 5,
+          "female": 8,
+          "young": 2,
+          "total": 14,
+          "success_rate_percent": 82
+        },
+        {
+          "year": 2025,
+          "wmu": "158",
+          "male": 3,
+          "female": 4,
+          "young": 0,
+          "total": 7,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "160",
+          "male": 16,
+          "female": 8,
+          "young": 5,
+          "total": 28,
+          "success_rate_percent": 49
+        },
+        {
+          "year": 2025,
+          "wmu": "162",
+          "male": 5,
+          "female": 6,
+          "young": 0,
+          "total": 12,
+          "success_rate_percent": 84
+        },
+        {
+          "year": 2025,
+          "wmu": "163",
+          "male": 14,
+          "female": 21,
+          "young": 0,
+          "total": 35,
+          "success_rate_percent": 86
+        },
+        {
+          "year": 2025,
+          "wmu": "164",
+          "male": 17,
+          "female": 28,
+          "young": 5,
+          "total": 50,
+          "success_rate_percent": 90
+        },
+        {
+          "year": 2025,
+          "wmu": "166",
+          "male": 38,
+          "female": 75,
+          "young": 6,
+          "total": 119,
+          "success_rate_percent": 79
+        },
+        {
+          "year": 2025,
+          "wmu": "200",
+          "male": 45,
+          "female": 46,
+          "young": 4,
+          "total": 96,
+          "success_rate_percent": 75
+        },
+        {
+          "year": 2025,
+          "wmu": "202",
+          "male": 49,
+          "female": 64,
+          "young": 2,
+          "total": 115,
+          "success_rate_percent": 74
+        },
+        {
+          "year": 2025,
+          "wmu": "203",
+          "male": 14,
+          "female": 21,
+          "young": 1,
+          "total": 36,
+          "success_rate_percent": 97
+        },
+        {
+          "year": 2025,
+          "wmu": "204",
+          "male": 19,
+          "female": 32,
+          "young": 3,
+          "total": 55,
+          "success_rate_percent": 89
+        },
+        {
+          "year": 2025,
+          "wmu": "206",
+          "male": 20,
+          "female": 19,
+          "young": 4,
+          "total": 44,
+          "success_rate_percent": 61
+        },
+        {
+          "year": 2025,
+          "wmu": "208",
+          "male": 26,
+          "female": 52,
+          "young": 1,
+          "total": 81,
+          "success_rate_percent": 65
+        },
+        {
+          "year": 2025,
+          "wmu": "210",
+          "male": 3,
+          "female": 8,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 89
+        },
+        {
+          "year": 2025,
+          "wmu": "212",
+          "male": 36,
+          "female": 17,
+          "young": 4,
+          "total": 57,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "214",
+          "male": 16,
+          "female": 32,
+          "young": 1,
+          "total": 49,
+          "success_rate_percent": 74
+        },
+        {
+          "year": 2025,
+          "wmu": "216",
+          "male": 12,
+          "female": 22,
+          "young": 1,
+          "total": 35,
+          "success_rate_percent": 76
+        },
+        {
+          "year": 2025,
+          "wmu": "220",
+          "male": 39,
+          "female": 45,
+          "young": 6,
+          "total": 90,
+          "success_rate_percent": 65
+        },
+        {
+          "year": 2025,
+          "wmu": "221",
+          "male": 13,
+          "female": 26,
+          "young": 1,
+          "total": 40,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "222",
+          "male": 5,
+          "female": 5,
+          "young": 2,
+          "total": 11,
+          "success_rate_percent": 100
+        },
+        {
+          "year": 2025,
+          "wmu": "224",
+          "male": 8,
+          "female": 10,
+          "young": 3,
+          "total": 20,
+          "success_rate_percent": 74
+        },
+        {
+          "year": 2025,
+          "wmu": "226",
+          "male": 1,
+          "female": 1,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 100
+        },
+        {
+          "year": 2025,
+          "wmu": "228",
+          "male": 17,
+          "female": 30,
+          "young": 4,
+          "total": 53,
+          "success_rate_percent": 79
+        },
+        {
+          "year": 2025,
+          "wmu": "230",
+          "male": 45,
+          "female": 52,
+          "young": 7,
+          "total": 106,
+          "success_rate_percent": 75
+        },
+        {
+          "year": 2025,
+          "wmu": "232",
+          "male": 19,
+          "female": 24,
+          "young": 4,
+          "total": 47,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "234",
+          "male": 77,
+          "female": 74,
+          "young": 19,
+          "total": 170,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "236",
+          "male": 27,
+          "female": 28,
+          "young": 11,
+          "total": 66,
+          "success_rate_percent": 67
+        },
+        {
+          "year": 2025,
+          "wmu": "238",
+          "male": 9,
+          "female": 17,
+          "young": 5,
+          "total": 30,
+          "success_rate_percent": 72
+        },
+        {
+          "year": 2025,
+          "wmu": "240",
+          "male": 4,
+          "female": 4,
+          "young": 1,
+          "total": 9,
+          "success_rate_percent": 77
+        },
+        {
+          "year": 2025,
+          "wmu": "242",
+          "male": 34,
+          "female": 60,
+          "young": 12,
+          "total": 106,
+          "success_rate_percent": 51
+        },
+        {
+          "year": 2025,
+          "wmu": "244",
+          "male": 4,
+          "female": 5,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 82
+        },
+        {
+          "year": 2025,
+          "wmu": "246",
+          "male": 9,
+          "female": 7,
+          "young": 1,
+          "total": 16,
+          "success_rate_percent": 71
+        },
+        {
+          "year": 2025,
+          "wmu": "247",
+          "male": 52,
+          "female": 19,
+          "young": 0,
+          "total": 71,
+          "success_rate_percent": 22
+        },
+        {
+          "year": 2025,
+          "wmu": "248",
+          "male": 69,
+          "female": 46,
+          "young": 7,
+          "total": 122,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "250",
+          "male": 75,
+          "female": 73,
+          "young": 25,
+          "total": 175,
+          "success_rate_percent": 58
+        },
+        {
+          "year": 2025,
+          "wmu": "252",
+          "male": 13,
+          "female": 19,
+          "young": 4,
+          "total": 36,
+          "success_rate_percent": 75
+        },
+        {
+          "year": 2025,
+          "wmu": "254",
+          "male": 34,
+          "female": 51,
+          "young": 6,
+          "total": 91,
+          "success_rate_percent": 64
+        },
+        {
+          "year": 2025,
+          "wmu": "256",
+          "male": 23,
+          "female": 21,
+          "young": 2,
+          "total": 46,
+          "success_rate_percent": 78
+        },
+        {
+          "year": 2025,
+          "wmu": "258",
+          "male": 19,
+          "female": 48,
+          "young": 10,
+          "total": 76,
+          "success_rate_percent": 60
+        },
+        {
+          "year": 2025,
+          "wmu": "260",
+          "male": 23,
+          "female": 26,
+          "young": 13,
+          "total": 63,
+          "success_rate_percent": 53
+        },
+        {
+          "year": 2025,
+          "wmu": "300",
+          "male": 12,
+          "female": 0,
+          "young": 0,
+          "total": 12,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "302",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 71
+        },
+        {
+          "year": 2025,
+          "wmu": "303",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "304",
+          "male": 14,
+          "female": 0,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "306",
+          "male": 8,
+          "female": 0,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 100
+        },
+        {
+          "year": 2025,
+          "wmu": "308",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "310",
+          "male": 11,
+          "female": 7,
+          "young": 1,
+          "total": 21,
+          "success_rate_percent": 52
+        },
+        {
+          "year": 2025,
+          "wmu": "312",
+          "male": 11,
+          "female": 9,
+          "young": 1,
+          "total": 21,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "314",
+          "male": 6,
+          "female": 13,
+          "young": 0,
+          "total": 19,
+          "success_rate_percent": 44
+        },
+        {
+          "year": 2025,
+          "wmu": "316",
+          "male": 0,
+          "female": 1,
+          "young": 1,
+          "total": 2,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "318",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "320",
+          "male": 17,
+          "female": 12,
+          "young": 0,
+          "total": 29,
+          "success_rate_percent": 62
+        },
+        {
+          "year": 2025,
+          "wmu": "322",
+          "male": 29,
+          "female": 26,
+          "young": 2,
+          "total": 59,
+          "success_rate_percent": 79
+        },
+        {
+          "year": 2025,
+          "wmu": "324",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "326",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 70
+        },
+        {
+          "year": 2025,
+          "wmu": "328",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 67
+        },
+        {
+          "year": 2025,
+          "wmu": "330",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "332",
+          "male": 38,
+          "female": 16,
+          "young": 3,
+          "total": 57,
+          "success_rate_percent": 54
+        },
+        {
+          "year": 2025,
+          "wmu": "334",
+          "male": 25,
+          "female": 22,
+          "young": 9,
+          "total": 55,
+          "success_rate_percent": 63
+        },
+        {
+          "year": 2025,
+          "wmu": "336",
+          "male": 54,
+          "female": 39,
+          "young": 4,
+          "total": 96,
+          "success_rate_percent": 49
+        },
+        {
+          "year": 2025,
+          "wmu": "337",
+          "male": 8,
+          "female": 0,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "338",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "339",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "340",
+          "male": 8,
+          "female": 0,
+          "young": 0,
+          "total": 8,
+          "success_rate_percent": 80
+        },
+        {
+          "year": 2025,
+          "wmu": "342",
+          "male": 15,
+          "female": 0,
+          "young": 0,
+          "total": 15,
+          "success_rate_percent": 70
+        },
+        {
+          "year": 2025,
+          "wmu": "344",
+          "male": 35,
+          "female": 0,
+          "young": 0,
+          "total": 35,
+          "success_rate_percent": 73
+        },
+        {
+          "year": 2025,
+          "wmu": "346",
+          "male": 34,
+          "female": 0,
+          "young": 0,
+          "total": 34,
+          "success_rate_percent": 57
+        },
+        {
+          "year": 2025,
+          "wmu": "347",
+          "male": 22,
+          "female": 0,
+          "young": 0,
+          "total": 22,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "348",
+          "male": 92,
+          "female": 0,
+          "young": 0,
+          "total": 92,
+          "success_rate_percent": 44
+        },
+        {
+          "year": 2025,
+          "wmu": "349",
+          "male": 62,
+          "female": 0,
+          "young": 0,
+          "total": 62,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "350",
+          "male": 55,
+          "female": 0,
+          "young": 0,
+          "total": 55,
+          "success_rate_percent": 25
+        },
+        {
+          "year": 2025,
+          "wmu": "351",
+          "male": 24,
+          "female": 0,
+          "young": 0,
+          "total": 24,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "352",
+          "male": 19,
+          "female": 15,
+          "young": 1,
+          "total": 35,
+          "success_rate_percent": 19
+        },
+        {
+          "year": 2025,
+          "wmu": "353",
+          "male": 96,
+          "female": 49,
+          "young": 1,
+          "total": 146,
+          "success_rate_percent": 35
+        },
+        {
+          "year": 2025,
+          "wmu": "354",
+          "male": 152,
+          "female": 0,
+          "young": 0,
+          "total": 152,
+          "success_rate_percent": 47
+        },
+        {
+          "year": 2025,
+          "wmu": "355",
+          "male": 30,
+          "female": 9,
+          "young": 0,
+          "total": 39,
+          "success_rate_percent": 46
+        },
+        {
+          "year": 2025,
+          "wmu": "356",
+          "male": 122,
+          "female": 0,
+          "young": 0,
+          "total": 122,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "357",
+          "male": 171,
+          "female": 13,
+          "young": 7,
+          "total": 190,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "358",
+          "male": 103,
+          "female": 0,
+          "young": 0,
+          "total": 103,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "359",
+          "male": 92,
+          "female": 0,
+          "young": 36,
+          "total": 128,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "360",
+          "male": 54,
+          "female": 0,
+          "young": 9,
+          "total": 63,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "400",
+          "male": 10,
+          "female": 0,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 64
+        },
+        {
+          "year": 2025,
+          "wmu": "402",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "404",
+          "male": 5,
+          "female": 0,
+          "young": 1,
+          "total": 6,
+          "success_rate_percent": 15
+        },
+        {
+          "year": 2025,
+          "wmu": "406",
+          "male": 17,
+          "female": 0,
+          "young": 0,
+          "total": 17,
+          "success_rate_percent": 13
+        },
+        {
+          "year": 2025,
+          "wmu": "408",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "410",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "412",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "414",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "416",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "417",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "418",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "420",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 7
+        },
+        {
+          "year": 2025,
+          "wmu": "422",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "426",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "428",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 20
+        },
+        {
+          "year": 2025,
+          "wmu": "429",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "430",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "432",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "434",
+          "male": 1,
+          "female": 0,
+          "young": 0,
+          "total": 1,
+          "success_rate_percent": 9
+        },
+        {
+          "year": 2025,
+          "wmu": "436",
+          "male": 0,
+          "female": 0,
+          "young": 0,
+          "total": 0,
+          "success_rate_percent": 0
+        },
+        {
+          "year": 2025,
+          "wmu": "437",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "438",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 17
+        },
+        {
+          "year": 2025,
+          "wmu": "439",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "440",
+          "male": 14,
+          "female": 0,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "441",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 45
+        },
+        {
+          "year": 2025,
+          "wmu": "442",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "444",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 16
+        },
+        {
+          "year": 2025,
+          "wmu": "445",
+          "male": 10,
+          "female": 0,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "446",
+          "male": 13,
+          "female": 0,
+          "young": 0,
+          "total": 13,
+          "success_rate_percent": 37
+        },
+        {
+          "year": 2025,
+          "wmu": "500",
+          "male": 8,
+          "female": 20,
+          "young": 2,
+          "total": 29,
+          "success_rate_percent": 91
+        },
+        {
+          "year": 2025,
+          "wmu": "501",
+          "male": 3,
+          "female": 10,
+          "young": 1,
+          "total": 14,
+          "success_rate_percent": 51
+        },
+        {
+          "year": 2025,
+          "wmu": "502",
+          "male": 4,
+          "female": 22,
+          "young": 11,
+          "total": 36,
+          "success_rate_percent": 74
+        },
+        {
+          "year": 2025,
+          "wmu": "503",
+          "male": 44,
+          "female": 58,
+          "young": 8,
+          "total": 111,
+          "success_rate_percent": 51
+        },
+        {
+          "year": 2025,
+          "wmu": "504",
+          "male": 38,
+          "female": 56,
+          "young": 10,
+          "total": 105,
+          "success_rate_percent": 58
+        },
+        {
+          "year": 2025,
+          "wmu": "505",
+          "male": 31,
+          "female": 0,
+          "young": 5,
+          "total": 36,
+          "success_rate_percent": 84
+        },
+        {
+          "year": 2025,
+          "wmu": "506",
+          "male": 20,
+          "female": 32,
+          "young": 3,
+          "total": 55,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "507",
+          "male": 67,
+          "female": 53,
+          "young": 10,
+          "total": 132,
+          "success_rate_percent": 41
+        },
+        {
+          "year": 2025,
+          "wmu": "508",
+          "male": 54,
+          "female": 53,
+          "young": 1,
+          "total": 108,
+          "success_rate_percent": 65
+        },
+        {
+          "year": 2025,
+          "wmu": "509",
+          "male": 34,
+          "female": 20,
+          "young": 7,
+          "total": 62,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "510",
+          "male": 62,
+          "female": 0,
+          "young": 13,
+          "total": 74,
+          "success_rate_percent": 50
+        },
+        {
+          "year": 2025,
+          "wmu": "511",
+          "male": 21,
+          "female": 0,
+          "young": 0,
+          "total": 21,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "512",
+          "male": 50,
+          "female": 0,
+          "young": 0,
+          "total": 50,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "514",
+          "male": 10,
+          "female": 0,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 24
+        },
+        {
+          "year": 2025,
+          "wmu": "515",
+          "male": 6,
+          "female": 0,
+          "young": 0,
+          "total": 6,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "516",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 34
+        },
+        {
+          "year": 2025,
+          "wmu": "517",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 29
+        },
+        {
+          "year": 2025,
+          "wmu": "518",
+          "male": 20,
+          "female": 0,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 33
+        },
+        {
+          "year": 2025,
+          "wmu": "519",
+          "male": 20,
+          "female": 0,
+          "young": 0,
+          "total": 20,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "520",
+          "male": 49,
+          "female": 0,
+          "young": 0,
+          "total": 49,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "521",
+          "male": 86,
+          "female": 0,
+          "young": 10,
+          "total": 96,
+          "success_rate_percent": 31
+        },
+        {
+          "year": 2025,
+          "wmu": "522",
+          "male": 116,
+          "female": 0,
+          "young": 33,
+          "total": 149,
+          "success_rate_percent": 32
+        },
+        {
+          "year": 2025,
+          "wmu": "523",
+          "male": 51,
+          "female": 0,
+          "young": 8,
+          "total": 59,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "524",
+          "male": 94,
+          "female": 0,
+          "young": 0,
+          "total": 94,
+          "success_rate_percent": 38
+        },
+        {
+          "year": 2025,
+          "wmu": "525",
+          "male": 46,
+          "female": 0,
+          "young": 0,
+          "total": 46,
+          "success_rate_percent": 44
+        },
+        {
+          "year": 2025,
+          "wmu": "526",
+          "male": 183,
+          "female": 0,
+          "young": 16,
+          "total": 199,
+          "success_rate_percent": 49
+        },
+        {
+          "year": 2025,
+          "wmu": "527",
+          "male": 105,
+          "female": 0,
+          "young": 12,
+          "total": 117,
+          "success_rate_percent": 42
+        },
+        {
+          "year": 2025,
+          "wmu": "528",
+          "male": 87,
+          "female": 0,
+          "young": 0,
+          "total": 87,
+          "success_rate_percent": 55
+        },
+        {
+          "year": 2025,
+          "wmu": "529",
+          "male": 4,
+          "female": 0,
+          "young": 0,
+          "total": 4,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "530",
+          "male": 53,
+          "female": 0,
+          "young": 0,
+          "total": 53,
+          "success_rate_percent": 40
+        },
+        {
+          "year": 2025,
+          "wmu": "531",
+          "male": 14,
+          "female": 0,
+          "young": 0,
+          "total": 14,
+          "success_rate_percent": 51
+        },
+        {
+          "year": 2025,
+          "wmu": "532",
+          "male": 10,
+          "female": 0,
+          "young": 0,
+          "total": 10,
+          "success_rate_percent": 23
+        },
+        {
+          "year": 2025,
+          "wmu": "534",
+          "male": 16,
+          "female": 0,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 27
+        },
+        {
+          "year": 2025,
+          "wmu": "535",
+          "male": 9,
+          "female": 0,
+          "young": 0,
+          "total": 9,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "536",
+          "male": 61,
+          "female": 0,
+          "young": 0,
+          "total": 61,
+          "success_rate_percent": 30
+        },
+        {
+          "year": 2025,
+          "wmu": "537",
+          "male": 27,
+          "female": 0,
+          "young": 0,
+          "total": 27,
+          "success_rate_percent": 21
+        },
+        {
+          "year": 2025,
+          "wmu": "539",
+          "male": 12,
+          "female": 0,
+          "young": 0,
+          "total": 12,
+          "success_rate_percent": 26
+        },
+        {
+          "year": 2025,
+          "wmu": "540",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 57
+        },
+        {
+          "year": 2025,
+          "wmu": "541",
+          "male": 3,
+          "female": 0,
+          "young": 0,
+          "total": 3,
+          "success_rate_percent": 11
+        },
+        {
+          "year": 2025,
+          "wmu": "542",
+          "male": 5,
+          "female": 0,
+          "young": 0,
+          "total": 5,
+          "success_rate_percent": 14
+        },
+        {
+          "year": 2025,
+          "wmu": "544",
+          "male": 16,
+          "female": 0,
+          "young": 0,
+          "total": 16,
+          "success_rate_percent": 44
+        },
+        {
+          "year": 2025,
+          "wmu": "728/730",
+          "male": 17,
+          "female": 31,
+          "young": 5,
+          "total": 53,
+          "success_rate_percent": 36
+        },
+        {
+          "year": 2025,
+          "wmu": "841",
+          "male": 2,
+          "female": 0,
+          "young": 0,
+          "total": 2,
+          "success_rate_percent": 28
+        },
+        {
+          "year": 2025,
+          "wmu": "936",
+          "male": 8,
+          "female": 4,
+          "young": 1,
+          "total": 13,
+          "success_rate_percent": null
+        }
+      ]
+    },
+    "antelope": {
+      "source": {
+        "url": "https://open.alberta.ca/dataset/79981659-da6d-4689-a792-607ac23278e9/resource/f79d06da-cb23-4e9b-ad2d-40276e94b2be/download/fp-hunter-harvest-report-pronghorn-antelope-2025.pdf",
+        "sha256": "dcb64035471fd4764ba86c49e761a9551e5be85bc994adf9a69b0030ad8a048c",
+        "pages": 1
+      },
+      "records": [
+        {
+          "year": 2025,
+          "wmu": "108",
+          "male": 10,
+          "female": 1,
+          "young": 0,
+          "total": 11,
+          "success_rate_percent": 56
+        },
+        {
+          "year": 2025,
+          "wmu": "104/106/112",
+          "male": 137,
+          "female": 16,
+          "young": 0,
+          "total": 154,
+          "success_rate_percent": 86
+        },
+        {
+          "year": 2025,
+          "wmu": "102/118",
+          "male": 163,
+          "female": 1,
+          "young": 0,
+          "total": 164,
+          "success_rate_percent": 81
+        },
+        {
+          "year": 2025,
+          "wmu": "128/140",
+          "male": 28,
+          "female": 1,
+          "young": 0,
+          "total": 29,
+          "success_rate_percent": 89
+        },
+        {
+          "year": 2025,
+          "wmu": "138/142/144",
+          "male": 18,
+          "female": 3,
+          "young": 0,
+          "total": 21,
+          "success_rate_percent": 82
+        },
+        {
+          "year": 2025,
+          "wmu": "116/119/124/148",
+          "male": 208,
+          "female": 0,
+          "young": 0,
+          "total": 208,
+          "success_rate_percent": 83
+        },
+        {
+          "year": 2025,
+          "wmu": "150/151/152",
+          "male": 184,
+          "female": 14,
+          "young": 1,
+          "total": 199,
+          "success_rate_percent": 88
+        },
+        {
+          "year": 2025,
+          "wmu": "160/162/163/164/166",
+          "male": 218,
+          "female": 23,
+          "young": 1,
+          "total": 242,
+          "success_rate_percent": 92
+        }
+      ]
+    }
+  }
+}
