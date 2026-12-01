@@ -318,11 +318,16 @@ function abHarvestChart(series){
   if(!entries.length)return '<p class="hs-ab-harvest-note">No matching historical harvest series for this area.</p>';
   const first=Number(entries[0][0].slice(0,4)),last=Number(entries.at(-1)[0].slice(0,4));
   const W=560,H=180,L=36,R=12,T=12,B=30,span=last-first+1,slot=(W-L-R)/span,plot=H-T-B;
-  const grid=[0,25,50,75,100].map(v=>{const y=T+plot*(1-v/100);return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="currentColor" opacity=".12"/><text x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">'+v+'%</text>'}).join('');
-  const bars=entries.map(([yr,v])=>{const x=L+(Number(yr.slice(0,4))-first+.5)*slot,y=T+plot*(1-v/100),w=Math.min(24,slot*.65);return '<g tabindex="0" role="img" aria-label="'+e(yr+': '+abCardPct(v))+'"><title>'+e(yr+': '+abCardPct(v))+'</title><rect x="'+(x-w/2)+'" y="'+Math.min(y,T+plot-2)+'" width="'+w+'" height="'+Math.max(2,T+plot-y)+'" rx="2" fill="#79ad86"/></g>'}).join('');
+  const peak=Math.max(0,...entries.map(([,v])=>v),sum.rate??0),step=peak<=20?10:25,max=Math.min(100,Math.max(30,Math.ceil((peak+5)/step)*step));
+  const grid=Array.from({length:Math.floor(max/step)+1},(_,i)=>i*step).map(v=>{const y=T+plot*(1-v/max);return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="currentColor" opacity=".12"/><text x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">'+v+'%</text>'}).join('');
+  const bars=entries.map(([yr,v])=>{const x=L+(Number(yr.slice(0,4))-first+.5)*slot,y=T+plot*(1-v/max),w=Math.min(30,slot*.65);return '<g tabindex="0" role="img" aria-label="'+e(yr+': '+abCardPct(v))+'"><title>'+e(yr+': '+abCardPct(v))+'</title><rect x="'+(x-w/2)+'" y="'+Math.min(y,T+plot-2)+'" width="'+w+'" height="'+Math.max(2,T+plot-y)+'" rx="2" fill="#79ad86"/>'+(span<=12?'<text x="'+x+'" y="'+Math.max(9,y-5)+'" font-size="11" fill="currentColor" text-anchor="middle">'+e(abCardPct(v))+'</text>':'')+'</g>'}).join('');
   const labels=Array.from({length:span},(_,i)=>first+i).filter(y=>y===first||y===last||(span<=12?true:y%5===0&&y-first>=2&&last-y>=2)).map(y=>'<text x="'+(L+(y-first+.5)*slot)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="currentColor" opacity=".75">'+(span<=12?String(y).slice(2):y)+'</text>').join('');
+  const avgY=sum.rate===null?null:T+plot*(1-sum.rate/max);
+  const meanLine=avgY===null?'':'<line x1="'+L+'" y1="'+avgY+'" x2="'+(W-R)+'" y2="'+avgY+'" stroke="#c4a367" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  const yearOptions=entries.map(([yr,v],i)=>'<option value="'+e(abCardPct(v))+'"'+(i===entries.length-1?' selected':'')+'>'+e(yr)+'</option>').join('');
+  const explorer='<label>Explore annual results <select aria-label="Harvest year" onchange="this.nextElementSibling.textContent=this.value">'+yearOptions+'</select><output>'+e(abCardPct(entries.at(-1)[1]))+'</output></label>';
   const rows=entries.map(([y,v])=>'<tr><td>'+e(y)+'</td><td>'+e(abCardPct(v))+'</td></tr>').join('');
-  return '<div class="hs-ab-harvest-chart"><div class="hs-ab-harvest-note">'+e(series.scope)+' · '+e(entries[0][0])+'–'+e(entries.at(-1)[0])+' · '+entries.length+' reported years</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="All available annual harvest success percentages">'+grid+bars+labels+'</svg><details><summary>Annual harvest values</summary><table><thead><tr><th>Year</th><th>Harvest success</th></tr></thead><tbody>'+rows+'</tbody></table></details><p class="hs-ab-harvest-note">Blank years have no matching reported rate. Zero is a reported zero, not missing data.</p></div>';
+  return '<div class="hs-ab-harvest-chart"><div class="hs-ab-harvest-note">'+e(series.scope)+' · '+e(entries[0][0])+'–'+e(entries.at(-1)[0])+' · '+entries.length+' reported years</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="All available annual harvest success percentages">'+grid+bars+meanLine+labels+'</svg>'+explorer+(sum.rate===null?'':'<p class="hs-ab-harvest-note">10-year average: '+e(abCardPct(sum.rate))+'</p>')+'<details><summary>Annual harvest values</summary><table><thead><tr><th>Year</th><th>Harvest success</th></tr></thead><tbody>'+rows+'</tbody></table></details><p class="hs-ab-harvest-note">Blank years have no matching reported rate. Zero is a reported zero, not missing data.</p></div>';
 }
 function abCompactSummary(c) {
   const e=abCardEscape, choices=c.latestChoices||[], multi=choices.length>1, year=c.latestYear||'Historical';
@@ -478,12 +483,12 @@ function abFillExpandContent(idx, c) {
   const wtDeerH = ['white-tailed deer','white tailed deer','whitetail','whitetailed deer','white-tail'].includes(s) ? histChart(AB_WTDEER_HISTORY?.[c.wmu], 'wtdeerhist'+idx) : '';
   const bisonH = (() => {
     if (!s.includes('bison') || !AB_BISON_HISTORY || AB_BISON_HISTORY.length < 2) return '';
-    const bisonFiltered = AB_BISON_HISTORY.filter(r => String(r.season).slice(0,4) < '2025');
+    const bisonFiltered = AB_BISON_HISTORY.filter(r => String(r.season).slice(0,4) <= '2025');
     if (bisonFiltered.length < 2) return '';
     const avg = Math.round(bisonFiltered.reduce((a,r)=>a+r.pct,0)/bisonFiltered.length);
     const oddsObj = Object.fromEntries(bisonFiltered.map(r=>[r.season, r.pct]));
     return `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-      ${buildGreenBarChart(oddsObj, 'bisonhist'+idx, 'Harvest success % (open seasons) · AVG ' + avg + '%', undefined, c.species, c.wmu)}
+      ${abHarvestChart(abHarvestCardSeries(c))}
     </div>`;
   })();
 

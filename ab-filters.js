@@ -241,7 +241,7 @@ function abFpUpdateCount() {
     const odds=c.personalOdds!==null?c.personalOdds:c.latestOdds;
     if (odds<thresh) return false;
     if (abFpMinHarvest > 0) {
-      const hv = computeABHarvestAvgCached(c.species, c.wmu);
+      const hv = abHarvestSummary(abHarvestCardSeries(c).data).rate;
       if (hv === null || hv < abFpMinHarvest) return false;
     }
     return true;

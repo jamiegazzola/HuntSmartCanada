@@ -227,6 +227,7 @@ function renderSavedPage() {
   if (!grid) return;
 
   if (savedProvince === 'BC') refreshSavedBCDrawsFromData();
+  if(savedProvince==='AB'&&abSavedDraws.length&&typeof loadABHarvestHistory==='function'&&AB_ELK_HISTORY===null&&!abHarvestHistoryPromise){loadABHarvestHistory().then(()=>{if(savedProvince==='AB'&&AB_ELK_HISTORY!==null&&grid.getClientRects().length)renderSavedPage();});}
   updateSavedBadge();
 
   const draws = savedProvince === 'BC' ? savedDraws : abSavedDraws;
@@ -618,8 +619,8 @@ function buildABComparePanel() {
           ${statBar(displayOdds, maxOdds, oddsColor)}
         </div>
         <div class="cmp-stat">
-          <div class="cmp-stat-label">Harvest Success</div>
-          <div class="cmp-stat-val" style="color:${harvestColor}">${harvest !== null ? harvest + '%' : '—'}</div>
+          <div class="cmp-stat-label">10-year harvest avg</div>
+          <div class="cmp-stat-val" style="color:${harvestColor}">${abCardPct(harvest)}</div>
           ${harvest !== null ? statBar(harvest, maxHarvest, harvestColor) : ''}
         </div>
         ${c.minPtsToDraw !== null ? `<div class="cmp-stat">

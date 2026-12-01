@@ -37,3 +37,5 @@ const html=render.abCompactSummary(elk);assert(html.includes('10-year harvest av
 const fullChart=render.abHarvestChart({scope:'Test',data:{'2000':90,'2016':0,'2025':2}});assert(fullChart.includes('2000: 90%'));assert(fullChart.includes('2016: 0%'));assert(fullChart.includes('2025: 2%'));assert(fullChart.includes('3 reported years'));
 assert(render.abHarvestChart({scope:'Test',data:{'2025':0}}).includes('2025: 0%'));
 console.log('PASS harvest 10-calendar-year average, exact group, all-time chart, zero and missing values');
+
+assert(fullChart.includes('stroke-dasharray'));assert(fullChart.includes('Harvest year'));assert(fullChart.includes('10-year average: 1%'));
