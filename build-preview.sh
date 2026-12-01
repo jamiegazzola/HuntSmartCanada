@@ -97,6 +97,7 @@ for key,entry in index['choices'].items():
     assert entry['file']==key+'.geojson'
     assert (root/entry['file']).is_file()
 PY_AB_ZONES
+node scripts/test-ab-hunt-zones.cjs
 cp -R ab-hunt-zones site/ab-hunt-zones
 node --check site/ab-cards.js
 
