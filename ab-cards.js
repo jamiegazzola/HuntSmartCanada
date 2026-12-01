@@ -821,7 +821,7 @@ function renderAbProfileBanner() {
      description.append(node('p','Loading terrain and access…'));
      loadABTerrain().then(()=>{if(description.isConnected)showTerrain()}).catch(()=>{if(description.isConnected)showTerrain()});
    }else showTerrain();
-   field.append(node('p','Access information is WMU-level context, not a guarantee of public access.'));
+   field.append(node('p','Terrain and access descriptions are area-level context, not a guarantee of public access.'));
    for(const [label,url] of [['Official public land recreation maps','https://www.alberta.ca/public-land-recreation-maps'],['Agricultural lease access and contact conditions','https://www.alberta.ca/recreation-on-agricultural-public-land-user-responsibilities']]){
      const p=node('p'),a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);field.append(p);
    }

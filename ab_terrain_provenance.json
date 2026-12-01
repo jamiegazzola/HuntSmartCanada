@@ -1,6 +1,6 @@
 {
   "version": "2026-12-01",
-  "source": "Alberta regional season classifications and repository simplified WMU polygons; regional landscape descriptions are not a measured natural-subregion overlay.",
+  "source": "Official 2005 Alberta natural-subregion spatial intersections with simplified WMU and 2026 official draw-choice geometry; access context independently source reviewed.",
   "detailed": [
     "Elk||302",
     "Elk||303",
@@ -523,5 +523,4093 @@
     "White-tailed Deer||210",
     "Wild Turkey||300"
   ],
-  "unmatched": []
+  "unmatched": [],
+  "spatialSource": {
+    "url": "https://geospatial.alberta.ca/titan/rest/services/biota/natural_subregions_alberta_2005/FeatureServer/0/query",
+    "features": 420,
+    "subregions": 21,
+    "sha256": "a3192f08542c51ef1bccb965fff03722ee877105dc88776256e583063a75db2c",
+    "classification": "2005 final",
+    "generalization_degrees": 0.001
+  },
+  "spatialMethod": {
+    "source": "https://geospatial.alberta.ca/titan/rest/services/biota/natural_subregions_alberta_2005/FeatureServer/0/query",
+    "sha256": "a3192f08542c51ef1bccb965fff03722ee877105dc88776256e583063a75db2c",
+    "units": 189,
+    "verified": 189,
+    "method": "Approximate area overlap: existing simplified WMU polygons and official 2005 natural subregions projected to EPSG:3400. Parts use percentage of unit area, not animal density or current land cover."
+  },
+  "wmus": {
+    "102": {
+      "wmu": "102",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          93.7
+        ],
+        [
+          "Mixedgrass",
+          6.3
+        ]
+      ],
+      "verified": true
+    },
+    "104": {
+      "wmu": "104",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          80
+        ],
+        [
+          "Mixedgrass",
+          20
+        ]
+      ],
+      "verified": true
+    },
+    "106": {
+      "wmu": "106",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          93.1
+        ],
+        [
+          "Mixedgrass",
+          6.9
+        ]
+      ],
+      "verified": true
+    },
+    "108": {
+      "wmu": "108",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          49.6
+        ],
+        [
+          "Foothills Fescue",
+          48.5
+        ],
+        [
+          "Dry Mixedgrass",
+          2
+        ]
+      ],
+      "verified": true
+    },
+    "110": {
+      "wmu": "110",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          50.1
+        ],
+        [
+          "Foothills Fescue",
+          49.9
+        ]
+      ],
+      "verified": true
+    },
+    "112": {
+      "wmu": "112",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          87.7
+        ],
+        [
+          "Mixedgrass",
+          12.3
+        ]
+      ],
+      "verified": true
+    },
+    "116": {
+      "wmu": "116",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          72
+        ],
+        [
+          "Mixedgrass",
+          27.8
+        ]
+      ],
+      "verified": true
+    },
+    "118": {
+      "wmu": "118",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          63.5
+        ],
+        [
+          "Dry Mixedgrass",
+          33.1
+        ],
+        [
+          "Montane",
+          3.4
+        ]
+      ],
+      "verified": true
+    },
+    "119": {
+      "wmu": "119",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          51
+        ],
+        [
+          "Dry Mixedgrass",
+          46.5
+        ],
+        [
+          "Montane",
+          2.6
+        ]
+      ],
+      "verified": true
+    },
+    "124": {
+      "wmu": "124",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "128": {
+      "wmu": "128",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "130": {
+      "wmu": "130",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          60.2
+        ],
+        [
+          "Dry Mixedgrass",
+          39.8
+        ]
+      ],
+      "verified": true
+    },
+    "132": {
+      "wmu": "132",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          70.6
+        ],
+        [
+          "Foothills Fescue",
+          29.4
+        ]
+      ],
+      "verified": true
+    },
+    "134": {
+      "wmu": "134",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          81.1
+        ],
+        [
+          "Dry Mixedgrass",
+          18.9
+        ]
+      ],
+      "verified": true
+    },
+    "136": {
+      "wmu": "136",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          98.5
+        ],
+        [
+          "Foothills Fescue",
+          1.5
+        ]
+      ],
+      "verified": true
+    },
+    "138": {
+      "wmu": "138",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Mixedgrass",
+          54.2
+        ],
+        [
+          "Dry Mixedgrass",
+          45.8
+        ]
+      ],
+      "verified": true
+    },
+    "140": {
+      "wmu": "140",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "142": {
+      "wmu": "142",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "144": {
+      "wmu": "144",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "148": {
+      "wmu": "148",
+      "coverage": 0.9995,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          99.9
+        ]
+      ],
+      "verified": true
+    },
+    "150": {
+      "wmu": "150",
+      "coverage": 0.999,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          99.9
+        ]
+      ],
+      "verified": true
+    },
+    "151": {
+      "wmu": "151",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "152": {
+      "wmu": "152",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          85.3
+        ],
+        [
+          "Mixedgrass",
+          14.7
+        ]
+      ],
+      "verified": true
+    },
+    "156": {
+      "wmu": "156",
+      "coverage": 1,
+      "parts": [
+        [
+          "Mixedgrass",
+          42.7
+        ],
+        [
+          "Northern Fescue",
+          29.3
+        ],
+        [
+          "Foothills Fescue",
+          28
+        ]
+      ],
+      "verified": true
+    },
+    "158": {
+      "wmu": "158",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Northern Fescue",
+          76.3
+        ],
+        [
+          "Central Parkland",
+          23.7
+        ]
+      ],
+      "verified": true
+    },
+    "160": {
+      "wmu": "160",
+      "coverage": 1,
+      "parts": [
+        [
+          "Northern Fescue",
+          48.2
+        ],
+        [
+          "Mixedgrass",
+          26.9
+        ],
+        [
+          "Dry Mixedgrass",
+          24.9
+        ]
+      ],
+      "verified": true
+    },
+    "162": {
+      "wmu": "162",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "163": {
+      "wmu": "163",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          55.5
+        ],
+        [
+          "Northern Fescue",
+          44.5
+        ]
+      ],
+      "verified": true
+    },
+    "164": {
+      "wmu": "164",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Northern Fescue",
+          55.3
+        ],
+        [
+          "Dry Mixedgrass",
+          44.7
+        ]
+      ],
+      "verified": true
+    },
+    "166": {
+      "wmu": "166",
+      "coverage": 1,
+      "parts": [
+        [
+          "Northern Fescue",
+          78.3
+        ],
+        [
+          "Central Parkland",
+          20.2
+        ],
+        [
+          "Dry Mixedgrass",
+          1.4
+        ]
+      ],
+      "verified": true
+    },
+    "200": {
+      "wmu": "200",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Parkland",
+          60.7
+        ],
+        [
+          "Northern Fescue",
+          39.3
+        ]
+      ],
+      "verified": true
+    },
+    "202": {
+      "wmu": "202",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          52.8
+        ],
+        [
+          "Northern Fescue",
+          47.2
+        ]
+      ],
+      "verified": true
+    },
+    "203": {
+      "wmu": "203",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Central Parkland",
+          60.6
+        ],
+        [
+          "Northern Fescue",
+          39.4
+        ]
+      ],
+      "verified": true
+    },
+    "204": {
+      "wmu": "204",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Parkland",
+          93.7
+        ],
+        [
+          "Northern Fescue",
+          6.3
+        ]
+      ],
+      "verified": true
+    },
+    "206": {
+      "wmu": "206",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "208": {
+      "wmu": "208",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          98.2
+        ],
+        [
+          "Northern Fescue",
+          1.8
+        ]
+      ],
+      "verified": true
+    },
+    "210": {
+      "wmu": "210",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Central Parkland",
+          51.7
+        ],
+        [
+          "Foothills Fescue",
+          47.7
+        ],
+        [
+          "Northern Fescue",
+          0.6
+        ]
+      ],
+      "verified": true
+    },
+    "212": {
+      "wmu": "212",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Foothills Fescue",
+          55.4
+        ],
+        [
+          "Foothills Parkland",
+          37.6
+        ],
+        [
+          "Central Parkland",
+          3.6
+        ],
+        [
+          "Montane",
+          3.3
+        ]
+      ],
+      "verified": true
+    },
+    "214": {
+      "wmu": "214",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          71.8
+        ],
+        [
+          "Foothills Parkland",
+          16
+        ],
+        [
+          "Dry Mixedwood",
+          6.1
+        ],
+        [
+          "Foothills Fescue",
+          6.1
+        ]
+      ],
+      "verified": true
+    },
+    "216": {
+      "wmu": "216",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          52.5
+        ],
+        [
+          "Dry Mixedwood",
+          47.5
+        ]
+      ],
+      "verified": true
+    },
+    "220": {
+      "wmu": "220",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "221": {
+      "wmu": "221",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          69.8
+        ],
+        [
+          "Dry Mixedwood",
+          30.2
+        ]
+      ],
+      "verified": true
+    },
+    "222": {
+      "wmu": "222",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "224": {
+      "wmu": "224",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          47.3
+        ],
+        [
+          "Dry Mixedwood",
+          38.2
+        ],
+        [
+          "Central Mixedwood",
+          13.5
+        ],
+        [
+          "Lower Foothills",
+          1
+        ]
+      ],
+      "verified": true
+    },
+    "226": {
+      "wmu": "226",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "228": {
+      "wmu": "228",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "230": {
+      "wmu": "230",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "232": {
+      "wmu": "232",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "234": {
+      "wmu": "234",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "236": {
+      "wmu": "236",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "238": {
+      "wmu": "238",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "240": {
+      "wmu": "240",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "242": {
+      "wmu": "242",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Central Parkland",
+          70.5
+        ],
+        [
+          "Dry Mixedwood",
+          29.5
+        ]
+      ],
+      "verified": true
+    },
+    "244": {
+      "wmu": "244",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "246": {
+      "wmu": "246",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          80.2
+        ],
+        [
+          "Dry Mixedwood",
+          19.8
+        ]
+      ],
+      "verified": true
+    },
+    "247": {
+      "wmu": "247",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          76.5
+        ],
+        [
+          "Dry Mixedwood",
+          23.5
+        ]
+      ],
+      "verified": true
+    },
+    "248": {
+      "wmu": "248",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Parkland",
+          69
+        ],
+        [
+          "Dry Mixedwood",
+          31
+        ]
+      ],
+      "verified": true
+    },
+    "250": {
+      "wmu": "250",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          75.5
+        ],
+        [
+          "Central Parkland",
+          23.2
+        ],
+        [
+          "Central Mixedwood",
+          1.3
+        ]
+      ],
+      "verified": true
+    },
+    "252": {
+      "wmu": "252",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          98.5
+        ],
+        [
+          "Dry Mixedwood",
+          1.5
+        ]
+      ],
+      "verified": true
+    },
+    "254": {
+      "wmu": "254",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          62.1
+        ],
+        [
+          "Dry Mixedwood",
+          37.9
+        ]
+      ],
+      "verified": true
+    },
+    "256": {
+      "wmu": "256",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Parkland",
+          97.4
+        ],
+        [
+          "Dry Mixedwood",
+          2.6
+        ]
+      ],
+      "verified": true
+    },
+    "258": {
+      "wmu": "258",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          88.8
+        ],
+        [
+          "Central Parkland",
+          9.8
+        ],
+        [
+          "Central Mixedwood",
+          1.5
+        ]
+      ],
+      "verified": true
+    },
+    "260": {
+      "wmu": "260",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          76.8
+        ],
+        [
+          "Central Parkland",
+          23.2
+        ]
+      ],
+      "verified": true
+    },
+    "300": {
+      "wmu": "300",
+      "coverage": 1,
+      "parts": [
+        [
+          "Foothills Fescue",
+          60
+        ],
+        [
+          "Foothills Parkland",
+          28.6
+        ],
+        [
+          "Montane",
+          11.1
+        ]
+      ],
+      "verified": true
+    },
+    "302": {
+      "wmu": "302",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Montane",
+          64.7
+        ],
+        [
+          "Foothills Fescue",
+          33
+        ],
+        [
+          "Foothills Parkland",
+          1.4
+        ],
+        [
+          "Subalpine",
+          1
+        ]
+      ],
+      "verified": true
+    },
+    "303": {
+      "wmu": "303",
+      "coverage": 0.9969,
+      "parts": [
+        [
+          "Montane",
+          68.7
+        ],
+        [
+          "Subalpine",
+          29.6
+        ],
+        [
+          "Alpine",
+          1.4
+        ]
+      ],
+      "verified": true
+    },
+    "304": {
+      "wmu": "304",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Foothills Fescue",
+          44.4
+        ],
+        [
+          "Montane",
+          26.2
+        ],
+        [
+          "Foothills Parkland",
+          16.3
+        ],
+        [
+          "Mixedgrass",
+          13
+        ]
+      ],
+      "verified": true
+    },
+    "305": {
+      "wmu": "305",
+      "coverage": 1,
+      "parts": [
+        [
+          "Foothills Fescue",
+          47
+        ],
+        [
+          "Mixedgrass",
+          30.4
+        ],
+        [
+          "Montane",
+          22.6
+        ]
+      ],
+      "verified": true
+    },
+    "306": {
+      "wmu": "306",
+      "coverage": 1.0005,
+      "parts": [
+        [
+          "Montane",
+          71.6
+        ],
+        [
+          "Subalpine",
+          14.2
+        ],
+        [
+          "Foothills Fescue",
+          13.7
+        ],
+        [
+          "Alpine",
+          0.5
+        ]
+      ],
+      "verified": true
+    },
+    "308": {
+      "wmu": "308",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Montane",
+          68.3
+        ],
+        [
+          "Subalpine",
+          15.7
+        ],
+        [
+          "Foothills Parkland",
+          13.4
+        ],
+        [
+          "Foothills Fescue",
+          2.4
+        ]
+      ],
+      "verified": true
+    },
+    "310": {
+      "wmu": "310",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Foothills Fescue",
+          59.7
+        ],
+        [
+          "Foothills Parkland",
+          28
+        ],
+        [
+          "Montane",
+          12.1
+        ]
+      ],
+      "verified": true
+    },
+    "312": {
+      "wmu": "312",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Montane",
+          43.6
+        ],
+        [
+          "Foothills Parkland",
+          43.1
+        ],
+        [
+          "Foothills Fescue",
+          13.2
+        ]
+      ],
+      "verified": true
+    },
+    "314": {
+      "wmu": "314",
+      "coverage": 1.0002,
+      "parts": [
+        [
+          "Lower Foothills",
+          33.4
+        ],
+        [
+          "Montane",
+          28.9
+        ],
+        [
+          "Foothills Parkland",
+          23.1
+        ],
+        [
+          "Dry Mixedwood",
+          12.7
+        ],
+        [
+          "Upper Foothills",
+          1.8
+        ]
+      ],
+      "verified": true
+    },
+    "316": {
+      "wmu": "316",
+      "coverage": 1.0003,
+      "parts": [
+        [
+          "Upper Foothills",
+          72.8
+        ],
+        [
+          "Lower Foothills",
+          20.2
+        ],
+        [
+          "Montane",
+          7
+        ]
+      ],
+      "verified": true
+    },
+    "318": {
+      "wmu": "318",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Lower Foothills",
+          53.7
+        ],
+        [
+          "Upper Foothills",
+          42.8
+        ],
+        [
+          "Dry Mixedwood",
+          1.8
+        ],
+        [
+          "Subalpine",
+          1.7
+        ]
+      ],
+      "verified": true
+    },
+    "320": {
+      "wmu": "320",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          65.1
+        ],
+        [
+          "Lower Foothills",
+          34.9
+        ]
+      ],
+      "verified": true
+    },
+    "322": {
+      "wmu": "322",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          96.4
+        ],
+        [
+          "Lower Foothills",
+          3.2
+        ]
+      ],
+      "verified": true
+    },
+    "324": {
+      "wmu": "324",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Lower Foothills",
+          73.9
+        ],
+        [
+          "Upper Foothills",
+          18.6
+        ],
+        [
+          "Dry Mixedwood",
+          7.5
+        ]
+      ],
+      "verified": true
+    },
+    "326": {
+      "wmu": "326",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Upper Foothills",
+          77.9
+        ],
+        [
+          "Lower Foothills",
+          15.6
+        ],
+        [
+          "Subalpine",
+          6.5
+        ]
+      ],
+      "verified": true
+    },
+    "328": {
+      "wmu": "328",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          58.7
+        ],
+        [
+          "Upper Foothills",
+          39.9
+        ],
+        [
+          "Subalpine",
+          1.4
+        ]
+      ],
+      "verified": true
+    },
+    "330": {
+      "wmu": "330",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          89.2
+        ],
+        [
+          "Central Mixedwood",
+          7.8
+        ],
+        [
+          "Dry Mixedwood",
+          3
+        ]
+      ],
+      "verified": true
+    },
+    "332": {
+      "wmu": "332",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          52.6
+        ],
+        [
+          "Central Mixedwood",
+          25.2
+        ],
+        [
+          "Dry Mixedwood",
+          22.1
+        ]
+      ],
+      "verified": true
+    },
+    "334": {
+      "wmu": "334",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          70.8
+        ],
+        [
+          "Central Mixedwood",
+          28.7
+        ]
+      ],
+      "verified": true
+    },
+    "336": {
+      "wmu": "336",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          86.9
+        ],
+        [
+          "Central Mixedwood",
+          13.1
+        ]
+      ],
+      "verified": true
+    },
+    "337": {
+      "wmu": "337",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Central Mixedwood",
+          64.3
+        ],
+        [
+          "Lower Foothills",
+          31.8
+        ],
+        [
+          "Dry Mixedwood",
+          3.9
+        ]
+      ],
+      "verified": true
+    },
+    "338": {
+      "wmu": "338",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          98.6
+        ],
+        [
+          "Central Mixedwood",
+          1.4
+        ]
+      ],
+      "verified": true
+    },
+    "339": {
+      "wmu": "339",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          59.6
+        ],
+        [
+          "Upper Foothills",
+          39.8
+        ],
+        [
+          "Central Mixedwood",
+          0.5
+        ]
+      ],
+      "verified": true
+    },
+    "340": {
+      "wmu": "340",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          67.9
+        ],
+        [
+          "Upper Foothills",
+          32.1
+        ]
+      ],
+      "verified": true
+    },
+    "342": {
+      "wmu": "342",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          66.8
+        ],
+        [
+          "Upper Foothills",
+          31.4
+        ],
+        [
+          "Montane",
+          1.8
+        ]
+      ],
+      "verified": true
+    },
+    "344": {
+      "wmu": "344",
+      "coverage": 1,
+      "parts": [
+        [
+          "Upper Foothills",
+          64.2
+        ],
+        [
+          "Lower Foothills",
+          29.1
+        ],
+        [
+          "Subalpine",
+          4.9
+        ],
+        [
+          "Montane",
+          1.8
+        ]
+      ],
+      "verified": true
+    },
+    "346": {
+      "wmu": "346",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          82.2
+        ],
+        [
+          "Upper Foothills",
+          16.3
+        ],
+        [
+          "Central Mixedwood",
+          1.5
+        ]
+      ],
+      "verified": true
+    },
+    "347": {
+      "wmu": "347",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          85.3
+        ],
+        [
+          "Upper Foothills",
+          9.1
+        ],
+        [
+          "Central Mixedwood",
+          5.5
+        ]
+      ],
+      "verified": true
+    },
+    "348": {
+      "wmu": "348",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          45.4
+        ],
+        [
+          "Dry Mixedwood",
+          29.2
+        ],
+        [
+          "Central Mixedwood",
+          25.4
+        ]
+      ],
+      "verified": true
+    },
+    "349": {
+      "wmu": "349",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          58.8
+        ],
+        [
+          "Central Mixedwood",
+          24.8
+        ],
+        [
+          "Upper Foothills",
+          16.4
+        ]
+      ],
+      "verified": true
+    },
+    "350": {
+      "wmu": "350",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          50.1
+        ],
+        [
+          "Lower Foothills",
+          44.3
+        ],
+        [
+          "Upper Foothills",
+          5.5
+        ]
+      ],
+      "verified": true
+    },
+    "351": {
+      "wmu": "351",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Lower Foothills",
+          59.9
+        ],
+        [
+          "Central Mixedwood",
+          22.8
+        ],
+        [
+          "Upper Foothills",
+          17.3
+        ]
+      ],
+      "verified": true
+    },
+    "352": {
+      "wmu": "352",
+      "coverage": 1,
+      "parts": [
+        [
+          "Upper Foothills",
+          73.8
+        ],
+        [
+          "Lower Foothills",
+          14.4
+        ],
+        [
+          "Subalpine",
+          11.8
+        ]
+      ],
+      "verified": true
+    },
+    "353": {
+      "wmu": "353",
+      "coverage": 1,
+      "parts": [
+        [
+          "Upper Foothills",
+          37.6
+        ],
+        [
+          "Lower Foothills",
+          34.7
+        ],
+        [
+          "Central Mixedwood",
+          18.3
+        ],
+        [
+          "Subalpine",
+          9.2
+        ]
+      ],
+      "verified": true
+    },
+    "354": {
+      "wmu": "354",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          59
+        ],
+        [
+          "Lower Foothills",
+          31.7
+        ],
+        [
+          "Dry Mixedwood",
+          9.3
+        ]
+      ],
+      "verified": true
+    },
+    "355": {
+      "wmu": "355",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Upper Foothills",
+          54.4
+        ],
+        [
+          "Subalpine",
+          35.5
+        ],
+        [
+          "Lower Foothills",
+          10.2
+        ]
+      ],
+      "verified": true
+    },
+    "356": {
+      "wmu": "356",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          51
+        ],
+        [
+          "Central Mixedwood",
+          27.7
+        ],
+        [
+          "Upper Foothills",
+          13.5
+        ],
+        [
+          "Dry Mixedwood",
+          7.4
+        ]
+      ],
+      "verified": true
+    },
+    "357": {
+      "wmu": "357",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          48.4
+        ],
+        [
+          "Central Mixedwood",
+          21.3
+        ],
+        [
+          "Peace River Parkland",
+          21.3
+        ],
+        [
+          "Lower Foothills",
+          9
+        ]
+      ],
+      "verified": true
+    },
+    "358": {
+      "wmu": "358",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Foothills",
+          73.3
+        ],
+        [
+          "Dry Mixedwood",
+          21.4
+        ],
+        [
+          "Central Mixedwood",
+          3.5
+        ],
+        [
+          "Peace River Parkland",
+          1.8
+        ]
+      ],
+      "verified": true
+    },
+    "359": {
+      "wmu": "359",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          87.9
+        ],
+        [
+          "Lower Foothills",
+          8.8
+        ],
+        [
+          "Peace River Parkland",
+          3.3
+        ]
+      ],
+      "verified": true
+    },
+    "360": {
+      "wmu": "360",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          50.9
+        ],
+        [
+          "Dry Mixedwood",
+          46.2
+        ],
+        [
+          "Lower Foothills",
+          2.9
+        ]
+      ],
+      "verified": true
+    },
+    "400": {
+      "wmu": "400",
+      "coverage": 0.9906,
+      "parts": [
+        [
+          "Subalpine",
+          65.6
+        ],
+        [
+          "Montane",
+          26.3
+        ],
+        [
+          "Alpine",
+          7.1
+        ]
+      ],
+      "verified": true
+    },
+    "402": {
+      "wmu": "402",
+      "coverage": 0.9907,
+      "parts": [
+        [
+          "Subalpine",
+          84.6
+        ],
+        [
+          "Alpine",
+          8.8
+        ],
+        [
+          "Montane",
+          5.7
+        ]
+      ],
+      "verified": true
+    },
+    "404": {
+      "wmu": "404",
+      "coverage": 0.9932,
+      "parts": [
+        [
+          "Subalpine",
+          72.9
+        ],
+        [
+          "Alpine",
+          15.4
+        ],
+        [
+          "Montane",
+          11
+        ]
+      ],
+      "verified": true
+    },
+    "406": {
+      "wmu": "406",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          47.7
+        ],
+        [
+          "Montane",
+          36.6
+        ],
+        [
+          "Alpine",
+          15.7
+        ]
+      ],
+      "verified": true
+    },
+    "408": {
+      "wmu": "408",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Subalpine",
+          52.4
+        ],
+        [
+          "Alpine",
+          29.3
+        ],
+        [
+          "Montane",
+          18.3
+        ]
+      ],
+      "verified": true
+    },
+    "410": {
+      "wmu": "410",
+      "coverage": 1,
+      "parts": [
+        [
+          "Montane",
+          50.2
+        ],
+        [
+          "Subalpine",
+          34.3
+        ],
+        [
+          "Alpine",
+          15.5
+        ]
+      ],
+      "verified": true
+    },
+    "412": {
+      "wmu": "412",
+      "coverage": 1.0002,
+      "parts": [
+        [
+          "Montane",
+          31.5
+        ],
+        [
+          "Subalpine",
+          27.1
+        ],
+        [
+          "Upper Foothills",
+          22.1
+        ],
+        [
+          "Alpine",
+          19.3
+        ]
+      ],
+      "verified": true
+    },
+    "414": {
+      "wmu": "414",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Subalpine",
+          42.9
+        ],
+        [
+          "Upper Foothills",
+          42.7
+        ],
+        [
+          "Alpine",
+          14.4
+        ]
+      ],
+      "verified": true
+    },
+    "416": {
+      "wmu": "416",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          52.3
+        ],
+        [
+          "Upper Foothills",
+          32.3
+        ],
+        [
+          "Alpine",
+          15.5
+        ]
+      ],
+      "verified": true
+    },
+    "417": {
+      "wmu": "417",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Upper Foothills",
+          54.7
+        ],
+        [
+          "Subalpine",
+          32.2
+        ],
+        [
+          "Lower Foothills",
+          10.6
+        ],
+        [
+          "Alpine",
+          2.5
+        ]
+      ],
+      "verified": true
+    },
+    "418": {
+      "wmu": "418",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Subalpine",
+          43.9
+        ],
+        [
+          "Alpine",
+          36.9
+        ],
+        [
+          "Upper Foothills",
+          13.2
+        ],
+        [
+          "Montane",
+          6
+        ]
+      ],
+      "verified": true
+    },
+    "420": {
+      "wmu": "420",
+      "coverage": 1,
+      "parts": [
+        [
+          "Upper Foothills",
+          42.2
+        ],
+        [
+          "Subalpine",
+          37.6
+        ],
+        [
+          "Alpine",
+          19.5
+        ],
+        [
+          "Lower Foothills",
+          0.7
+        ]
+      ],
+      "verified": true
+    },
+    "422": {
+      "wmu": "422",
+      "coverage": 1,
+      "parts": [
+        [
+          "Alpine",
+          52.3
+        ],
+        [
+          "Subalpine",
+          47.5
+        ]
+      ],
+      "verified": true
+    },
+    "426": {
+      "wmu": "426",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          36.9
+        ],
+        [
+          "Montane",
+          31.6
+        ],
+        [
+          "Alpine",
+          30.3
+        ],
+        [
+          "Upper Foothills",
+          1.2
+        ]
+      ],
+      "verified": true
+    },
+    "428": {
+      "wmu": "428",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Subalpine",
+          70.6
+        ],
+        [
+          "Upper Foothills",
+          16.5
+        ],
+        [
+          "Alpine",
+          12.9
+        ]
+      ],
+      "verified": true
+    },
+    "429": {
+      "wmu": "429",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Upper Foothills",
+          71.8
+        ],
+        [
+          "Subalpine",
+          16.6
+        ],
+        [
+          "Lower Foothills",
+          11.6
+        ]
+      ],
+      "verified": true
+    },
+    "430": {
+      "wmu": "430",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Upper Foothills",
+          33.7
+        ],
+        [
+          "Subalpine",
+          33.2
+        ],
+        [
+          "Alpine",
+          19
+        ],
+        [
+          "Montane",
+          13.1
+        ],
+        [
+          "Lower Foothills",
+          1.1
+        ]
+      ],
+      "verified": true
+    },
+    "432": {
+      "wmu": "432",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Alpine",
+          64.3
+        ],
+        [
+          "Subalpine",
+          35.4
+        ]
+      ],
+      "verified": true
+    },
+    "434": {
+      "wmu": "434",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Subalpine",
+          49.6
+        ],
+        [
+          "Upper Foothills",
+          41.3
+        ],
+        [
+          "Alpine",
+          9.1
+        ]
+      ],
+      "verified": true
+    },
+    "436": {
+      "wmu": "436",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Subalpine",
+          67.1
+        ],
+        [
+          "Alpine",
+          19.1
+        ],
+        [
+          "Upper Foothills",
+          13.7
+        ]
+      ],
+      "verified": true
+    },
+    "437": {
+      "wmu": "437",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Upper Foothills",
+          51.7
+        ],
+        [
+          "Subalpine",
+          46.9
+        ],
+        [
+          "Alpine",
+          1.4
+        ]
+      ],
+      "verified": true
+    },
+    "438": {
+      "wmu": "438",
+      "coverage": 1,
+      "parts": [
+        [
+          "Upper Foothills",
+          47.4
+        ],
+        [
+          "Subalpine",
+          32.6
+        ],
+        [
+          "Montane",
+          12.1
+        ],
+        [
+          "Alpine",
+          6.5
+        ],
+        [
+          "Lower Foothills",
+          1.4
+        ]
+      ],
+      "verified": true
+    },
+    "439": {
+      "wmu": "439",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Subalpine",
+          46
+        ],
+        [
+          "Upper Foothills",
+          26.2
+        ],
+        [
+          "Montane",
+          16.2
+        ],
+        [
+          "Lower Foothills",
+          7
+        ],
+        [
+          "Alpine",
+          4.5
+        ]
+      ],
+      "verified": true
+    },
+    "440": {
+      "wmu": "440",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          67.7
+        ],
+        [
+          "Alpine",
+          19.4
+        ],
+        [
+          "Upper Foothills",
+          10.8
+        ],
+        [
+          "Montane",
+          2.1
+        ]
+      ],
+      "verified": true
+    },
+    "441": {
+      "wmu": "441",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          41
+        ],
+        [
+          "Upper Foothills",
+          28.4
+        ],
+        [
+          "Montane",
+          25.2
+        ],
+        [
+          "Lower Foothills",
+          5.4
+        ]
+      ],
+      "verified": true
+    },
+    "442": {
+      "wmu": "442",
+      "coverage": 0.9961,
+      "parts": [
+        [
+          "Subalpine",
+          63.6
+        ],
+        [
+          "Alpine",
+          26.2
+        ],
+        [
+          "Upper Foothills",
+          8.5
+        ],
+        [
+          "Montane",
+          1.1
+        ]
+      ],
+      "verified": true
+    },
+    "444": {
+      "wmu": "444",
+      "coverage": 1.0003,
+      "parts": [
+        [
+          "Subalpine",
+          55.3
+        ],
+        [
+          "Montane",
+          21
+        ],
+        [
+          "Alpine",
+          12.3
+        ],
+        [
+          "Upper Foothills",
+          11.4
+        ]
+      ],
+      "verified": true
+    },
+    "445": {
+      "wmu": "445",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          47.6
+        ],
+        [
+          "Upper Foothills",
+          41.4
+        ],
+        [
+          "Lower Foothills",
+          7.7
+        ],
+        [
+          "Alpine",
+          3.4
+        ]
+      ],
+      "verified": true
+    },
+    "446": {
+      "wmu": "446",
+      "coverage": 1,
+      "parts": [
+        [
+          "Subalpine",
+          55.4
+        ],
+        [
+          "Upper Foothills",
+          29.2
+        ],
+        [
+          "Lower Foothills",
+          7.2
+        ],
+        [
+          "Montane",
+          7
+        ],
+        [
+          "Alpine",
+          1.2
+        ]
+      ],
+      "verified": true
+    },
+    "500": {
+      "wmu": "500",
+      "coverage": 1.0001,
+      "parts": [
+        [
+          "Central Mixedwood",
+          64
+        ],
+        [
+          "Dry Mixedwood",
+          36
+        ]
+      ],
+      "verified": true
+    },
+    "501": {
+      "wmu": "501",
+      "coverage": 0.9997,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          79.6
+        ],
+        [
+          "Central Mixedwood",
+          20.4
+        ]
+      ],
+      "verified": true
+    },
+    "502": {
+      "wmu": "502",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          69
+        ],
+        [
+          "Central Mixedwood",
+          31
+        ]
+      ],
+      "verified": true
+    },
+    "503": {
+      "wmu": "503",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          54.3
+        ],
+        [
+          "Dry Mixedwood",
+          45.7
+        ]
+      ],
+      "verified": true
+    },
+    "504": {
+      "wmu": "504",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          79.6
+        ],
+        [
+          "Dry Mixedwood",
+          20.4
+        ]
+      ],
+      "verified": true
+    },
+    "505": {
+      "wmu": "505",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          88.4
+        ],
+        [
+          "Central Mixedwood",
+          11.6
+        ]
+      ],
+      "verified": true
+    },
+    "506": {
+      "wmu": "506",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "507": {
+      "wmu": "507",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          71.4
+        ],
+        [
+          "Dry Mixedwood",
+          25.2
+        ],
+        [
+          "Lower Foothills",
+          3.4
+        ]
+      ],
+      "verified": true
+    },
+    "508": {
+      "wmu": "508",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          76.1
+        ],
+        [
+          "Central Parkland",
+          23.9
+        ]
+      ],
+      "verified": true
+    },
+    "509": {
+      "wmu": "509",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          56.1
+        ],
+        [
+          "Dry Mixedwood",
+          43.9
+        ]
+      ],
+      "verified": true
+    },
+    "510": {
+      "wmu": "510",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          77.5
+        ],
+        [
+          "Dry Mixedwood",
+          22.5
+        ]
+      ],
+      "verified": true
+    },
+    "511": {
+      "wmu": "511",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          61.5
+        ],
+        [
+          "Lower Foothills",
+          38.5
+        ]
+      ],
+      "verified": true
+    },
+    "512": {
+      "wmu": "512",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Boreal Highlands",
+          54.2
+        ],
+        [
+          "Central Mixedwood",
+          45.8
+        ]
+      ],
+      "verified": true
+    },
+    "514": {
+      "wmu": "514",
+      "coverage": 0.9998,
+      "parts": [
+        [
+          "Central Mixedwood",
+          98.9
+        ],
+        [
+          "Dry Mixedwood",
+          1.1
+        ]
+      ],
+      "verified": true
+    },
+    "515": {
+      "wmu": "515",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          98.1
+        ],
+        [
+          "Lower Boreal Highlands",
+          1.9
+        ]
+      ],
+      "verified": true
+    },
+    "516": {
+      "wmu": "516",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          94.4
+        ],
+        [
+          "Lower Foothills",
+          5.6
+        ]
+      ],
+      "verified": true
+    },
+    "517": {
+      "wmu": "517",
+      "coverage": 0.9993,
+      "parts": [
+        [
+          "Central Mixedwood",
+          99.9
+        ]
+      ],
+      "verified": true
+    },
+    "518": {
+      "wmu": "518",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          99
+        ],
+        [
+          "Lower Boreal Highlands",
+          1
+        ]
+      ],
+      "verified": true
+    },
+    "519": {
+      "wmu": "519",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          70.2
+        ],
+        [
+          "Lower Boreal Highlands",
+          29.8
+        ]
+      ],
+      "verified": true
+    },
+    "520": {
+      "wmu": "520",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          54.6
+        ],
+        [
+          "Lower Boreal Highlands",
+          24.3
+        ],
+        [
+          "Dry Mixedwood",
+          18.4
+        ],
+        [
+          "Upper Boreal Highlands",
+          2.7
+        ]
+      ],
+      "verified": true
+    },
+    "521": {
+      "wmu": "521",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          60
+        ],
+        [
+          "Central Mixedwood",
+          39.9
+        ]
+      ],
+      "verified": true
+    },
+    "522": {
+      "wmu": "522",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          90
+        ],
+        [
+          "Lower Foothills",
+          6.1
+        ],
+        [
+          "Peace River Parkland",
+          4
+        ]
+      ],
+      "verified": true
+    },
+    "523": {
+      "wmu": "523",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          88.6
+        ],
+        [
+          "Central Mixedwood",
+          11.4
+        ]
+      ],
+      "verified": true
+    },
+    "524": {
+      "wmu": "524",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Boreal Highlands",
+          75.7
+        ],
+        [
+          "Upper Boreal Highlands",
+          18.4
+        ],
+        [
+          "Central Mixedwood",
+          5.9
+        ]
+      ],
+      "verified": true
+    },
+    "525": {
+      "wmu": "525",
+      "coverage": 0.9999,
+      "parts": [
+        [
+          "Lower Boreal Highlands",
+          68.4
+        ],
+        [
+          "Upper Boreal Highlands",
+          30.6
+        ],
+        [
+          "Dry Mixedwood",
+          1
+        ]
+      ],
+      "verified": true
+    },
+    "526": {
+      "wmu": "526",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          66
+        ],
+        [
+          "Lower Boreal Highlands",
+          18.1
+        ],
+        [
+          "Peace River Parkland",
+          15.9
+        ]
+      ],
+      "verified": true
+    },
+    "527": {
+      "wmu": "527",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          67.2
+        ],
+        [
+          "Lower Boreal Highlands",
+          29.6
+        ],
+        [
+          "Peace River Parkland",
+          3.3
+        ]
+      ],
+      "verified": true
+    },
+    "528": {
+      "wmu": "528",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          42
+        ],
+        [
+          "Lower Boreal Highlands",
+          27.4
+        ],
+        [
+          "Central Mixedwood",
+          19
+        ],
+        [
+          "Upper Boreal Highlands",
+          11.6
+        ]
+      ],
+      "verified": true
+    },
+    "529": {
+      "wmu": "529",
+      "coverage": 0.9994,
+      "parts": [
+        [
+          "Central Mixedwood",
+          99.9
+        ]
+      ],
+      "verified": true
+    },
+    "530": {
+      "wmu": "530",
+      "coverage": 1,
+      "parts": [
+        [
+          "Athabasca Plain",
+          55.9
+        ],
+        [
+          "Central Mixedwood",
+          37.9
+        ],
+        [
+          "Peace-Athabasca Delta",
+          5
+        ],
+        [
+          "Kazan Uplands",
+          1.2
+        ]
+      ],
+      "verified": true
+    },
+    "531": {
+      "wmu": "531",
+      "coverage": 1,
+      "parts": [
+        [
+          "Lower Boreal Highlands",
+          32.6
+        ],
+        [
+          "Upper Boreal Highlands",
+          31.9
+        ],
+        [
+          "Central Mixedwood",
+          29.8
+        ],
+        [
+          "Athabasca Plain",
+          5.8
+        ]
+      ],
+      "verified": true
+    },
+    "532": {
+      "wmu": "532",
+      "coverage": 0.9977,
+      "parts": [
+        [
+          "Kazan Uplands",
+          90.3
+        ],
+        [
+          "Northern Mixedwood",
+          7.9
+        ],
+        [
+          "Peace-Athabasca Delta",
+          1.2
+        ]
+      ],
+      "verified": true
+    },
+    "534": {
+      "wmu": "534",
+      "coverage": 1,
+      "parts": [
+        [
+          "Boreal Subarctic",
+          33.3
+        ],
+        [
+          "Northern Mixedwood",
+          27
+        ],
+        [
+          "Central Mixedwood",
+          19.9
+        ],
+        [
+          "Lower Boreal Highlands",
+          13.8
+        ],
+        [
+          "Dry Mixedwood",
+          6
+        ]
+      ],
+      "verified": true
+    },
+    "535": {
+      "wmu": "535",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          96.9
+        ],
+        [
+          "Central Mixedwood",
+          3.1
+        ]
+      ],
+      "verified": true
+    },
+    "536": {
+      "wmu": "536",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          47.7
+        ],
+        [
+          "Lower Boreal Highlands",
+          34.7
+        ],
+        [
+          "Dry Mixedwood",
+          17.5
+        ]
+      ],
+      "verified": true
+    },
+    "537": {
+      "wmu": "537",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          50.1
+        ],
+        [
+          "Lower Boreal Highlands",
+          31.7
+        ],
+        [
+          "Central Mixedwood",
+          18.2
+        ]
+      ],
+      "verified": true
+    },
+    "539": {
+      "wmu": "539",
+      "coverage": 0.9955,
+      "parts": [
+        [
+          "Northern Mixedwood",
+          43
+        ],
+        [
+          "Central Mixedwood",
+          24.7
+        ],
+        [
+          "Lower Boreal Highlands",
+          20.3
+        ],
+        [
+          "Boreal Subarctic",
+          11.5
+        ]
+      ],
+      "verified": true
+    },
+    "540": {
+      "wmu": "540",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          90.5
+        ],
+        [
+          "Dry Mixedwood",
+          7.5
+        ],
+        [
+          "Lower Boreal Highlands",
+          2
+        ]
+      ],
+      "verified": true
+    },
+    "541": {
+      "wmu": "541",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          60.4
+        ],
+        [
+          "Lower Boreal Highlands",
+          32.8
+        ],
+        [
+          "Upper Boreal Highlands",
+          6.8
+        ]
+      ],
+      "verified": true
+    },
+    "542": {
+      "wmu": "542",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          80.2
+        ],
+        [
+          "Lower Boreal Highlands",
+          18.9
+        ],
+        [
+          "Lower Foothills",
+          0.9
+        ]
+      ],
+      "verified": true
+    },
+    "544": {
+      "wmu": "544",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          97.3
+        ],
+        [
+          "Dry Mixedwood",
+          2.7
+        ]
+      ],
+      "verified": true
+    },
+    "624": {
+      "wmu": "624",
+      "coverage": 1,
+      "parts": [
+        [
+          "Montane",
+          99.4
+        ],
+        [
+          "Mixedgrass",
+          0.6
+        ]
+      ],
+      "verified": true
+    },
+    "648": {
+      "wmu": "648",
+      "coverage": 0.9957,
+      "parts": [
+        [
+          "Subalpine",
+          52.6
+        ],
+        [
+          "Alpine",
+          47
+        ]
+      ],
+      "verified": true
+    },
+    "651": {
+      "wmu": "651",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "718": {
+      "wmu": "718",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          87.8
+        ],
+        [
+          "Mixedgrass",
+          12.2
+        ]
+      ],
+      "verified": true
+    },
+    "726": {
+      "wmu": "726",
+      "coverage": 0.9994,
+      "parts": [
+        [
+          "Central Mixedwood",
+          99.9
+        ]
+      ],
+      "verified": true
+    },
+    "728": {
+      "wmu": "728",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "730": {
+      "wmu": "730",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "732": {
+      "wmu": "732",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedgrass",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "734": {
+      "wmu": "734",
+      "coverage": 1,
+      "parts": [
+        [
+          "Alpine",
+          70.1
+        ],
+        [
+          "Subalpine",
+          29.9
+        ]
+      ],
+      "verified": true
+    },
+    "736": {
+      "wmu": "736",
+      "coverage": 1,
+      "parts": [
+        [
+          "Alpine",
+          70.6
+        ],
+        [
+          "Subalpine",
+          29.2
+        ]
+      ],
+      "verified": true
+    },
+    "738": {
+      "wmu": "738",
+      "coverage": 1,
+      "parts": [
+        [
+          "Alpine",
+          74
+        ],
+        [
+          "Subalpine",
+          25.9
+        ]
+      ],
+      "verified": true
+    },
+    "794": {
+      "wmu": "794",
+      "coverage": 1,
+      "parts": [
+        [
+          "Montane",
+          72.1
+        ],
+        [
+          "Subalpine",
+          20.7
+        ],
+        [
+          "Alpine",
+          7.1
+        ]
+      ],
+      "verified": true
+    },
+    "841": {
+      "wmu": "841",
+      "coverage": 1,
+      "parts": [
+        [
+          "Central Mixedwood",
+          100
+        ]
+      ],
+      "verified": true
+    },
+    "936": {
+      "wmu": "936",
+      "coverage": 1,
+      "parts": [
+        [
+          "Dry Mixedwood",
+          100
+        ]
+      ],
+      "verified": true
+    }
+  },
+  "choiceProfiles": {
+    "Elk||300": {
+      "key": "Elk||300",
+      "draws": [
+        "WMU 300 Elk Draw",
+        "Antlerless Elk Draw"
+      ],
+      "required": [
+        "19-835",
+        "19-836",
+        "19-873",
+        "19-993",
+        "19-994",
+        "19-995",
+        "21-832",
+        "21-833",
+        "21-834",
+        "21-835",
+        "21-836",
+        "21-837",
+        "21-838",
+        "21-839",
+        "21-873",
+        "21-993",
+        "21-994",
+        "21-995"
+      ],
+      "missing": [
+        "21-835",
+        "21-873",
+        "21-993",
+        "21-994"
+      ],
+      "areas": [
+        "300A",
+        "300B"
+      ],
+      "parts": [
+        [
+          "Foothills Fescue",
+          59.4
+        ],
+        [
+          "Foothills Parkland",
+          28.7
+        ],
+        [
+          "Montane",
+          11.6
+        ]
+      ],
+      "verified": false,
+      "coverage": 1,
+      "scope": "parent WMU only; historical choice reconciliation incomplete"
+    },
+    "Elk||728": {
+      "key": "Elk||728",
+      "draws": [
+        "Either Sex Elk Draw"
+      ],
+      "required": [
+        "41-728"
+      ],
+      "missing": [],
+      "areas": [
+        "728",
+        "730"
+      ],
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true,
+      "coverage": 1,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||306": {
+      "key": "Sheep||306",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-306"
+      ],
+      "missing": [],
+      "areas": [
+        "303, 306 and 402"
+      ],
+      "parts": [
+        [
+          "Montane",
+          57.9
+        ],
+        [
+          "Subalpine",
+          32.2
+        ],
+        [
+          "Foothills Fescue",
+          8
+        ],
+        [
+          "Alpine",
+          1.9
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0002,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||409": {
+      "key": "Sheep||409",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-409"
+      ],
+      "missing": [],
+      "areas": [
+        "404B"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          73.5
+        ],
+        [
+          "Alpine",
+          21.7
+        ],
+        [
+          "Montane",
+          4.7
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9988,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||703": {
+      "key": "Sheep||703",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-703"
+      ],
+      "missing": [],
+      "areas": [
+        "438C"
+      ],
+      "parts": [
+        [
+          "Upper Foothills",
+          73.1
+        ],
+        [
+          "Subalpine",
+          22.6
+        ],
+        [
+          "Alpine",
+          3.9
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0001,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||704": {
+      "key": "Sheep||704",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-704"
+      ],
+      "missing": [],
+      "areas": [
+        "438D"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          57
+        ],
+        [
+          "Alpine",
+          43
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0001,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||844": {
+      "key": "Sheep||844",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-844"
+      ],
+      "missing": [],
+      "areas": [
+        "418A"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          55.1
+        ],
+        [
+          "Alpine",
+          23.1
+        ],
+        [
+          "Upper Foothills",
+          19.9
+        ],
+        [
+          "Montane",
+          1.9
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0002,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||845": {
+      "key": "Sheep||845",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-845"
+      ],
+      "missing": [],
+      "areas": [
+        "418B"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          53.1
+        ],
+        [
+          "Alpine",
+          30.2
+        ],
+        [
+          "Upper Foothills",
+          11.1
+        ],
+        [
+          "Montane",
+          5.6
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9997,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||846": {
+      "key": "Sheep||846",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-846"
+      ],
+      "missing": [],
+      "areas": [
+        "422A"
+      ],
+      "parts": [
+        [
+          "Alpine",
+          55
+        ],
+        [
+          "Subalpine",
+          44.8
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0001,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||847": {
+      "key": "Sheep||847",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-847"
+      ],
+      "missing": [],
+      "areas": [
+        "426A"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          44.5
+        ],
+        [
+          "Alpine",
+          32.6
+        ],
+        [
+          "Montane",
+          20.6
+        ],
+        [
+          "Upper Foothills",
+          2.2
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9999,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||849": {
+      "key": "Sheep||849",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-849"
+      ],
+      "missing": [],
+      "areas": [
+        "430B"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          35
+        ],
+        [
+          "Upper Foothills",
+          30.3
+        ],
+        [
+          "Alpine",
+          24.9
+        ],
+        [
+          "Montane",
+          9.4
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9998,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||850": {
+      "key": "Sheep||850",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-850"
+      ],
+      "missing": [],
+      "areas": [
+        "434A"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          53.4
+        ],
+        [
+          "Upper Foothills",
+          28.1
+        ],
+        [
+          "Alpine",
+          18.5
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9999,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||851": {
+      "key": "Sheep||851",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-851"
+      ],
+      "missing": [],
+      "areas": [
+        "434B"
+      ],
+      "parts": [
+        [
+          "Upper Foothills",
+          50.3
+        ],
+        [
+          "Subalpine",
+          47.1
+        ],
+        [
+          "Alpine",
+          2.6
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9999,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||852": {
+      "key": "Sheep||852",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-852"
+      ],
+      "missing": [],
+      "areas": [
+        "438A"
+      ],
+      "parts": [
+        [
+          "Upper Foothills",
+          35.6
+        ],
+        [
+          "Montane",
+          31.4
+        ],
+        [
+          "Subalpine",
+          29.6
+        ],
+        [
+          "Lower Foothills",
+          3.1
+        ]
+      ],
+      "verified": true,
+      "coverage": 1,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||853": {
+      "key": "Sheep||853",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-853"
+      ],
+      "missing": [],
+      "areas": [
+        "402A"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          83.8
+        ],
+        [
+          "Alpine",
+          10.7
+        ],
+        [
+          "Montane",
+          5
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9956,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||854": {
+      "key": "Sheep||854",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-854"
+      ],
+      "missing": [],
+      "areas": [
+        "406A"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          54.3
+        ],
+        [
+          "Montane",
+          26.1
+        ],
+        [
+          "Alpine",
+          19.6
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0001,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||855": {
+      "key": "Sheep||855",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-855"
+      ],
+      "missing": [],
+      "areas": [
+        "406B"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          47.1
+        ],
+        [
+          "Montane",
+          37.1
+        ],
+        [
+          "Alpine",
+          15.8
+        ]
+      ],
+      "verified": true,
+      "coverage": 1,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||856": {
+      "key": "Sheep||856",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-856"
+      ],
+      "missing": [],
+      "areas": [
+        "408B"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          50.3
+        ],
+        [
+          "Alpine",
+          36.4
+        ],
+        [
+          "Montane",
+          13.3
+        ]
+      ],
+      "verified": true,
+      "coverage": 1,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||860": {
+      "key": "Sheep||860",
+      "draws": [
+        "NR Trophy Sheep"
+      ],
+      "required": [
+        "31-860"
+      ],
+      "missing": [],
+      "areas": [
+        "412",
+        "414",
+        "416",
+        "417",
+        "418",
+        "420",
+        "422",
+        "426",
+        "428",
+        "430",
+        "432",
+        "434",
+        "436",
+        "438",
+        "439",
+        "440",
+        "441",
+        "442",
+        "444",
+        "445"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          50.8
+        ],
+        [
+          "Upper Foothills",
+          22.5
+        ],
+        [
+          "Alpine",
+          19.9
+        ],
+        [
+          "Montane",
+          5.6
+        ],
+        [
+          "Lower Foothills",
+          1.2
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9999,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||864": {
+      "key": "Sheep||864",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-864"
+      ],
+      "missing": [],
+      "areas": [
+        "418C"
+      ],
+      "parts": [
+        [
+          "Alpine",
+          47.7
+        ],
+        [
+          "Subalpine",
+          39.8
+        ],
+        [
+          "Upper Foothills",
+          7.6
+        ],
+        [
+          "Montane",
+          4.9
+        ]
+      ],
+      "verified": true,
+      "coverage": 1,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||904": {
+      "key": "Sheep||904",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-904"
+      ],
+      "missing": [],
+      "areas": [
+        "408A"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          47.4
+        ],
+        [
+          "Montane",
+          28
+        ],
+        [
+          "Alpine",
+          24.5
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9998,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||906": {
+      "key": "Sheep||906",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-906"
+      ],
+      "missing": [],
+      "areas": [
+        "445A"
+      ],
+      "parts": [
+        [
+          "Upper Foothills",
+          53.3
+        ],
+        [
+          "Subalpine",
+          31.7
+        ],
+        [
+          "Lower Foothills",
+          12.6
+        ],
+        [
+          "Alpine",
+          2.4
+        ]
+      ],
+      "verified": true,
+      "coverage": 0.9999,
+      "scope": "2026 mapped choice union"
+    },
+    "Sheep||907": {
+      "key": "Sheep||907",
+      "draws": [
+        "Non-Trophy Sheep Draw"
+      ],
+      "required": [
+        "29-907"
+      ],
+      "missing": [],
+      "areas": [
+        "445B"
+      ],
+      "parts": [
+        [
+          "Subalpine",
+          71.5
+        ],
+        [
+          "Upper Foothills",
+          23.7
+        ],
+        [
+          "Alpine",
+          4.7
+        ]
+      ],
+      "verified": true,
+      "coverage": 1.0002,
+      "scope": "2026 mapped choice union"
+    },
+    "White-tailed Deer||728": {
+      "key": "White-tailed Deer||728",
+      "draws": [
+        "Camp Wainwright Deer Draw"
+      ],
+      "required": [
+        "17-825",
+        "17-826",
+        "17-827",
+        "17-828",
+        "17-829"
+      ],
+      "missing": [],
+      "areas": [
+        "728",
+        "730"
+      ],
+      "parts": [
+        [
+          "Central Parkland",
+          100
+        ]
+      ],
+      "verified": true,
+      "coverage": 1,
+      "scope": "2026 mapped choice union"
+    }
+  },
+  "choice": [
+    "Elk||300",
+    "Elk||728",
+    "Sheep||306",
+    "Sheep||409",
+    "Sheep||703",
+    "Sheep||704",
+    "Sheep||844",
+    "Sheep||845",
+    "Sheep||846",
+    "Sheep||847",
+    "Sheep||849",
+    "Sheep||850",
+    "Sheep||851",
+    "Sheep||852",
+    "Sheep||853",
+    "Sheep||854",
+    "Sheep||855",
+    "Sheep||856",
+    "Sheep||860",
+    "Sheep||864",
+    "Sheep||904",
+    "Sheep||906",
+    "Sheep||907",
+    "White-tailed Deer||728"
+  ],
+  "activeCoverage": {
+    "cards": 711,
+    "distinctKeys": 479,
+    "coveredKeys": 479,
+    "archivalKeys": 63,
+    "uncoveredKeys": []
+  },
+  "auditRuns": [
+    46701995146,
+    46702413648
+  ]
 }
