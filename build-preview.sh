@@ -132,7 +132,7 @@ BASE = 'https://huntsmartcanada.ca'
 index = Path('site/index.html')
 maps = Path('site/maps.js')
 
-html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201abharvest3')
+html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201huntcontrols')
 js = maps.read_text(encoding='utf-8')
 
 # Current stable Mapbox GL JS runtime.
@@ -220,6 +220,7 @@ else:
 if 'property="og:url"' not in html:
     html = html.replace('</head>', f'<meta property="og:url" content="{BASE}/">\n</head>', 1)
 
+html = html.replace('./maps.js?v=20260611e','./maps.js?v=20261201huntcontrols')
 index.write_text(html, encoding='utf-8')
 maps.write_text(js, encoding='utf-8')
 

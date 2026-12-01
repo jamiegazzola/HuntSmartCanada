@@ -2464,6 +2464,35 @@ function _lehSpeciesForSelectedMUsFromData(data, mus) {
   }
   return [...names].sort();
 }
+// Shared hunt-card controls; province-specific boundary data stays in its renderer.
+function hsHuntCardControl(map, position, button) {
+  button.type = 'button';
+  const group = document.createElement('div');
+  group.className = 'mapboxgl-ctrl mapboxgl-ctrl-group hs-hunt-card-control';
+  group.append(button);
+  button.addEventListener('click', event => event.stopPropagation());
+  map.addControl({onAdd(){return group},onRemove(){group.remove()}}, position);
+  return button;
+}
+function hsHuntCardReferenceControls(map) {
+  map.addControl(new mapboxgl.ScaleControl(), 'bottom-left');
+  map.addControl(new mapboxgl.AttributionControl({compact:true}), 'bottom-left');
+  map.addControl(new mapboxgl.NavigationControl({showCompass:false}), 'top-right');
+}
+function hsHuntCardFullscreenLabel(button, full) {
+  button.textContent = full ? '✕' : '⛶';
+  button.title = full ? 'Exit fullscreen' : 'Full screen';
+  button.setAttribute('aria-label', button.title);
+  button.setAttribute('aria-pressed', String(full));
+}
+function hsHuntCardTerrain(map, source, on) {
+  if (on) {
+    if (!map.getSource(source)) map.addSource(source,{type:'raster-dem',url:'mapbox://mapbox.mapbox-terrain-dem-v1',tileSize:512,maxzoom:14});
+    map.setTerrain({source,exaggeration:1.3});
+  } else map.setTerrain(null);
+  map.easeTo({pitch:on?55:0,duration:250});
+}
+
 // Track card map instances so we can destroy them if the card is re-rendered
 const _lehCardMaps = {};
 
@@ -2536,8 +2565,28 @@ function bcCardMapInit(containerId, mu, zone, speciesType) {
       attributionControl: false,
     });
 
-    map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
-    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+    container.classList.add('hs-hunt-card-map');
+    hsHuntCardReferenceControls(map);
+    const expand = hsHuntCardControl(map,'top-left',document.createElement('button'));
+    hsHuntCardFullscreenLabel(expand,!!_bcCardMapFullscreen[containerId]);
+    expand.onclick = () => bcCardMapToggleFullscreen(containerId);
+    map._hsCardExpand = expand;
+    const terrain = hsHuntCardControl(map,'bottom-right',document.createElement('button'));
+    terrain.textContent = '3D';
+    terrain.title = 'Toggle 3D terrain';
+    terrain.setAttribute('aria-label',terrain.title);
+    terrain.setAttribute('aria-pressed','false');
+    terrain.disabled = true;
+    map.once('load',()=>{terrain.disabled=false});
+    terrain.onclick = () => {
+      if(map._hsStyleSwitching || !map.isStyleLoaded()) return;
+      const on = !map.getTerrain();
+      try {
+        hsHuntCardTerrain(map,'card-dem',on);
+        terrain.textContent = on?'2D':'3D';
+        terrain.setAttribute('aria-pressed',String(on));
+      } catch(err) { console.warn('[card terrain]',err); }
+    };
 
     _lehCardMaps[containerId] = map;
     // Store tile type on instance for toggle function
@@ -2914,7 +2963,7 @@ const _bcCardMapFullscreen = {};
 function bcCardMapToggleFullscreen(containerId) {
   const mapDiv = document.getElementById(containerId);
   if (!mapDiv) return;
-  const expandBtn = document.querySelector(`[onclick*="bcCardMapToggleFullscreen('${containerId}')"]`);
+  const expandBtn = _lehCardMaps[containerId]?._hsCardExpand;
 
   const resizeSoon = () => {
     const live = _lehCardMaps[containerId];
@@ -2931,7 +2980,7 @@ function bcCardMapToggleFullscreen(containerId) {
     mapDiv.setAttribute('style', oldStyle || 'height:280px;width:100%;border-radius:8px;overflow:hidden;background:#1a1a1a');
     if (overlay?.parentNode) overlay.parentNode.removeChild(overlay);
     delete _bcCardMapFullscreen[containerId];
-    if (expandBtn) { expandBtn.textContent = '⛶'; expandBtn.title = 'Expand map'; }
+    if (expandBtn) hsHuntCardFullscreenLabel(expandBtn,false);
     document.body.style.overflow = oldOverflow || '';
     resizeSoon();
     return;
@@ -2971,15 +3020,15 @@ function bcCardMapToggleFullscreen(containerId) {
   closeBtn.style.cssText = 'font-size:12px;padding:5px 16px;margin-left:auto;font-weight:600;';
   closeBtn.title = 'Exit fullscreen (Esc)';
   closeBtn.onclick = () => bcCardMapToggleFullscreen(containerId);
-  bar.appendChild(closeBtn);
+  if (!expandBtn) bar.appendChild(closeBtn);
 
-  overlay.appendChild(bar);
   mapDiv.style.cssText = 'flex:1 1 auto;min-height:0;width:100vw;height:calc(100vh - 45px);border-radius:0;overflow:hidden;background:#1a1a1a;position:relative;display:block';
   overlay.appendChild(mapDiv);
+  overlay.appendChild(bar);
   document.body.appendChild(overlay);
   document.body.style.overflow = 'hidden';
   _bcCardMapFullscreen[containerId] = { overlay, placeholder, oldStyle, oldOverflow };
-  if (expandBtn) { expandBtn.textContent = '✕'; expandBtn.title = 'Collapse map'; }
+  if (expandBtn) hsHuntCardFullscreenLabel(expandBtn,true);
   resizeSoon();
 }
 document.addEventListener('keydown', e => {
