@@ -40,9 +40,10 @@ function abRemoveSaved(key) {
 }
 
 function abDrawOddsBasis(card) {
-  if (!card.personalRow) return `${card.latestYear} draw odds`;
+  const pooled = card.latestChoices?.length > 1 ? ' · pooled choices' : '';
+  if (!card.personalRow) return `${card.latestYear} draw odds${pooled}`;
   const points = card.personalRow.pointBalance;
-  return `${card.latestYear} · ${points} pt${points === 1 ? '' : 's'}${points === card.userPts ? '' : ' (nearest lower)'}`;
+  return `${card.latestYear} · ${points} pt${points === 1 ? '' : 's'}${points === card.userPts ? '' : ' (nearest lower)'}${pooled}`;
 }
 
 // ── BUILD AGGREGATED CARDS ──
@@ -298,7 +299,7 @@ function abFillSavedExpandContent(key, c) {
       <div class="ei"><div class="ei-label">Draw</div><div class="ei-val">${c.draw}</div></div>
       <div class="ei"><div class="ei-label">WMU</div><div class="ei-val">${c.wmu}</div></div>
       <div class="ei"><div class="ei-label">Latest Odds (${c.latestYear})</div><div class="ei-val">${abFmt(c.latestOdds)}</div></div>
-      <div class="ei"><div class="ei-label">Quota (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
+      <div class="ei"><div class="ei-label">${c.latestChoices?.length>1?"Largest choice quota":"Quota"} (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
       ${seasonLine}${minPtsLabel}
       ${c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}</div></div>` : ''}
     </div>
@@ -509,7 +510,7 @@ function abFillExpandContent(idx, c) {
       : `<div class="ei"><div class="ei-label">Your Priority</div><div class="ei-val" style="color:var(--text-muted)">Not set — <a href="#" onclick="event.stopPropagation();event.preventDefault();showPage('abProfile')" style="color:#4a7fd4">edit profile</a></div></div>`)
     : '';
   const minPtsLabel = c.minPtsToDraw !== null
-    ? `<div class="ei"><div class="ei-label">Min pts to draw (${c.latestYear})</div><div class="ei-val">${c.minPtsToDraw} pts</div></div>` : '';
+    ? `<div class="ei"><div class="ei-label">Lowest drawn priority (${c.latestYear})</div><div class="ei-val">${c.minPtsToDraw} pts</div></div>` : '';
   const seasonLine = c.season && c.season !== '1'
     ? `<div class="ei"><div class="ei-label">Season</div><div class="ei-val">${c.season}</div></div>` : '';
 
@@ -517,7 +518,7 @@ function abFillExpandContent(idx, c) {
     <div class="expand-grid">
       <div class="ei"><div class="ei-label">Draw Code</div><div class="ei-val">${c.draw}</div></div>
       <div class="ei"><div class="ei-label">WMU</div><div class="ei-val">${c.wmu}</div></div>
-      <div class="ei"><div class="ei-label">Quota (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
+      <div class="ei"><div class="ei-label">${c.latestChoices?.length>1?"Largest choice quota":"Quota"} (${c.latestYear})</div><div class="ei-val">${c.quota}</div></div>
       ${seasonLine}${minPtsLabel}
       ${c.harvestSuccess !== null ? `<div class="ei"><div class="ei-label">2024 Special Licence Harvest Success Rate</div><div class="ei-val" style="color:${c.harvestSuccess>=50?'#4ade80':c.harvestSuccess>=25?'#facc15':'#f87171'}">${harvestFmt}${c.harvestParticipants ? ` <span style="font-size:10px;font-weight:400;color:var(--text-muted)">(${c.harvestParticipants.toLocaleString()} tags)</span>` : ''}</div></div>` : ''}
       ${userPtsLabel}
@@ -779,13 +780,13 @@ function renderAbProfileBanner() {
   const codes={'antelope archery':10,'non trophy antelope':11,'trophy antelope':12,'antlered mule deer':13,'antlerless mule deer':14,'antlered white tailed deer':15,'antlerless white tailed deer':16,'camp wainwright deer':17,'antlered elk':18,'antlerless elk':19,'wmu 300 elk':21,'antlerless moose':27,'calf moose':28,'non trophy sheep':29,'wmu 410 trophy sheep':30,'nr trophy sheep':31,'wild turkey':32,'antlered moose':33,'wmu 437 trophy sheep':34,'mountain goat':35,'wmu 408 trophy sheep':36,'wmu 444/446 trophy sheep':37,'wmu 438 trophy sheep':38,'wmu 212 antlerless elk':40,'either sex elk':41};
   const category=s=>codes[String(s||'').toLowerCase().replace(/-/g,' ').replace(/\s+draw$/,'').replace(/\s+/g,' ').trim()];
   const root='/ab-hunt-zones/';
-  let indexPromise=null, activeMap=null, serial=0;
+  let indexPromise=null, activeMap=null, serial=0, mapRequest=0;
   function index(){
     if(!indexPromise) indexPromise=fetch(root+'index.json').then(r=>{if(!r.ok)throw Error('Boundary index unavailable');return r.json()}).then(x=>{if(x.metadata?.edition!==2026||!x.choices)throw Error('Unreviewed dataset');return x}).catch(e=>{indexPromise=null;throw e});
     return indexPromise;
   }
   function node(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el}
-  function clearMap(){if(!activeMap)return;const {map,container,observer}=activeMap;activeMap=null;observer?.disconnect();container._hsCollapseMap?.();map.remove();container.replaceChildren();}
+  function clearMap(){if(!activeMap)return;const {map,container,observer,status,load,sat,topo}=activeMap;activeMap=null;observer?.disconnect();container._hsCollapseMap?.();map.remove();container.replaceChildren();container.hidden=true;container.style.display='none';sat.hidden=topo.hidden=true;load.disabled=false;status.textContent='View boundary map';}
   function historyFor(c){
     if(c.latestChoices?.length)return c.latestChoices;
     // Old saved cards must resolve against the live historical catalogue.
@@ -803,6 +804,15 @@ function renderAbProfileBanner() {
     panel.append(node('h3','Hunt boundary · 2026'));
     const intro=node('p','Official Alberta Special Licence boundary. Draw statistics and season dates below are historical, not current legal authorization.');
     panel.append(intro);
+    if(window.HSResearchPreview?.locked('AB',c)){
+      panel.append(node('p','Unlock hunt research on the hunt detail page to view the detailed boundary and priority analysis.'));
+      if(!detail){
+        const open=node('button','Open hunt details');open.type='button';
+        open.onclick=()=>openABDrawDetailByKey(c.draw,c.wmu);
+        panel.append(open);
+      }
+      parent.prepend(panel);return;
+    }
     const choices=historyFor(c), code=category(c.draw);
     if(!choices.length||!code){panel.append(node('p','No verified draw-choice identifier is available for this historical hunt.'));parent.prepend(panel);return}
     const choiceLabel=node('label','Draw choice');
@@ -820,7 +830,7 @@ function renderAbProfileBanner() {
       analytics.replaceChildren();
       const ch=choices.find(x=>x.choice===select.value), years=ch?.years||[], y=years.find(v=>v.year===c.latestYear);
       if(!y)return;
-      if(detail&&window.HSResearchPreview?.locked('AB',c))return;
+      if(window.HSResearchPreview?.locked('AB',c))return;
       analytics.append(node('h3','Priority point analysis · '+y.year));
       const tiles=node('div',null,'hs-ab-tiles');
       for(const [label,value] of [['Observed draw odds',y.total?abFmt(100*y.drawn/y.total):'—'],['Lowest drawn priority',y.minPriority==null?'—':y.minPriority+' pts'],['Historical quota',String(y.quota)]]){
@@ -834,21 +844,21 @@ function renderAbProfileBanner() {
       if(levels.includes(c.userPts))points.value=String(c.userPts);
       label.append(points);analytics.append(label);
       const result=node('p');result.setAttribute('role','status');analytics.append(result);
-      const table=node('table'),head=node('tr');for(const t of ['Year','Min. priority','Observed odds'])head.append(node('th',t));const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');table.append(tbody);analytics.append(table);
+      const history=node('details');history.append(node('summary','Historical priority thresholds'));const table=node('table'),head=node('tr');for(const t of ['Year','Min. priority','Observed odds'])head.append(node('th',t));const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');table.append(tbody);history.append(table);analytics.append(history);
       function update(){const p=Number(points.value),v=observed(y,p);result.textContent=v?abFmt(v.pct)+' observed at '+p+' points ('+v.drawApplicants+' / '+v.totalApplicants+' applicants). Not a forecast.':'No observed applicants at this priority in '+y.year+'.';tbody.replaceChildren();for(const yr of [...years].reverse()){const row=node('tr'),val=observed(yr,p);for(const t of [yr.year,yr.minPriority??'—',val?abFmt(val.pct):'—'])row.append(node('td',String(t)));tbody.append(row)}}
       points.addEventListener('change',update);update();
     }
     let request=0;
     async function drawMap(){
-      const version=++request, selected=select.value, key=code+'-'+selected;
+      const version=++request, globalVersion=++mapRequest, selected=select.value, key=code+'-'+selected;
       clearMap();load.disabled=true;status.textContent='Loading official boundary…';desc.textContent='';mapEl.hidden=true;sat.hidden=topo.hidden=true;
       try{
         const data=await index(),entry=data.choices[key];
-        if(version!==request||!panel.isConnected)return;
+        if(version!==request||globalVersion!==mapRequest||!panel.isConnected)return;
         if(!entry){status.textContent='No matching 2026 boundary for this historical draw choice. It may have changed or closed.';return}
         if(!/^\d+-\d{3}\.geojson$/.test(entry.file)||entry.file!==key+'.geojson')throw Error('Invalid boundary reference');
         const response=await fetch(root+entry.file);if(!response.ok)throw Error('Map asset unavailable');const geo=await response.json();
-        if(version!==request||!panel.isConnected)return;
+        if(version!==request||globalVersion!==mapRequest||!panel.isConnected)return;
         if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==code||f.properties?.drawChoice!==selected))throw Error('Boundary identity mismatch');
         if(typeof L==='undefined')throw Error('Map library unavailable');
         mapEl.hidden=false;mapEl.style.display='block';
@@ -859,7 +869,7 @@ function renderAbProfileBanner() {
         style('satellite-streets-v12');
         const boundary=L.geoJSON(geo,{style:{color:'#e5bd52',weight:2.5,fillOpacity:.12}}).addTo(map);map.fitBounds(boundary.getBounds(),{padding:[18,18],maxZoom:12});
         if(typeof hsInstallLeafletExpandControl==='function'){delete mapEl.dataset.hsExpandInstalled;hsInstallLeafletExpandControl(mapEl.id,map,'Hunt boundary')}
-        const observer=new MutationObserver(()=>{if(!panel.isConnected||!panel.getClientRects().length)clearMap()});observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});activeMap={map,container:mapEl,observer};
+        const observer=new MutationObserver(()=>{if(!panel.isConnected||!panel.getClientRects().length)clearMap()});observer.observe(document.body,{childList:true,subtree:true});for(let el=panel;el&&el!==document.body;el=el.parentElement)observer.observe(el,{attributes:true,attributeFilter:['class','style','hidden']});activeMap={map,container:mapEl,observer,status,load,sat,topo};
         sat.hidden=topo.hidden=!token;sat.onclick=()=>style('satellite-streets-v12');topo.onclick=()=>style('outdoors-v12');
         status.textContent='2026 official boundary · choice '+selected+' · '+entry.areas.join(', ');
         desc.textContent=(entry.descriptions||[]).join(' · ');
@@ -867,7 +877,7 @@ function renderAbProfileBanner() {
       finally{if(version===request)load.disabled=false}
     }
     load.addEventListener('click',drawMap);
-    select.addEventListener('change',()=>{++request;clearMap();mapEl.hidden=true;mapEl.style.display='none';sat.hidden=topo.hidden=true;load.disabled=false;status.textContent='View the selected 2026 boundary.';desc.textContent='';renderAnalytics()});
+    select.addEventListener('change',()=>{++request;if(activeMap?.container===mapEl){++mapRequest;clearMap()}mapEl.hidden=true;mapEl.style.display='none';sat.hidden=topo.hidden=true;load.disabled=false;status.textContent='View the selected 2026 boundary.';desc.textContent='';renderAnalytics()});
     renderAnalytics();
     if(detail){const grid=parent.querySelector('.dd-grid');if(grid)grid.after(panel);else parent.append(panel)}else parent.prepend(panel);
   }
