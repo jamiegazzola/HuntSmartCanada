@@ -288,10 +288,10 @@ function renderSavedPage() {
     if (savedSortMode === 'harvest') {
       const fa = savedProvince === 'BC'
         ? _bcDisplayHarvestValue(a)
-        : computeABHarvestAvg(a.species, a.wmu);
+        : abHarvestSummary(abHarvestCardSeries(a).data).rate;
       const fb = savedProvince === 'BC'
         ? _bcDisplayHarvestValue(b)
-        : computeABHarvestAvg(b.species, b.wmu);
+        : abHarvestSummary(abHarvestCardSeries(b).data).rate;
       if (fb === null && fa === null) return 0;
       if (fb === null) return -1;
       if (fa === null) return 1;
@@ -588,12 +588,12 @@ function buildABComparePanel() {
   }
 
   const maxOdds    = Math.max(...draws.map(d => d.personalOdds !== null ? d.personalOdds : d.latestOdds || 0), 0.01);
-  const maxHarvest = Math.max(...draws.map(d => computeABHarvestAvg(d.species, d.wmu) || 0), 0.01);
+  const maxHarvest = Math.max(...draws.map(d => abHarvestSummary(abHarvestCardSeries(d).data).rate || 0), 0.01);
 
   const cols = draws.map((c, i) => {
     const color = COLORS[i % COLORS.length];
     const displayOdds = c.personalOdds !== null ? c.personalOdds : c.latestOdds;
-    const harvest = computeABHarvestAvg(c.species, c.wmu);
+    const harvest = abHarvestSummary(abHarvestCardSeries(c).data).rate;
     const oddsColor    = displayOdds >= 20 ? '#4caf82' : displayOdds >= 5 ? '#e6a817' : '#e05c5c';
     const harvestColor = harvest >= 50 ? '#4caf82' : harvest >= 25 ? '#e6a817' : harvest !== null ? '#e05c5c' : 'var(--text-muted)';
     const abClassLabel = (() => {

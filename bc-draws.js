@@ -514,17 +514,8 @@ function computeHarvestAvg(yearlyData) {
 }
 
 function computeABHarvestAvg(species, wmu) {
-  const s = (species||'').toLowerCase();
-  if (s === 'elk' && AB_ELK_HISTORY?.[wmu]) return computeHarvestAvg(AB_ELK_HISTORY[wmu]);
-  if (s === 'moose' && AB_MOOSE_HISTORY?.[wmu]) return computeHarvestAvg(AB_MOOSE_HISTORY[wmu]);
-  if (['mule deer','muledeer','mule_deer'].includes(s) && AB_MULEDEER_HISTORY?.[wmu]) return computeHarvestAvg(AB_MULEDEER_HISTORY[wmu]);
-  if (['antelope','pronghorn','pronghorn antelope'].includes(s) && AB_ANTELOPE_HISTORY?.[wmu]) return computeHarvestAvg(AB_ANTELOPE_HISTORY[wmu]);
-  if (['white-tailed deer','white tailed deer','whitetail','whitetailed deer','white-tail'].includes(s) && AB_WTDEER_HISTORY?.[wmu]) return computeHarvestAvg(AB_WTDEER_HISTORY[wmu]);
-  if (s.includes('bison') && AB_BISON_HISTORY?.length) {
-    const vals = AB_BISON_HISTORY.slice(-10).map(r=>r.pct);
-    return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : null;
-  }
-  return null;
+  const s=abHarvestSummary(abHarvestHistoryForChoice({species,wmu},null).data);
+  return s.rate===null?null:Math.round(s.rate*10)/10;
 }
 
 // Cached version — reset when AB data reloads

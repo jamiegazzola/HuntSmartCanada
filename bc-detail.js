@@ -189,8 +189,9 @@ function renderDrawDetailPage() {
     const c = d;
     const displayOdds = c.personalOdds !== null ? c.personalOdds : c.latestOdds;
     const cls = abOddsClass(displayOdds);
-    const histAvg = computeABHarvestAvgCached(c.species, c.wmu);
-    const histAvgFmt = histAvg !== null ? histAvg+'%' : '—';
+    const histSummary = abHarvestSummary(abHarvestCardSeries(c).data);
+    const histAvg = histSummary.rate;
+    const histAvgFmt = abCardPct(histAvg)+(histSummary.years?' ('+histSummary.years+'/10 years)':'');
     const histAvgCls = histAvg !== null ? (histAvg>=50?'fill-high':histAvg>=25?'fill-mid':'fill-low') : 'fill-none';
 
     // Personal vs aggregate odds chart
@@ -203,18 +204,7 @@ function renderDrawDetailPage() {
     const oddsChartHtml = Object.keys(chartOddsFilteredDD).length >= 2 ? buildOddsLineChart(chartOddsFilteredDD,'ddab0',wavgDD) : '';
 
     const s = (c.species||'').toLowerCase();
-    function histChartDD(histData, labelId) {
-      if (!histData) return '';
-      const entries = Object.entries(histData).sort((a,b)=>+a[0]-+b[0]);
-      if (entries.length < 2) return '';
-      const avg = Math.round(entries.reduce((s,[,v])=>s+v,0)/entries.length);
-      return `<div class="dd-chart-section"><div class="dd-card-title">Harvest Success History</div>${buildGreenBarChart(Object.fromEntries(entries), labelId)}<div class="chart-label" style="margin-top:6px">Last 10 years · <span style="color:#4ade80">AVG ${avg}%</span></div></div>`;
-    }
-    const harvestChart = s==='elk'?histChartDD(AB_ELK_HISTORY?.[c.wmu],'ddelk0'):
-      s==='moose'?histChartDD(AB_MOOSE_HISTORY?.[c.wmu],'ddmoose0'):
-      ['mule deer','muledeer','mule_deer'].includes(s)?histChartDD(AB_MULEDEER_HISTORY?.[c.wmu],'ddmule0'):
-      ['antelope','pronghorn','pronghorn antelope'].includes(s)?histChartDD(AB_ANTELOPE_HISTORY?.[c.wmu],'ddant0'):
-      ['white-tailed deer','white tailed deer','whitetail','whitetailed deer','white-tail'].includes(s)?histChartDD(AB_WTDEER_HISTORY?.[c.wmu],'ddwt0'):'';
+    const harvestChart = ''; // Full history appears in the Alberta research section.
 
     const catDef = AB_PRIORITY_CATS.find(x=>x.key===c.priorityKey);
     const catLabel = catDef ? catDef.label : '';

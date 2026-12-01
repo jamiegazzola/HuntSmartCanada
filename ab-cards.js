@@ -281,10 +281,10 @@ function abFillSavedExpandContent(key, c) {
     const entries = Object.entries(histData)
       .filter(([y]) => String(y).slice(0,4) <= '2025')  // exclude incomplete current year
       .sort((a,b) => +a[0] - +b[0]);
-    if (entries.length < 2) return '';
+    if (!entries.length) return '';
     const avg = Math.round(entries.reduce((s,[,v])=>s+v,0)/entries.length);
     return `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-      ${buildGreenBarChart(Object.fromEntries(entries), labelId, 'Harvest success % by year · AVG ' + avg + '%', undefined, c.species, c.wmu)}
+      ${abHarvestChart({data:Object.fromEntries(entries),scope:'Resident harvest · WMU '+c.wmu})}
     </div>`;
   }
 
@@ -313,14 +313,24 @@ function abFillSavedExpandContent(key, c) {
 
 function abCardEscape(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function abCardPct(n){return n==null||!Number.isFinite(Number(n))?'—':Number(n).toFixed(1).replace(/\.0$/,'')+'%';}
+function abHarvestChart(series){
+  const sum=abHarvestSummary(series.data),entries=sum.entries,e=abCardEscape;
+  if(!entries.length)return '<p class="hs-ab-harvest-note">No matching historical harvest series for this area.</p>';
+  const first=Number(entries[0][0].slice(0,4)),last=Number(entries.at(-1)[0].slice(0,4));
+  const W=560,H=180,L=36,R=12,T=12,B=30,span=last-first+1,slot=(W-L-R)/span,plot=H-T-B;
+  const grid=[0,25,50,75,100].map(v=>{const y=T+plot*(1-v/100);return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="currentColor" opacity=".12"/><text x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">'+v+'%</text>'}).join('');
+  const bars=entries.map(([yr,v])=>{const x=L+(Number(yr.slice(0,4))-first+.5)*slot,y=T+plot*(1-v/100),w=Math.min(24,slot*.65);return '<g tabindex="0" role="img" aria-label="'+e(yr+': '+abCardPct(v))+'"><title>'+e(yr+': '+abCardPct(v))+'</title><rect x="'+(x-w/2)+'" y="'+Math.min(y,T+plot-2)+'" width="'+w+'" height="'+Math.max(2,T+plot-y)+'" rx="2" fill="#79ad86"/></g>'}).join('');
+  const labels=Array.from({length:span},(_,i)=>first+i).filter(y=>y===first||y===last||(span<=12?true:y%5===0&&y-first>=2&&last-y>=2)).map(y=>'<text x="'+(L+(y-first+.5)*slot)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="currentColor" opacity=".75">'+(span<=12?String(y).slice(2):y)+'</text>').join('');
+  const rows=entries.map(([y,v])=>'<tr><td>'+e(y)+'</td><td>'+e(abCardPct(v))+'</td></tr>').join('');
+  return '<div class="hs-ab-harvest-chart"><div class="hs-ab-harvest-note">'+e(series.scope)+' · '+e(entries[0][0])+'–'+e(entries.at(-1)[0])+' · '+entries.length+' reported years</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="All available annual harvest success percentages">'+grid+bars+labels+'</svg><details><summary>Annual harvest values</summary><table><thead><tr><th>Year</th><th>Harvest success</th></tr></thead><tbody>'+rows+'</tbody></table></details><p class="hs-ab-harvest-note">Blank years have no matching reported rate. Zero is a reported zero, not missing data.</p></div>';
+}
 function abCompactSummary(c) {
   const e=abCardEscape, choices=c.latestChoices||[], multi=choices.length>1, year=c.latestYear||'Historical';
   const displayOdds=c.personalOdds??c.latestOdds;
-  const wmuh=computeABHarvestAvgCached(c.species,c.wmu);
-  const specific=!multi&&c.harvestSuccess!=null&&Number.isFinite(Number(c.harvestSuccess));
-  const harvest=specific?abCardPct(c.harvestSuccess):abCardPct(wmuh);
-  const harvestLabel=specific?'2024 draw harvest':'WMU harvest avg';
-  const harvestHTML='<span class="hs-ab-stat-value">'+e(harvest)+'</span>';
+  const series=abHarvestCardSeries(c),summary=abHarvestSummary(series.data);
+  const harvest=abCardPct(summary.rate);
+  const harvestLabel='10-year harvest avg';
+  const harvestHTML='<span class="hs-ab-stat-value">'+e(harvest)+'</span><span class="hs-ab-harvest-note">'+e(summary.years?summary.years+'/10 years · '+(series.key?'WMU':c.species==='Bison'?'Provincial':'Resident'):'No matching data')+'</span>';
   const badgeHTML=window.HSResearchPreview?.badge('AB',c,harvestHTML)??harvestHTML;
   const quota=multi?'Multiple':c.quota??'—';
   const season=multi?'Multiple draw-choice seasons':(c.season&&c.season!=='1'?c.season:'Season unavailable');
@@ -454,11 +464,11 @@ function abFillExpandContent(idx, c) {
     const entries = Object.entries(histData)
       .filter(([y]) => String(y).slice(0,4) <= '2025')  // exclude incomplete current year
       .sort((a,b) => +a[0] - +b[0]);
-    if (entries.length < 2) return '';
+    if (!entries.length) return '';
     const avg = Math.round(entries.reduce((s,[,v])=>s+v,0)/entries.length);
     const oddsObj = Object.fromEntries(entries);
     return `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-      ${buildGreenBarChart(oddsObj, labelId, 'WMU ' + c.wmu + ' Harvest Success %  ·  AVG ' + avg + '%', undefined, c.species, c.wmu)}
+      ${abHarvestChart({data:oddsObj,scope:'Resident harvest · WMU '+c.wmu})}
     </div>`;
   }
   const elkH = s === 'elk' ? histChart(AB_ELK_HISTORY?.[c.wmu], 'elkh'+idx) : '';
@@ -543,7 +553,7 @@ function abApplyFilters() {
     const odds = c.personalOdds !== null ? c.personalOdds : c.latestOdds;
     if (odds < thresh) return false;
     if (abMinHarvest > 0) {
-      const hv = computeABHarvestAvgCached(c.species, c.wmu);
+      const hv = abHarvestSummary(abHarvestCardSeries(c).data).rate;
       if (hv === null || hv < abMinHarvest) return false;
     }
     if (abProfileFilter === 'has_profile' && isNaN(c.userPts)) return false;
@@ -557,7 +567,7 @@ function abApplyFilters() {
     const bo = b.personalOdds !== null ? b.personalOdds : b.latestOdds;
     return bo - ao;
   });
-  else if (abSortMode === 'harvest') results.sort((a,b) => (b.harvestSuccess??-1)-(a.harvestSuccess??-1));
+  else if (abSortMode === 'harvest') results.sort((a,b) => (abHarvestSummary(abHarvestCardSeries(b).data).rate??-1)-(abHarvestSummary(abHarvestCardSeries(a).data).rate??-1));
   else if (abSortMode === 'points') results.sort((a,b)=>(a.minPtsToDraw??9999)-(b.minPtsToDraw??9999));
 
   abLastFilteredCards = results;
@@ -783,6 +793,7 @@ function renderAbProfileBanner() {
  const css=node('style');css.textContent=`
  .card.hs-ab-compact{min-width:0;padding:0;container-type:inline-size;container-name:hs-ab-card}.hs-ab-compact>.card-expand{padding:12px 14px 14px;margin-top:0}.hs-ab-compact>.expand-toggle{border-top:1px solid var(--border);padding:10px 4px}.hs-ab-compact>.saved-card-select-bar{margin:0 12px 10px}.hs-ab-compact .star-btn{top:11px;right:10px;z-index:2}.hs-ab-summary{padding:14px 14px 8px;min-width:0}.hs-ab-heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding-right:30px}.hs-ab-identity{min-width:0}.hs-ab-kicker{font-size:11px;color:var(--text-muted);margin-bottom:4px}.hs-ab-identity .card-species{font-family:"DM Sans",sans-serif;font-size:20px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}.hs-ab-identity .card-class{margin-top:4px;font-size:13px;color:var(--text-secondary)}.hs-ab-odds{text-align:right;min-width:70px;max-width:45%}.hs-ab-odds strong{display:block;font-size:27px;line-height:1.05;font-variant-numeric:tabular-nums}.hs-ab-odds strong.green{color:#4ade80}.hs-ab-odds strong.yellow{color:#facc65}.hs-ab-odds strong.red{color:#f87171}.hs-ab-odds span{display:block;font-size:11px;line-height:1.35;color:var(--text-muted);margin-top:4px}.hs-ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid var(--border);margin:12px 0 8px;padding:10px 0}.hs-ab-stats>div{min-width:0}.hs-ab-stats>div:not(:first-child){border-left:1px solid var(--border);padding-left:8px}.hs-ab-stats>div>span:first-child{font-size:11px;color:var(--text-muted);display:block;line-height:1.35;min-height:27px}.hs-ab-stats strong,.hs-ab-stat-value{font-size:17px;font-weight:700;display:block;line-height:1.2;color:var(--text-primary);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hs-ab-card-context,.hs-ab-season{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--text-secondary);line-height:1.4}.hs-ab-season{margin-top:7px}.hs-ab-season>span:first-child{min-width:0;overflow-wrap:anywhere}.hs-ab-card-context b{font-weight:650;color:var(--text-primary)}.hs-ab-compact .expand-toggle{min-height:42px;font-size:13px}.hs-ab-research{margin:8px 0 14px;min-width:0;cursor:default}.hs-ab-research h3{font-size:16px;line-height:1.35;margin:0 0 8px;color:var(--text-primary)}.hs-ab-research p{font-size:13px;line-height:1.5;color:var(--text-secondary);margin:7px 0;overflow-wrap:anywhere}.hs-ab-research select,.hs-ab-research button:not(.mapboxgl-ctrl button){min-height:44px;border:1px solid var(--border);border-radius:7px;padding:8px 10px;background:var(--bg-secondary,#161a17);color:var(--text-primary);font:inherit;font-size:12px;max-width:100%}.hs-ab-research button:not(.mapboxgl-ctrl button):disabled{opacity:.45;cursor:default}.hs-ab-research button[aria-pressed=true]{border-color:#7aa48b;color:#9fd3aa}.hs-ab-research label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-secondary);margin:10px 0}.hs-ab-research select{flex:1;min-width:0}.hs-ab-field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.hs-ab-pane{border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0;background:var(--bg-secondary)}.hs-ab-map-frame{position:relative;isolation:isolate;height:270px;width:100%;border-radius:8px;background:#1a261e;overflow:hidden}.hs-ab-static,.hs-ab-live{position:absolute;inset:0;width:100%;height:100%}.hs-ab-static{display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(0deg,#1b281f 0,#1b281f 24px,#34463a 25px),repeating-linear-gradient(90deg,transparent 0,transparent 24px,#34463a 25px)}.hs-ab-static svg{width:100%;height:100%}.hs-ab-static[hidden],.hs-ab-live[hidden]{display:none!important}.hs-ab-map-tools{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 0}.hs-ab-map-tools button{flex:1;padding:7px;white-space:nowrap}.hs-ab-status{min-height:20px}.hs-ab-source{font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5}.hs-ab-source a,.hs-ab-research a{color:#83b6e7}.hs-ab-analytics{margin-top:12px}.hs-ab-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.hs-ab-tile{border:1px solid var(--border);border-radius:7px;padding:9px;font-size:11px;line-height:1.3;color:var(--text-secondary);overflow-wrap:anywhere}.hs-ab-tile strong{display:block;font-size:18px;color:var(--text-primary);margin-top:5px;font-variant-numeric:tabular-nums}.hs-ab-observed{padding:11px;border:1px solid var(--border);background:var(--bg-primary,#171d18);border-radius:8px;margin:8px 0}.hs-ab-observed strong{font-size:23px;color:#e6c665;display:block;font-variant-numeric:tabular-nums}.hs-ab-bars{display:grid;gap:6px;margin:10px 0}.hs-ab-bar{display:grid;grid-template-columns:40px minmax(0,1fr) 48px;align-items:center;gap:7px;font-size:12px;color:var(--text-secondary)}.hs-ab-track{background:var(--border,#344239);height:8px;border-radius:3px;overflow:hidden}.hs-ab-track i{display:block;height:100%;background:#6e9c7a;border-radius:3px}.hs-ab-bar.selected{color:#e6c665}.hs-ab-bar.selected i{background:#e6c665}.hs-ab-research table{width:100%;font-size:12px;border-collapse:collapse}.hs-ab-research td,.hs-ab-research th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}.hs-ab-research details,.hs-ab-legacy{margin:12px 0}.hs-ab-research summary,.hs-ab-legacy>summary{cursor:pointer;font-size:13px;font-weight:650;padding:10px 0;color:var(--text-primary)}.hs-ab-map-full{position:fixed!important;inset:0!important;z-index:99999!important;border-radius:0!important;background:#131914!important;padding:10px!important;display:flex!important;flex-direction:column!important}.hs-ab-map-full .hs-ab-map-frame{flex:1;min-height:0;height:auto}.hs-ab-map-full .hs-ab-map-tools{order:-1;margin:0 0 8px}.hs-ab-map-full .hs-ab-status,.hs-ab-map-full h3,.hs-ab-map-full .hs-ab-source{display:none}body.hs-ab-full-open{overflow:hidden!important}
 
+ .hs-ab-harvest-note{display:block;font-size:11px;color:var(--text-muted);line-height:1.4;margin-top:3px}.hs-ab-harvest-chart svg{display:block;color:var(--text-secondary);margin-top:8px}.hs-ab-harvest-chart details{margin-top:6px}
  /* Keep Mapbox controls separate from HuntSmart's form and toolbar button styles. */
  .hs-ab-research .hs-ab-live .mapboxgl-ctrl-group{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.35)}
  .hs-ab-research .hs-ab-live .mapboxgl-ctrl-group button{display:block;width:36px;height:36px;min-height:36px;min-width:36px;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#202421;box-shadow:none;filter:none}
@@ -884,13 +895,12 @@ function renderAbProfileBanner() {
        tbody.replaceChildren();for(const yr of [...years].reverse()){const row=node('tr'),val=observed(yr,p);for(const t of [String(yr.year)+(yr.issues?.length?'*':''),yr.minPriority??'—',yr.total?abCardPct(100*yr.drawn/yr.total):'—',val?abCardPct(val.pct):'—'])row.append(node('td',String(t)));tbody.append(row)}
      }
      points.addEventListener('change',update);update();
-     const harvest=node('section',null,'hs-ab-analytics');harvest.append(node('h3','Harvest success'));
-     const wmuAvg=computeABHarvestAvgCached(c.species,c.wmu);
+     const harvest=node('section',null,'hs-ab-analytics');harvest.append(node('h3','Harvest success · all available years'));
+     const series=abHarvestHistoryForChoice(c,ch),summary=abHarvestSummary(series.data);
      const harvestTiles=node('div',null,'hs-ab-tiles');
-     for(const [title,value] of [['2024 licence/WMU harvest',choices.length===1?abCardPct(c.harvestSuccess):'See WMU context'],['WMU historical average',abCardPct(wmuAvg)]]){const t=node('div',title,'hs-ab-tile');t.append(node('strong',value));harvestTiles.append(t)}harvest.append(harvestTiles);
-     const series=typeof abHarvestHistoryForChoice==='function'?abHarvestHistoryForChoice(c,ch):{key:null,data:null};
-     if(series.data){const entries=Object.entries(series.data).filter(([yr,v])=>String(yr).slice(0,4)<='2025'&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100).sort((a,b)=>+a[0]-+b[0]).slice(-10);if(entries.length>1&&typeof buildGreenBarChart==='function'){const h=node('div');h.innerHTML=buildGreenBarChart(Object.fromEntries(entries),'abchoice_h_'+(++serial),'Resident harvest success · WMU '+series.key.replaceAll('/',', '));harvest.append(h)}}
-     else if(series.key)harvest.append(node('p','No matching resident harvest time series for this exact area. Grouped source rows are not assigned to individual WMUs.'));
+     for(const [title,value] of [['10-year average',abCardPct(summary.rate)],['Reported years (2016–2025)',summary.years+'/10'],['All available years',String(summary.entries.length)]]){const t=node('div',title,'hs-ab-tile');t.append(node('strong',value));harvestTiles.append(t)}harvest.append(harvestTiles);
+     const harvestChartNode=node('div');harvestChartNode.innerHTML=abHarvestChart(series);harvest.append(harvestChartNode);
+     if(choices.length===1&&c.harvestSuccess!=null)harvest.append(node('p','2024 special licence/WMU success: '+abCardPct(c.harvestSuccess)+' (separate from resident history).'));
      harvest.append(node('p','WMU harvest history can include other licence types. It is not draw-specific unless the source matches that licence and WMU.'));analytics.append(harvest);
    }
    let request=0,cached=null;

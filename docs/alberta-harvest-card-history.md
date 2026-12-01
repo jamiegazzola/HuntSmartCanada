@@ -1,0 +1,2 @@
+# Alberta harvest card history
+The headline is the unweighted mean of published annual resident success rates for 2016–2025. Missing years are excluded and coverage is shown. Full charts show every available year including genuine zero rates, and leave calendar gaps. Single-year special licence statistics stay separate. Grouped source areas remain grouped; bison history is provincial. Earlier archives remain to be imported.

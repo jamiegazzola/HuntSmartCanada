@@ -114,10 +114,24 @@ function abHarvestAreaKey(value){
 }
 function abHarvestHistoryForChoice(c,ch){
   const species=String(c.species||'').toLowerCase();
+  if(species==='bison')return {key:null,scope:'Provincial wood bison',data:Object.fromEntries((AB_BISON_HISTORY||[]).map(r=>[String(r.season),r.pct]))};
   const data=species==='elk'?AB_ELK_HISTORY:species==='moose'?AB_MOOSE_HISTORY:species==='mule deer'?AB_MULEDEER_HISTORY:species==='antelope'?AB_ANTELOPE_HISTORY:species==='white-tailed deer'?AB_WTDEER_HISTORY:null;
-  const m=String(ch?.label||'').match(/^\d{3}\s+-\s+WMU\s+(\d{3}[A-Z]?(?:\s*,\s*\d{3}[A-Z]?)*)/);
+  const m=String(ch?.label||'').match(/^\d{3}\s+-\s+WMU\s+(\d{3}[A-Z]?(?:\s*[,/]\s*\d{3}[A-Z]?)*)/);
   const key=abHarvestAreaKey(m?m[1]:c.wmu);
-  return {key,data:key&&data?data[key]:null};
+  return {key,scope:key?'Resident harvest · WMU '+key.replaceAll('/',', '):'Resident harvest',data:key&&data?data[key]:null};
+}
+function abHarvestCardSeries(c){
+  const choices=c.latestChoices||[];
+  if(!choices.length)return abHarvestHistoryForChoice(c,null);
+  const series=choices.map(ch=>abHarvestHistoryForChoice(c,ch));
+  if(series.every(s=>s.key===series[0].key&&s.scope===series[0].scope))return series[0];
+  return {key:null,scope:'Select a draw choice for its harvest history',data:null};
+}
+// Ten completed calendar years; do not count missing years as zero.
+function abHarvestSummary(series){
+  const entries=Object.entries(series||{}).filter(([y,v])=>/^\d{4}(?:\/\d{2,4})?$/.test(y)&&Number(y.slice(0,4))<=2025&&v!==null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100).map(([y,v])=>[y,Number(v)]).sort((a,b)=>a[0].localeCompare(b[0]));
+  const recent=entries.filter(([y])=>Number(y.slice(0,4))>=2016);
+  return {entries,recent,rate:recent.length?recent.reduce((s,[,v])=>s+v,0)/recent.length:null,years:recent.length,start:2016,end:2025};
 }
 function loadABHarvestHistory(){
   if(AB_ELK_HISTORY&&AB_MOOSE_HISTORY&&AB_MULEDEER_HISTORY&&AB_ANTELOPE_HISTORY&&AB_WTDEER_HISTORY&&AB_BISON_HISTORY)return Promise.resolve();

@@ -18,3 +18,22 @@ const index=JSON.parse(fs.readFileSync('ab-hunt-zones/index.json','utf8'));const
 console.log('AB_CURRENT_CATALOGUE '+JSON.stringify({cards:cards.length,activePairs:496,matched:matched.size,unmatched:[...unmatched].sort(),terrainMissing:source.terrainMissing}));
 assert(matched.size>=850);
 console.log('PASS 2025/26 exact choice data, source discrepancies and 2025 resident harvest history');
+
+// Exercise the generated asset and the exact same presentation helpers.
+const sourceJs=fs.readFileSync('data.js','utf8');
+const harvestApi=new Function('payload','let AB_ELK_HISTORY=payload.species.elk,AB_MOOSE_HISTORY=payload.species.moose,AB_MULEDEER_HISTORY=payload.species.mule_deer,AB_ANTELOPE_HISTORY=payload.species.antelope,AB_WTDEER_HISTORY=payload.species.white_tailed_deer,AB_BISON_HISTORY=payload.bison;\n'+sourceJs.slice(sourceJs.indexOf('function abHarvestAreaKey('),sourceJs.indexOf('function loadABHarvestHistory('))+'\nreturn {abHarvestSummary,abHarvestCardSeries,abHarvestHistoryForChoice}')(data);
+const sum=harvestApi.abHarvestSummary({'2000':90,'2015':60,'2016':0,'2024':1,'2025':2,'2026':100,'2023':null});
+assert.deepEqual(sum.entries,[['2000',90],['2015',60],['2016',0],['2024',1],['2025',2]]);
+assert.equal(sum.rate,1);assert.equal(sum.years,3);
+assert.equal(harvestApi.abHarvestSummary({'2010':50}).rate,null);
+assert.equal(harvestApi.abHarvestSummary({'2025':0}).rate,0);
+const grouped=harvestApi.abHarvestHistoryForChoice({species:'Antelope',wmu:'104'},{label:'802 - WMU 104, 106, 112'});
+assert.equal(grouped.key,'104/106/112');assert.equal(grouped.data['2025'],86);
+const summary=harvestApi.abHarvestSummary(harvestApi.abHarvestCardSeries(elk).data);
+console.log('AB_REAL_CARD '+JSON.stringify({species:elk.species,wmu:elk.wmu,draw:elk.displayDraw,odds:elk.latestOdds,quota:elk.quota,min:elk.minPtsToDraw,season:elk.season,summary}));
+const cardHelpers=cardsSource.slice(cardsSource.indexOf('function abCardEscape('),cardsSource.indexOf('let abRenderGeneration='));
+const render=new Function('abHarvestSummary','abHarvestCardSeries','window','abOddsClass','abDrawOddsBasis',cardHelpers+';return {abHarvestChart,abCompactSummary}')(harvestApi.abHarvestSummary,harvestApi.abHarvestCardSeries,{},()=>'',()=> '2026 overall odds');
+const html=render.abCompactSummary(elk);assert(html.includes('10-year harvest avg'));assert(html.includes(summary.years+'/10 years'));assert(!html.includes('2024 draw harvest'));
+const fullChart=render.abHarvestChart({scope:'Test',data:{'2000':90,'2016':0,'2025':2}});assert(fullChart.includes('2000: 90%'));assert(fullChart.includes('2016: 0%'));assert(fullChart.includes('2025: 2%'));assert(fullChart.includes('3 reported years'));
+assert(render.abHarvestChart({scope:'Test',data:{'2025':0}}).includes('2025: 0%'));
+console.log('PASS harvest 10-calendar-year average, exact group, all-time chart, zero and missing values');
