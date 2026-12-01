@@ -814,8 +814,13 @@ function renderAbProfileBanner() {
    if(wu){const [t,a]=String(wu).split('|||');for(const [name,v] of [['Terrain & conditions',t],['Access & what to expect',a]])if(v){const sub=node('p',null);sub.append(node('strong',name));field.append(sub,node('p',v.trim()))}}
    else field.append(node('p','Terrain and access descriptions are not available for this hunt.'));
    field.append(node('p','Access information is WMU-level context, not a guarantee of public access.'));
+   for(const [label,url] of [['Official public land recreation maps','https://www.alberta.ca/public-land-recreation-maps'],['Agricultural lease access and contact conditions','https://www.alberta.ca/recreation-on-agricultural-public-land-user-responsibilities']]){
+     const p=node('p'),a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);field.append(p);
+   }
+   field.append(node('p','Confirm leaseholder contact requirements, restrictions and landowner permission before entering.'));
    const desc=node('p','Boundary description will appear here.');field.append(node('h3','Boundary & regulations'),desc);
-   const reg=node('a','Current Alberta hunting regulations');reg.href='https://www.alberta.ca/hunting-regulations';reg.target='_blank';reg.rel='noopener noreferrer';field.append(reg);
+   const reg=node('a','Current Alberta hunting regulations');reg.href='https://www.alberta.ca/fishing-hunting-and-trapping-regulations';reg.target='_blank';reg.rel='noopener noreferrer';field.append(reg);
+   const guide=node('a','2026 Alberta draw booklet');guide.href='https://www.albertaregulations.ca/hunting-draws-pdf.html';guide.target='_blank';guide.rel='noopener noreferrer';const guideP=node('p');guideP.append(guide);field.append(guideP);
    field.append(node('p','Check current regulations, amendments and land access before hunting. Historical dates and quotas are not current legal authorization.'));
    const analytics=node('section',null,'hs-ab-pane hs-ab-analytics');panel.append(analytics);
    function controls(enabled){sat.disabled=topo.disabled=terrain.disabled=!enabled;load.textContent=enabled?'Reload map':'Open map';if(!enabled){sat.setAttribute('aria-pressed','false');topo.setAttribute('aria-pressed','false');terrain.setAttribute('aria-pressed','false')}}
@@ -921,6 +926,89 @@ function renderAbProfileBanner() {
  }
  function start(parent){const panel=parent?.querySelector('.hs-ab-research');const entry=panel&&byPanel.get(panel);if(entry)requestAnimationFrame(()=>{if(visible(panel))entry.start()})}
  function stop(parent){const panel=parent?.querySelector('.hs-ab-research');byPanel.get(panel)?.close()}
+
+ // Main hunting map: a draw choice, not a WMU approximation. Keep the
+ // existing card entitlement and fetch a single geometry only on selection.
+ function initABMainMapChoices(){
+   if(typeof fullMapShowResults!=='function'||typeof fullMapHideResults!=='function'||typeof fullMapSetProvince!=='function')return;
+   if(window.__hsABMainMapChoices)return;window.__hsABMainMapChoices=true;
+   const SOURCE='hs-ab-official-choice',FILL=SOURCE+'-fill',LINE=SOURCE+'-line';
+   let selected=null,version=0,control=null,selector=null,status=null,open=null;
+   function removeOverlay(){
+     ++version;const old=selected;selected=null;
+     if(!old?.map)return;
+     try{old.map.off('style.load',old.restore);if(old.map.getLayer(LINE))old.map.removeLayer(LINE);if(old.map.getLayer(FILL))old.map.removeLayer(FILL);if(old.map.getSource(SOURCE))old.map.removeSource(SOURCE)}catch(e){}
+   }
+   function reset(){removeOverlay();if(selector)selector.value='';if(status)status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';if(open)open.hidden=true}
+   function clear(){reset();control?.remove();control=selector=status=open=null}
+   function candidates(){
+     if(fullMapProvince!=='AB'||!fullMapSelRegions.size)return [];
+     const regions=[...fullMapSelRegions],result=new Map();
+     for(const c of buildABCards()){
+       if(!c||!regions.some(id=>abCardMatchesWMU(c,id))||!_fullMapDrawMatchesSpeciesName(c.species))continue;
+       const code=category(c.draw);if(!code)continue;
+       for(const ch of historyFor(c)){
+         const key=code+'-'+ch.choice;
+         // The same geometry may appear in multiple WMU groups. Keep a card
+         // whose research is already unlocked when one exists.
+         if(!result.has(key)||window.HSResearchPreview?.locked('AB',result.get(key).card)&&!window.HSResearchPreview?.locked('AB',c))
+           result.set(key,{key,code,choice:ch.choice,card:c,label:(c.draw||c.species).replace(/ Draw$/i,'')+' · '+ch.choice+' · WMU '+c.wmu});
+       }
+     }
+     return [...result.values()].sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}));
+   }
+   function paint(record,fit){
+     const map=record.map;
+     if(selected!==record||fullMapProvince!=='AB'||fullMapInstance!==map)return;
+     if(!map.isStyleLoaded())return;
+     if(!map.getSource(SOURCE))map.addSource(SOURCE,{type:'geojson',data:record.geo});
+     if(!map.getLayer(FILL))map.addLayer({id:FILL,type:'fill',source:SOURCE,paint:{'fill-color':'#e5bd52','fill-opacity':.16}});
+     if(!map.getLayer(LINE))map.addLayer({id:LINE,type:'line',source:SOURCE,paint:{'line-color':'#e5bd52','line-width':3}});
+     if(fit){const b=record.entry.bbox;map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:55,maxZoom:12,duration:500})}
+   }
+   async function choose(item){
+     removeOverlay();if(open)open.hidden=true;
+     if(!item){status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';return}
+     if(window.HSResearchPreview?.locked('AB',item.card)){
+       status.textContent='Unlock this hunt’s research to view its official boundary.';open.hidden=false;
+       open.onclick=()=>openABDrawDetailFromMap(item.card.draw,item.card.wmu);return;
+     }
+     const request=version,map=fullMapInstance;status.textContent='Loading official 2026 boundary…';
+     try{
+       const catalog=await index(),entry=catalog.choices[item.key];
+       if(request!==version||!control?.isConnected||fullMapInstance!==map||fullMapProvince!=='AB')return;
+       if(!entry){status.textContent='No matching 2026 boundary for this historical choice. It may have changed or closed.';return}
+       if(entry.file!==item.key+'.geojson'||!/^\d+-\d{3}\.geojson$/.test(entry.file))throw Error('Invalid boundary reference');
+       const res=await fetch(root+entry.file);if(!res.ok)throw Error('Boundary unavailable');const geo=await res.json();
+       if(request!==version||!control?.isConnected||fullMapInstance!==map||fullMapProvince!=='AB')return;
+       if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==item.code||f.properties?.drawChoice!==item.choice||!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw Error('Boundary identity mismatch');
+       const record={...item,map,entry,geo,restore:null};record.restore=()=>{try{paint(record,false)}catch(e){if(selected===record&&status)status.textContent='Boundary could not be restored on this basemap.'}};
+       selected=record;map.on('style.load',record.restore);paint(record,true);
+       status.textContent='Official 2026 boundary · '+entry.areas.join(', ')+' · Check current regulations and access.';
+     }catch(e){if(request===version&&status){removeOverlay();status.textContent='Boundary unavailable. Select again to retry.'}}
+   }
+   function refresh(){
+     if(fullMapProvince!=='AB'||!fullMapSelRegions.size){clear();return}
+     const grid=document.getElementById('fullMapResultsGrid');if(!grid)return;
+     const items=candidates();if(!items.length){clear();return}
+     const prior=selector?.value||'';
+     if(!control||!control.isConnected){
+       control=node('section',null,'hs-ab-research hs-ab-main-choices');control.style.cssText='padding:8px 12px;margin:0;border-bottom:1px solid var(--border);flex-shrink:0';
+       const label=node('label','Official hunt zone · 2026');label.style.margin='0';selector=node('select');selector.setAttribute('aria-label','Alberta official hunt zone');label.append(selector);control.append(label);
+       status=node('p','Select a historical draw choice to show its matching official 2026 boundary.');status.setAttribute('role','status');status.style.margin='4px 0';control.append(status);
+       open=button('Open hunt research');open.hidden=true;control.append(open);grid.before(control);
+     }
+     selector.replaceChildren(node('option','Choose draw choice'));selector.firstChild.value='';
+     for(const item of items){const opt=node('option',item.label);opt.value=item.key;selector.append(opt)}
+     if(items.some(i=>i.key===prior)){selector.value=prior;if(selected&&selected.key!==prior)reset()}
+     else reset();
+     selector.onchange=()=>choose(items.find(i=>i.key===selector.value));
+   }
+   const show=fullMapShowResults;fullMapShowResults=function(...args){const result=show.apply(this,args);refresh();return result};
+   const hide=fullMapHideResults;fullMapHideResults=function(...args){clear();return hide.apply(this,args)};
+   const province=fullMapSetProvince;fullMapSetProvince=function(p){if(p!==fullMapProvince)clear();return province.call(this,p)};
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initABMainMapChoices,{once:true});else initABMainMapChoices();
  const baseFill=abFillExpandContent;abFillExpandContent=function(idx,c){baseFill(idx,c);mount(document.getElementById('ab-expand-'+idx),c,false)};
  const baseSaved=abFillSavedExpandContent;abFillSavedExpandContent=function(key,c){baseSaved(key,c);mount(document.getElementById('saved-ab-exp-'+key),c,false)};
  const baseToggle=abToggleCard;abToggleCard=function(idx){const el=document.getElementById('ab-expand-'+idx),was=el?.classList.contains('open');baseToggle(idx);const btn=document.getElementById('ab-expbtn-'+idx);btn?.setAttribute('aria-expanded',String(!was));el?.closest('.hs-ab-compact')?.classList.toggle('hs-ab-expanded',!was);if(was)stop(el);else start(el)};
