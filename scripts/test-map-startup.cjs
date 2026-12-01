@@ -19,9 +19,10 @@ async function main() {
   const data = fs.readFileSync('data.js','utf8');
   const ab = data.slice(data.indexOf('let abDataPromise'),data.indexOf('async function loadABHarvest'));
   let fetches=0, release;
-  const dataCtx={AB_DATA:[],AB_DATA_URL:'/data',_abAllCardsCache:null,fetch:()=>{fetches++;return new Promise(r=>{release=r;});}};
+  let terrainRequests=0;
+  const dataCtx={AB_DATA:[],AB_DATA_URL:'/data',_abAllCardsCache:null,loadABTerrain:()=>{terrainRequests++;return Promise.resolve({});},fetch:()=>{fetches++;return new Promise(r=>{release=r;});}};
   vm.createContext(dataCtx);vm.runInContext(ab,dataCtx);
-  const a=dataCtx.loadABData(),b=dataCtx.loadABData();assert.equal(a,b);assert.equal(fetches,1);
+  const a=dataCtx.loadABData(),b=dataCtx.loadABData();assert.equal(a,b);assert.equal(fetches,1);assert.equal(terrainRequests,1);
   release({ok:true,json:async()=>[{wmu:'100',huntCode:'1',pctDrawn:10}]});await a;assert.equal(dataCtx.AB_DATA.length,1);
   // The personalized Alberta result uses the same cohort totals as its detail table.
   const baseRow = { species:'Elk', wmu:'100', draw:'Antlered Elk', year:2024, quota:100 };

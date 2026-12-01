@@ -53,7 +53,7 @@ jobs:
             sleep 1
           done
           test -s /tmp/huntsmart-preflight-index.html
-          for asset in site.webmanifest terrain-intelligence.js maps.js data.js species-map/index.html; do
+          for asset in site.webmanifest terrain-intelligence.js maps.js data.js ab_terrain.json species-map/index.html; do
             curl -fsS "http://127.0.0.1:8765/$asset" -o /dev/null
           done
           node --check site/maps.js
@@ -64,4 +64,5 @@ jobs:
           node --input-type=module --check < site/stripe.js
           node scripts/test-sandbox-checkout.cjs
           node scripts/test-map-startup.cjs
+          node scripts/test-ab-terrain.cjs
           echo "Local build and HTTP smoke passed; no Netlify deployment was requested."

@@ -50,6 +50,8 @@ FILES=(
   "sync.js"
   "draws.json"
   "writeups.json"
+  "ab_terrain.json"
+  "ab_terrain_provenance.json"
   "leh_zones.json"
   "leh_sheep_zones.json"
   "historical_wildfires_simplified_50m.geojson"
@@ -126,7 +128,7 @@ BASE = 'https://huntsmartcanada.ca'
 index = Path('site/index.html')
 maps = Path('site/maps.js')
 
-html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261130abzones3')
+html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201abterrain2')
 js = maps.read_text(encoding='utf-8')
 
 # Current stable Mapbox GL JS runtime.

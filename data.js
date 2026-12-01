@@ -25,7 +25,7 @@ let activeProvince = 'BC'; // 'BC' or 'AB'
 // ── DATA SOURCES ──
 const DATA_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/draws.json';
 const WRITEUPS_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/writeups.json';
-const AB_TERRAIN_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/ab_terrain.json';
+const AB_TERRAIN_URL = './ab_terrain.json';
 const AB_DATA_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/AlbertaData.json';
 const AB_HARVEST_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_2024_huntcode_harvest_success_matched_only.json';
 let AB_HARVEST = null;
@@ -50,8 +50,11 @@ async function loadAppData() {
 
 let abDataPromise = null;
 function loadABData() {
-  if (AB_DATA.length > 0) return Promise.resolve();
-  if (!abDataPromise) abDataPromise = fetchABData().finally(() => { abDataPromise = null; });
+  if (abDataPromise) return abDataPromise;
+  const descriptions = loadABTerrain().catch(() => null);
+  if (AB_DATA.length > 0) return descriptions.then(() => undefined);
+  abDataPromise = Promise.all([fetchABData(), descriptions])
+    .then(() => undefined).finally(() => { abDataPromise = null; });
   return abDataPromise;
 }
 async function fetchABData() {
@@ -249,8 +252,9 @@ async function loadABTerrain() {
   if (AB_TERRAIN) return AB_TERRAIN;
   if (AB_TERRAIN_LOADING) return AB_TERRAIN_LOADING;
   AB_TERRAIN_LOADING = fetch(AB_TERRAIN_URL)
-    .then(r => r.ok ? r.json() : {})
-    .then(data => { AB_TERRAIN = data; return data; });
+    .then(r => { if (!r.ok) throw new Error('Alberta terrain unavailable: ' + r.status); return r.json(); })
+    .then(data => { AB_TERRAIN = data; return data; })
+    .finally(() => { AB_TERRAIN_LOADING = null; });
   return AB_TERRAIN_LOADING;
 }
 
