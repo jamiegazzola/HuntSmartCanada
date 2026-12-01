@@ -1,0 +1,23 @@
+name: Alberta data source audit (no deployment)
+on:
+  push:
+    branches: [audit/alberta-data-sources]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check beautifulsoup4==4.13.4
+      - run: python .github/scripts/ab-data-source-audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alberta-data-source-evidence
+          path: audit-out/
+          if-no-files-found: warn
