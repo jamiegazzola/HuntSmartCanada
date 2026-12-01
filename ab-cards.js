@@ -46,6 +46,34 @@ function abDrawOddsBasis(card) {
 }
 
 // ── BUILD AGGREGATED CARDS ──
+// Preserve the existing saved-card identity while retaining individual draw choices.
+// The original statistics remain a historical WMU/category aggregate, not a specific choice.
+function abHistoricalChoices(rows) {
+  const choices = new Map();
+  for (const r of rows) {
+    const match = String(r.huntCode || '').match(/^\s*(\d{3})(?:\s|$)/);
+    if (!match) continue;
+    const choice = match[1];
+    let g = choices.get(choice);
+    if (!g) { g = { choice, label: r.huntCode, years: new Map() }; choices.set(choice, g); }
+    let y = g.years.get(r.year);
+    if (!y) { y = {year:r.year, quota:0, seasons:new Set(), points:new Map()}; g.years.set(r.year,y); }
+    y.quota = Math.max(y.quota, Number(r.quota)||0);
+    if (r.season && r.season !== '1') y.seasons.add(r.season);
+    const p = Number(r.pointBalance);
+    if (!Number.isInteger(p) || p < 0) continue;
+    const v = y.points.get(p) || {pointBalance:p,totalApplicants:0,drawApplicants:0};
+    v.totalApplicants += Number(r.totalApplicants)||0;
+    v.drawApplicants += Number(r.drawApplicants)||0;
+    y.points.set(p,v);
+  }
+  return [...choices.values()].map(g=>({choice:g.choice,label:g.label,years:[...g.years.values()].sort((a,b)=>a.year-b.year).map(y=>{
+    const points=[...y.points.values()].sort((a,b)=>a.pointBalance-b.pointBalance);
+    const total=points.reduce((s,p)=>s+p.totalApplicants,0), drawn=points.reduce((s,p)=>s+p.drawApplicants,0);
+    return {year:y.year,quota:y.quota,seasons:[...y.seasons],points,total,drawn,minPriority:points.find(p=>p.drawApplicants>0)?.pointBalance??null};
+  })})).sort((a,b)=>a.choice.localeCompare(b.choice));
+}
+
 function buildABCards() {
   if (_abAllCardsCache) return _abAllCardsCache;
   const groups = {};
@@ -132,7 +160,15 @@ function buildABCards() {
     const yearlyOddsObj = {};
     histYears.forEach(h => { yearlyOddsObj[h.year] = h.odds; });
 
-    const successRate = latestOdds / 100;
+    const historicalChoices = abHistoricalChoices(g.rows);
+    const latestChoices = historicalChoices.filter(ch=>ch.years.some(y=>y.year===latestYear&&y.quota>0));
+    const yearlyPersonalOddsObj = {};
+    if (Number.isInteger(userPts) && userPts >= 0) for (const y of years) {
+      const rows = byYear[y].rows.filter(row=>Number(row.pointBalance)===userPts);
+      const total = rows.reduce((s,row)=>s+(Number(row.totalApplicants)||0),0);
+      const drawn = rows.reduce((s,row)=>s+(Number(row.drawApplicants)||0),0);
+      if(total>0) yearlyPersonalOddsObj[y] = 100*drawn/total;
+    }
     const harvestKey = `${g.species}||${g.draw}||${g.wmu}`;
     const harvestRec = (AB_HARVEST && harvestKey in AB_HARVEST) ? AB_HARVEST[harvestKey] : null;
     const harvestSuccess = harvestRec !== null ? harvestRec.pct : null;
@@ -142,7 +178,7 @@ function buildABCards() {
       species: g.species, wmu: g.wmu, draw: g.draw,
       season: latestAgg.season, quota: latestAgg.quota,
       latestYear, latestOdds, personalOdds, personalRow,
-      avgOdds: wavg, histYears, yearlyOddsObj,
+      avgOdds: wavg, histYears, yearlyOddsObj, yearlyPersonalOddsObj, historicalChoices, latestChoices,
       minPtsToDraw, ptBreakdown,
       thresholdStatus, priorityKey, userPts,
       numYears: years.length,
@@ -306,7 +342,7 @@ function abRenderCards(cards) {
     const histAvgFmt = histAvg !== null ? histAvg + '%' : null;
     const histAvgCls = histAvg !== null ? (histAvg >= 50 ? 'fill-high' : histAvg >= 25 ? 'fill-mid' : 'fill-low') : null;
     const harvestBadgeVisible = histAvgFmt !== null
-      ? `<span class="fill-badge ${histAvgCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over the last 3 years of AB data."><span class="fill-pct">${histAvgFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
+      ? `<span class="fill-badge ${histAvgCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, WMU-level historical average across up to ten available reporting years; not necessarily specific to this draw choice."><span class="fill-pct">${histAvgFmt}</span><span class="fill-sub">&nbsp;WMU Harvest</span></span>`
       : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`;
 
     const threshBadge = (() => {
@@ -330,7 +366,7 @@ function abRenderCards(cards) {
   <div class="card-header">
     <div style="flex:1;min-width:0">
       <div class="card-species">${c.species}</div>
-      <div class="card-class">${abClassLabel}&nbsp;·&nbsp;WMU ${c.wmu}</div>
+      <div class="card-class">${c.draw.replace(/ Draw$/i, "")}&nbsp;·&nbsp;WMU ${c.wmu}</div>
       ${harvestBadgeVisible}
       ${threshBadge}
     </div>
@@ -340,20 +376,18 @@ function abRenderCards(cards) {
     </div>
   </div>
   <div class="card-info">
-    <div class="ci"><div class="ci-label">Draw</div><div class="ci-val hl">${c.draw}</div></div>
-    <div class="ci"><div class="ci-label">WMU</div><div class="ci-val">${c.wmu}</div></div>
-    ${c.season && c.season !== '1' ? `<div class="ci"><div class="ci-label">Season</div><div class="ci-val">${c.season}</div></div>` : ''}
+    <div class="ci"><div class="ci-label">Draw choices (${c.latestYear})</div><div class="ci-val hl">${c.latestChoices.map(ch=>ch.choice).join(", ") || "Not recorded"}</div></div>
     ${c.minPtsToDraw !== null ? `<div class="ci"><div class="ci-label">Min Pts (${c.latestYear})</div><div class="ci-val">${c.minPtsToDraw} pts</div></div>` : ''}
-    ${(function(){ var pill=typeof renderDriveTimePill==='function'?renderDriveTimePill('AB',c.wmu):''; return pill?'<div class="ci ci-drive">'+pill+'</div>':''; })()}
+
   </div>
   <div class="card-footer">
     <div class="cf-item" style="min-width:0;flex:1;overflow:hidden">
       <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.season && c.season !== '1' ? c.season : 'Season varies'}</span>
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.latestChoices.length>1?'Multiple historical seasons':c.season && c.season !== '1' ? c.season : 'Historical season unavailable'}</span>
     </div>
     <div style="flex-shrink:0">${typeof renderDriveTimePill === 'function' ? renderDriveTimePill('AB', c.wmu) : ''}</div>
   </div>
-  <button class="expand-toggle" id="ab-expbtn-${i}" onclick="event.stopPropagation();abToggleCard(${i})">▾ Show details</button>
+  <button class="expand-toggle" id="ab-expbtn-${i}" onclick="event.stopPropagation();abToggleCard(${i})">▾ Hunt details &amp; boundaries</button>
   <div class="card-expand" id="ab-expand-${i}"><div class="ab-expand-placeholder" style="padding:12px;color:var(--text-muted);font-size:12px">Loading details…</div></div>
 </div>`;
   }
