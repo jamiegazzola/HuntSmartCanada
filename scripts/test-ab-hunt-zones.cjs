@@ -47,3 +47,83 @@ assert.equal(shape.features[0].properties.drawChoice,'509');
 assert.equal(shape.features[0].properties.drawCode,18);
 assert.deepEqual(shape.features[0].properties.areas,['509']);
 console.log('PASS: WMU 509 official boundary and source data');
+
+ 
+// Reconcile by exact draw code + choice, not by WMU alone. Keep the official
+// geometry catalogue distinct from historical draw statistics and season rules.
+const historicalKeys=new Set(cards.flatMap(c=>{
+ const type=c.draw.toLowerCase().replace(/-/g,' ').replace(/\s+draw$/,'').replace(/\s+/g,' ').trim();
+ return c.latestChoices.map(ch=>codes[type]+'-'+ch.choice);
+}));
+const officialKeys=Object.keys(index.choices);
+const officialOnly=officialKeys.filter(k=>!historicalKeys.has(k));
+const reconciled=officialKeys.filter(k=>historicalKeys.has(k));
+assert.equal(reconciled.length+officialOnly.length,977);
+console.log('AB_CATALOGUE_RECONCILIATION',JSON.stringify({officialGeometryChoices:officialKeys.length,matchedUniqueChoices:reconciled.length,officialChoicesWithoutMatchingLatestHistory:officialOnly,historyWithoutOfficialBoundary:[...historicalKeys].filter(k=>!index.choices[k])}));
+
+// Execute the production main-map controller in an isolated DOM/Mapbox
+// contract harness using the real imported WMU 509 geometry. This does not
+// claim tile rendering or replace the real-browser responsive suite.
+async function testMainMapChoice(){
+ const marker=source.indexOf('function initABMainMapChoices(){');
+ const end=source.indexOf("if(typeof fullMapShowResults!=='function'||document.readyState",marker);
+ assert(marker>=0&&end>marker,'Main map controller missing');
+ class Element{
+   constructor(tag,text,cls){this.tagName=tag;this.textContent=text||'';this.className=cls||'';this.children=[];this.style={};this.value='';this.hidden=false;this.isConnected=true}
+   append(...children){this.children.push(...children)}
+   replaceChildren(...children){this.children=children}
+   get firstChild(){return this.children[0]}
+   setAttribute(k,v){this[k]=v}
+   before(el){this.previous=el}
+   remove(){this.isConnected=false}
+ }
+ const grid=new Element('div'),layers=new Map(),sources=new Map(),handlers=new Map(),requests=[];
+ const map={
+   fitCount:0,isStyleLoaded:()=>true,
+   getSource:k=>sources.get(k),addSource:(k,v)=>sources.set(k,v),removeSource:k=>sources.delete(k),
+   getLayer:k=>layers.get(k),addLayer:v=>layers.set(v.id,v),removeLayer:k=>layers.delete(k),
+   on:(event,fn)=>handlers.set(event,fn),off:(event,fn)=>{if(handlers.get(event)===fn)handlers.delete(event)},
+   fitBounds(){this.fitCount++}
+ };
+ const env={grid,map,elk,index,shape,requests,locked:true,Element};
+ const setup=new Function('env',`
+  const {grid,map,elk,index:catalog,shape,requests,Element}=env;
+  const window={HSResearchPreview:{locked:()=>env.locked}};
+  const document={getElementById:()=>grid};
+  const node=(...a)=>new Element(...a),button=t=>node('button',t);
+  const category=()=>18,historyFor=c=>c.latestChoices,root='/ab-hunt-zones/';
+  const index=async()=>catalog;
+  const fetch=async url=>{requests.push(url);return {ok:true,json:async()=>shape}};
+  let fullMapProvince='AB',fullMapInstance=map,fullMapSelRegions=new Set(['509']);
+  function buildABCards(){return [elk]}
+  function abCardMatchesWMU(c,id){return c.wmu===id}
+  function _fullMapDrawMatchesSpeciesName(){return true}
+  function openABDrawDetailFromMap(draw,wmu){env.opened=[draw,wmu]}
+  function fullMapShowResults(){}
+  function fullMapHideResults(){}
+  function fullMapSetProvince(p){fullMapProvince=p}
+  `+source.slice(marker,end)+`
+  initABMainMapChoices();
+  return {show:()=>fullMapShowResults(),hide:()=>fullMapHideResults(),province:p=>fullMapSetProvince(p)};
+ `);
+ const api=setup(env);api.show();
+ const panel=grid.previous,selector=panel.children[0].children[0],status=panel.children[1],open=panel.children[2];
+ assert.equal(selector.children[1].value,'18-509');
+ selector.value='18-509';await selector.onchange();
+ assert.equal(requests.length,0,'Locked hunt must not fetch geometry');
+ assert.equal(open.hidden,false);assert.match(status.textContent,/Unlock/);
+ open.onclick();assert.deepEqual(env.opened,[elk.draw,elk.wmu]);
+ env.locked=false;await selector.onchange();
+ assert.deepEqual(requests,['/ab-hunt-zones/18-509.geojson']);
+ assert.equal(sources.get('hs-ab-official-choice').data.features[0].properties.drawChoice,'509');
+ assert(layers.has('hs-ab-official-choice-line'));assert.equal(map.fitCount,1);
+ assert.match(status.textContent,/Official 2026 boundary/);
+ sources.clear();layers.clear();handlers.get('style.load')();
+ assert(layers.has('hs-ab-official-choice-line'),'Boundary must survive basemap changes');
+ selector.value='';await selector.onchange();
+ assert.equal(sources.size,0);assert.equal(layers.size,0);
+ selector.value='18-509';await selector.onchange();
+ api.province('BC');assert.equal(sources.size,0);assert.equal(handlers.size,0);assert.equal(panel.isConnected,false);
+ console.log('PASS: Alberta main map exact boundary, credit gate, basemap restore and province cleanup');
+}
+testMainMapChoice().catch(e=>{console.error(e);process.exitCode=1});
