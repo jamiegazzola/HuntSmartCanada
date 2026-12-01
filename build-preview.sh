@@ -51,6 +51,7 @@ FILES=(
   "draws.json"
   "writeups.json"
   "ab_terrain.json"
+  "ab_terrain_provenance.json"
   "leh_zones.json"
   "leh_sheep_zones.json"
   "historical_wildfires_simplified_50m.geojson"

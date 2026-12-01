@@ -50,10 +50,12 @@ async function loadAppData() {
 
 let abDataPromise = null;
 function loadABData() {
+  if (abDataPromise) return abDataPromise;
   const descriptions = loadABTerrain().catch(() => null);
   if (AB_DATA.length > 0) return descriptions.then(() => undefined);
-  if (!abDataPromise) abDataPromise = fetchABData().finally(() => { abDataPromise = null; });
-  return Promise.all([abDataPromise, descriptions]).then(() => undefined);
+  abDataPromise = Promise.all([fetchABData(), descriptions])
+    .then(() => undefined).finally(() => { abDataPromise = null; });
+  return abDataPromise;
 }
 async function fetchABData() {
   if (AB_DATA.length > 0) return;

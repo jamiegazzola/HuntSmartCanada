@@ -4,7 +4,13 @@ const vm = require('node:vm');
 const entries=JSON.parse(fs.readFileSync('ab_terrain.json','utf8'));
 const raw=JSON.parse(fs.readFileSync('alberta_2024_huntcode_harvest_success_matched_only.json','utf8'));
 const known=new Set(Object.keys(raw).map(k=>{const [species,draw,wmu]=k.split('||');return species+'||'+wmu}));
-assert(Object.keys(entries).length>=112);
+const provenance=JSON.parse(fs.readFileSync('ab_terrain_provenance.json','utf8'));
+assert.equal(Object.keys(entries).length,known.size);
+assert.equal(provenance.detailed.length,112);
+assert.equal(provenance.regional.length,406);
+assert.equal(new Set([...provenance.detailed,...provenance.regional]).size,known.size);
+assert.equal(provenance.unmatched.length,0);
+for(const k of known)assert(Object.hasOwn(entries,k),k);
 for(const [key,value] of Object.entries(entries)){
  assert(known.has(key),key);
  const parts=value.split('|||');assert.equal(parts.length,2,key);
@@ -21,7 +27,7 @@ assert.equal(lookup('Sheep','438'),entries['Sheep||438']);
 assert.equal(lookup('Sheep','000'),null);
 assert(source.includes("const AB_TERRAIN_URL = './ab_terrain.json';"));
 if(fs.existsSync('site/ab_terrain.json'))assert.deepEqual(JSON.parse(fs.readFileSync('site/ab_terrain.json','utf8')),entries);
-console.log('PASS: '+Object.keys(entries).length+' source-reviewed terrain entries, exact-key lookup and bundle parity');
+console.log('PASS: '+Object.keys(entries).length+' terrain entries (detailed and regional), exact-key lookup and bundle parity');
 
 async function testLoad(){
  let attempts=0;const env={fetch:async()=>{attempts++;return attempts===1?{ok:false,status:503}:{ok:true,json:async()=>entries}}};
