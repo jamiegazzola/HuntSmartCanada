@@ -6,9 +6,9 @@ export const BILLING_CONFIG = Object.freeze({
   // preview = no real checkout; sandbox = RevenueCat/Stripe test checkout; live = real payments
   mode: "preview",
 
-  // Add the RevenueCat Web Billing PUBLIC key here when the RevenueCat sandbox is ready.
-  // Sandbox keys begin with rcb_sb_. Production web keys begin with rcb_.
-  revenueCatPublicApiKey: "",
+  // Public SDK key; only explicitly opted-in sandbox sessions may use it.
+  revenueCatPublicApiKey: "strp_sb_IPmYSitRFXAALAFMeCfeXlfA",
+  sandboxPrices: Object.freeze({ monthly: "price_1UhgjCEQBhRLhvU4izYdjGKp", yearly: "price_1TJIifEQBhRLhvU402TcmsP7" }),
 
   entitlementId: "premium_maps_analytics",
   previewGrantsAccess: true,

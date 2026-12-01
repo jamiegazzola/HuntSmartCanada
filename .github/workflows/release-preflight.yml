@@ -61,5 +61,7 @@ jobs:
           node --check site/bc-detail.js
           node scripts/test-premium-access.cjs
           node scripts/test-premium-preview.cjs
+          node --input-type=module --check < site/stripe.js
+          node scripts/test-sandbox-checkout.cjs
           node scripts/test-map-startup.cjs
           echo "Local build and HTTP smoke passed; no Netlify deployment was requested."

@@ -1,5 +1,5 @@
 // stripe.js — HuntSmart Canada preview billing bridge
-// Preview-safe RevenueCat integration. Real checkout remains disabled here.
+// Opt-in Stripe sandbox checkout. Real checkout remains disabled here.
 
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -28,9 +28,17 @@ let hasPremiumEntitlement = false;
 let selectedPlan = "yearly";
 let sdkPromise = null;
 let lastCustomerInfo = null;
+let authGeneration = 0;
+let checkoutBusy = false;
+let queue = Promise.resolve();
+const params = new URLSearchParams(window.location.search);
+const sandboxTest = params.get("premium-test") === "1" && params.get("billing-test") === "1";
+function enqueue(task) { const next = queue.then(task); queue = next.catch(() => {}); return next; }
+function sandboxUid(user) { return `hs-sandbox-${user.uid}`; }
+function stillCurrent(user, generation) { return auth.currentUser?.uid === user.uid && generation === authGeneration; }
 
 function revenueCatConfigured() {
-  return /^(rcb_sb_|rcb_)/.test(RC_PUBLIC_API_KEY || "");
+  return sandboxTest && BILLING_CONFIG.mode === "preview" && /^strp_sb_[A-Za-z0-9]+$/.test(RC_PUBLIC_API_KEY || "");
 }
 
 function formatCad(value) {
@@ -58,52 +66,57 @@ async function loadRevenueCatSdk() {
     document.head.appendChild(script);
   });
 
+  sdkPromise.catch(() => { sdkPromise = null; });
   return sdkPromise;
 }
 
-async function ensureRevenueCat(user = auth.currentUser) {
-  if (!user || !revenueCatConfigured()) return null;
+async function ensureRevenueCat(user, generation) {
+  if (!user || !revenueCatConfigured() || !stillCurrent(user,generation)) throw new Error("Sandbox sign-in required");
   const Purchases = await loadRevenueCatSdk();
-
-  if (!purchases) {
-    purchases = Purchases.configure({
-      apiKey: RC_PUBLIC_API_KEY,
-      // Cross-platform identity rule: RevenueCat App User ID === Firebase Auth UID.
-      appUserId: user.uid
-    });
-    configuredUid = user.uid;
-  } else if (configuredUid !== user.uid && typeof purchases.changeUser === "function") {
-    await purchases.changeUser(user.uid);
-    configuredUid = user.uid;
+  if (!stillCurrent(user,generation)) throw new Error("Account changed");
+  const uid = sandboxUid(user);
+  if (purchases && configuredUid !== uid) {
+    purchases.close();
+    purchases = null;
+    configuredUid = null;
   }
-
+  if (!purchases) {
+    purchases = Purchases.configure({apiKey: RC_PUBLIC_API_KEY, appUserId: uid});
+    configuredUid = uid;
+  }
+  if (purchases.isSandbox() !== true || purchases.getAppUserId() !== uid) throw new Error("Refusing non-sandbox checkout");
   return purchases;
 }
 
 function entitlementActive(customerInfo) {
-  return Boolean(customerInfo?.entitlements?.active?.[ENTITLEMENT_ID]);
+  const entitlement = customerInfo?.entitlements?.active?.[ENTITLEMENT_ID];
+  return entitlement?.isActive === true && entitlement.isSandbox === true &&
+    Object.values(BILLING_CONFIG.sandboxPrices).includes(entitlement.productIdentifier);
 }
 
 export async function refreshEntitlements() {
   const user = auth.currentUser;
-  if (!user || !revenueCatConfigured()) {
-    hasPremiumEntitlement = false;
-    lastCustomerInfo = null;
-    publishState();
+  const generation = authGeneration;
+  if (!user || !revenueCatConfigured()) return hasAccess();
+  return enqueue(async () => {
+    if (!stillCurrent(user,generation)) return hasAccess();
+    try {
+      const rc = await ensureRevenueCat(user,generation);
+      const customerInfo = await rc.getCustomerInfo();
+      if (stillCurrent(user,generation)) {
+        lastCustomerInfo = customerInfo;
+        hasPremiumEntitlement = entitlementActive(customerInfo);
+      }
+    } catch (err) {
+      if (stillCurrent(user,generation)) {
+        lastCustomerInfo = null;
+        hasPremiumEntitlement = false;
+        console.warn("[billing-sandbox] Entitlement lookup failed", err);
+      }
+    }
+    if (stillCurrent(user,generation)) publishState();
     return hasAccess();
-  }
-
-  try {
-    const rc = await ensureRevenueCat(user);
-    const customerInfo = await rc.getCustomerInfo();
-    lastCustomerInfo = customerInfo;
-    hasPremiumEntitlement = entitlementActive(customerInfo);
-  } catch (err) {
-    console.warn("[billing-preview] RevenueCat entitlement refresh failed:", err);
-  }
-
-  publishState();
-  return hasAccess();
+  });
 }
 
 // Existing feature gates can keep using this synchronous helper.
@@ -121,7 +134,10 @@ function currentState() {
     revenueCatUid: configuredUid,
     entitlementActive: hasPremiumEntitlement,
     accessGranted: hasAccess(),
-    checkoutEnabled: false,
+    checkoutEnabled: revenueCatConfigured() && Boolean(auth.currentUser),
+    sandboxTest,
+    sandboxEntitled: revenueCatConfigured() && Boolean(auth.currentUser) && configuredUid === sandboxUid(auth.currentUser) && hasPremiumEntitlement,
+    checkoutBusy,
     customerInfo: lastCustomerInfo
   };
 }
@@ -133,17 +149,19 @@ function publishState() {
   window.dispatchEvent(new CustomEvent("huntsmart:billing-state", { detail: window.HS.billing.state }));
 }
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    hasPremiumEntitlement = false;
-    lastCustomerInfo = null;
-    publishState();
-    hideTrialBar();
-    return;
-  }
-
-  await refreshEntitlements();
+onAuthStateChanged(auth, (user) => {
+  authGeneration++;
+  hasPremiumEntitlement = false;
+  lastCustomerInfo = null;
+  publishState();
   hideTrialBar();
+  if (user && revenueCatConfigured()) void refreshEntitlements();
+  else void enqueue(async () => {
+    if (purchases) purchases.close();
+    purchases = null;
+    configuredUid = null;
+    publishState();
+  });
 });
 
 function hideTrialBar() {
@@ -157,9 +175,8 @@ export function showPaywall() {
   const monthly = formatCad(BILLING_CONFIG.monthlyPriceCad);
   const annual = formatCad(BILLING_CONFIG.annualPriceCad);
   const annualMonthly = formatCad(BILLING_CONFIG.annualPriceCad / 12);
-  const rcStatus = revenueCatConfigured()
-    ? "RevenueCat Preview Connected"
-    : "Preview Mode · RevenueCat Key Pending";
+  selectedPlan = "yearly";
+  const rcStatus = revenueCatConfigured() ? "STRIPE SANDBOX · TEST ONLY" : "Preview Mode · No payments";
 
   const overlay = document.createElement("div");
   overlay.id = "hs-paywall";
@@ -195,8 +212,8 @@ export function showPaywall() {
       </div>
 
       <button class="hs-cta-btn" onclick="window._hsContinueFree()">Continue Free in Preview</button>
-      <p class="hs-no-card">Preview-safe: no real checkout or charge can run here.</p>
-      <button class="hs-cta-btn hs-cta-btn-outline" onclick="window._hsPreviewCheckout()">Preview Subscription Flow</button>
+      <p class="hs-no-card">${revenueCatConfigured() ? "Test cards only. No real charge. Test membership is separate from your live account." : "Preview-safe: checkout is disabled."}</p>
+      <button id="hsSandboxCheckout" class="hs-cta-btn hs-cta-btn-outline" onclick="window._hsPreviewCheckout()">${revenueCatConfigured() ? "Start sandbox checkout" : "Preview Subscription Flow"}</button>
 
       <ul class="hs-features">
         <li>✓ Advanced BC & Alberta draw analytics</li>
@@ -230,19 +247,61 @@ window._hsContinueFree = () => {
   if (typeof window.showPage === "function") window.showPage("map");
 };
 
-window._hsPreviewCheckout = () => {
-  const message = revenueCatConfigured()
-    ? `RevenueCat entitlement checks are connected. ${selectedPlan === "yearly" ? "Annual" : "Monthly"} checkout is intentionally disabled in preview.`
-    : "RevenueCat code is wired. Add the RevenueCat sandbox public key to test entitlement syncing.";
-  showBanner(message);
-};
-
-// Retain old HuntSmart hooks, but never execute a transaction from preview.
+window._hsPreviewCheckout = () => redirectToCheckout(selectedPlan);
 window._hsGoToCheckout = window._hsPreviewCheckout;
+
 export async function redirectToCheckout(plan = "yearly") {
-  selectedPlan = plan === "monthly" ? "monthly" : "yearly";
-  window._hsPreviewCheckout();
-  return { preview: true, plan: selectedPlan };
+  const chosen = plan === "monthly" ? "monthly" : "yearly";
+  if (!revenueCatConfigured()) {
+    showBanner("Checkout is disabled outside the explicit sandbox test.");
+    return {preview:true,plan:chosen};
+  }
+  const user = auth.currentUser, generation = authGeneration;
+  if (!user) { showBanner("Sign in to HuntSmart before starting the sandbox checkout.", "error"); return {sandbox:true,success:false}; }
+  if (checkoutBusy) return {sandbox:true,success:false,busy:true};
+  checkoutBusy = true;
+  const button = document.getElementById("hsSandboxCheckout");
+  if (button) {button.disabled = true; button.textContent = "Opening test checkout…";}
+  try {
+    return await enqueue(async () => {
+      const rc = await ensureRevenueCat(user,generation);
+      const info = await rc.getCustomerInfo();
+      if (!stillCurrent(user,generation)) throw new Error("Account changed");
+      if (entitlementActive(info)) {
+        lastCustomerInfo = info;
+        hasPremiumEntitlement = true;
+        publishState();
+        window._hsClosePaywall();
+        showBanner("Your sandbox membership is already active.");
+        return {sandbox:true,success:true,existing:true};
+      }
+      const offers = await rc.getOfferings({currency:"CAD",offeringIdentifier:"default"});
+      const offer = offers.all?.default;
+      const pkg = chosen === "monthly" ? offer?.monthly : offer?.annual;
+      const product = pkg?.webBillingProduct;
+      const expected = BILLING_CONFIG.sandboxPrices[chosen];
+      const micros = chosen === "monthly" ? 3490000 : 24990000;
+      if (!pkg || product?.identifier !== expected || product.price?.currency?.toUpperCase() !== "CAD" || product.price?.amountMicros !== micros ||
+        pkg.identifier !== (chosen === "monthly" ? "$rc_monthly" : "$rc_annual")) throw new Error("Sandbox package does not match expected CAD price");
+      if (!stillCurrent(user,generation) || rc.isSandbox() !== true || rc.getAppUserId() !== sandboxUid(user)) throw new Error("Sandbox identity changed");
+      window._hsClosePaywall();
+      const result = await rc.purchase({rcPackage:pkg, ...(user.email ? {customerEmail:user.email}: {})});
+      if (!stillCurrent(user,generation)) throw new Error("Account changed during checkout");
+      lastCustomerInfo = result.customerInfo;
+      hasPremiumEntitlement = entitlementActive(result.customerInfo);
+      publishState();
+      showBanner(hasPremiumEntitlement ? "Sandbox premium is active. No real money charged." : "Test checkout returned; premium entitlement is not confirmed yet.", hasPremiumEntitlement ? "success":"error");
+      return {sandbox:true,success:hasPremiumEntitlement};
+    });
+  } catch (error) {
+    console.warn("[billing-sandbox] Checkout did not complete",error);
+    showBanner("Sandbox checkout did not complete. Verify the sandbox offering or reopen to retry.", "error");
+    return {sandbox:true,success:false};
+  } finally {
+    checkoutBusy = false;
+    if (button?.isConnected) {button.disabled=false;button.textContent="Start sandbox checkout";}
+    publishState();
+  }
 }
 
 function showBanner(msg, type = "success") {
@@ -261,7 +320,8 @@ window.HS = window.HS || {};
 window.HS.billing = {
   refreshEntitlements,
   getState: currentState,
-  state: currentState()
+  state: currentState(),
+  openSandboxCheckout: () => { if (revenueCatConfigured()) showPaywall(); }
 };
 
 function patchShowPageForPaywall() {

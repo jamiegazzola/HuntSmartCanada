@@ -28,3 +28,6 @@ No production data is written by the tests. Do not merge this branch or enable p
 
 ## Opt-in main-site usability test
 `/?premium-test=1` enables a **browser-only** BC/AB hunt-detail experiment. No account credit ledger or checkout is activated. The counter persists locally, and reset affects only the preview key. Existing non-test sessions are unchanged. BC zone map and harvest statistics are visually gated together; AB harvest statistics are gated (the AB detail has no embedded zone map). Distribution and map-wide gates remain unimplemented. This preview is not access control; data is still public. Do not use it to enforce payments.
+
+## Stripe sandbox checkout test
+Opt in with `/?premium-test=1&billing-test=1`, sign in, open a hunt and select Test subscription. The SDK key is sandbox-only, the SDK verifies its sandbox status and identity, and checkout is restricted to the two exact sandbox Stripe price IDs and CAD amounts. RevenueCat test identities use `hs-sandbox-<Firebase UID>` so the existing production webhook does not resolve these as existing users. Normal access stays free. Sandbox entitlements unlock the browser preview only; no live checkout or production entitlement is activated. Server-side webhook isolation and secure dataset delivery remain required before launch.
