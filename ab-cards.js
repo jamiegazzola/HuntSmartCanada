@@ -56,7 +56,8 @@ function abHistoricalChoices(rows) {
     if (!match) continue;
     const choice = match[1];
     let g = choices.get(choice);
-    if (!g) { g = { choice, label: r.huntCode, years: new Map() }; choices.set(choice, g); }
+    if (!g) { g = { choice, label: r.huntCode, labelYear:r.year, years: new Map() }; choices.set(choice, g); }
+    if(r.year >= g.labelYear){g.label=r.huntCode;g.labelYear=r.year;}
     let y = g.years.get(r.year);
     if (!y) { y = {year:r.year, quota:0, seasons:new Set(), points:new Map()}; g.years.set(r.year,y); }
     y.quota = Math.max(y.quota, Number(r.quota)||0);
@@ -854,13 +855,14 @@ function renderAbProfileBanner() {
       clearMap();load.disabled=true;status.textContent='Loading official boundary…';desc.textContent='';mapEl.hidden=true;sat.hidden=topo.hidden=true;
       try{
         const data=await index(),entry=data.choices[key];
-        if(version!==request||globalVersion!==mapRequest||!panel.isConnected)return;
+        if(version!==request||globalVersion!==mapRequest||!panel.isConnected){if(version===request)status.textContent='View boundary map';return;}
         if(!entry){status.textContent='No matching 2026 boundary for this historical draw choice. It may have changed or closed.';return}
         if(!/^\d+-\d{3}\.geojson$/.test(entry.file)||entry.file!==key+'.geojson')throw Error('Invalid boundary reference');
         const response=await fetch(root+entry.file);if(!response.ok)throw Error('Map asset unavailable');const geo=await response.json();
         if(version!==request||globalVersion!==mapRequest||!panel.isConnected)return;
         if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==code||f.properties?.drawChoice!==selected))throw Error('Boundary identity mismatch');
         if(typeof L==='undefined')throw Error('Map library unavailable');
+        if(!panel.getClientRects().length)return;
         mapEl.hidden=false;mapEl.style.display='block';
         const map=L.map(mapEl,{scrollWheelZoom:false,attributionControl:true});
         let tiles=null;
