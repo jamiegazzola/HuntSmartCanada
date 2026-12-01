@@ -50,9 +50,10 @@ async function loadAppData() {
 
 let abDataPromise = null;
 function loadABData() {
-  if (AB_DATA.length > 0) return Promise.resolve();
+  const descriptions = loadABTerrain().catch(() => null);
+  if (AB_DATA.length > 0) return descriptions.then(() => undefined);
   if (!abDataPromise) abDataPromise = fetchABData().finally(() => { abDataPromise = null; });
-  return abDataPromise;
+  return Promise.all([abDataPromise, descriptions]).then(() => undefined);
 }
 async function fetchABData() {
   if (AB_DATA.length > 0) return;
@@ -249,8 +250,9 @@ async function loadABTerrain() {
   if (AB_TERRAIN) return AB_TERRAIN;
   if (AB_TERRAIN_LOADING) return AB_TERRAIN_LOADING;
   AB_TERRAIN_LOADING = fetch(AB_TERRAIN_URL)
-    .then(r => r.ok ? r.json() : {})
-    .then(data => { AB_TERRAIN = data; return data; });
+    .then(r => { if (!r.ok) throw new Error('Alberta terrain unavailable: ' + r.status); return r.json(); })
+    .then(data => { AB_TERRAIN = data; return data; })
+    .finally(() => { AB_TERRAIN_LOADING = null; });
   return AB_TERRAIN_LOADING;
 }
 

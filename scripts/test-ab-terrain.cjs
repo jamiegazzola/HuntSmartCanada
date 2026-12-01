@@ -22,3 +22,19 @@ assert.equal(lookup('Sheep','000'),null);
 assert(source.includes("const AB_TERRAIN_URL = './ab_terrain.json';"));
 if(fs.existsSync('site/ab_terrain.json'))assert.deepEqual(JSON.parse(fs.readFileSync('site/ab_terrain.json','utf8')),entries);
 console.log('PASS: '+Object.keys(entries).length+' source-reviewed terrain entries, exact-key lookup and bundle parity');
+
+async function testLoad(){
+ let attempts=0;const env={fetch:async()=>{attempts++;return attempts===1?{ok:false,status:503}:{ok:true,json:async()=>entries}}};
+ const loadStart=source.indexOf('async function loadABTerrain()');
+ const loadEnd=source.indexOf('async function startApp()');
+ const api=new Function('fetch','let AB_TERRAIN=null,AB_TERRAIN_LOADING=null;const AB_TERRAIN_URL="./ab_terrain.json";'+source.slice(loadStart,loadEnd)+';return {loadABTerrain,getABTerrain}')(env.fetch);
+ await assert.rejects(api.loadABTerrain(),/503/);
+ await Promise.all([api.loadABTerrain(),api.loadABTerrain()]);
+ assert.equal(attempts,2);
+ assert.equal(api.getABTerrain('Sheep','438'),entries['Sheep||438']);
+ assert(source.includes('const descriptions = loadABTerrain().catch(() => null);'));
+ const cards=fs.readFileSync('ab-cards.js','utf8');new vm.Script(cards);
+ assert(cards.includes('loadABTerrain().then(()=>{if(description.isConnected)showTerrain()}'));
+ console.log('PASS: terrain loader retries, deduplicates requests, AB entry and saved/detail hydration paths present');
+}
+testLoad().catch(e=>{console.error(e);process.exitCode=1});

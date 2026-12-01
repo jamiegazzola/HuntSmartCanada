@@ -810,9 +810,17 @@ function renderAbProfileBanner() {
    tools.append(load,sat,topo,terrain,expand);mapPane.append(tools);
    const source=node('div',null,'hs-ab-source'),link=node('a','Official Alberta boundary data');link.href='https://open.alberta.ca/opendata/gda-7383f3fd-bc20-4448-8f15-d9969c291a73';link.target='_blank';link.rel='noopener noreferrer';source.append(link);mapPane.append(source);
    field.append(node('h3','Terrain & access'));
-   const wu=typeof getABTerrain==='function'?getABTerrain(c.species,c.wmu):'';
-   if(wu){const [t,a]=String(wu).split('|||');for(const [name,v] of [['Terrain & conditions',t],['Access & what to expect',a]])if(v){const sub=node('p',null);sub.append(node('strong',name));field.append(sub,node('p',v.trim()))}}
-   else field.append(node('p','Terrain and access descriptions are not available for this hunt.'));
+   const description=node('div',null,'hs-ab-terrain-description');field.append(description);
+   function showTerrain(){
+     description.replaceChildren();
+     const wu=typeof getABTerrain==='function'?getABTerrain(c.species,c.wmu):'';
+     if(wu){const [t,a]=String(wu).split('|||');for(const [name,v] of [['Terrain & conditions',t],['Access & what to expect',a]])if(v){const sub=node('p',null);sub.append(node('strong',name));description.append(sub,node('p',v.trim()))}}
+     else description.append(node('p','Terrain and access descriptions are not available for this hunt.'));
+   }
+   if(typeof loadABTerrain==='function'&&typeof AB_TERRAIN!=='undefined'&&!AB_TERRAIN){
+     description.append(node('p','Loading terrain and access…'));
+     loadABTerrain().then(()=>{if(description.isConnected)showTerrain()}).catch(()=>{if(description.isConnected)showTerrain()});
+   }else showTerrain();
    field.append(node('p','Access information is WMU-level context, not a guarantee of public access.'));
    for(const [label,url] of [['Official public land recreation maps','https://www.alberta.ca/public-land-recreation-maps'],['Agricultural lease access and contact conditions','https://www.alberta.ca/recreation-on-agricultural-public-land-user-responsibilities']]){
      const p=node('p'),a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);field.append(p);
