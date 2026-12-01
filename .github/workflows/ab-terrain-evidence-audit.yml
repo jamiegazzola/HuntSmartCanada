@@ -1,0 +1,31 @@
+name: Alberta terrain evidence audit (no deployment)
+on:
+  push:
+    branches: [audit/alberta-terrain-gis]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile every active draw card with terrain
+        run: node .github/scripts/ab-active-terrain-catalogue.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned geospatial tools
+        run: pip install --disable-pip-version-check shapely==2.1.2 pyproj==3.7.2
+      - name: Calculate WMU natural-subregion overlap
+        run: python .github/scripts/ab-natural-subregions.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alberta-terrain-evidence
+          path: audit-out/
+          if-no-files-found: error

@@ -1,0 +1,18 @@
+'use strict';
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const raw=JSON.parse(fs.readFileSync('AlbertaData.json','utf8'));
+const rows=raw.filter(r=>r.wmu&&!r.wmu.includes('*')&&r.pctDrawn<=100&&!['Grand Total','Subtotal','Draw Choice','See season dates for locations'].includes(r.wmu)&&!['Grand Total','Subtotal','Draw Choice'].includes(r.huntCode));
+const source=fs.readFileSync('ab-cards.js','utf8');
+const start=source.indexOf('function abHistoricalChoices('),end=source.indexOf('// ── CARD RENDERING');
+assert(start>=0&&end>start);
+const cards=new Function('AB_DATA','let _abAllCardsCache=null;const abProfile={priorities:{test:5}},AB_HARVEST={};function getAbPriorityKey(){return "test"}\n'+source.slice(start,end)+'\nreturn buildABCards();')(rows);
+const terrain=JSON.parse(fs.readFileSync('ab_terrain.json','utf8'));
+const active=[...new Set(cards.map(c=>c.species+'||'+c.wmu))].sort();
+const missing=active.filter(k=>!Object.hasOwn(terrain,k));
+const unused=Object.keys(terrain).filter(k=>!active.includes(k)).sort();
+assert(cards.length>0&&active.length>0);
+const result={cards:cards.length,activePairs:active.length,coveredActive:active.length-missing.length,missing,unused};
+fs.mkdirSync('audit-out',{recursive:true});
+fs.writeFileSync('audit-out/ab-active-catalogue.json',JSON.stringify(result,null,2)+'\n');
+console.log('AB_ACTIVE_CATALOGUE '+JSON.stringify(result));
