@@ -97,6 +97,7 @@ def main():
     assert len(issues)==4,issues
     known_terrain=json.loads(Path("ab_terrain.json").read_text())
     missing=sorted(active-set(known_terrain))
+    assert not missing, f'Missing terrain write-ups for active 2026 catalogue: {missing}'
     args.out.mkdir(exist_ok=True,parents=True)
     (args.out/"AlbertaData.json").write_text(json.dumps(old+out,separators=(",",":"),ensure_ascii=False)+"\n")
     (args.out/"ab-draw-import-provenance.json").write_text(json.dumps({"sources":manifest,"issues":issues,"aliases":ALIASES,"terrainMissing":missing,"activePairs":len(active)},indent=2)+"\n")

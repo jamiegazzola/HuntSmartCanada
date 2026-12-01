@@ -521,7 +521,11 @@
     "White-tailed Deer||164",
     "White-tailed Deer||166",
     "White-tailed Deer||210",
-    "Wild Turkey||300"
+    "Wild Turkey||300",
+    "Elk||528",
+    "Elk||535",
+    "Moose||426",
+    "Mule Deer||432"
   ],
   "unmatched": [],
   "spatialSource": {
@@ -4599,17 +4603,127 @@
     "Sheep||904",
     "Sheep||906",
     "Sheep||907",
-    "White-tailed Deer||728"
+    "White-tailed Deer||728",
+    "Goat||715",
+    "Goat||716",
+    "Goat||717",
+    "Goat||718",
+    "Goat||719",
+    "Goat||835",
+    "Goat||836",
+    "Goat||837",
+    "Goat||838",
+    "Goat||996",
+    "Goat||997",
+    "Bison||861",
+    "Bison||862"
   ],
   "activeCoverage": {
-    "cards": 711,
-    "distinctKeys": 479,
-    "coveredKeys": 479,
+    "cards": 728,
+    "distinctKeys": 496,
+    "coveredKeys": 496,
     "archivalKeys": 63,
     "uncoveredKeys": []
   },
   "auditRuns": [
     46701995146,
     46702413648
-  ]
+  ],
+  "choiceReviewed2026": {
+    "Goat||715": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-715",
+      "area": "I",
+      "name": "Mount Deveber",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||716": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-716",
+      "area": "U",
+      "name": "Northern WMU 402 goat area",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||717": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-717",
+      "area": "K",
+      "name": "Southwestern Grande Cache goat area",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||718": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-718",
+      "area": "T",
+      "name": "Southern WMU 402 goat area",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||719": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-719",
+      "area": "J",
+      "name": "Northwestern Grande Cache goat area",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||835": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-835",
+      "area": "C",
+      "name": "North Persimmon",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||836": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-836",
+      "area": "E",
+      "name": "Monoghan Creek",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||837": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-837",
+      "area": "F",
+      "name": "Rockslide",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||838": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-838",
+      "area": "H",
+      "name": "Llama–Turret",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||996": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-996",
+      "area": "O",
+      "name": "Waterton-adjacent goat area",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Goat||997": {
+      "scope": "published 2026 choice map (qualitative); no polygon ecological intersection",
+      "choice": "35-997",
+      "area": "Q",
+      "name": "Southern WMU 400 goat area",
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=32"
+    },
+    "Bison||861": {
+      "scope": "published Zone 1 map and parent WMU ecological context",
+      "choice": "39-861",
+      "areas": [
+        "536",
+        "539"
+      ],
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=40"
+    },
+    "Bison||862": {
+      "scope": "published Zone 1 map and parent WMU ecological context",
+      "choice": "39-862",
+      "areas": [
+        "536",
+        "539"
+      ],
+      "source": "https://albertaregulations.ca/2026-Alberta-Hunting-Draws.pdf#page=40"
+    }
+  }
 }

@@ -25,7 +25,7 @@ let activeProvince = 'BC'; // 'BC' or 'AB'
 // ── DATA SOURCES ──
 const DATA_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/draws.json';
 const WRITEUPS_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/writeups.json';
-const AB_TERRAIN_URL = './ab_terrain.json';
+const AB_TERRAIN_URL = './ab_terrain.json?v=20261201terrain2';
 const AB_DATA_URL = './AlbertaData.json';
 const AB_HARVEST_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_2024_huntcode_harvest_success_matched_only.json';
 let AB_HARVEST = null;

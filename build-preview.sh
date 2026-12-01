@@ -75,6 +75,7 @@ done
 
 # Generate version-matched Alberta draw and resident-harvest data from pinned source captures.
 python3 scripts/import-ab-draw-results.py --source source-data/alberta-relm --out site
+node scripts/test-ab-terrain.cjs
 python3 scripts/build-ab-harvest-history.py --out site
 
 # Alberta source assets must be generated from the reviewed 2026 shapefile.
@@ -132,7 +133,7 @@ BASE = 'https://huntsmartcanada.ca'
 index = Path('site/index.html')
 maps = Path('site/maps.js')
 
-html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201abmapparity')
+html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201terrain2')
 js = maps.read_text(encoding='utf-8')
 
 # Current stable Mapbox GL JS runtime.

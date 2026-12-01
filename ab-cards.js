@@ -865,7 +865,7 @@ function renderAbProfileBanner() {
      description.replaceChildren();
      const wu=typeof getABTerrain==='function'?getABTerrain(c.species,c.wmu):'';
      if(wu){const [t,a]=String(wu).split('|||');for(const [name,v] of [['Terrain & conditions',t],['Access & what to expect',a]])if(v){const sub=node('p',null);sub.append(node('strong',name));description.append(sub,node('p',v.trim()))}}
-     else description.append(node('p','Terrain and access descriptions are not available for this hunt.'));
+     else description.append(node('p',typeof AB_TERRAIN!=='undefined'&&!AB_TERRAIN?'Terrain data could not be loaded. Reopen this hunt to retry.':'Terrain and access descriptions are not available for this hunt.'));
    }
    if(typeof loadABTerrain==='function'&&typeof AB_TERRAIN!=='undefined'&&!AB_TERRAIN){
      description.append(node('p','Loading terrain and access…'));
