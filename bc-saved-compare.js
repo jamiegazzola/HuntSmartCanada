@@ -325,9 +325,11 @@ function _buildBCSavedCard(r) {
           <div class="card-species">${r.Species}</div>
           <div class="card-class">${r.Class}${r.Zone ? ' &nbsp;·&nbsp; Zone ' + r.Zone : ''}</div>
           ${typeof renderBCSpecialBadges === 'function' ? renderBCSpecialBadges(r) : ''}
-          ${frFmt
+          ${window.HSResearchPreview?.badge("BC",r,frFmt
             ? `<span class="fill-badge ${frCls}"><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`}
+            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)??(frFmt
+            ? `<span class="fill-badge ${frCls}"><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
+            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)}
         </div>
         <div class="odds-badge">
           <div class="odds-pct">${pct}</div>
@@ -381,9 +383,11 @@ function _buildABSavedCard(c) {
         <div style="flex:1;min-width:0">
           <div class="card-species">${c.species}</div>
           <div class="card-class">${abClassLabel}&nbsp;·&nbsp;WMU ${c.wmu}</div>
-          ${harvestFmt
+          ${window.HSResearchPreview?.badge("AB",c,harvestFmt
             ? `<span class="fill-badge ${harvestCls}"><span class="fill-pct">${harvestFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`}
+            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)??(harvestFmt
+            ? `<span class="fill-badge ${harvestCls}"><span class="fill-pct">${harvestFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
+            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)}
         </div>
         <div class="odds-badge" style="flex-shrink:0">
           <div class="odds-pct">${abFmt(displayOdds)}</div>

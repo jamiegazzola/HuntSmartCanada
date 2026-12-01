@@ -149,6 +149,7 @@ function renderDrawDetailPage() {
           <div class="dd-odds-sub">${isNewDraw ? 'Draw odds' : drawOdds.basis}</div>
         </div>
       </div>
+      ${window.HSResearchPreview?.panel(type,r)||""}
       <div class="dd-grid">
         <div class="dd-card">
           <div class="dd-card-title">Hunt Details</div>
@@ -166,13 +167,13 @@ function renderDrawDetailPage() {
           <div class="dd-rows">
             <div class="dd-row"><span class="dd-lbl">${isNewDraw ? 'Draw odds' : drawOdds.basis}</span><span class="dd-val">${pct}</span></div>
             ${r.Synopsis_Odds ? `<div class="dd-row"><span class="dd-lbl">Synopsis ratio</span><span class="dd-val">${r.Synopsis_Odds}</span></div>` : ''}
-            ${r.fill_rate_alltime!=null?`<div class="dd-row"><span class="dd-lbl">Harvest Success (all-time)</span><span class="dd-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:11px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></span></div>`:''}
+            ${!previewLocked&&r.fill_rate_alltime!=null?`<div class="dd-row"><span class="dd-lbl">Harvest Success (all-time)</span><span class="dd-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:11px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></span></div>`:''}
           </div>
         </div>
       </div>
       ${oddsChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Draw Odds History</div>${oddsChartHtml}<div class="chart-label" style="margin-top:6px">Actual draw success % · up to ${BC_ACTUAL_ODDS_YEAR} · <span style="color:#4a7fd4">- - -</span> ${wavg10}% avg</div></div>` : ''}
-      ${harvestChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Harvest Success History</div>${harvestChartHtml}<div class="chart-label" style="margin-top:6px">Last 10 years · <span style="color:#4ade80">AVG ${frFmt}</span></div></div>` : ''}
-      ${r.writeup ? (() => {
+      ${!previewLocked&&harvestChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Harvest Success History</div>${harvestChartHtml}<div class="chart-label" style="margin-top:6px">Last 10 years · <span style="color:#4ade80">AVG ${frFmt}</span></div></div>` : ''}
+      ${!previewLocked&&r.writeup ? (() => {
         const cleanText = t => (t||'').replace(/\u2014/g,'-').replace(/\u2013/g,'-').replace(/\u2018|\u2019/g,"'").replace(/\u201C|\u201D/g,'"');
         const parts = r.writeup.split('|||');
         const terrain = cleanText(parts[0]), access = cleanText(parts[1]);

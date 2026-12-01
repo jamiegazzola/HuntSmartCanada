@@ -31,3 +31,6 @@ No production data is written by the tests. Do not merge this branch or enable p
 
 ## Stripe sandbox checkout test
 Opt in with `/?premium-test=1&billing-test=1`, sign in, open a hunt and select Test subscription. The SDK key is sandbox-only, the SDK verifies its sandbox status and identity, and checkout is restricted to the two exact sandbox Stripe price IDs and CAD amounts. RevenueCat test identities use `hs-sandbox-<Firebase UID>` so the existing production webhook does not resolve these as existing users. Normal access stays free. Sandbox entitlements unlock the browser preview only; no live checkout or production entitlement is activated. Server-side webhook isolation and secure dataset delivery remain required before launch.
+
+### Inline hunt cards
+The opt-in preview now applies to collapsed harvest badges and expanded BC/AB result and saved hunt cards, plus full-screen details. A persistent test indicator and explicit unlock buttons share the same browser ledger. The free draw odds and regulatory information remain accessible. This is UI simulation, not production security; maps outside cards, comparisons and public data remain accessible until protected delivery is implemented.

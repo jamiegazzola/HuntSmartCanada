@@ -565,6 +565,31 @@ async function standalone(browser) {
   await image(page,'standalone-home');
   await context.close();
 }
+async function premiumPreview(browser, width) {
+  const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});
+  const page=await context.newPage();
+  await openFresh(page,'/?premium-test=1&billing-test=1');
+  await page.locator('#hsResearchTestStatus').waitFor({state:'visible'});
+  assert.match(await page.locator('#hsResearchTestStatus').innerText(),/25\/25/);
+  await show(page,'draws','#drawsPage');
+  await page.waitForFunction(()=>typeof filtered!=='undefined'&&filtered.some((r,i)=>r?.Code&&r?.MU&&document.getElementById('expbtn-'+i)),null,{timeout:30000});
+  const idx=await page.evaluate(()=>filtered.findIndex((r,i)=>r?.Code&&r?.MU&&document.getElementById('expbtn-'+i)));
+  const card=page.locator('#exp-'+idx);
+  await page.locator('#expbtn-'+idx).click();
+  await card.locator('.hs-preview-credit').waitFor({state:'visible'});
+  assert.equal(await card.locator('.hs-bc-zone-map').count(),0,'Locked expanded card must not create a map');
+  assert.equal(await card.locator('.hs-v4-harvest-single').count(),0,'Locked single-year harvest leaked');
+  assert.match(await card.innerText(),/Zone map locked/);
+  await card.getByRole('button',{name:'Unlock hunt research · 1 credit'}).click();
+  await card.locator('.hs-bc-zone-map').waitFor({state:'visible'});
+  assert.match(await page.locator('#hsResearchTestStatus').innerText(),/24\/25/);
+  await page.locator('#expbtn-'+idx).click();await page.locator('#expbtn-'+idx).click();
+  assert.match(await page.locator('#hsResearchTestStatus').innerText(),/24\/25/);
+  await card.getByRole('button',{name:'Reset test'}).click();
+  assert.match(await page.locator('#hsResearchTestStatus').innerText(),/25\/25/);
+  assert.equal(await card.locator('.hs-bc-zone-map').count(),0,'Reset failed to relock map');
+  await context.close();
+}
 (async()=>{
   const browser=await chromium.launch({headless:true});
   try{
@@ -573,6 +598,8 @@ async function standalone(browser) {
     await species(browser,390,844);
     await species(browser,1366,768);
     await desktop(browser);
+    await premiumPreview(browser,1366);
+    await premiumPreview(browser,390);
     await standalone(browser);
     console.log('PASS: browser vs PWA isolation, map selector, species route, responsive viewports and desktop smoke.');
   }finally{await browser.close();}
