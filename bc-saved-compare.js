@@ -325,9 +325,11 @@ function _buildBCSavedCard(r) {
           <div class="card-species">${r.Species}</div>
           <div class="card-class">${r.Class}${r.Zone ? ' &nbsp;·&nbsp; Zone ' + r.Zone : ''}</div>
           ${typeof renderBCSpecialBadges === 'function' ? renderBCSpecialBadges(r) : ''}
-          ${frFmt
+          ${window.HSResearchPreview?.badge("BC",r,frFmt
             ? `<span class="fill-badge ${frCls}"><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`}
+            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)??(frFmt
+            ? `<span class="fill-badge ${frCls}"><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
+            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)}
         </div>
         <div class="odds-badge">
           <div class="odds-pct">${pct}</div>
@@ -362,48 +364,9 @@ function _buildBCSavedCard(r) {
 
 // ── AB SAVED CARD ─────────────────────────────────────────────
 function _buildABSavedCard(c) {
-  const displayOdds = c.personalOdds !== null ? c.personalOdds : c.latestOdds;
-  const cls = abOddsClass(displayOdds);
-  const harvestAvg = computeABHarvestAvg(c.species, c.wmu);
-  const harvestFmt = harvestAvg !== null ? harvestAvg + '%' : null;
-  const harvestCls = harvestAvg !== null ? (harvestAvg >= 50 ? 'fill-high' : harvestAvg >= 25 ? 'fill-mid' : 'fill-low') : null;
-  const abClassLabel = (() => {
-    const d = (c.draw || '').toLowerCase();
-    if (d.includes('antlerless')) return 'Antlerless';
-    if (d.includes('antlered')) return 'Antlered';
-    return 'Any';
-  })();
-  const isSel = compareSelected.has(c._key);
-  return `
-    <div class="card ${cls}${isSel ? ' compare-selected' : ''}" style="position:relative" data-savekey="${c._key}">
-      <button class="star-btn starred" onclick="abRemoveSaved('${c._key}')" title="Unsave">★</button>
-      <div class="card-header">
-        <div style="flex:1;min-width:0">
-          <div class="card-species">${c.species}</div>
-          <div class="card-class">${abClassLabel}&nbsp;·&nbsp;WMU ${c.wmu}</div>
-          ${harvestFmt
-            ? `<span class="fill-badge ${harvestCls}"><span class="fill-pct">${harvestFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`}
-        </div>
-        <div class="odds-badge" style="flex-shrink:0">
-          <div class="odds-pct">${abFmt(displayOdds)}</div>
-          <div class="odds-ratio">${c.latestYear}</div>
-        </div>
-      </div>
-      <div class="card-info">
-        <div class="ci"><div class="ci-label">Draw</div><div class="ci-val hl">${c.draw}</div></div>
-        <div class="ci"><div class="ci-label">WMU</div><div class="ci-val">${c.wmu}</div></div>
-        ${c.season && c.season !== '1' ? `<div class="ci"><div class="ci-label">Season</div><div class="ci-val">${c.season}</div></div>` : ''}
-        ${c.minPtsToDraw !== null ? `<div class="ci"><div class="ci-label">Min Pts</div><div class="ci-val">${c.minPtsToDraw} pts</div></div>` : ''}
-      </div>
-      <div class="card-expand" id="saved-ab-exp-${c._key}"><div style="padding:12px;color:var(--text-muted);font-size:12px">Loading details…</div></div>
-      <button class="expand-toggle" id="saved-ab-expbtn-${c._key}" onclick="event.stopPropagation();abToggleSavedCard('${c._key}')">▾ Show details</button>
-      ${compareMode ? `
-        <label class="saved-card-select-bar${isSel ? ' selected' : ''}" data-comparecb="${c._key}">
-          <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleCompareSelect('${c._key}')">
-          <span>${isSel ? '✓ Selected' : 'Select to compare'}</span>
-        </label>` : ''}
-    </div>`;
+  const cls=abOddsClass(c.personalOdds??c.latestOdds),isSel=compareSelected.has(c._key);
+  const k=abCardEscape(c._key);
+  return '<div class="card '+cls+' hs-ab-compact'+(isSel?' compare-selected':'')+'" style="position:relative" data-savekey="'+k+'"><button type="button" class="star-btn starred" onclick="abRemoveSaved(this.closest(\'.card\').dataset.savekey)" title="Unsave" aria-label="Unsave">★</button>'+abCompactSummary(c)+'<button type="button" class="expand-toggle" aria-expanded="false" aria-controls="saved-ab-exp-'+k+'" id="saved-ab-expbtn-'+k+'" onclick="event.stopPropagation();abToggleSavedCard(this.closest(\'.card\').dataset.savekey)">▾ Hunt details &amp; boundary</button><div class="card-expand" id="saved-ab-exp-'+k+'"><div class="ab-expand-placeholder">Loading details…</div></div>'+(compareMode?'<label class="saved-card-select-bar'+(isSel?' selected':'')+'" data-comparecb="'+k+'"><input type="checkbox" '+(isSel?'checked':'')+' onchange="toggleCompareSelect(this.closest(\'.card\').dataset.savekey)"><span>'+(isSel?'✓ Selected':'Select to compare')+'</span></label>':'')+'</div>';
 }
 
 // Compact BC zone map for compare modal columns

@@ -350,7 +350,7 @@
         }
       }
       const harvest=Object.entries(r.yearly_fill_rates||{}).filter(([y,v])=>Number(y)<2025 && Number.isFinite(Number(v)));
-      if (harvest.length===1 && !panel.querySelector('.hs-v4-harvest-single')) {
+      if (!window.HSResearchPreview?.locked('BC',r) && harvest.length===1 && !panel.querySelector('.hs-v4-harvest-single')) {
         const item=document.createElement('div');item.className='hs-v4-chart-card hs-v4-harvest-single';
         const heading=document.createElement('div');heading.className='hs-v4-chart-title';heading.textContent='Harvest success by year';
         const row=document.createElement('div');row.className='hs-v4-single-year';
