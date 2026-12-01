@@ -59,9 +59,10 @@ function abHistoricalChoices(rows) {
     if (!g) { g = { choice, label: r.huntCode, labelYear:r.year, years: new Map() }; choices.set(choice, g); }
     if(r.year >= g.labelYear){g.label=r.huntCode;g.labelYear=r.year;}
     let y = g.years.get(r.year);
-    if (!y) { y = {year:r.year, quota:0, seasons:new Set(), points:new Map()}; g.years.set(r.year,y); }
+    if (!y) { y = {year:r.year, quota:0, seasons:new Set(), points:new Map(), issues:new Set()}; g.years.set(r.year,y); }
     y.quota = Math.max(y.quota, Number(r.quota)||0);
     if (r.season && r.season !== '1') y.seasons.add(r.season);
+    if(r.sourceIssue)y.issues.add(r.sourceIssue);
     const p = Number(r.pointBalance);
     if (!Number.isInteger(p) || p < 0) continue;
     const v = y.points.get(p) || {pointBalance:p,totalApplicants:0,drawApplicants:0};
@@ -72,7 +73,7 @@ function abHistoricalChoices(rows) {
   return [...choices.values()].map(g=>({choice:g.choice,label:g.label,years:[...g.years.values()].sort((a,b)=>a.year-b.year).map(y=>{
     const points=[...y.points.values()].sort((a,b)=>a.pointBalance-b.pointBalance);
     const total=points.reduce((s,p)=>s+p.totalApplicants,0), drawn=points.reduce((s,p)=>s+p.drawApplicants,0);
-    return {year:y.year,quota:y.quota,seasons:[...y.seasons],points,total,drawn,minPriority:points.find(p=>p.drawApplicants>0)?.pointBalance??null};
+    return {year:y.year,quota:y.quota,seasons:[...y.seasons],issues:[...y.issues],points,total,drawn,minPriority:points.find(p=>p.drawApplicants>0)?.pointBalance??null};
   })})).sort((a,b)=>a.choice.localeCompare(b.choice));
 }
 
@@ -177,7 +178,7 @@ function buildABCards() {
     const harvestParticipants = harvestRec !== null ? harvestRec.participants : null;
 
     return {
-      species: g.species, wmu: g.wmu, draw: g.draw,
+      species: g.species, wmu: g.wmu, draw: g.draw, displayDraw: latestAgg.rows.find(r=>r.sourceDraw)?.sourceDraw||g.draw,
       season: latestAgg.season, quota: latestAgg.quota,
       latestYear, latestOdds, personalOdds, personalRow,
       avgOdds: wavg, histYears, yearlyOddsObj, yearlyPersonalOddsObj, historicalChoices, latestChoices,
@@ -278,7 +279,7 @@ function abFillSavedExpandContent(key, c) {
   function histChart(histData, labelId) {
     if (!histData) return '';
     const entries = Object.entries(histData)
-      .filter(([y]) => String(y).slice(0,4) < '2025')  // exclude incomplete current year
+      .filter(([y]) => String(y).slice(0,4) <= '2025')  // exclude incomplete current year
       .sort((a,b) => +a[0] - +b[0]);
     if (entries.length < 2) return '';
     const avg = Math.round(entries.reduce((s,[,v])=>s+v,0)/entries.length);
@@ -322,8 +323,8 @@ function abCompactSummary(c) {
   const harvestHTML='<span class="hs-ab-stat-value">'+e(harvest)+'</span>';
   const badgeHTML=window.HSResearchPreview?.badge('AB',c,harvestHTML)??harvestHTML;
   const quota=multi?'Multiple':c.quota??'—';
-  const season=multi?'Multiple historical seasons':(c.season&&c.season!=='1'?c.season:'Historical season unavailable');
-  const title=(c.draw||c.species||'Hunt').replace(/ Draw$/i,'');
+  const season=multi?'Multiple draw-choice seasons':(c.season&&c.season!=='1'?c.season:'Season unavailable');
+  const title=(c.displayDraw||c.draw||c.species||'Hunt').replace(/ Draw$/i,'');
   const points=Number.isInteger(c.userPts)&&c.userPts>=0?c.userPts+' pts':'Not set';
   const choiceText=choices.length===1?'Choice '+choices[0].choice:choices.length>1?choices.length+' choices':'Special Licence';
   const pill=typeof renderDriveTimePill==='function'?renderDriveTimePill('AB',c.wmu):'';
@@ -451,7 +452,7 @@ function abFillExpandContent(idx, c) {
   function histChart(histData, labelId) {
     if (!histData) return '';
     const entries = Object.entries(histData)
-      .filter(([y]) => String(y).slice(0,4) < '2025')  // exclude incomplete current year
+      .filter(([y]) => String(y).slice(0,4) <= '2025')  // exclude incomplete current year
       .sort((a,b) => +a[0] - +b[0]);
     if (entries.length < 2) return '';
     const avg = Math.round(entries.reduce((s,[,v])=>s+v,0)/entries.length);
@@ -751,7 +752,7 @@ function renderAbProfileBanner() {
 (function(){
  'use strict';
  if(typeof document==='undefined'||typeof window==='undefined')return;
- const codes={'antelope archery':10,'non trophy antelope':11,'trophy antelope':12,'antlered mule deer':13,'antlerless mule deer':14,'antlered white tailed deer':15,'antlerless white tailed deer':16,'camp wainwright deer':17,'antlered elk':18,'antlerless elk':19,'wmu 300 elk':21,'antlerless moose':27,'calf moose':28,'non trophy sheep':29,'wmu 410 trophy sheep':30,'nr trophy sheep':31,'wild turkey':32,'antlered moose':33,'wmu 437 trophy sheep':34,'mountain goat':35,'wmu 408 trophy sheep':36,'wmu 444/446 trophy sheep':37,'wmu 438 trophy sheep':38,'wmu 212 antlerless elk':40,'either sex elk':41};
+ const codes={'antelope archery':10,'non trophy antelope':11,'trophy antelope':12,'antlered mule deer':13,'antlerless mule deer':14,'antlered white tailed deer':15,'antlerless white tailed deer':16,'camp wainwright deer':17,'antlered elk':18,'antlerless elk':19,'wmu 300 elk':21,'antlerless moose':27,'calf moose':28,'non trophy sheep':29,'wmu 410 trophy sheep':30,'nr trophy sheep':31,'wild turkey':32,'antlered moose':33,'wmu 437 trophy sheep':34,'mountain goat':35,'goat':35,'wmu 408 trophy sheep':36,'wmu 444/446 trophy sheep':37,'wmu 438 trophy sheep':38,'wmu 212 antlerless elk':40,'either sex elk':41};
  const category=s=>codes[String(s||'').toLowerCase().replace(/-/g,' ').replace(/\s+draw$/,'').replace(/\s+/g,' ').trim()];
  const root='/ab-hunt-zones/';
  let indexPromise=null, active=null, sequence=0, serial=0;
@@ -798,13 +799,14 @@ function renderAbProfileBanner() {
  document.head.append(css);
  function mount(parent,c,detail){
    if(!parent||parent.querySelector('.hs-ab-research'))return;
+   if(typeof AB_DATA!=='undefined'&&AB_DATA.length&&typeof buildABCards==='function')c=buildABCards().find(v=>v.species===c.species&&v.draw===c.draw&&v.wmu===c.wmu)||c;
    const panel=node('section',null,'hs-ab-research');
    panel.addEventListener('click',e=>e.stopPropagation());
    const credit=parent.querySelector('.hs-preview-credit');
    function insert(){if(credit)credit.after(panel);else if(detail){const hero=parent.querySelector('.dd-hero');if(hero)hero.after(panel);else parent.prepend(panel)}else parent.prepend(panel)}
    if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and harvest information.'));insert();return}
    const choices=historyFor(c),code=category(c.draw);
-   if(!choices.length||!code){
+   if(!choices.length){
      panel.append(node('h3','Hunt boundary'),node('p','No verified draw-choice identifier is available for this historical hunt.'));insert();
      if(!choices.length&&typeof loadABData==='function'&&typeof AB_DATA!=='undefined'&&!AB_DATA.length)loadABData().then(()=>{if(panel.isConnected){panel.remove();mount(parent,c,detail)}}).catch(()=>{});return;
    }
@@ -860,8 +862,8 @@ function renderAbProfileBanner() {
      if(!y){analytics.append(node('p','No historical draw data available for this choice.'));return}
      analytics.append(node('p','Choice '+ch.choice+' · '+y.year+' observed results'));
      const tiles=node('div',null,'hs-ab-tiles');
-     for(const [label,value] of [['Overall draw odds',y.total?abCardPct(100*y.drawn/y.total):'—'],['Lowest drawn priority',y.minPriority==null?'—':y.minPriority+' pts'],['Historical quota',String(y.quota)]]){const tile=node('div',label,'hs-ab-tile');tile.append(node('strong',value));tiles.append(tile)}
-     analytics.append(tiles);if(y.seasons.length)analytics.append(node('p','Historical season: '+y.seasons.join(' · ')));
+     for(const [label,value] of [['Overall draw odds',y.total?abCardPct(100*y.drawn/y.total):'—'],['Lowest drawn priority',y.minPriority==null?'—':y.minPriority+' pts'],[y.year+' quota',String(y.quota)]]){const tile=node('div',label,'hs-ab-tile');tile.append(node('strong',value));tiles.append(tile)}
+     analytics.append(tiles);if(y.seasons.length)analytics.append(node('p',y.year+' season: '+y.seasons.join(' · ')));
      const label=node('label','Explore priority points'),points=node('select');points.setAttribute('aria-label','Priority points');
      const levels=[...new Set(years.flatMap(v=>v.points.map(p=>p.pointBalance)))].sort((a,b)=>a-b);
      const max=Math.max(0,...levels,Number.isInteger(c.userPts)?c.userPts:0);
@@ -875,23 +877,26 @@ function renderAbProfileBanner() {
      const overall=Object.fromEntries(years.filter(v=>v.total>0).map(v=>[v.year,100*v.drawn/v.total]));
      if(Object.keys(overall).length>=2&&typeof buildOddsLineChart==='function'){chart.innerHTML=buildOddsLineChart(overall,'abchoice_'+(++serial),null,'Overall draw odds by year')}
      const table=node('table'),head=node('tr');for(const t of ['Year','Lowest priority','Overall odds','Selected points'])head.append(node('th',t));const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');table.append(tbody);history.append(table);analytics.append(history);
+     const sourceIssues=[...new Set(years.flatMap(v=>v.issues||[]))];for(const issue of sourceIssues)history.append(node('p',issue+' Values shown are the sums of published priority rows, not the conflicting subtotals.'));
      function update(){
        const p=Number(points.value),v=observed(y,p);result.replaceChildren(node('strong',v?abCardPct(v.pct):'—'),node('p',v?v.drawApplicants+' of '+v.totalApplicants+' applicants drawn at '+p+' points. Historical observation, not a forecast.':'No observed applicants at this priority in '+y.year+'.'));
        bars.replaceChildren();const plotted=y.points.filter(x=>x.totalApplicants>0);for(const row of plotted){const value=100*row.drawApplicants/row.totalApplicants,bar=node('div',null,'hs-ab-bar'+(row.pointBalance===p?' selected':'')),track=node('div',null,'hs-ab-track'),fill=node('i');fill.style.width=Math.max(0,Math.min(100,value))+'%';track.append(fill);bar.append(node('span','P'+row.pointBalance),track,node('span',abCardPct(value)));bars.append(bar)}
-       tbody.replaceChildren();for(const yr of [...years].reverse()){const row=node('tr'),val=observed(yr,p);for(const t of [yr.year,yr.minPriority??'—',yr.total?abCardPct(100*yr.drawn/yr.total):'—',val?abCardPct(val.pct):'—'])row.append(node('td',String(t)));tbody.append(row)}
+       tbody.replaceChildren();for(const yr of [...years].reverse()){const row=node('tr'),val=observed(yr,p);for(const t of [String(yr.year)+(yr.issues?.length?'*':''),yr.minPriority??'—',yr.total?abCardPct(100*yr.drawn/yr.total):'—',val?abCardPct(val.pct):'—'])row.append(node('td',String(t)));tbody.append(row)}
      }
      points.addEventListener('change',update);update();
      const harvest=node('section',null,'hs-ab-analytics');harvest.append(node('h3','Harvest success'));
      const wmuAvg=computeABHarvestAvgCached(c.species,c.wmu);
      const harvestTiles=node('div',null,'hs-ab-tiles');
      for(const [title,value] of [['2024 licence/WMU harvest',choices.length===1?abCardPct(c.harvestSuccess):'See WMU context'],['WMU historical average',abCardPct(wmuAvg)]]){const t=node('div',title,'hs-ab-tile');t.append(node('strong',value));harvestTiles.append(t)}harvest.append(harvestTiles);
-     const s=String(c.species).toLowerCase();let data=s==='elk'?AB_ELK_HISTORY?.[c.wmu]:s==='moose'?AB_MOOSE_HISTORY?.[c.wmu]:s==='mule deer'?AB_MULEDEER_HISTORY?.[c.wmu]:s==='antelope'?AB_ANTELOPE_HISTORY?.[c.wmu]:s==='white-tailed deer'?AB_WTDEER_HISTORY?.[c.wmu]:null;
-     if(data){const entries=Object.entries(data).filter(([yr,v])=>String(yr).slice(0,4)<'2025'&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100).sort((a,b)=>+a[0]-+b[0]).slice(-10);if(entries.length>1&&typeof buildGreenBarChart==='function'){const h=node('div');h.innerHTML=buildGreenBarChart(Object.fromEntries(entries),'abchoice_h_'+(++serial),'WMU harvest success % by year');harvest.append(h)}}
+     const series=typeof abHarvestHistoryForChoice==='function'?abHarvestHistoryForChoice(c,ch):{key:null,data:null};
+     if(series.data){const entries=Object.entries(series.data).filter(([yr,v])=>String(yr).slice(0,4)<='2025'&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100).sort((a,b)=>+a[0]-+b[0]).slice(-10);if(entries.length>1&&typeof buildGreenBarChart==='function'){const h=node('div');h.innerHTML=buildGreenBarChart(Object.fromEntries(entries),'abchoice_h_'+(++serial),'Resident harvest success · WMU '+series.key.replaceAll('/',', '));harvest.append(h)}}
+     else if(series.key)harvest.append(node('p','No matching resident harvest time series for this exact area. Grouped source rows are not assigned to individual WMUs.'));
      harvest.append(node('p','WMU harvest history can include other licence types. It is not draw-specific unless the source matches that licence and WMU.'));analytics.append(harvest);
    }
    let request=0,cached=null;
    async function requestBoundary(interactive=false){
      const version=++request,selected=select.value,key=code+'-'+selected;
+     if(!code){staticEl.replaceChildren(node('p','Official digital boundary not available for this licence.'));status.textContent='Boundary not available; consult current official regulations.';return;}
      if(active?.panel===panel)closeActive();
      const globalVersion=interactive?++sequence:sequence;
      if(interactive)closeActive();

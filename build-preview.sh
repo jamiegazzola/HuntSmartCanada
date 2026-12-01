@@ -73,6 +73,10 @@ for file in "${FILES[@]}"; do
   cp -p "$file" "site/$file"
 done
 
+# Generate version-matched Alberta draw and resident-harvest data from pinned source captures.
+python3 scripts/import-ab-draw-results.py --source source-data/alberta-relm --out site
+python3 scripts/build-ab-harvest-history.py --out site
+
 # Alberta source assets must be generated from the reviewed 2026 shapefile.
 # Prefer a pre-generated directory; only fetch the pinned source on a fresh preview build.
 if [ ! -s ab-hunt-zones/index.json ]; then
@@ -128,7 +132,7 @@ BASE = 'https://huntsmartcanada.ca'
 index = Path('site/index.html')
 maps = Path('site/maps.js')
 
-html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201abnav1')
+html = index.read_text(encoding='utf-8').replace('./ab-cards.js?v=20260611e','./ab-cards.js?v=20261201abdata1')
 js = maps.read_text(encoding='utf-8')
 
 # Current stable Mapbox GL JS runtime.

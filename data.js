@@ -26,20 +26,14 @@ let activeProvince = 'BC'; // 'BC' or 'AB'
 const DATA_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/draws.json';
 const WRITEUPS_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/writeups.json';
 const AB_TERRAIN_URL = './ab_terrain.json';
-const AB_DATA_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/AlbertaData.json';
+const AB_DATA_URL = './AlbertaData.json';
 const AB_HARVEST_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_2024_huntcode_harvest_success_matched_only.json';
 let AB_HARVEST = null;
-const AB_ELK_HISTORY_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/AB_ELK_10YRDATA.json';
 let AB_ELK_HISTORY = null; // { wmu: { year: pct, ... }, ... } — also handles grouped WMUs
-const AB_MOOSE_HISTORY_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_moose_harvest_2015_2024.json';
 let AB_MOOSE_HISTORY = null; // { wmu: { year: pct, ... } }
-const AB_MULEDEER_HISTORY_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_mule_deer_harvest_2015_2024.json';
 let AB_MULEDEER_HISTORY = null; // { wmu: { year: pct, ... } }
-const AB_ANTELOPE_HISTORY_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_antelope_harvest_2015_2024.json';
 let AB_ANTELOPE_HISTORY = null; // { wmu: { year: pct, ... } }
-const AB_WTDEER_HISTORY_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_white_tailed_deer_harvest_2015_2024.json';
 let AB_WTDEER_HISTORY = null; // { wmu: { year: pct, ... } }
-const AB_BISON_HISTORY_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/alberta_wood_bison_harvest_2015_2025.json';
 let AB_BISON_HISTORY = null; // [ { season, pct }, ... ] — province-level, no WMU breakdown
 
 async function loadAppData() {
@@ -112,126 +106,35 @@ async function loadABHarvest() {
   }
 }
 
-async function loadABElkHistory() {
-  if (AB_ELK_HISTORY) return;
-  try {
-    const r = await fetch(AB_ELK_HISTORY_URL);
-    const d = r.ok ? await r.json() : null;
-    if (!d || !d.records) { AB_ELK_HISTORY = {}; return; }
-    // Build lookup: wmu -> { year -> pct }
-    // For grouped WMUs like "124/144/148/150", index each individual WMU separately
-    AB_ELK_HISTORY = {};
-    for (const rec of d.records) {
-      const pct = rec.est_hunter_success_percent ?? rec.est_hunter_success_pct ?? rec.estimated_hunter_success_percent;
-      if (pct === null || pct === undefined) continue;
-      const wmus = rec.wmu.split('/').map(w => w.trim());
-      for (const wmu of wmus) {
-        if (!AB_ELK_HISTORY[wmu]) AB_ELK_HISTORY[wmu] = {};
-        // Keep the most recent entry if duplicate years (prefer individual over grouped)
-        if (!(rec.year in AB_ELK_HISTORY[wmu]) || wmus.length === 1) {
-          AB_ELK_HISTORY[wmu][rec.year] = pct;
-        }
-      }
-    }
-  } catch(e) { console.error('[ElkHistory] failed:', e); AB_ELK_HISTORY = {}; }
+// Exact grouped source areas remain grouped, rather than being copied into individual WMUs.
+let abHarvestHistoryPromise=null;
+function abHarvestAreaKey(value){
+  const parts=String(value||'').trim().split(/\s*[/,]\s*/);
+  return parts.every(p=>/^\d{3}[A-Z]?$/.test(p))?[...new Set(parts)].sort().join('/'):null;
 }
+function abHarvestHistoryForChoice(c,ch){
+  const species=String(c.species||'').toLowerCase();
+  const data=species==='elk'?AB_ELK_HISTORY:species==='moose'?AB_MOOSE_HISTORY:species==='mule deer'?AB_MULEDEER_HISTORY:species==='antelope'?AB_ANTELOPE_HISTORY:species==='white-tailed deer'?AB_WTDEER_HISTORY:null;
+  const m=String(ch?.label||'').match(/^\d{3}\s+-\s+WMU\s+(\d{3}[A-Z]?(?:\s*,\s*\d{3}[A-Z]?)*)/);
+  const key=abHarvestAreaKey(m?m[1]:c.wmu);
+  return {key,data:key&&data?data[key]:null};
+}
+function loadABHarvestHistory(){
+  if(AB_ELK_HISTORY&&AB_MOOSE_HISTORY&&AB_MULEDEER_HISTORY&&AB_ANTELOPE_HISTORY&&AB_WTDEER_HISTORY&&AB_BISON_HISTORY)return Promise.resolve();
+  if(!abHarvestHistoryPromise)abHarvestHistoryPromise=fetch('./ab-harvest-history.json').then(r=>{if(!r.ok)throw Error('Alberta harvest history '+r.status);return r.json()}).then(d=>{
+    if(d.edition!==2025||!d.species)throw Error('Invalid Alberta harvest history');
+    AB_ELK_HISTORY=d.species.elk||{};AB_MOOSE_HISTORY=d.species.moose||{};AB_MULEDEER_HISTORY=d.species.mule_deer||{};AB_ANTELOPE_HISTORY=d.species.antelope||{};AB_WTDEER_HISTORY=d.species.white_tailed_deer||{};AB_BISON_HISTORY=Array.isArray(d.bison)?d.bison:[];
+    if(typeof _abHarvestAvgCache!=='undefined')_abHarvestAvgCache.clear();
+  }).catch(e=>console.error('[ABHarvestHistory]',e)).finally(()=>{abHarvestHistoryPromise=null});
+  return abHarvestHistoryPromise;
+}
+function loadABElkHistory(){return loadABHarvestHistory()}
+function loadABMooseHistory(){return loadABHarvestHistory()}
+function loadABMuleDeerHistory(){return loadABHarvestHistory()}
+function loadABAntelopeHistory(){return loadABHarvestHistory()}
+function loadABWTDeerHistory(){return loadABHarvestHistory()}
+function loadABBisonHistory(){return loadABHarvestHistory()}
 
-async function loadABMooseHistory() {
-  if (AB_MOOSE_HISTORY) return;
-  try {
-    const r = await fetch(AB_MOOSE_HISTORY_URL);
-    const d = r.ok ? await r.json() : null;
-    if (!d || !d.records) { AB_MOOSE_HISTORY = {}; return; }
-    AB_MOOSE_HISTORY = {};
-    for (const rec of d.records) {
-      const pct = rec.est_hunter_success_pct ?? rec.est_hunter_success_percent ?? rec.estimated_hunter_success_percent;
-      if (pct === null || pct === undefined) continue;
-      const wmus = String(rec.wmu).split('/').map(w => w.trim());
-      for (const wmu of wmus) {
-        if (!AB_MOOSE_HISTORY[wmu]) AB_MOOSE_HISTORY[wmu] = {};
-        if (!(rec.year in AB_MOOSE_HISTORY[wmu]) || wmus.length === 1) {
-          AB_MOOSE_HISTORY[wmu][rec.year] = pct;
-        }
-      }
-    }
-  } catch(e) { console.error('[MooseHistory] failed:', e); AB_MOOSE_HISTORY = {}; }
-}
-
-async function loadABMuleDeerHistory() {
-  if (AB_MULEDEER_HISTORY) return;
-  try {
-    const r = await fetch(AB_MULEDEER_HISTORY_URL);
-    const d = r.ok ? await r.json() : null;
-    if (!d || !d.records) { AB_MULEDEER_HISTORY = {}; return; }
-    AB_MULEDEER_HISTORY = {};
-    for (const rec of d.records) {
-      const pct = rec.estimated_hunter_success_percent;
-      if (pct === null || pct === undefined) continue;
-      const wmus = String(rec.wmu).split('/').map(w => w.trim());
-      for (const wmu of wmus) {
-        if (!AB_MULEDEER_HISTORY[wmu]) AB_MULEDEER_HISTORY[wmu] = {};
-        if (!(rec.year in AB_MULEDEER_HISTORY[wmu]) || wmus.length === 1) {
-          AB_MULEDEER_HISTORY[wmu][rec.year] = pct;
-        }
-      }
-    }
-  } catch(e) { console.error('[MuleDeerHistory] failed:', e); AB_MULEDEER_HISTORY = {}; }
-}
-
-async function loadABAntelopeHistory() {
-  if (AB_ANTELOPE_HISTORY) return;
-  try {
-    const r = await fetch(AB_ANTELOPE_HISTORY_URL);
-    const d = r.ok ? await r.json() : null;
-    if (!d || !d.records) { AB_ANTELOPE_HISTORY = {}; return; }
-    AB_ANTELOPE_HISTORY = {};
-    for (const rec of d.records) {
-      const pct = rec.est_hunter_success_percent ?? rec.est_hunter_success_pct ?? rec.estimated_hunter_success_percent;
-      if (pct === null || pct === undefined) continue;
-      const wmus = String(rec.wmu_group || rec.wmu || '').split(/[\/,]/).map(w => w.trim()).filter(Boolean);
-      for (const wmu of wmus) {
-        if (!AB_ANTELOPE_HISTORY[wmu]) AB_ANTELOPE_HISTORY[wmu] = {};
-        if (!(rec.year in AB_ANTELOPE_HISTORY[wmu]) || wmus.length === 1) {
-          AB_ANTELOPE_HISTORY[wmu][rec.year] = pct;
-        }
-      }
-    }
-  } catch(e) { console.error('[AntelopeHistory] failed:', e); AB_ANTELOPE_HISTORY = {}; }
-}
-
-async function loadABWTDeerHistory() {
-  if (AB_WTDEER_HISTORY) return;
-  try {
-    const r = await fetch(AB_WTDEER_HISTORY_URL);
-    const d = r.ok ? await r.json() : null;
-    if (!d || !d.records) { AB_WTDEER_HISTORY = {}; return; }
-    AB_WTDEER_HISTORY = {};
-    for (const rec of d.records) {
-      const pct = rec.estimated_hunter_success_percent;
-      if (pct === null || pct === undefined) continue;
-      const wmus = String(rec.wmu).split('/').map(w => w.trim());
-      for (const wmu of wmus) {
-        if (!AB_WTDEER_HISTORY[wmu]) AB_WTDEER_HISTORY[wmu] = {};
-        if (!(rec.year in AB_WTDEER_HISTORY[wmu]) || wmus.length === 1) {
-          AB_WTDEER_HISTORY[wmu][rec.year] = pct;
-        }
-      }
-    }
-  } catch(e) { console.error('[WTDeerHistory] failed:', e); AB_WTDEER_HISTORY = {}; }
-}
-
-async function loadABBisonHistory() {
-  if (AB_BISON_HISTORY) return;
-  try {
-    const r = await fetch(AB_BISON_HISTORY_URL);
-    const d = r.ok ? await r.json() : null;
-    if (!d || !d.records) { AB_BISON_HISTORY = []; return; }
-    // Keep only open seasons with a real success rate; skip suspended/ongoing
-    AB_BISON_HISTORY = d.records
-      .filter(rec => rec.season_status === 'Open' && rec.success_rate_percent !== null && rec.success_rate_percent > 0)
-      .map(rec => ({ season: rec.season_year, pct: rec.success_rate_percent }));
-  } catch(e) { console.error('[BisonHistory] failed:', e); AB_BISON_HISTORY = []; }
-}
 
 async function loadWriteups() {
   if (WRITEUPS) return WRITEUPS;
