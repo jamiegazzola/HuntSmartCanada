@@ -20,7 +20,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned geospatial tools
-        run: pip install --disable-pip-version-check shapely==2.1.2 pyproj==3.7.2
+        run: pip install --disable-pip-version-check shapely==2.1.2 pyproj==3.7.2 pyshp==2.3.1
+      - name: Import pinned 2026 draw choice boundaries
+        run: |
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 120 'https://extranet.gov.ab.ca/srd/geodiscover/srd_pub/biota/FishAndWildlife/SpecialHuntingLicenseDrawAlberta.zip' -o /tmp/ab-zones.zip
+          python scripts/import-ab-hunt-zones.py /tmp/ab-zones.zip ab-hunt-zones
       - name: Calculate WMU natural-subregion overlap
         run: python .github/scripts/ab-natural-subregions.py
       - uses: actions/upload-artifact@v4

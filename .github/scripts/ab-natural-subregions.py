@@ -109,6 +109,31 @@ def main():
         profiles[unit]=result
         print("AB_GIS_PROFILE "+json.dumps({"wmu":unit,**result},separators=(",",":")),flush=True)
     n=sum(p["verified"] for p in profiles.values())
+    current=json.loads(pathlib.Path("audit-out/ab-active-catalogue.json").read_text())
+    root=pathlib.Path("ab-hunt-zones")
+    boundary=json.loads((root/"index.json").read_text())
+    assert boundary["metadata"]["edition"]==2026 and len(boundary["choices"])==977
+    assert boundary["metadata"]["sourceSha256"]=="f6f1f6ad1b0ffad53bca54548f5a2e8642fdbffbf77fbed009ea6e0c99c6efb0"
+    by_key=collections.defaultdict(list)
+    for card in current["missingCards"]:
+        by_key[card["key"]].append(card)
+    for key,cards in sorted(by_key.items()):
+        required=sorted(set(ch["key"] for c in cards for ch in c["choices"]))
+        matched=[k for k in required if k in boundary["choices"]]
+        absent=[k for k in required if k not in boundary["choices"]]
+        result={"key":key,"draws":[c["draw"] for c in cards],"required":required,"missing":absent,"areas":[],"parts":[],"verified":False}
+        if matched:
+            rows=[boundary["choices"][k] for k in matched]
+            result["areas"]=sorted(set(a for row in rows for a in row["areas"]))
+            result["descriptions"]=sorted(set(a for row in rows for a in row["descriptions"]))
+            polygons=[]
+            for row in rows:
+                data=json.loads((root/row["file"]).read_text())
+                polygons.extend(polygon(f["geometry"]) for f in data["features"])
+            result.update(overlay(union_all(polygons),geoms,names,index))
+            result["verified"]=not absent and bool(result["parts"]) and 0.95<=result["coverage"]<=1.05
+        print("AB_CHOICE_PROFILE "+json.dumps(result,separators=(",",":")),flush=True)
+
     meta={"source":source,"sha256":digest,"units":len(profiles),"verified":n,"method":"Approximate area overlap: existing simplified WMU polygons and official 2005 natural subregions projected to EPSG:3400. Parts use percentage of unit area, not animal density or current land cover."}
     pathlib.Path("audit-out").mkdir(exist_ok=True)
     pathlib.Path("audit-out/ab-wmu-ecological-profile.json").write_text(json.dumps({"metadata":meta,"profiles":profiles},indent=2)+"\n",encoding="utf-8")
