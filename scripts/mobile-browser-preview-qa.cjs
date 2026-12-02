@@ -393,7 +393,7 @@ async function mobile(browser, w, h) {
       'Expanded hunt card hides navigation: '+JSON.stringify(fullscreen));
     const expandedMap=await page.locator('#'+cardId).boundingBox();
     assert(expandedMap&&expandedMap.height>150,'Expanded map has no usable height');
-    await page.locator('.leh-card-fullscreen-overlay button').filter({hasText:'Collapse'}).click();
+    await page.locator('.leh-card-fullscreen-overlay').getByRole('button', {name:'Exit fullscreen',exact:true}).click();
     await page.locator('.leh-card-fullscreen-overlay').waitFor({state:'detached',timeout:6000});
     assert(await page.evaluate(id=>_lehCardMaps[id]===window.__hsQaCardBefore,cardId),'Collapse recreated card map');
     await page.evaluate(id => window.bcCardMapToggleFullscreen(id),cardId);
