@@ -128,7 +128,9 @@ async function assertABCard(page,desktop){
   await card.locator('.expand-toggle').click();
   const panel=card.locator('.hs-ab-research');
   await panel.locator('.hs-ab-static svg').waitFor({state:'attached',timeout:30000});
-  assert.match(await panel.locator('.hs-ab-status').innerText(),/509/);
+  assert.match(await panel.locator('.hs-ab-status').innerText(),/Official 2026 hunt boundary/);
+  assert.match(await panel.locator('.hs-ab-zone-badge').innerText(),/\b509\b/);
+  assert.equal(await panel.getByRole('combobox',{name:'Draw choice'}).inputValue(),'509');
   const selector=panel.getByRole('combobox',{name:'Priority points'});
   await selector.selectOption('5');
   assert.match(await panel.locator('.hs-ab-observed').innerText(),/75%/);
@@ -140,6 +142,8 @@ async function assertABCard(page,desktop){
   if(layout.width>=650&&desktop)assert(Math.abs(layout.map.y-layout.field.y)<3&&layout.map.x<layout.field.x,'AB desktop map must precede terrain '+JSON.stringify(layout));
   else assert(layout.map.b<=layout.field.y+2,'AB mobile map must precede terrain '+JSON.stringify(layout));
   await image(page,(desktop?'desktop':'390')+'-ab-expanded');
+  // The fullscreen control is installed by the interactive Mapbox instance.
+  await panel.getByRole('button',{name:'Full screen',exact:true}).waitFor({state:'visible',timeout:30000});
   await panel.getByRole('button',{name:'Full screen',exact:true}).click();
   await page.locator('.hs-ab-map-full').waitFor({state:'visible'});
   await page.locator('.hs-ab-map-full').getByRole('button',{name:'Exit fullscreen',exact:true}).click();
