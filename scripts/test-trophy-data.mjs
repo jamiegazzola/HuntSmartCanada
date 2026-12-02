@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {handler} from '../netlify/lib/trophy-access.mjs'
 import {runInNewContext} from 'node:vm'
+import deployedHandler from '../netlify/functions/trophy-data.mjs'
+import {tmpdir} from 'node:os'
 
 const data = JSON.parse(gunzipSync(readFileSync('netlify/generated/trophy.json.gz')))
 const req = (payload, token) => new Request('https://localhost/.netlify/functions/trophy-data', {
@@ -94,3 +96,25 @@ assert.ok(client.includes("optional.append(el('summary','Optional filters')"))
 const css=readFileSync('trophy-data.css','utf8')
 assert.match(css,/\.hs-research-accordions\s*\{[^}]*flex-direction:column[^}]*grid-column:1\/-1/)
 console.log('Passed free collapsed research accordion markup and layout contract')
+
+// Exercise the real function entry point, not just an injected in-memory loader.
+const originalCwd=process.cwd();
+try {
+  process.chdir(tmpdir());
+  const actual=await deployedHandler(req(bc));
+  assert.equal(actual.status,200);
+  assert.deepEqual(await actual.json(),guest);
+  const catalogResponse=await deployedHandler(req({province:'BC',catalog:true}));
+  assert.equal(catalogResponse.status,200);
+  const catalog=(await catalogResponse.json()).species;
+  const candidates=catalog.filter(s=>s.wmus.includes('3-46'));
+  assert.ok(candidates.length>0,'Expected registration coverage in WMU 3-46');
+  for(const species of candidates){
+    const response=await deployedHandler(req({province:'BC',species:species.name,wmu:'3-46'}));
+    assert.equal(response.status,200,species.name+' WMU 3-46');
+    const summary=await response.json();
+    assert.ok(summary.registrations>0);
+    assert.ok(summary.timing&&Array.isArray(summary.timing.weekly));
+  }
+  console.log('PASS actual bundled function entry point, independent cwd, catalog and WMU 3-46 species');
+} finally {process.chdir(originalCwd)}

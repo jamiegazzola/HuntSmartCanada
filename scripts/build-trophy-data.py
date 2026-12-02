@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from datetime import date
 import gzip
+import base64
 import hashlib
 import json
 import math
@@ -151,6 +152,10 @@ def build(args):
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open("wb") as raw, gzip.GzipFile(fileobj=raw,mode="wb",mtime=0) as stream:
         stream.write(json.dumps(output,separators=(",",":"),allow_nan=False).encode())
+    # Embed the compressed index as an imported module. This is traced by the
+    # function bundler and does not depend on Lambda working-directory layout.
+    encoded = base64.b64encode(args.output.read_bytes()).decode("ascii")
+    args.output.with_name("trophy-payload.mjs").write_text("export default "+json.dumps(encoded)+";\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,12 @@
-import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
+import compressedIndex from '../generated/trophy-payload.mjs'
 import {handler} from '../lib/trophy-access.mjs'
 
-// Public summaries only; the underlying anonymous inspection records remain server-side.
+// Static import ensures the compressed index is bundled with this function,
+// independently of the deployed runtime's current working directory.
 let loaded
 async function load() {
-  if (!loaded) {
-    const bytes = await readFile('netlify/generated/trophy.json.gz')
-    loaded = JSON.parse(gunzipSync(bytes))
-  }
+  if (!loaded) loaded = JSON.parse(gunzipSync(Buffer.from(compressedIndex,'base64')).toString('utf8'))
   return loaded
 }
 export default handler({load})

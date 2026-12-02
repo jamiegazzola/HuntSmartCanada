@@ -71,6 +71,6 @@ export function handler({load}) {
       }
       source.scope += ' Dates marked 1900 are omitted from timing. Harvest timing is recorded harvest distribution, not effort-adjusted success. Tip spread is displayed in inches assuming the source values are millimetres (unit not explicitly documented); maxima are unverified source observations. Historical elk without an explicit subspecies in Regions 3–8 may be geographically inferred as Rocky Mountain elk.'
       return reply(200,{province,species,wmu,zone:zone || null,source,filters:opts,latest,comparisons,...report})
-    } catch { return reply(503, {error:'Trophy Data temporarily unavailable'}) }
+    } catch (error) { console.error('[trophy-data] summary failed:',error?.message||String(error)); return reply(503, {error:'Trophy Data temporarily unavailable'}) }
   }
 }
