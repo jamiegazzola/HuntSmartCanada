@@ -173,6 +173,7 @@ function renderDrawDetailPage() {
       </div>
       ${oddsChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Draw Odds History</div>${oddsChartHtml}<div class="chart-label" style="margin-top:6px">Actual draw success % · up to ${BC_ACTUAL_ODDS_YEAR} · <span style="color:#4a7fd4">- - -</span> ${wavg10}% avg</div></div>` : ''}
       ${!previewLocked&&harvestChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Harvest Success History</div>${harvestChartHtml}<div class="chart-label" style="margin-top:6px">Last 10 years · <span style="color:#4ade80">AVG ${frFmt}</span></div></div>` : ''}
+      ${window.HSPublicHarvest?.bcMarkup(r)||''}
       ${!previewLocked&&r.writeup ? (() => {
         const cleanText = t => (t||'').replace(/\u2014/g,'-').replace(/\u2013/g,'-').replace(/\u2018|\u2019/g,"'").replace(/\u201C|\u201D/g,'"');
         const parts = r.writeup.split('|||');

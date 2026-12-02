@@ -959,7 +959,7 @@ function buildBCExpandHTML(r, idPrefix) {
       <div class="ei"><div class="ei-label">Tags Available</div><div class="ei-val">${r.Tags}</div></div>
       ${!previewLocked&&r.fill_rate_alltime!=null?`<div class="ei"><div class="ei-label">Harvest Success (all-time)</div><div class="ei-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:10px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></div></div>`:''}
     </div>
-    ${oddsChartHTML}${harvestChartHTML}`;
+    ${oddsChartHTML}${harvestChartHTML}${window.HSPublicHarvest?.bcMarkup(r)||''}`;
 }
 
 function renderCards() {

@@ -842,6 +842,7 @@ function renderAbProfileBanner() {
    function insert(){if(credit)credit.after(panel);else if(detail){const hero=parent.querySelector('.dd-hero');if(hero)hero.after(panel);else parent.prepend(panel)}else parent.prepend(panel)}
    const choices=historyFor(c),code=category(c.draw);
    window.HSABSpecialHarvest?.mount(panel,c,choices,code);
+   window.HSPublicHarvest?.mountAB(panel,c);
    if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and resident harvest history.'));insert();return}
    if(!choices.length){
      panel.append(node('h3','Hunt boundary'),node('p','No verified draw-choice identifier is available for this historical hunt.'));insert();

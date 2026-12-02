@@ -80,6 +80,10 @@ python3 scripts/build-ab-harvest-history.py --out site
 python3 scripts/build-ab-special-harvest.py
 cat ab-special-harvest.js >> site/ab-cards.js
 node scripts/test-ab-special-harvest.cjs
+python3 scripts/build-public-harvest-history.py
+cat public-harvest-history.js >> site/bc-draws.js
+node --check site/bc-draws.js
+node scripts/test-public-harvest-history.cjs
 
 # Alberta source assets must be generated from the reviewed 2026 shapefile.
 # Prefer a pre-generated directory; only fetch the pinned source on a fresh preview build.
