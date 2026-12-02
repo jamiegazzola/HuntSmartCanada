@@ -120,18 +120,20 @@ async function assertABCard(page,desktop){
   await page.evaluate(()=>{abResetAll();abSelectWMU('509');if(!abSelSpecies.has('Elk'))abToggleSpecies('Elk')});
   const card=page.locator('#abCardsGrid .hs-ab-compact').filter({has:page.locator('.hs-ab-identity .card-species',{hasText:/^Antlered Elk$/})}).first();
   await card.waitFor({state:'visible',timeout:30000});
-  assert.match(await card.locator('.hs-ab-stats').innerText(),/11%/);
-  assert.match(await card.locator('.hs-ab-stats').innerText(),/3 pts/);
+  // WMU 509 resident harvest, 2016–2025: 19,30,15,12,10,24,12,16,18,15.
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/17\.1%/);
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/5 pts/);
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/2026 quota\s+13/);
   await image(page,(desktop?'desktop':'390')+'-ab-compact');
   await card.locator('.expand-toggle').click();
   const panel=card.locator('.hs-ab-research');
   await panel.locator('.hs-ab-static svg').waitFor({state:'attached',timeout:30000});
   assert.match(await panel.locator('.hs-ab-status').innerText(),/509/);
   const selector=panel.getByRole('combobox',{name:'Priority points'});
-  await selector.selectOption('3');
-  assert.match(await panel.locator('.hs-ab-observed').innerText(),/17\.6%/);
-  assert.match(await panel.locator('.hs-ab-observed').innerText(),/6 of 34/);
-  await selector.selectOption('4');
+  await selector.selectOption('5');
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/75%/);
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/6 of 8/);
+  await selector.selectOption('6');
   assert.match(await panel.locator('.hs-ab-observed').innerText(),/100%/);
   const layout=await panel.evaluate(el=>{const r=s=>{const b=el.querySelector(s).getBoundingClientRect();return {x:b.x,y:b.y,b:b.bottom,w:b.width}};return {map:r('.hs-ab-field-grid>section:first-child'),field:r('.hs-ab-field-grid>section:last-child'),analytics:r('.hs-ab-pane.hs-ab-analytics'),width:el.clientWidth}});
   assert(layout.analytics.y>=Math.max(layout.map.b,layout.field.b)-2,'Alberta analytics must follow field context '+JSON.stringify(layout));
@@ -140,7 +142,7 @@ async function assertABCard(page,desktop){
   await image(page,(desktop?'desktop':'390')+'-ab-expanded');
   await panel.getByRole('button',{name:'Full screen',exact:true}).click();
   await page.locator('.hs-ab-map-full').waitFor({state:'visible'});
-  await page.locator('.hs-ab-map-full').getByRole('button',{name:'Close full screen'}).click();
+  await page.locator('.hs-ab-map-full').getByRole('button',{name:'Exit fullscreen',exact:true}).click();
   assert.equal(await page.locator('.hs-ab-map-full').count(),0);
   await card.locator('.expand-toggle').click();
   assert.equal(await card.locator('.expand-toggle').getAttribute('aria-expanded'),'false');
