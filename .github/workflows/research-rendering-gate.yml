@@ -27,13 +27,14 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python3 -m pip install -r requirements.txt
-      - name: Full local Netlify build
+      - name: Build and validate research assets independently of external map service
         run: |
-          python3 - <<'PY'
-          import subprocess, tomllib
-          with open("netlify.toml","rb") as f:
-              subprocess.run(["bash","-lc",tomllib.load(f)["build"]["command"]],check=True)
-          PY
+          python3 scripts/build-trophy-data.py
+          node scripts/test-trophy-data.mjs
+          mkdir -p site
+          cp trophy-data.js trophy-data.css style.css homepage-polish.css site/
+          python3 scripts/build-public-harvest-history.py
+          node scripts/test-public-harvest-history.cjs
       - name: Install browser test dependency
         run: |
           npm install --no-save --package-lock=false playwright@1.55.0
