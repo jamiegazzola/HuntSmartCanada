@@ -64,7 +64,7 @@ async function onOpen(node){
  try{const d=await get(prov,s);if(!node.isConnected)return;render(d,body,prov,a);node.dataset.hsLoaded='1'}catch(e){body.textContent='Historical data unavailable. Close and reopen to retry.'}finally{delete node.dataset.hsLoading}
 }
 if(typeof document!=='undefined')document.addEventListener('toggle',e=>{if(e.target.matches?.('.hs-resident-history'))onOpen(e.target)},true);
-const api={bcArea,abArea,bcKey,abKey,metrics,annual,bcMarkup,mountAB};
+const api={chart,bcArea,abArea,bcKey,abKey,metrics,annual,bcMarkup,mountAB};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof window!=='undefined')window.HSPublicHarvest=api;
 })();

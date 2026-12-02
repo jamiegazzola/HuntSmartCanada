@@ -35,6 +35,7 @@ onAuthStateChanged(auth, async (user) => {
   if (user) {
     const isFreshSignIn = !window._authUser;
     window._authUser = user;
+    window.dispatchEvent(new Event('hs-account-changed'));
     updateAuthUI(user);
     loadUserDraws(user.uid);
     syncLoadHomeCity(user.uid);
@@ -47,6 +48,7 @@ onAuthStateChanged(auth, async (user) => {
     }
   } else {
     window._authUser = null;
+    window.dispatchEvent(new Event('hs-account-changed'));
     updateAuthUI(null);
     clearUserDraws();
   }

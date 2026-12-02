@@ -25,6 +25,8 @@ FILES=(
   "drive-time.js"
   "bc-draws.js"
   "bc-detail.js"
+  "trophy-data.js"
+  "trophy-data.css"
   "bc-filters.js"
   "bc-saved-compare.js"
   "bc-open-seasons.js"

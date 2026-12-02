@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
+      HS_BUILD_TROPHY: "1"
       CONTEXT: deploy-preview
       BRANCH: ci-release-preflight
       COMMIT_REF: ${{ github.sha }}
@@ -31,6 +32,7 @@ jobs:
           cache: npm
       - name: Install locked build dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 -m pip install -r requirements.txt
       - name: Build the actual Netlify preview command locally
         run: |
           python3 - <<'PY'
@@ -59,6 +61,7 @@ jobs:
           node --check site/maps.js
           node --check site/terrain-intelligence.js
           node --check site/bc-detail.js
+          node scripts/test-trophy-data.mjs
           node scripts/test-premium-access.cjs
           node scripts/test-premium-preview.cjs
           node --input-type=module --check < site/stripe.js
