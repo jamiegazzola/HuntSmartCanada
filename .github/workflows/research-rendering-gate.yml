@@ -1,0 +1,50 @@
+name: Research design and rendering gate
+on:
+  push:
+    branches: [research-polish-performance]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-polish-performance
+  cancel-in-progress: true
+jobs:
+  research-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HS_BUILD_TROPHY: "1"
+      CONTEXT: deploy-preview
+      BRANCH: research-polish-performance
+      COMMIT_REF: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 -m pip install -r requirements.txt
+      - name: Full local Netlify build
+        run: |
+          python3 - <<'PY'
+          import subprocess, tomllib
+          with open("netlify.toml","rb") as f:
+              subprocess.run(["bash","-lc",tomllib.load(f)["build"]["command"]],check=True)
+          PY
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Before and after rendering benchmarks
+        run: node scripts/test-research-browser.mjs
+      - name: Upload measurements and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-qa-${{ github.sha }}
+          path: research-qa/
+          if-no-files-found: warn
+          retention-days: 14

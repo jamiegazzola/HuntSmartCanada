@@ -1,0 +1,5 @@
+# Research polish release gate
+
+No merge or production deploy until before/after measurement and visual review. Benchmark source components using the actual generated datasets and local function handler, desktop 1440x900 and mobile 390x844 (4x CPU, 100ms RTT). Screenshot all three cards. Warm expansion and switching p90 <=100ms; first desktop load <=800ms; throttled mobile <=3s. Verify free access, no overflow, request deduplication and deferred graphs/tables. Isolated component measurements do not establish full-app or production page-load speed.
+
+BC result cards build hidden detail HTML only on first expansion; cap and ordering remain unchanged. Prefetch only one explicitly opened hunt and skip save-data/2G connections. Bounded backend memoization and existing client cache avoid repeated calculations. No full summary index or card-shell virtualization until results justify those additional changes. Full app navigation, mobile/desktop screenshot review and production verification remain release gates.
