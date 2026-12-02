@@ -140,19 +140,27 @@ async function assertABCard(page,desktop){
   await page.evaluate(()=>{abResetAll();abSelectWMU('509');if(!abSelSpecies.has('Elk'))abToggleSpecies('Elk')});
   const card=page.locator('#abCardsGrid .hs-ab-compact').filter({has:page.locator('.hs-ab-identity .card-species',{hasText:/^Antlered Elk$/})}).first();
   await card.waitFor({state:'visible',timeout:30000});
-  assert.match(await card.locator('.hs-ab-stats').innerText(),/11%/);
-  assert.match(await card.locator('.hs-ab-stats').innerText(),/3 pts/);
+  // Official WMU 509 resident elk rates, 2016–2025: mean 17.1%.
+  // Official 2026 AlbertaRELM choice 509: minimum drawn priority 5, quota 13.
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/17\.1%/);
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/5 pts/);
+  assert.match(await card.locator('.hs-ab-stats').innerText(),/2026 quota\s+13\b/);
   await image(page,(desktop?'desktop':'390')+'-ab-compact');
   await card.locator('.expand-toggle').click();
   const panel=card.locator('.hs-ab-research');
   await panel.locator('.hs-ab-static svg').waitFor({state:'attached',timeout:30000});
   assert.match(await panel.locator('.hs-ab-status').innerText(),/509/);
   const selector=panel.getByRole('combobox',{name:'Priority points'});
+  // 2026 official source: 0/31 at P3, 6/8 at P5, 4/4 at P6.
   await selector.selectOption('3');
-  assert.match(await panel.locator('.hs-ab-observed').innerText(),/17\.6%/);
-  assert.match(await panel.locator('.hs-ab-observed').innerText(),/6 of 34/);
-  await selector.selectOption('4');
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/^0%/);
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/0 of 31/);
+  await selector.selectOption('5');
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/75%/);
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/6 of 8/);
+  await selector.selectOption('6');
   assert.match(await panel.locator('.hs-ab-observed').innerText(),/100%/);
+  assert.match(await panel.locator('.hs-ab-observed').innerText(),/4 of 4/);
   const layout=await panel.evaluate(el=>{const r=s=>{const b=el.querySelector(s).getBoundingClientRect();return {x:b.x,y:b.y,b:b.bottom,w:b.width}};return {map:r('.hs-ab-field-grid>section:first-child'),field:r('.hs-ab-field-grid>section:last-child'),analytics:r('.hs-ab-pane.hs-ab-analytics'),width:el.clientWidth}});
   assert(layout.analytics.y>=Math.max(layout.map.b,layout.field.b)-2,'Alberta analytics must follow field context '+JSON.stringify(layout));
   if(layout.width>=650&&desktop)assert(Math.abs(layout.map.y-layout.field.y)<3&&layout.map.x<layout.field.x,'AB desktop map must precede terrain '+JSON.stringify(layout));
