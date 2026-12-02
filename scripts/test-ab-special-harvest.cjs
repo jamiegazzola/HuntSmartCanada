@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {areaKey,choiceArea,match}=require('../ab-special-harvest.js');
+const d=require('../site/ab-special-harvest.json');
+assert.equal(d.rows.length,1655);
+assert.equal(areaKey('402 / 303 / 306'),'303/306/402');
+assert.equal(areaKey('303 and 306'),null);
+const c={wmu:'108'},ch={choice:'801',label:'801 - WMU 108',years:[{year:2024},{year:2025}]};
+assert.deepEqual(match(d.rows,c,ch,10).map(r=>[r[0],r[4]]),[[2024,67],[2025,0]]);
+assert.equal(match(d.rows,c,{...ch,choice:'802'},10).length,0);
+assert.equal(match(d.rows,{wmu:'104'},null,10).length,0);
+assert.equal(match(d.rows,c,{...ch,years:[{year:2025}]},10).length,1);
+assert.equal(choiceArea(c,{label:'801 - WMU 108 and 112'}),null);
+assert.deepEqual(match(d.rows,{wmu:'300'},null,32).map(r=>r[4]),[50,63]);
+assert.equal(match(d.rows,{wmu:'212'},null,40).length,0);
+assert.equal(match(d.rows,{wmu:'410'},null,30).length,0);
+console.log('Special licence source scope, year, area, zero and choice tests passed');

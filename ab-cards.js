@@ -840,8 +840,9 @@ function renderAbProfileBanner() {
    panel.addEventListener('click',e=>e.stopPropagation());
    const credit=parent.querySelector('.hs-preview-credit');
    function insert(){if(credit)credit.after(panel);else if(detail){const hero=parent.querySelector('.dd-hero');if(hero)hero.after(panel);else parent.prepend(panel)}else parent.prepend(panel)}
-   if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and harvest information.'));insert();return}
    const choices=historyFor(c),code=category(c.draw);
+   window.HSABSpecialHarvest?.mount(panel,c,choices,code);
+   if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and resident harvest history.'));insert();return}
    if(!choices.length){
      panel.append(node('h3','Hunt boundary'),node('p','No verified draw-choice identifier is available for this historical hunt.'));insert();
      if(!choices.length&&typeof loadABData==='function'&&typeof AB_DATA!=='undefined'&&!AB_DATA.length)loadABData().then(()=>{if(panel.isConnected){panel.remove();mount(parent,c,detail)}}).catch(()=>{});return;
