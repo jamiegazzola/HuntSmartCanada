@@ -15,7 +15,7 @@ const original=Object.fromEntries(names.map(name=>[name,execFileSync('git',['sho
 const upgraded=Object.fromEntries(await Promise.all(names.map(async name=>[name,await readFile(name==='public-harvest-history.js'?name:'site/'+name)])))
 const report=[],failures=[]
 const check=(ok,msg)=>{if(!ok)failures.push(msg)}
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp'}
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp'}
 let calls=0
 const server=createServer(async(req,res)=>{
  try{
@@ -29,8 +29,8 @@ const server=createServer(async(req,res)=>{
   if(match){
    const [,v,name]=match,assets=v==='before'?original:upgraded
    if(name==='index.html'){
-    res.setHeader('Content-Type','text/html')
-    res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/homepage-polish.css"><link rel="stylesheet" href="/'+v+'/trophy-data.css"><script defer src="/'+v+'/public-harvest-history.js"></script><script defer src="/'+v+'/trophy-data.js"></script><style>:root{--bg-primary:#111714;--bg-secondary:#1a211d;--text-primary:#e5eee5;--text-secondary:#aabcb0;--border:#33423b}body{margin:0;padding:16px;background:#101613;color:#e5eee5;font-family:DM Sans,Arial,sans-serif}main{max-width:760px;margin:0 auto}</style></head><body><main></main><script>window.addEventListener("DOMContentLoaded",()=>{document.querySelector("main").innerHTML=HSTrophyData.bcMarkup({Species:"Moose",MU:"6-23",Zone:"B"});})</script></body></html>');return
+    res.setHeader('Content-Type','text/html; charset=utf-8')
+    res.end('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/homepage-polish.css"><link rel="stylesheet" href="/'+v+'/trophy-data.css"><script defer src="/'+v+'/public-harvest-history.js"></script><script defer src="/'+v+'/trophy-data.js"></script><style>:root{--bg-primary:#111714;--bg-secondary:#1a211d;--text-primary:#e5eee5;--text-secondary:#aabcb0;--border:#33423b}body{margin:0;padding:16px;background:#101613;color:#e5eee5;font-family:DM Sans,Arial,sans-serif}main{max-width:760px;margin:0 auto}</style></head><body><main></main><script>window.addEventListener("DOMContentLoaded",()=>{document.querySelector("main").innerHTML=HSTrophyData.bcMarkup({Species:"Moose",MU:"6-23",Zone:"B"});})</script></body></html>');return
    }
    if(assets[name]){res.setHeader('Content-Type',mime[extname(name)]);res.end(assets[name]);return}
   }
