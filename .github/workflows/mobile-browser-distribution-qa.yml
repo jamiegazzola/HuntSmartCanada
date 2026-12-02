@@ -19,6 +19,10 @@ on:
       - bc-filters.js
       - bc-draws.js
       - bc-detail.js
+      - bc-draws.js
+      - ab-cards.js
+      - trophy-data.js
+      - trophy-data.css
       - bc-open-seasons.js
       - ux-polish.css
       - style.css
@@ -75,11 +79,21 @@ jobs:
           assert 'hs-preview-species-back' in Path('site/species-map/index.html').read_text(), 'Preview species map route missing'
           print("Build succeeded and mobile browser/species distribution integration is present.")
           PY
-      - name: Install Chromium
+      # Keep the build on the host, and run the unchanged browser journeys
+      # with matching, preinstalled browser binaries and OS dependencies.
+      - name: Install pinned Playwright package
+        timeout-minutes: 3
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.55.0
+      - name: Prepare pinned Playwright browser image
+        timeout-minutes: 6
         run: |
-          npm install --no-save playwright@1.55.0
-          npx playwright install --with-deps chromium
-          npx playwright install --with-deps webkit
+          for attempt in 1 2; do
+            if timeout 150s docker pull mcr.microsoft.com/playwright:v1.55.0-noble; then
+              exit 0
+            fi
+            echo "::warning::Playwright image pull attempt $attempt failed"
+          done
+          exit 1
       - name: Static syntax checks
         run: |
           node --check mobile-pwa-shell.js
@@ -103,11 +117,17 @@ jobs:
       - name: Responsive browser and standalone regression
         env:
           URL: ${{ github.event_name == 'pull_request' && format('https://deploy-preview-{0}--huntsmartcanada.netlify.app', github.event.pull_request.number) || 'https://huntsmartcanada.ca' }}
-        run: node scripts/mobile-browser-preview-qa.cjs
+        run: |
+          docker run --rm --init --ipc=host \
+            --volume "$GITHUB_WORKSPACE:/work" --workdir /work --env URL \
+            mcr.microsoft.com/playwright:v1.55.0-noble node scripts/mobile-browser-preview-qa.cjs
       - name: iOS WebKit mobile user-journey regression
         env:
           URL: ${{ github.event_name == 'pull_request' && format('https://deploy-preview-{0}--huntsmartcanada.netlify.app', github.event.pull_request.number) || 'https://huntsmartcanada.ca' }}
-        run: node scripts/webkit-mobile-ux-qa.cjs
+        run: |
+          docker run --rm --init --ipc=host \
+            --volume "$GITHUB_WORKSPACE:/work" --workdir /work --env URL \
+            mcr.microsoft.com/playwright:v1.55.0-noble node scripts/webkit-mobile-ux-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
