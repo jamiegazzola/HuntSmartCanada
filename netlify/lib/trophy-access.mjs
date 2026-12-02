@@ -1,4 +1,5 @@
 import policy from '../../premium-access.cjs'
+import {selection,filtered,summarize,benchmark} from './trophy-summary.mjs'
 
 const project = 'huntsmart-canada'
 
@@ -75,8 +76,8 @@ export function handler({verify, entitled, load}) {
       let wmu = String(input.wmu || '')
       if (province === 'BC') wmu = wmu.replace(/^(\d)-0+(\d+)$/, '$1-$2')
       const zone = String(input.zone || '').toUpperCase().replace(/^(\d)-0+(\d+[A-Z]+)$/, '$1-$2')
-      if (!species || !/^(?:all|\d-\d{1,2}|\d{3})$/.test(wmu)
-          || (zone && (province !== 'BC' || !/^\d-\d{1,2}[A-Z]+$/.test(zone)))) {
+      if (!species || !/^(?:all|r[1-8]|r7[AB]|\d-\d{1,2}|\d{3}[A-Z]?)$/.test(wmu)
+          || (wmu.startsWith('r') && province!=='BC') || (zone && (province !== 'BC' || !/^\d-\d{1,2}[A-Z]+$/.test(zone)))) {
         return reply(404,{error:'No matching registration series'})
       }
       const group = data.groups[[province,species,wmu,zone].join('|')]
@@ -84,7 +85,27 @@ export function handler({verify, entitled, load}) {
       const source = {...sources[province]}
       if (province === 'BC' && ['Elk','Mountain Sheep'].includes(species)) source.scope += ' This series covers inspections without a recorded subspecies.'
       if (province === 'AB') source.scope += ' Left and right horn measurements are available through 2024. The 2025 column order supports only the verified longest horn and mean base circumference.'
-      return reply(200,{province,species,wmu,zone:zone || null,source,...group})
+      const key = [province,species,wmu,zone].join('|')
+      const provincialKey = [province,species,'all',''].join('|')
+      const observations = data.observations[key]
+      const provincial = data.observations[provincialKey]
+      const metadata = data.metadata[province]
+      const latest = Math.max(...data.groups[provincialKey].years.map(row=>row[0]))
+      const opts = selection(input,latest)
+      if(!opts)return reply(400,{error:'Invalid time or sex filter'})
+      const rows = filtered(observations,opts)
+      const report = summarize(rows,metadata)
+      const comparisons = []
+      if(wmu!=='all'){
+        if(province==='BC'&&!wmu.startsWith('r')){
+          const region = 'r'+wmu[0]
+          const regional = data.observations[[province,species,region,''].join('|')]
+          if(regional)comparisons.push({label:'Region '+wmu[0],metrics:benchmark(filtered(regional,opts),metadata)})
+        }
+        comparisons.push({label:province==='BC'?'All BC':'All Alberta',metrics:benchmark(filtered(provincial,opts),metadata)})
+      }
+      source.scope += ' Dates marked 1900 are omitted from timing. Harvest timing is recorded harvest distribution, not effort-adjusted success. Tip spread uses unconfirmed source units; maxima are unverified source observations. Historical elk without an explicit subspecies in Regions 3–8 may be geographically inferred as Rocky Mountain elk.'
+      return reply(200,{province,species,wmu,zone:zone || null,source,filters:opts,latest,comparisons,...report})
     } catch { return reply(503, {error:'Trophy Data temporarily unavailable'}) }
   }
 }

@@ -20,6 +20,10 @@ DEFINITIONS_SHA256 = "297eded547364d6f738676d2cee801f210dd4ba39f3142a7116f609875
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = {
     "ageYears": ["Age", "years"],
+    "combinedAntlerPoints": ["Combined antler points", "points"],
+    "combinedBrowTines": ["Combined brow tines", "tines"],
+    "combinedSkullMm": ["Combined skull length and width", "mm"],
+    "tipSpreadRaw": ["Antler tip spread (unit unconfirmed)", "raw units"],
     "skullLengthMm": ["Skull length", "mm"],
     "skullWidthMm": ["Skull width", "mm"],
     "leftAntlerPoints": ["Left antler points", "points"],
@@ -99,7 +103,39 @@ def measurements(r, old):
                 values[f"{label}AntlerPoints"] = total
             if isinstance(brow, int) and brow >= 0 and (total is None or brow <= total):
                 values[f"{label}BrowTines"] = brow
+    for first, second, combined in (("leftAntlerPoints", "rightAntlerPoints", "combinedAntlerPoints"), ("leftBrowTines", "rightBrowTines", "combinedBrowTines"), ("skullLengthMm", "skullWidthMm", "combinedSkullMm")):
+        if first in values and second in values:
+            values[combined] = values[first] + values[second]
+    if not old and r["Species"] in ("CARI", "ELK", "MOOS"):
+        spread = r.get("Tip Spread")
+        if isinstance(spread, (int, float)) and spread > 0:
+            values["tipSpreadRaw"] = spread
     return {key: value for key, value in values.items() if value is not None}
+
+
+def reporting_region(r, wmu):
+    raw = str(r.get("Region") or "").upper()
+    if re.fullmatch(r"[1-8]", raw) and raw == "7":
+        sub = str(r.get("Sub Region") or "").upper()
+        if sub in ("A", "B"):
+            raw += sub
+    if not re.fullmatch(r"(?:[1-8]|7[AB])", raw):
+        return wmu[0] if wmu else None
+    if wmu and wmu[0] != raw[0]:
+        # Conflicting geographic fields cannot establish a reporting region.
+        return None
+    return raw
+
+
+def animal_sex(r, old):
+    if old:
+        return {"M": "male", "F": "female"}.get(r.get("Sex"), "unknown")
+    cls = str(r.get("Animal Class") or "").lower()
+    if re.search(r"\b(female|nanny|cow|ewe)\b", cls):
+        return "female"
+    if re.search(r"\b(male|billy|bull|ram)\b", cls):
+        return "male"
+    return "unknown"
 
 
 def read_bc(workbook_path, audit=None):
@@ -167,6 +203,9 @@ def read_bc(workbook_path, audit=None):
                 if wmu not in units:
                     wmu = None
                     audit["unmappedWmu"] += 1
+                region = reporting_region(r, wmu)
+                if species == "Elk" and region and region[0] in "345678":
+                    subspecies = "Rocky Mountain Elk"
                 area = str(r["LEH Hunt Area"] or "").strip().upper()
                 zone = None
                 if wmu and re.fullmatch(rf"{unit}[A-Z]", area) and (old or r["LEH Flag"] == 1):
@@ -176,7 +215,8 @@ def read_bc(workbook_path, audit=None):
                 audit[sheet_name] += 1
                 yield {
                     "province": "BC", "species": species, "subspecies": subspecies, "wmu": wmu, "zone": zone,
-                    "date": dt.isoformat() if isinstance(dt, date) else None,
+                    "date": dt.isoformat() if isinstance(dt, date) and dt.year != 1900 else None,
+                    "region": region, "sex": animal_sex(r, old),
                     "year": year, "metrics": measurements(r, old),
                 }
     finally:

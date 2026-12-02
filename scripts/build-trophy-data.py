@@ -70,10 +70,12 @@ class Group:
         self.months = Counter()
         self.first = self.last = None
         self.values = defaultdict(lambda: defaultdict(list))
+        self.observations = []
 
     def add(self, record):
         year = record["year"]
         self.years[year] += 1
+        self.observations.append([year, record.get("date"), record.get("sex", "unknown"), record.get("wmu"), record.get("region"), record["metrics"]])
         if record.get("date"):
             stamp = date.fromisoformat(record["date"])
             self.months[stamp.month] += 1
@@ -103,13 +105,14 @@ class Group:
 
 def build(args):
     units, zones = boundaries()
-    output = {"catalog": {}, "groups": {}}
+    output = {"catalog": {}, "groups": {}, "observations": {}, "metadata": {"BC": BC_METRICS, "AB": AB_METRICS}}
     for province, reader, definitions, path in [
         ("BC", read_bc, BC_METRICS, args.bc), ("AB", read_ab, AB_METRICS, args.ab)
     ]:
         groups = defaultdict(Group)
         catalog = defaultdict(set)
         record_count = 0
+        region_list = defaultdict(set)
         for row in reader(source_file(province,path)):
             record_count += 1
             name, unit, zone = row["species"], row["wmu"], row.get("zone")
@@ -119,6 +122,11 @@ def build(args):
             for label in named_series:
                 groups[label,"all",""].add(row)
                 catalog[label]
+                if province == "BC" and row.get("region"):
+                    region = row["region"]
+                    for reg in {region, region[0]}:
+                        groups[label,"r"+reg,""].add(row)
+                        region_list[label].add(reg)
                 if unit not in units[province]:
                     continue
                 groups[label,unit,""].add(row)
@@ -133,9 +141,11 @@ def build(args):
         for name, unit, zone in sorted(groups):
             if zone:
                 zone_list[name].append([unit, zone])
-        output["catalog"][province] = [dict(name=k,wmus=sorted(v),zones=zone_list[k]) for k,v in sorted(catalog.items())]
+        output["catalog"][province] = [dict(name=k,wmus=sorted(v),zones=zone_list[k],regions=sorted(region_list[k])) for k,v in sorted(catalog.items())]
         for (species,wmu,zone),group in groups.items():
-            output["groups"]["|".join((province,species,wmu,zone))] = group.summary(definitions)
+            key = "|".join((province,species,wmu,zone))
+            output["groups"][key] = group.summary(definitions)
+            output["observations"][key] = group.observations
         print(province, record_count,
               "registrations,",len(catalog),"species,",len(groups),"summaries")
     args.output.parent.mkdir(parents=True,exist_ok=True)

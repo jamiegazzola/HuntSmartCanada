@@ -116,6 +116,7 @@ def read_ab(path):
             if age is not None and age.is_integer() and age > 0:
                 metrics["age"] = int(age)
             yield {"province": "AB", "species": "Bighorn Sheep", "wmu": wmu if wmu in wmus else None,
-                   "year": year, "date": iso_date, "metrics": metrics}
+                   "year": year, "date": iso_date, "metrics": metrics,
+                   "sex": {"m":"male","male":"male","f":"female","female":"female"}.get(str(row[4]).strip().lower(),"unknown")}
     finally:
         workbook.close()
