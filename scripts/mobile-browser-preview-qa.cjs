@@ -149,7 +149,9 @@ async function assertABCard(page,desktop){
   await card.locator('.expand-toggle').click();
   const panel=card.locator('.hs-ab-research');
   await panel.locator('.hs-ab-static svg').waitFor({state:'attached',timeout:30000});
-  assert.match(await panel.locator('.hs-ab-status').innerText(),/509/);
+  assert.equal(await panel.getByRole('combobox',{name:'Draw choice'}).inputValue(),'509');
+  assert.match(await panel.locator('.hs-ab-zone-badge').innerText(),/\b509\b/);
+  assert.match(await panel.locator('.hs-ab-status').innerText(),/Official 2026 hunt boundary/);
   const selector=panel.getByRole('combobox',{name:'Priority points'});
   // 2026 official source: 0/31 at P3, 6/8 at P5, 4/4 at P6.
   await selector.selectOption('3');
