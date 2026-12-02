@@ -299,7 +299,7 @@
     const save=q(card,'.star-btn');
     if (save) { save.setAttribute('aria-label',save.classList.contains('starred')?'Remove saved hunt':'Save hunt'); save.setAttribute('aria-pressed',String(save.classList.contains('starred'))); }
     const code = [...card.querySelectorAll('.card-expand .ei')].find(el=>q(el,'.ei-label')?.textContent.trim().toLowerCase()==='draw code');
-    const codeValue=code ? q(code,'.ei-val')?.textContent.trim() : '';
+    const codeValue=card.dataset.huntCode || (code ? q(code,'.ei-val')?.textContent.trim() : '');
     if (codeValue) {
       const label=document.createElement('span');
       label.className='hs-v4-card-code';

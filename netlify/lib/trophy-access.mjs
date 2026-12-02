@@ -21,6 +21,7 @@ function reply(status, body) {
 }
 
 export function handler({load}) {
+  const memo=new Map();
   return async function(request) {
     if (request.method !== 'POST') return reply(405, {error:'POST required'})
     let input
@@ -58,6 +59,8 @@ export function handler({load}) {
       const latest = Math.max(...data.groups[provincialKey].years.map(row=>row[0]))
       const opts = selection(input,latest)
       if(!opts)return reply(400,{error:'Invalid time or sex filter'})
+      const cacheKey=JSON.stringify([key,opts]);
+      if(memo.has(cacheKey))return reply(200,memo.get(cacheKey));
       const rows = filtered(observations,opts)
       const report = summarize(rows,metadata)
       const comparisons = []
@@ -70,7 +73,9 @@ export function handler({load}) {
         comparisons.push({label:province==='BC'?'All BC':'All Alberta',metrics:benchmark(filtered(provincial,opts),metadata)})
       }
       source.scope += ' Dates marked 1900 are omitted from timing. Harvest timing is recorded harvest distribution, not effort-adjusted success. Tip spread is displayed in inches assuming the source values are millimetres (unit not explicitly documented); maxima are unverified source observations. Historical elk without an explicit subspecies in Regions 3–8 may be geographically inferred as Rocky Mountain elk.'
-      return reply(200,{province,species,wmu,zone:zone || null,source,filters:opts,latest,comparisons,...report})
+      const response={province,species,wmu,zone:zone || null,source,filters:opts,latest,comparisons,...report};
+      memo.set(cacheKey,response);if(memo.size>64)memo.delete(memo.keys().next().value);
+      return reply(200,response)
     } catch (error) { console.error('[trophy-data] summary failed:',error?.message||String(error)); return reply(503, {error:'Trophy Data temporarily unavailable'}) }
   }
 }

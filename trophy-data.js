@@ -11,7 +11,7 @@
     return node;
   };
   function units(province, value) {
-    const pattern = province === 'BC' ? /^[1-8]-\d{1,2}$/ : /^[1-5]\d{2}[A-Z]?$/;
+    const pattern = province === 'BC' ? /^[1-8]-\d{1,2}$/ : /^\d{3}[A-Z]?$/;
     const parts = String(value ?? '').toUpperCase().split(/\s*(?:,|\/|&|\band\b)\s*/i).map(s => s.trim().replace(/[*+]+$/,''));
     return parts.every(s => pattern.test(s)) ? [...new Set(parts)] : [];
   }
@@ -82,6 +82,7 @@
   }
   function group(className){return el('div',null,className)}
   function disclosure(label){const d=el('details',null,'hs-research-more');d.append(el('summary',label));return d}
+  function lazyDisclosure(label,build){const d=disclosure(label);d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.built){build(d);d.dataset.built='1'}});return d}
   function segmented(label,options,initial,onChange){
     const root=group('hs-research-segments');root.setAttribute('role','group');root.setAttribute('aria-label',label);
     for(const [value,title] of options){
@@ -99,6 +100,7 @@
   }
   function selector(text, values, change) {
     const label=el('label',text), select=el('select');
+    if(text==='Measurement')label.className='hs-research-measure-select';
     for (const [value,title] of values) {const opt=el('option',title);opt.value=value;select.append(opt)}
     select.addEventListener('change',()=>change(select.value));
     label.append(select);return label;
@@ -109,13 +111,13 @@
     const series=rows.map(([k,v])=>[k,unitValue(v,unit)]);
     const graph=window.HSPublicHarvest?.chart(series);
     if (graph) {graph.setAttribute('aria-label',title+'. Exact values follow.');target.append(graph)}
-    const details=disclosure('Exact values'), table=el('table'), head=table.createTHead().insertRow(),body=table.createTBody();
+    const details=lazyDisclosure('Exact values',d=>{const table=el('table'), head=table.createTHead().insertRow(),body=table.createTBody();
     for (const label of [firstLabel,title,...(withN?['Sample size']:[])]) {const th=el('th',label);th.scope='col';head.append(th)}
     for (const [yr,value,n] of [...rows].reverse()) {
       const tr=body.insertRow();tr.insertCell().textContent=yr;tr.insertCell().textContent=metricValue(value,unit);
       if(withN)tr.insertCell().textContent=number(n);
     }
-    details.append(table);target.append(details);
+    d.append(table)});target.append(details);
   }
   function bars(target, title, rows, format, valueFormat=number, highlight=null) {
     if (!rows?.length) return;
@@ -142,7 +144,7 @@
       if(count<=18||age===first||age===last||age%5===0){const label=document.createElementNS(ns,'text');label.setAttribute('x',x+(w-3)/2);label.setAttribute('y','110');label.setAttribute('text-anchor','middle');label.setAttribute('fill','currentColor');label.setAttribute('font-size','9');label.textContent=age;svg.append(label)}
     }
     target.append(svg);
-    const exact=disclosure('Age counts');bars(exact,'',rows,v=>number(v)+' yr');target.append(exact);
+    target.append(lazyDisclosure('Age counts',d=>bars(d,'',rows,v=>number(v)+' yr')));
   }
   function measurement(target, metric, comparisons=[],place='Selected area') {
     const unit=metric.unit, name=metricName(metric), fmt=v=>metricValue(v,unit);
@@ -196,10 +198,10 @@
       target.append(record);
     }
     if(metric.history?.length||metric.byAge?.length){
-      const details=disclosure('Historical trends');
-      history(details,metric.history,'Annual mean ('+unitLabel(unit)+')',true,unit);
-      history(details,metric.byAge,'Mean by measured age ('+unitLabel(unit)+')',true,unit,'Age');
-      target.append(details);
+      target.append(lazyDisclosure('Historical trends',d=>{
+        history(d,metric.history,'Annual mean ('+unitLabel(unit)+')',true,unit);
+        history(d,metric.byAge,'Mean by measured age ('+unitLabel(unit)+')',true,unit,'Age');
+      }));
     }
   }
   function weekLabel(k){
@@ -255,7 +257,7 @@
     target.append(el('p','Recorded harvest distribution, not effort-adjusted success.','trophy-caption'));
   }
   function render(node,target,state,data,wmu,zone) {
-    target.replaceChildren();
+    target.removeAttribute('aria-busy');target.replaceChildren();
     const place=wmu==='all' ? provinceLabel(node) : wmu.startsWith('r')?'Region '+wmu.slice(1):zone ? 'Hunt zone '+zone : 'WMU '+wmu;
     const head=group('hs-research-meta');
     const range=data.dateRange?data.dateRange[0].slice(0,4)+'–'+data.dateRange[1].slice(0,4):'';
@@ -287,7 +289,7 @@
     return String(id).toUpperCase().replace(/^([1-8])-0(\d)/,'$1-$2');
   }
   function status(response,target,retry) {
-    const message=el('p');message.setAttribute('role','status');target.replaceChildren(message);
+    const message=el('p');message.setAttribute('role','status');target.removeAttribute('aria-busy');target.replaceChildren(message);
     if(response===400)message.textContent='Choose a valid calendar year range.';
     else if(response===404)message.textContent='No verified registrations for the selected species and reporting area.';
     else{message.textContent='Research data could not load.';target.append(action('Retry',retry))}
@@ -301,10 +303,11 @@
     const current=seq=>node.isConnected&&active.get(node)===state&&state.sequence===seq;
     async function request(payload,show,retry) {
       const seq=++state.sequence;
-      const loading=el('p','Loading research…','trophy-caption');loading.setAttribute('role','status');target.replaceChildren(loading);
+      const loading=group('hs-research-skeleton');loading.setAttribute('role','status');loading.setAttribute('aria-label','Loading research data');target.setAttribute('aria-busy','true');
+      for(let i=0;i<3;i++)loading.append(el('span'));target.replaceChildren(loading);
       try {
         const data=await getSummary({province,...payload});
-        if(current(seq))show(data);
+        if(current(seq)){target.removeAttribute('aria-busy');show(data)}
       }catch(error){if(current(seq))status(error.status||0,target,retry)}
     }
     let selectedArea=null, filters={window:'all',sex:'all'};
@@ -333,7 +336,7 @@
     }),custom,selector('Animal sex',[['all','All recorded classes'],['male','Male'],['female','Female'],['unknown','Unknown']],v=>{filters={...filters,sex:v};refreshArea()}));
     if(node.hasAttribute('data-explorer')){
       body.replaceChildren(controls,target);
-      const retry=()=>open(node);
+      const retry=()=>{reset(node);open(node)};
       await request({catalog:true},catalog=>{
         const rows=catalog.species;
         if(!rows?.length){status(404,target);return}
@@ -355,7 +358,7 @@
     const species=node.dataset.species, available=units(province,node.dataset.wmu);
     const areas=available.map(wmu=>({wmu,label:'WMU '+wmu}));
     // Footnoted/partial hunt descriptions do not establish an exact zone key.
-    if(province==='BC'&&available.length===1&&/^[A-Z]$/.test(node.dataset.zone)){
+    if(province==='BC'&&available.length===1&&!/[*+]/.test(node.dataset.wmu)&&/^[A-Z]$/.test(node.dataset.zone)){
       const wmu=available[0],zone=normalizeUnit(wmu)+node.dataset.zone;
       areas.push({wmu,zone,label:'Hunt zone '+zone});
     }
@@ -366,10 +369,18 @@
     controls.append(optional);
     selectArea(0);
   }
+  // Prefetch only a single explicitly opened hunt, never every result card.
+  // Sharing the default request key prevents duplicate network work.
+  function prefetch(province,species,wmu){
+    if(navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||''))return;
+    const area=units(province,wmu)[0];if(!species||!area)return;
+    const task=()=>getSummary({province,species,wmu:area,window:'all',sex:'all'}).catch(()=>{});
+    if(typeof requestIdleCallback==='function')requestIdleCallback(task,{timeout:1000});else setTimeout(task,100);
+  }
   function refresh(){document.querySelectorAll('details.hs-trophy[open]').forEach(node=>open(node))}
   document.addEventListener('toggle',e=>{if(e.target.matches?.('details.hs-trophy'))open(e.target)},true);
   document.addEventListener('visibilitychange',refresh);
   window.addEventListener('pagehide',e=>{if(!e.persisted){document.querySelectorAll('details.hs-trophy').forEach(reset);summaries.clear()}});
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
-  window.HSTrophyData={markup,bcMarkup,mountAB,setZone,preferredMetric,metricValue,getSummary};
+  window.HSTrophyData={markup,bcMarkup,mountAB,setZone,preferredMetric,metricValue,getSummary,prefetch};
 })();

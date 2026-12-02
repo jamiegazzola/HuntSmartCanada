@@ -38,7 +38,7 @@ function chart(series){
  for(const row of series){if(!finite(row[1])||(run.length&&row[0]!==run.at(-1)[0]+1)){if(run.length)runs.push(run);run=[]}if(finite(row[1]))run.push(row)}
  if(run.length)runs.push(run);
  for(const r of runs){
-   if(r.length>1){const line=r.map(([yr,v])=>x(yr)+','+y(v)).join(' ');n('polygon',{points:x(r[0][0])+',108 '+line+' '+x(r.at(-1)[0])+',108',fill:'#7bb28a','fill-opacity':'.12'});n('polyline',{points:line,fill:'none',stroke:'#86be99','stroke-width':1.8,'stroke-linejoin':'round','stroke-linecap':'round'})}
+   if(r.length>1){const line=r.map(([yr,v])=>x(yr)+','+y(v)).join(' ');n('polygon',{points:x(r[0][0])+',108 '+line+' '+x(r.at(-1)[0])+',108',fill:'#7bb28a','fill-opacity':'.15'});n('polyline',{points:line,fill:'none',stroke:'#86be99','stroke-width':1.8,'stroke-linejoin':'round','stroke-linecap':'round'})}
    for(const [yr,v] of r){const dot=n('circle',{cx:x(yr),cy:y(v),r:r.length===1?2.4:1.35,fill:'#86be99'});const title=document.createElementNS(ns,'title');title.textContent=yr+': '+fmt(v);dot.append(title)}
  }
  return svg;
@@ -64,9 +64,9 @@ function render(d,body,prov,area){
  const full=prov==='BC'?['Estimated harvest','Estimated resident hunters','Animals / 100 hunters','Hunter days / animal']:sheep?['Registered harvest']:['Estimated harvest','Reported hunter success (%)'];
  const update=i=>{
    for(const [j,b] of [...switcher.children].entries())b.setAttribute('aria-pressed',String(j===i));
-   const series=annual(rows,prov,i);view.replaceChildren();const svg=chart(series);if(svg){svg.setAttribute('aria-label',full[i]+' by year');view.append(svg)}else view.append(el('p','No reported values for this metric.'));
-   const table=el('details',null,'hs-research-more');table.append(el('summary','Annual values'));const t=el('table');t.className='hs-research-exact-table';
-   for(const [yr,v] of [...series].reverse()){const tr=el('tr');tr.append(el('td',String(yr)),el('td',fmt(v)));t.append(tr)}table.append(t);view.append(table)
+   const series=annual(rows,prov,i);view.replaceChildren();const svg=chart(series);if(svg){svg.setAttribute('aria-label',full[i]+' by year');view.append(svg);const tip=el('div',null,'hs-research-chart-tip');tip.setAttribute('aria-live','polite');view.append(tip);svg.setAttribute('tabindex','0');let cursor=series.length-1;const show=j=>{cursor=Math.max(0,Math.min(series.length-1,j));const [yr,v]=series[cursor];tip.textContent=yr+' · '+fmt(v)};svg.addEventListener('pointermove',e=>{const rect=svg.getBoundingClientRect();const year=series[0][0]+((e.clientX-rect.left)/rect.width*360-35)/315*(series.at(-1)[0]-series[0][0]);let j=0;for(let k=1;k<series.length;k++)if(Math.abs(series[k][0]-year)<Math.abs(series[j][0]-year))j=k;show(j)});svg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(cursor+(e.key==='ArrowLeft'?-1:1))}})}else view.append(el('p','No reported values for this metric.'));
+   const table=el('details',null,'hs-research-more');table.append(el('summary','Annual values'));table.addEventListener('toggle',()=>{if(!table.open||table.dataset.built)return;
+   const t=el('table');t.className='hs-research-exact-table';for(const [yr,v] of [...series].reverse()){const tr=el('tr');tr.append(el('td',String(yr)),el('td',fmt(v)));t.append(tr)}table.append(t);table.dataset.built='1'});view.append(table)
  };
  options.forEach((s,i)=>{const b=el('button',s);b.type='button';b.addEventListener('click',()=>update(i));switcher.append(b)});
  if(options.length>1)body.append(switcher);body.append(view);update(0);

@@ -140,3 +140,11 @@ try {
   }
   console.log('PASS actual bundled function entry point, independent cwd, catalog and WMU 3-46 species');
 } finally {process.chdir(originalCwd)}
+
+assert.ok(client.includes("lazyDisclosure('Historical trends'"))
+assert.ok(client.includes("lazyDisclosure('Exact values'"))
+assert.ok(client.includes("navigator.connection?.saveData"))
+const bcCards=readFileSync('bc-draws.js','utf8');
+assert.ok(bcCards.includes('if(record&&!el.dataset.filled)'))
+assert.ok(!bcCards.includes('const expandHTML = buildBCExpandHTML(r, i)'))
+console.log('Passed lazy expanded-card and deferred-table contracts')

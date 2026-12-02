@@ -823,6 +823,8 @@ function toggleCard(i) {
   const open=el.classList.contains('open');
   if (open) { el.classList.remove('open'); btn.textContent='▾ Show details'; }
   else {
+    const record=filtered[i];
+    if(record&&!el.dataset.filled){el.innerHTML=buildBCExpandHTML(record,i);el.dataset.filled='1';window.HSTrophyData?.prefetch('BC',record.Species,record.MU)}
     el.classList.add('open');
     btn.textContent='▴ Hide details';
     // Init the LEH zone map for this card if not already done
@@ -964,6 +966,7 @@ function buildBCExpandHTML(r, idPrefix) {
 
 function renderCards() {
   const grid=document.getElementById('cardsGrid');
+  const renderToken=String((Number(grid.dataset.renderToken)||0)+1);grid.dataset.renderToken=renderToken;
   if (!filtered.length) {
     grid.innerHTML=`<div class="empty"><div class="empty-title">No draws found</div><p>Try adjusting your filters.</p></div>`;
     return;
@@ -979,9 +982,7 @@ function renderCards() {
     const frFmt = fr !== null ? fr + '%' : null;
     const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
 
-    const expandHTML = buildBCExpandHTML(r, i);
-
-    return `<div class="card ${cls}" style="position:relative">
+    return `<div class="card ${cls}" data-hunt-code="${String(r.Code).replace(/[^0-9A-Za-z-]/g,'')}" style="position:relative">
       <button class="star-btn ${isStarred(r) ? 'starred' : ''}" onclick="event.stopPropagation();toggleStar(${i})" title="Save draw">\u2605</button>
       <div class="card-header">
         <div>
@@ -1008,7 +1009,7 @@ function renderCards() {
         </div>
         ${typeof renderDriveTimePill === 'function' ? renderDriveTimePill('BC', r.MU) : ''}
       </div>
-      <div class="card-expand" id="exp-${i}">${expandHTML}</div>
+      <div class="card-expand" id="exp-${i}"></div>
       <button class="expand-toggle" id="expbtn-${i}" onclick="toggleCard(${i})">▾ Show details</button>
     </div>`;
   }
@@ -1022,8 +1023,7 @@ function renderCards() {
 
   if (show.length > CHUNK) {
     let offset = CHUNK;
-    const renderToken = Date.now();
-    grid.dataset.renderToken = renderToken;
+    // The render generation was advanced before rendering even an empty result.
     const overflowNote = grid.lastElementChild && grid.lastElementChild.classList.contains('overflow-note') ? grid.lastElementChild : null;
     function renderNextBCChunk() {
       // Abort if a newer render has started
@@ -1033,12 +1033,9 @@ function renderCards() {
       const batch = show.slice(offset, offset + CHUNK);
       const tmp = document.createElement('div');
       tmp.innerHTML = batch.map((r,j) => buildBCCard(r, offset+j)).join('');
-      while (tmp.firstChild) {
-        try {
-          if (overflowNote && grid.contains(overflowNote)) grid.insertBefore(tmp.firstChild, overflowNote);
-          else grid.appendChild(tmp.firstChild);
-        } catch(e) { break; }
-      }
+      const fragment=document.createDocumentFragment();
+      while(tmp.firstChild)fragment.appendChild(tmp.firstChild);
+      if(overflowNote&&grid.contains(overflowNote))grid.insertBefore(fragment,overflowNote);else grid.appendChild(fragment);
       offset += CHUNK;
       if (offset < show.length) requestAnimationFrame(renderNextBCChunk);
     }
