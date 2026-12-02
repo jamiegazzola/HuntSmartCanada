@@ -16,6 +16,8 @@ SOURCE_URL = "https://www.alberta.ca/bighorn-sheep-management"
 UNITS_REFERENCE = "https://doi.org/10.1111/1365-2664.13562"
 METRICS = {
     "age": ["Age at harvest", "years"],
+    "hornLengthDifference": ["Horn length difference (left vs right)", "cm"],
+    "hornBaseDifference": ["Base circumference difference (left vs right)", "cm"],
     "hornLongest": ["Longest horn", "cm"],
     "hornBaseAverage": ["Average horn base circumference", "cm"],
     "hornLeft": ["Left horn length", "cm"],
@@ -83,6 +85,10 @@ def measured_horns(row, year):
                     metrics["hornLeft"] = left_length
                 if right_length is not None:
                     metrics["hornRight"] = right_length
+    if 'hornLeft' in metrics and 'hornRight' in metrics:
+        metrics['hornLengthDifference'] = abs(metrics['hornLeft'] - metrics['hornRight'])
+    if 'hornBaseLeft' in metrics and 'hornBaseRight' in metrics:
+        metrics['hornBaseDifference'] = abs(metrics['hornBaseLeft'] - metrics['hornBaseRight'])
     return metrics
 
 

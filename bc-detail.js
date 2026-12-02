@@ -173,8 +173,6 @@ function renderDrawDetailPage() {
       </div>
       ${oddsChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Draw Odds History</div>${oddsChartHtml}<div class="chart-label" style="margin-top:6px">Actual draw success % · up to ${BC_ACTUAL_ODDS_YEAR} · <span style="color:#4a7fd4">- - -</span> ${wavg10}% avg</div></div>` : ''}
       ${!previewLocked&&harvestChartHtml ? `<div class="dd-chart-section"><div class="dd-card-title">Harvest Success History</div>${harvestChartHtml}<div class="chart-label" style="margin-top:6px">Last 10 years · <span style="color:#4ade80">AVG ${frFmt}</span></div></div>` : ''}
-      ${window.HSPublicHarvest?.bcMarkup(r)||''}
-      ${window.HSTrophyData?.markup('BC',r.Species,r.MU,r.Zone)||''}
       ${!previewLocked&&r.writeup ? (() => {
         const cleanText = t => (t||'').replace(/\u2014/g,'-').replace(/\u2013/g,'-').replace(/\u2018|\u2019/g,"'").replace(/\u201C|\u201D/g,'"');
         const parts = r.writeup.split('|||');
@@ -184,7 +182,7 @@ function renderDrawDetailPage() {
           ${terrain?`<div class="dd-wu-section"><div class="dd-wu-label">Terrain &amp; conditions</div><div class="dd-wu-body">${terrain}</div></div>`:''}
           ${access?`<div class="dd-wu-section"><div class="dd-wu-label">Access &amp; what to expect</div><div class="dd-wu-body">${access}</div></div>`:''}
         </div>`;
-      })() : ''}`;
+      })() : ''}<section class="hs-hunt-research">${window.HSPublicHarvest?.bcMarkup(r)||''}${window.HSTrophyData?.markup('BC',r.Species,r.MU,r.Zone)||''}</section>`;
 
   } else {
     // AB draw

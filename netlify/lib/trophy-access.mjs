@@ -44,7 +44,7 @@ function reply(status, body) {
   }})
 }
 
-export function handler({verify, entitled, load}) {
+export function handler({verify, entitled, load, requirePremium = true}) {
   return async function(request) {
     if (request.method !== 'POST') return reply(405, {error:'POST required'})
     const match = /^Bearer ([^\s]{1,8192})$/i.exec(request.headers.get('authorization') || '')
@@ -65,7 +65,7 @@ export function handler({verify, entitled, load}) {
     } catch { return reply(400, {error:'Choose a province'}) }
     const {province} = input
     try {
-      if (!await entitled(uid,match[1])) return reply(403, {error:'Premium membership required'})
+      if (requirePremium && !await entitled(uid,match[1])) return reply(403, {error:'Premium membership required'})
       const data = await load()
       const catalog = data.catalog[province]
       if (input.catalog === true) return reply(200, {species:catalog})

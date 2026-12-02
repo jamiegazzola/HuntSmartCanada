@@ -19,7 +19,7 @@
   function markup(province, species, wmu, zone = '') {
     if (!species) return '';
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    return '<details class="hs-trophy" data-province="'+esc(province)+'" data-species="'+esc(species)+'" data-wmu="'+esc(wmu)+'" data-zone="'+esc(zone)+'"><summary>Trophy Data <small>Premium</small></summary><div class="hs-trophy-body"></div></details>';
+    return '<details class="hs-trophy" data-province="'+esc(province)+'" data-species="'+esc(species)+'" data-wmu="'+esc(wmu)+'" data-zone="'+esc(zone)+'"><summary>Trophy Data</summary><div class="hs-trophy-body"></div></details>';
   }
   function mountAB(panel, card) {
     const html = markup('AB', card.species, card.wmu);
@@ -107,25 +107,64 @@
       line.append(el('span',format(k)),track,el('span',number(count)));grid.append(line);
     }target.append(grid);
   }
-  function measurement(target, metric) {
+  function displayMetric(metric) {
+    const factor = metric.unit === 'mm' ? 1/25.4 : metric.unit === 'cm' ? 1/2.54 : 1;
+    const scale = v => Number.isFinite(v) ? v * factor : v;
+    const result = {...metric, unit:factor === 1 ? metric.unit : 'in'};
+    for (const key of ['mean','p10','p50','p75','p90','p95','p99','maximum','histogramStep']) result[key]=scale(metric[key]);
+    result.history=(metric.history||[]).map(([y,v,n])=>[y,scale(v),n]);
+    result.distribution=(metric.distribution||[]).map(([v,n])=>[scale(v),n]);
+    return result;
+  }
+  function measurement(target, original) {
+    const metric=displayMetric(original);
     const list=el('dl');
     const unit=metric.unit ? ' '+metric.unit : '';
-    for(const [label,v] of [['Mean',metric.mean],['10th percentile',metric.p10],['Median',metric.p50],['90th percentile',metric.p90],['95th percentile',metric.p95]]) {
+    for(const [label,v] of [['Average',metric.mean],['Median',metric.p50],['Largest recorded',metric.maximum],['Measured animals',metric.n]]) {
       if(!Number.isFinite(v))continue;
-      const item=el('div'); item.append(el('dt',label),el('dd',number(v)+unit));list.append(item);
+      const item=el('div'); item.append(el('dt',label),el('dd',number(v)+(label==='Measured animals'?'':unit)));list.append(item);
     }
     target.append(el('p',number(metric.n)+' measured observations'),list);
-    if (metric.n < 50) target.append(el('p','Small sample. Tail percentiles appear from 50 observations.','trophy-caption'));
+    const choices=[['50',metric.p50],['25',metric.p75],['10',metric.p90],['5',metric.p95],['1',metric.p99]].filter(([,v])=>Number.isFinite(v));
+    if(choices.length){
+      const threshold=el('p',null,'hs-trophy-threshold');
+      const update=v=>{const match=choices.find(([p])=>p===v);threshold.textContent='Top '+v+'% threshold: '+number(match[1])+unit};
+      const control=selector('Top percentage of measured harvests',choices.map(([p])=>[p,'Top '+p+'%']),update);
+      const initial=choices.some(([p])=>p==='10')?'10':choices[0][0];
+      control.querySelector('select').value=initial;update(initial);target.append(control,threshold);
+    }
+    if (metric.n < 500) target.append(el('p','Extreme percentiles require larger samples. Top 25%: 20; top 10%: 50; top 5%: 100; top 1%: 500 measured animals.','trophy-caption'));
+    if (metric.key==='tipSpreadMm') target.append(el('p','Source tip spread interpreted as millimetres (inferred, not documented); values outside 250–2,000 mm excluded. This is tip spread, not necessarily maximum outside spread.','trophy-caption'));
+    if(metric.unit==='years' && Number.isFinite(metric.atLeast10)) target.append(el('p','Age 10+: '+number(100*metric.atLeast10/metric.n)+'% · Age 12+: '+number(100*metric.atLeast12/metric.n)+'% of measured animals'));
     history(target,metric.history,'Annual mean'+(metric.unit?' ('+metric.unit+')':''),true);
-    bars(target,'Age distribution · registrations',metric.distribution,age=>age+' yr');
+    bars(target,'Measurement distribution · registrations',metric.distribution,v=>number(v)+(metric.histogramStep?'–'+number(v+metric.histogramStep):'')+unit);
+  }
+  // Dryad Figure 4, Douhard et al. (2015), doi:10.5061/dryad.df81n.
+  // Means in mm; regional references, never assigned to individual WMUs.
+  const stoneReference={
+    Skeena:[[4,673.5556,316.1111],[5,794.6491,332.3036],[6,841.4410,333.8333],[7,874.5112,341.4752],[8,889.6562,339.0320],[9,911.4057,338.7373],[10,924.4205,341.0105],[11,919.5108,337.1978],[12,933.8812,340.7959],[13,939.3125,334.9787]],
+    Peace:[[4,739.8421,324.5263],[5,822.2414,341.0208],[6,860.4693,345.5886],[7,882.2427,345.2415],[8,897.5097,345.6836],[9,909.0520,346.1431],[10,912.2259,345.3193],[11,911.1149,347.4415],[12,919.1169,343.0197],[13,903.6349,343.4576]]
+  };
+  function stoneHornReference(target) {
+    const section=el('section',null,'hs-trophy-regional');
+    section.append(el('h4','Stone sheep · historical regional horn reference'),el('p','1975–2012 study harvests. Regional mean measurements by age; not local WMU statistics or individual trophy percentiles.','trophy-caption'));
+    const view=el('div');
+    const update=region=>{
+      view.replaceChildren();
+      const table=el('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+      for(const label of ['Age (yr)','Mean horn length (in)','Mean circumference (in)']){const th=el('th',label);th.scope='col';head.append(th)}
+      for(const [age,length,circ] of stoneReference[region]){const tr=body.insertRow();for(const v of [age,length/25.4,circ/25.4])tr.insertCell().textContent=number(v)}
+      view.append(table);
+    };
+    section.append(selector('Study region',[['Skeena','Skeena'],['Peace','Peace']],update),view);update('Skeena');
+    const source=el('a','Douhard et al. · Dryad dataset (Figure 4)');source.href='https://doi.org/10.5061/dryad.df81n';source.target='_blank';source.rel='noopener noreferrer';section.append(source);target.append(section);
   }
   function render(node,target,state,data,wmu,zone) {
     target.replaceChildren();
     const place=wmu==='all' ? provinceLabel(node) : zone ? 'Hunt zone '+zone : 'WMU '+wmu;
     target.append(el('h4',data.species+' · '+place),el('p',number(data.registrations)+' registrations'),el('p',data.source.scope,'trophy-caption'));
-    if(wmu!=='all'){const figure=el('figure');target.append(figure);renderMap(node,figure,state,wmu,zone,data.species)}
     const measurements=data.metrics||[];
-    const views=[['counts','Registration history'],...measurements.map((m,i)=>['m'+i,m.label+(m.unit?' ('+m.unit+')':'')])];
+    const views=[...measurements.map((m,i)=>['m'+i,m.label+(m.unit?' ('+displayMetric(m).unit+')':'')]),['counts','Registration history']];
     if(data.months?.length||data.dateRange) views.push(['dates','Harvest timing']);
     const view=el('section');
     function update(key) {
@@ -137,9 +176,14 @@
         bars(view,'Harvest month · '+number(dated)+' dated records',data.months,formatMonth);
       }else measurement(view,measurements[Number(key.slice(1))]);
     }
-    target.append(selector('Statistic',views,update),view);update('counts');
+    const preferred=['tipSpreadMm','hornLongest','ageYears','age'];
+    const first=preferred.map(k=>measurements.findIndex(m=>m.key===k)).find(i=>i>=0);
+    const initial=first===undefined?views[0][0]:'m'+first;
+    const statistic=selector('Statistic',views,update);statistic.querySelector('select').value=initial;
+    target.append(statistic,view);update(initial);
     const source=el('a',data.source.title);
     if(/^https:\/\//.test(data.source.url)){source.href=data.source.url;source.target='_blank';source.rel='noopener noreferrer'}
+    if(node.dataset.province==='BC' && data.species==='Stone Sheep') stoneHornReference(target);
     target.append(el('h4','Source'),source);
   }
   function action(label,callback) {const b=el('button',label);b.type='button';b.addEventListener('click',callback);return b}
@@ -155,7 +199,7 @@
   function status(response,target,retry) {
     const message=el('p');message.setAttribute('role','status');target.replaceChildren(message);
     if(response===401){
-      message.textContent='Sign in to view Trophy Data with your premium membership.';
+      message.textContent='Sign in to view free Trophy Data.';
       target.append(action('Sign in',()=>window.openAuthModal?.()));
     }else if(response===403)message.textContent='Trophy Data requires an active premium membership.';
     else if(response===404)message.textContent='No verified registrations for the selected species and reporting area.';

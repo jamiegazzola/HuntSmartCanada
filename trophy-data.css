@@ -26,3 +26,13 @@
 .hs-trophy-bars > div { display: grid; align-items: center; grid-template-columns: minmax(4em,auto) minmax(15px,1fr) minmax(3em,auto); gap: 8px }
 .hs-trophy-bars i { height: 6px; display: block; background: #7bb28a; border-radius: 3px }
 .hs-trophy a { color: var(--text-primary); text-decoration: underline }
+
+.hs-hunt-research, .hs-trophy, .hs-resident-history { grid-column:1 / -1; min-width:0; width:100%; max-width:100%; box-sizing:border-box; flex:0 0 100%; justify-self:stretch; align-self:start; }
+.hs-hunt-research { display:block; }
+.hs-trophy-threshold { padding:12px; border:1px solid var(--border); border-radius:8px; font-size:18px; font-weight:650; color:var(--text-primary); }
+.hs-trophy dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hs-trophy dl>div { padding:10px; border:1px solid var(--border); border-radius:7px; min-width:0; }
+.hs-trophy dd { font-size:20px; }
+.hs-trophy-regional { margin-top:16px; padding-top:12px; border-top:1px solid var(--border); }
+.hs-trophy summary,.hs-resident-history summary { overflow-wrap:normal; word-break:normal; }
+@media(max-width:480px){.hs-trophy{padding-inline:10px}.hs-trophy dd{font-size:17px}.hs-trophy table{font-size:12px}}

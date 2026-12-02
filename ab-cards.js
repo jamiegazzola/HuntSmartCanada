@@ -842,12 +842,14 @@ function renderAbProfileBanner() {
    function insert(){if(credit)credit.after(panel);else if(detail){const hero=parent.querySelector('.dd-hero');if(hero)hero.after(panel);else parent.prepend(panel)}else parent.prepend(panel)}
    const choices=historyFor(c),code=category(c.draw);
    window.HSABSpecialHarvest?.mount(panel,c,choices,code);
-   window.HSPublicHarvest?.mountAB(panel,c);
-   const trophy = window.HSTrophyData?.mountAB(panel,c);
-   if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and resident harvest history.'));insert();return}
+   const research=node('section',null,'hs-hunt-research');
+   window.HSPublicHarvest?.mountAB(research,c);
+   window.HSTrophyData?.mountAB(research,c);
+   const attachResearch=()=>{if(research.childElementCount)parent.append(research)};
+   if(window.HSResearchPreview?.locked('AB',c)){panel.append(node('h3','Hunt boundary & field research'),node('p','Unlock hunt research to view the detailed map and resident harvest history.'));insert();attachResearch();return}
    if(!choices.length){
-     panel.append(node('h3','Hunt boundary'),node('p','No verified draw-choice identifier is available for this historical hunt.'));insert();
-     if(!choices.length&&typeof loadABData==='function'&&typeof AB_DATA!=='undefined'&&!AB_DATA.length)loadABData().then(()=>{if(panel.isConnected){panel.remove();mount(parent,c,detail)}}).catch(()=>{});return;
+     panel.append(node('h3','Hunt boundary'),node('p','No verified draw-choice identifier is available for this historical hunt.'));insert();attachResearch();
+     if(!choices.length&&typeof loadABData==='function'&&typeof AB_DATA!=='undefined'&&!AB_DATA.length)loadABData().then(()=>{if(panel.isConnected){panel.remove();research.remove();mount(parent,c,detail)}}).catch(()=>{});return;
    }
    const choiceLabel=node('label','Draw choice'),select=node('select');select.setAttribute('aria-label','Draw choice');
    for(const ch of choices){const opt=node('option',ch.label||ch.choice);opt.value=ch.choice;select.append(opt)}
@@ -954,7 +956,7 @@ function renderAbProfileBanner() {
          if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==code||f.properties?.drawChoice!==selected||!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw Error('Boundary identity mismatch');
          cached={key,entry,geo};
        }
-       if(trophy)window.HSTrophyData.setZone(trophy,geo.features.map(f=>f.geometry),'Draw choice '+selected);
+
        drawStatic(staticEl,geo,entry.bbox);staticEl.hidden=false;live.hidden=true;badge.textContent=entry.areas.map(v=>/^\d+[A-Z]?$/i.test(v)?'WMU '+v:v).join(' · ');status.textContent='Official 2026 hunt boundary';desc.textContent=(entry.descriptions||[]).join(' · ');
        if(!interactive||version!==request||globalVersion!==sequence||!visible(panel))return;
        if(typeof ensureHuntMapLibrary==='function')await ensureHuntMapLibrary();
@@ -1010,13 +1012,14 @@ function renderAbProfileBanner() {
      }catch(e){if(version===request){clearFor(panel);status.textContent='Boundary or interactive map unavailable. Retry or consult the official source.'}}
      finally{if(version===request){load.disabled=false;if(active?.panel!==panel)load.hidden=false}}
    }
-   select.addEventListener('change',()=>{++request;clearFor(panel);cached=null;if(trophy)window.HSTrophyData.setZone(trophy,[],null);staticEl.replaceChildren(node('p','Loading boundary…'));renderAnalytics();requestBoundary(true)});
+   select.addEventListener('change',()=>{++request;clearFor(panel);cached=null;staticEl.replaceChildren(node('p','Loading boundary…'));renderAnalytics();requestBoundary(true)});
    renderAnalytics();insert();byPanel.set(panel,{start:()=>requestBoundary(true),close:()=>{++request;clearFor(panel);fullscreen(false)}});
    // Preserve legacy aggregate and source detail rather than conflating it with a selected choice.
    if(!detail){
      const legacy=[...parent.children].filter(el=>el!==panel&&el!==credit);
      if(legacy.length){const disclosure=node('details',null,'hs-ab-legacy');disclosure.append(node('summary','Additional historical WMU & licence data'));for(const el of legacy)disclosure.append(el);parent.append(disclosure)}
    }
+   attachResearch();
  }
  function start(parent){const panel=parent?.querySelector('.hs-ab-research');const entry=panel&&byPanel.get(panel);if(entry)requestAnimationFrame(()=>{if(visible(panel))entry.start()})}
  function stop(parent){const panel=parent?.querySelector('.hs-ab-research');byPanel.get(panel)?.close()}

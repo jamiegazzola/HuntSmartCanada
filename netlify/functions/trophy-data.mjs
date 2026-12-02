@@ -18,5 +18,7 @@ async function load() {
 export default handler({
   verify: async token => (await getAuth(app).verifyIdToken(token)).uid,
   entitled: subscriber,
+  // Free research rollout; valid Firebase sign-in still required.
+  requirePremium: false,
   load
 })
