@@ -1,4 +1,4 @@
-/* Hunt-level registration summaries. Only the signed-in request returns statistics. */
+/* Public hunt-level registration summaries; fetch only when expanded. */
 (() => {
   'use strict';
   const active = new WeakMap();
@@ -20,13 +20,21 @@
     if (!species) return '';
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const attrs=' data-province="'+esc(province)+'" data-species="'+esc(species)+'" data-wmu="'+esc(wmu)+'" data-zone="'+esc(zone)+'"';
-    return ['Trophy Data','Harvest Timing'].map((title,i)=>'<details class="hs-trophy" data-view="'+(i?'timing':'trophy')+'"'+attrs+'><summary>'+title+' <small>Premium</small></summary><div class="hs-trophy-body"></div></details>').join('');
+    return ['Trophy Data','Harvest Timing'].map((title,i)=>'<details class="hs-trophy" data-view="'+(i?'timing':'trophy')+'"'+attrs+'><summary>'+title+'</summary><div class="hs-trophy-body"></div></details>').join('');
+  }
+  function bcMarkup(card) {
+    const html=(window.HSPublicHarvest?.bcMarkup(card)||'')+markup('BC',card.Species,card.MU,card.Zone);
+    return html?'<div class="hs-research-accordions">'+html+'</div>':'';
   }
   function mountAB(panel, card) {
     const html = markup('AB', card.species, card.wmu);
-    if (!html) return null;
-    panel.insertAdjacentHTML('beforeend',html);
-    return panel.lastElementChild.previousElementSibling;
+    const resident = panel.querySelector('.hs-resident-history');
+    if (!html && !resident) return null;
+    const stack=el('div',null,'hs-research-accordions');
+    if(resident)stack.append(resident);
+    if(html)stack.insertAdjacentHTML('beforeend',html);
+    panel.append(stack);
+    return stack.querySelector('details.hs-trophy[data-view="trophy"]');
   }
   function setZone(node, shapes, label) {
     zones.set(node,{shapes,label});
@@ -210,30 +218,24 @@
   }
   function status(response,target,retry) {
     const message=el('p');message.setAttribute('role','status');target.replaceChildren(message);
-    if(response===401){
-      message.textContent='Sign in to view Trophy Data with your premium membership.';
-      target.append(action('Sign in',()=>window.openAuthModal?.()));
-    }else if(response===403)message.textContent='Trophy Data requires an active premium membership.';
-    else if(response===400)message.textContent='Choose a valid calendar year range.';
+    if(response===400)message.textContent='Choose a valid calendar year range.';
     else if(response===404)message.textContent='No verified registrations for the selected species and reporting area.';
     else{message.textContent='Trophy Data could not load.';target.append(action('Retry',retry))}
   }
   async function open(node) {
     reset(node);if(!node.open||document.hidden)return;
-    const body=node.querySelector('.hs-trophy-body'), user=window._authUser;
+    const body=node.querySelector('.hs-trophy-body');
     const controls=el('div'), target=el('div'), {province}=node.dataset;
     body.append(controls,target);
-    if(!user){status(401,target);return}
     const state={controller:new AbortController(),sequence:0};active.set(node,state);
-    const current=seq=>node.open&&node.isConnected&&active.get(node)===state&&window._authUser?.uid===user.uid&&state.sequence===seq;
+    const current=seq=>node.open&&node.isConnected&&active.get(node)===state&&state.sequence===seq;
     async function request(payload,show,retry) {
       const seq=++state.sequence;
       state.updateMap=null;
       const loading=el('p','Loading registration data…');loading.setAttribute('role','status');target.replaceChildren(loading);
       try {
-        const token=await user.getIdToken();
         if(!current(seq))return;
-        const response=await fetch('/.netlify/functions/trophy-data',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({province,...payload}),signal:state.controller.signal,cache:'no-store',redirect:'error'});
+        const response=await fetch('/.netlify/functions/trophy-data',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({province,...payload}),signal:state.controller.signal,cache:'no-store',redirect:'error'});
         if(!current(seq))return;
         if(!response.ok){status(response.status,target,retry);return}
         const data=await response.json();
@@ -259,7 +261,8 @@
       if(!from.checkValidity()||!to.checkValidity()||!from.value||!to.value||start>end){status(400,target,refreshArea);return}
       filters={...filters,window:'custom',from:start,to:end};refreshArea()
     }));
-    controls.append(selector('Years',[['all','All available years'],['30','Latest 30 years'],['20','Latest 20 years'],['10','Latest 10 years'],['5','Latest 5 years'],['custom','Custom calendar years']],v=>{
+    const optional=el('details',null,'hs-research-filters');
+    optional.append(el('summary','Optional filters'),selector('Years',[['all','All available years'],['30','Latest 30 years'],['20','Latest 20 years'],['10','Latest 10 years'],['5','Latest 5 years'],['custom','Custom calendar years']],v=>{
       custom.hidden=v!=='custom';if(v==='custom')return;
       filters={window:v,sex:filters.sex};refreshArea()
     }),custom,selector('Animal sex',[['all','All recorded classes'],['male','Male'],['female','Female'],['unknown','Unknown']],v=>{filters={...filters,sex:v};refreshArea()}));
@@ -278,7 +281,7 @@
           }));
           fetchValues(name,'all');
         };
-        controls.append(selector('Species',rows.map(s=>[s.name,s.name]),chooseSpecies),unitBox);
+        controls.append(selector('Species',rows.map(s=>[s.name,s.name]),chooseSpecies),unitBox,optional);
         chooseSpecies(rows[0].name);
       },retry);
       return;
@@ -293,13 +296,14 @@
     if(province==='BC')for(const region of [...new Set(available.map(w=>w[0]))])areas.push({wmu:'r'+region,label:'Region '+region});
     areas.push({wmu:'all',label:provinceLabel(node)});
     function selectArea(i){const a=areas[i];fetchValues(species,a.wmu,a.zone)}
-    controls.append(selector('Reporting area',areas.map((area,i)=>[String(i),area.label]),selectArea));
+    if(areas.length>1)controls.append(selector('Reporting area',areas.map((area,i)=>[String(i),area.label]),selectArea));
+    controls.append(optional);
     selectArea(0);
   }
   function refresh(){document.querySelectorAll('details.hs-trophy[open]').forEach(node=>open(node))}
   document.addEventListener('toggle',e=>{if(e.target.matches?.('details.hs-trophy'))open(e.target)},true);
-  document.addEventListener('visibilitychange',refresh);window.addEventListener('hs-account-changed',refresh);
+  document.addEventListener('visibilitychange',refresh);
   window.addEventListener('pagehide',()=>document.querySelectorAll('details.hs-trophy[open]').forEach(reset));
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
-  window.HSTrophyData={markup,mountAB,setZone};
+  window.HSTrophyData={markup,bcMarkup,mountAB,setZone};
 })();

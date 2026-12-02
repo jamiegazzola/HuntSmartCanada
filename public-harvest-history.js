@@ -9,7 +9,7 @@ function bcArea(v){const m=String(v??'').trim().match(/^([1-8])\s*-\s*(\d{1,2})[
 function abArea(v){const parts=String(v??'').trim().split(/\s*[/,]\s*/);return parts.every(p=>/^\d{3}[A-Z]?$/.test(p))?[...new Set(parts)].sort().join('/'):null}
 function bcKey(r){const s=species(r.Species,bcCodes),a=bcArea(r.MU);return s&&a?[s,a]:null}
 function abKey(c){const s=species(c.species,abCodes),a=abArea(c.wmu);return s&&a?[s,a]:null}
-function markup(province,key){if(!key)return '';return '<details class="hs-resident-history" data-hs-province="'+province+'" data-hs-species="'+key[0]+'" data-hs-area="'+key[1]+'" style="margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-secondary)"><summary style="font-weight:650;cursor:pointer;color:var(--text-primary);font-size:14px">Resident WMU harvest &amp; hunting effort</summary><div data-hs-resident-body style="font-size:13px;color:var(--text-secondary);line-height:1.5"></div></details>'}
+function markup(province,key){if(!key)return '';return '<details class="hs-resident-history" data-hs-province="'+province+'" data-hs-species="'+key[0]+'" data-hs-area="'+key[1]+'"><summary>Resident WMU harvest &amp; hunting effort</summary><div data-hs-resident-body></div></details>'}
 function bcMarkup(r){return markup('BC',bcKey(r))}
 function mountAB(panel,c){const key=abKey(c);if(!key||panel.querySelector('.hs-resident-history'))return;const wrapper=document.createElement('div');wrapper.innerHTML=markup('AB',key);panel.append(wrapper.firstElementChild)}
 const finite=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;

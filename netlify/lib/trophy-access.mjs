@@ -1,29 +1,4 @@
-import policy from '../../premium-access.cjs'
 import {selection,filtered,summarize,benchmark} from './trophy-summary.mjs'
-
-const project = 'huntsmart-canada'
-
-// Firestore enforces the caller's identity on this read. The existing billing
-// webhook owns this document; profile fields and preview credits are irrelevant.
-export async function subscriber(uid, token, fetcher = fetch) {
-  const url = 'https://firestore.googleapis.com/v1/projects/' + project
-    + '/databases/(default)/documents/billingEntitlements/' + encodeURIComponent(uid)
-  const response = await fetcher(url, {
-    headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(8000)
-  })
-  if (response.status === 404) return false
-  if (!response.ok) throw new Error('Entitlement service unavailable')
-  const { fields = {} } = await response.json()
-  const data = {
-    entitlementId: fields.entitlementId?.stringValue,
-    environment: fields.environment?.stringValue,
-    active: fields.active?.booleanValue
-  }
-  for (const field of ['expiresAt', 'gracePeriodExpiresAt']) {
-    if (fields[field]) data[field] = Object.hasOwn(fields[field], 'nullValue') ? null : fields[field].stringValue
-  }
-  return policy.validEntitlement(data, 'PRODUCTION', Date.now())
-}
 
 const sources = {
   BC: {
@@ -40,23 +15,14 @@ const sources = {
 
 function reply(status, body) {
   return Response.json(body, {status, headers: {
-    'Cache-Control': 'private, no-store', 'Netlify-CDN-Cache-Control': 'no-store',
-    'Vary': 'Authorization', 'X-Robots-Tag': 'noindex, noarchive'
+    'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, noarchive', 'X-Content-Type-Options':'nosniff'
   }})
 }
 
-export function handler({verify, entitled, load}) {
+export function handler({load}) {
   return async function(request) {
     if (request.method !== 'POST') return reply(405, {error:'POST required'})
-    const match = /^Bearer ([^\s]{1,8192})$/i.exec(request.headers.get('authorization') || '')
-    if (!match) return reply(401, {error:'Sign in required'})
-    let uid
-    try { uid = await verify(match[1]) } catch (err) {
-      if (['auth/internal-error', 'app/network-error', 'app/network-timeout'].includes(err?.code)) {
-        return reply(503, {error:'Sign-in verification temporarily unavailable'})
-      }
-      return reply(401, {error:'Sign in again'})
-    }
     let input
     try {
       const body = await request.text()
@@ -66,8 +32,7 @@ export function handler({verify, entitled, load}) {
     } catch { return reply(400, {error:'Choose a province'}) }
     const {province} = input
     try {
-      if (!await entitled(uid,match[1])) return reply(403, {error:'Premium membership required'})
-      const data = await load()
+       const data = await load()
       const catalog = data.catalog[province]
       if (input.catalog === true) return reply(200, {species:catalog})
       const raw = String(input.species || '').toLowerCase()

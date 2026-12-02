@@ -1,20 +1,26 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {handler, subscriber} from '../netlify/lib/trophy-access.mjs'
+import {handler} from '../netlify/lib/trophy-access.mjs'
+import {runInNewContext} from 'node:vm'
 
 const data = JSON.parse(gunzipSync(readFileSync('netlify/generated/trophy.json.gz')))
-const denied = async () => { throw Error('Invalid test identity') }
-const req = (payload, token='test') => new Request('https://localhost/.netlify/functions/trophy-data', {
-  method:'POST', headers: {Authorization:'Bearer '+token}, body:JSON.stringify(payload)
+const req = (payload, token) => new Request('https://localhost/.netlify/functions/trophy-data', {
+  method:'POST', headers: {'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}, body:JSON.stringify(payload)
 })
 const bc = {province:'BC',species:'Mountain Goat',wmu:'6-20',zone:'6-20A'}
 let loads = 0
-const run = (verify,entitled) => handler({verify,entitled,load(){loads++;return data}})
-const allowed = run(async ()=>'test-user',async ()=>true)
-assert.equal((await run(denied,denied)(req(bc))).status,401)
-assert.equal((await run(async ()=>'free',async ()=>false)(req({...bc,uid:'paid',premium:true}))).status,403)
+const allowed = handler({load(){loads++;return data}})
+assert.equal((await allowed(new Request('https://localhost/.netlify/functions/trophy-data'))).status,405)
+assert.equal((await allowed(req({province:'invalid'}))).status,400)
 assert.equal(loads,0)
+const guest = await (await allowed(req(bc))).json()
+assert.equal(guest.zone,'6-20A')
+assert.equal(guest.observations,undefined)
+assert.equal(guest.groups,undefined)
+assert.equal(guest.metadata,undefined)
+assert.deepEqual(await (await allowed(req(bc,'invalid-token'))).json(),guest)
+assert.deepEqual(await (await allowed(req({...bc,uid:'paid',premium:true}))).json(),guest)
 const exact = await allowed(req(bc))
 assert.equal(exact.status,200)
 assert.match(exact.headers.get('cache-control'),/no-store/)
@@ -39,19 +45,8 @@ for (const g of Object.values(data.groups)) {
     else assert.equal(m.p90,null)
   }
 }
-const fields = {entitlementId:{stringValue:'premium_maps_analytics'},environment:{stringValue:'PRODUCTION'},
-  active:{booleanValue:true},expiresAt:{nullValue:null}}
-const check = (overrides={}) => subscriber('test-user','test',async(url,init)=>{
-  assert.ok(url.endsWith('/billingEntitlements/test-user'))
-  assert.equal(init.headers.Authorization,'Bearer test')
-  return Response.json({fields:{...fields,...overrides}})
-})
-assert.equal(await check(),true)
-assert.equal(await check({environment:{stringValue:'SANDBOX'}}),false)
-assert.equal(await check({active:{booleanValue:false}}),false)
-assert.equal(await check({expiresAt:{stringValue:'2000-01-01T00:00:00Z'}}),false)
-console.log('Passed registration totals, field sample sizes, geographic identity, no-store and entitlement checks')
-
+console.log('Passed registration totals, public guest access, aggregate-only responses, geographic identity and no-store')
+ 
 const regional = await (await allowed(req({province:'BC',species:'Mountain Goat',wmu:'r6',sex:'male'}))).json()
 assert.ok(regional.registrations>100)
 assert.equal(regional.wmu,'r6')
@@ -84,3 +79,18 @@ assert.equal(weekIndex('2020-01-08'),2)
 assert.equal(weekIndex('2019-03-01'),weekIndex('2020-03-01'))
 assert.equal(quantile([1,2,3,4,5],.9),4.6)
 console.log('Passed regional, dated weekly/monthly, combined metrics, percentile and history filters')
+
+const windowStub={addEventListener(){},HSPublicHarvest:{bcMarkup(){return '<details class="hs-resident-history"><summary>Resident WMU harvest &amp; hunting effort</summary></details>'}}}
+runInNewContext(readFileSync('trophy-data.js','utf8'),{window:windowStub,document:{addEventListener(){}}})
+const markup=windowStub.HSTrophyData.bcMarkup({Species:'Moose',MU:'6-25',Zone:'A'})
+assert.match(markup,/^<div class="hs-research-accordions">/)
+assert.equal((markup.match(/<details\b/g)||[]).length,3)
+assert.match(markup,/<summary>Trophy Data<\/summary>/)
+assert.match(markup,/<summary>Harvest Timing<\/summary>/)
+assert.ok(!/Premium|<details[^>]*\bopen(?:\s|=|>)/i.test(markup))
+const client=readFileSync('trophy-data.js','utf8')
+assert.ok(!/getIdToken|_authUser|Authorization|premium membership/i.test(client))
+assert.ok(client.includes("optional.append(el('summary','Optional filters')"))
+const css=readFileSync('trophy-data.css','utf8')
+assert.match(css,/\.hs-research-accordions\s*\{[^}]*flex-direction:column[^}]*grid-column:1\/-1/)
+console.log('Passed free collapsed research accordion markup and layout contract')

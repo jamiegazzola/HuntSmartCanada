@@ -30,3 +30,35 @@
 .hs-trophy input { box-sizing:border-box; width:100%; min-height:44px; margin:4px 0; padding:6px 10px; color:var(--text-primary); font:inherit; background:var(--bg-primary); border:1px solid var(--border); border-radius:7px }
 .hs-trophy[data-view="timing"] .hs-trophy-bars > div { grid-template-columns:minmax(7em,auto) minmax(15px,1fr) minmax(3em,auto) }
 .hs-trophy table { table-layout:auto; overflow-wrap:anywhere }
+
+/* One vertical stack of full-width horizontal accordions, even inside a grid or flex card. */
+.hs-research-accordions {
+  display:flex; flex-direction:column; gap:8px; grid-column:1/-1;
+  flex:0 0 100%; align-self:stretch; width:100%; max-width:100%; min-width:0;
+  box-sizing:border-box; margin:12px 0;
+}
+details.hs-trophy,details.hs-resident-history {
+  display:block; box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+  grid-column:1/-1; align-self:stretch; flex:0 0 auto; margin:12px 0;
+  padding:0 14px; border:1px solid var(--border); border-radius:10px;
+  background:var(--bg-secondary); color:var(--text-primary); font-size:14px; text-align:left;
+}
+.hs-research-accordions > :is(details.hs-trophy,details.hs-resident-history) { margin:0; width:100%; }
+:is(details.hs-trophy,details.hs-resident-history)>summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  box-sizing:border-box; width:100%; min-height:44px; padding:12px 0; margin:0;
+  list-style:none; cursor:pointer; font-weight:650; color:var(--text-primary);
+  line-height:1.4; white-space:normal; overflow-wrap:normal; word-break:normal;
+}
+:is(details.hs-trophy,details.hs-resident-history)>summary::-webkit-details-marker { display:none }
+:is(details.hs-trophy,details.hs-resident-history)>summary::marker { content:'' }
+:is(details.hs-trophy,details.hs-resident-history)>summary::after {
+  content:''; width:8px; height:8px; flex:0 0 8px; margin-right:3px;
+  border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+}
+:is(details.hs-trophy,details.hs-resident-history)[open]>summary::after { transform:rotate(-135deg) }
+details.hs-resident-history>[data-hs-resident-body] { padding-bottom:12px; font-size:13px; color:var(--text-secondary); line-height:1.5; overflow-wrap:anywhere }
+details.hs-resident-history>[data-hs-resident-body]:empty { display:none }
+.hs-research-filters { margin:4px 0 8px; font-size:13px; }
+.hs-trophy .hs-research-filters>summary { padding:6px 0; color:var(--text-secondary); font-weight:500; }

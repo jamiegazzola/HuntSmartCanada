@@ -1,11 +1,8 @@
-import {getApps, initializeApp} from 'firebase-admin/app'
-import {getAuth} from 'firebase-admin/auth'
 import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
-import {handler, subscriber} from '../lib/trophy-access.mjs'
+import {handler} from '../lib/trophy-access.mjs'
 
-const app = getApps().find(app => app.name === 'trophy') ||
-  initializeApp({projectId:'huntsmart-canada'}, 'trophy')
+// Public summaries only; the underlying anonymous inspection records remain server-side.
 let loaded
 async function load() {
   if (!loaded) {
@@ -14,9 +11,4 @@ async function load() {
   }
   return loaded
 }
-
-export default handler({
-  verify: async token => (await getAuth(app).verifyIdToken(token)).uid,
-  entitled: subscriber,
-  load
-})
+export default handler({load})
