@@ -23,7 +23,7 @@ METRICS = {
     "combinedAntlerPoints": ["Combined antler points", "points"],
     "combinedBrowTines": ["Combined brow tines", "tines"],
     "combinedSkullMm": ["Combined skull length and width", "mm"],
-    "tipSpreadRaw": ["Antler tip spread (unit unconfirmed)", "raw units"],
+    "tipSpreadIn": ["Antler tip spread", "in"],
     "skullLengthMm": ["Skull length", "mm"],
     "skullWidthMm": ["Skull width", "mm"],
     "leftAntlerPoints": ["Left antler points", "points"],
@@ -109,7 +109,9 @@ def measurements(r, old):
     if not old and r["Species"] in ("CARI", "ELK", "MOOS"):
         spread = r.get("Tip Spread")
         if isinstance(spread, (int, float)) and spread > 0:
-            values["tipSpreadRaw"] = spread
+            # Display in inches using the working assumption that source values are mm.
+            # The pinned original workbook remains unchanged; do not round before aggregation.
+            values["tipSpreadIn"] = spread / 25.4
     return {key: value for key, value in values.items() if value is not None}
 
 
