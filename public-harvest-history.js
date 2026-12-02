@@ -29,33 +29,52 @@ function get(prov,s){
 }
 function chart(series){
  const valid=series.filter(r=>finite(r[1]));if(!valid.length)return null;
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 360 135');svg.setAttribute('role','img');svg.setAttribute('aria-label','Annual reported history; missing values are gaps');svg.style.cssText='width:100%;height:auto;display:block';
- const first=series[0][0],last=series[series.length-1][0],max=Math.max(1,...valid.map(r=>r[1])),x=y=>35+315*(y-first)/Math.max(1,last-first),y=v=>107-90*v/max;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 360 138');svg.setAttribute('class','hs-research-chart');svg.setAttribute('role','img');svg.setAttribute('aria-label','Annual reported history; missing values are gaps');
+ const first=series[0][0],last=series[series.length-1][0],max=Math.max(1,...valid.map(r=>r[1])),x=y=>35+315*(y-first)/Math.max(1,last-first),y=v=>108-90*v/max;
  function n(tag,attrs,txt){const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,String(v));if(txt!=null)a.textContent=txt;svg.append(a);return a}
- for(const v of [0,max/2,max]){n('line',{x1:35,x2:350,y1:y(v),y2:y(v),stroke:'currentColor','stroke-opacity':'.18'});n('text',{x:31,y:y(v)+3,'text-anchor':'end',fill:'currentColor','font-size':9},fmt(v))}
- for(const yr of [...new Set([first,Math.round((first+last)/2),last])])n('text',{x:x(yr),y:124,'text-anchor':yr===first?'start':yr===last?'end':'middle',fill:'currentColor','font-size':10},yr);
- let prev=null;
- for(const [yr,v] of series){if(!finite(v)){prev=null;continue}if(prev&&yr===prev[0]+1)n('line',{x1:x(prev[0]),y1:y(prev[1]),x2:x(yr),y2:y(v),stroke:'#7bb28a','stroke-width':2});const dot=n('circle',{cx:x(yr),cy:y(v),r:2.2,fill:'#7bb28a'});const title=document.createElementNS(ns,'title');title.textContent=yr+': '+fmt(v);dot.append(title);prev=[yr,v]}
+ for(const v of [0,max/2,max]){n('line',{x1:35,x2:350,y1:y(v),y2:y(v),stroke:'currentColor','stroke-opacity':'.15'});n('text',{x:30,y:y(v)+3,'text-anchor':'end',fill:'currentColor','font-size':9},fmt(v))}
+ for(const yr of [...new Set([first,Math.round(first+(last-first)/3),Math.round(first+2*(last-first)/3),last])])n('text',{x:x(yr),y:126,'text-anchor':yr===first?'start':yr===last?'end':'middle',fill:'currentColor','font-size':9},yr);
+ const runs=[];let run=[];
+ for(const row of series){if(!finite(row[1])||(run.length&&row[0]!==run.at(-1)[0]+1)){if(run.length)runs.push(run);run=[]}if(finite(row[1]))run.push(row)}
+ if(run.length)runs.push(run);
+ for(const r of runs){
+   if(r.length>1){const line=r.map(([yr,v])=>x(yr)+','+y(v)).join(' ');n('polygon',{points:x(r[0][0])+',108 '+line+' '+x(r.at(-1)[0])+',108',fill:'#7bb28a','fill-opacity':'.12'});n('polyline',{points:line,fill:'none',stroke:'#86be99','stroke-width':1.8,'stroke-linejoin':'round','stroke-linecap':'round'})}
+   for(const [yr,v] of r){const dot=n('circle',{cx:x(yr),cy:y(v),r:r.length===1?2.4:1.35,fill:'#86be99'});const title=document.createElementNS(ns,'title');title.textContent=yr+': '+fmt(v);dot.append(title)}
+ }
  return svg;
 }
 function render(d,body,prov,area){
- const rows=d.areas[area];const el=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n};
+ const rows=d.areas[area];const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;if(cls)n.className=cls;return n};
  body.replaceChildren();
- if(!rows?.length){body.append(el('p','No exact reported resident WMU match. Missing data is not zero.'));return}
+ if(!rows?.length){body.append(el('p','No exact reported resident WMU match.'));return}
  const sheep=prov==='AB'&&d.species==='bighorn-sheep';
- const scope=prov==='BC'?'Resident all-season WMU totals (general open season and LEH combined). Species-wide totals may include other classes or subspecies.':sheep?'Resident bighorn sheep compulsory registrations; all resident harvest in the reported WMU. No success denominator is provided.':'Resident harvest estimates from government annual reports; general and special licences combined.';
- body.append(el('p',(prov==='BC'?'WMU '+area[0]+'-'+Number(area.slice(1)):'Reported WMU '+area.replaceAll('/',', '))+' · '+rows[0][0]+'–'+rows.at(-1)[0]+'. '+scope+' This is not a draw-zone success probability.'));
- const tiles=el('div');tiles.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0';
- for(const [label,val,n] of metrics(rows,prov).filter(a=>a[1]!==null)){const t=el('div');t.style.cssText='border:1px solid var(--border);padding:9px;border-radius:7px;font-size:12px';const strong=el('strong',fmt(val));strong.style.cssText='display:block;font-size:18px;color:var(--text-primary);font-variant-numeric:tabular-nums';t.append(el('span',label),strong,el('span',n+'/10 reported years'));tiles.append(t)}body.append(el('p','10-year reporting window · '+(prov==='BC'?'2015–2024':'2016–2025')),tiles);
- const options=prov==='BC'?['Estimated harvest','Estimated resident hunters','Animals / 100 hunters','Hunter days / animal']:sheep?['Registered harvest']:['Estimated harvest','Reported hunter success (%)'];
- const select=el('select');select.setAttribute('aria-label','History metric');select.style.cssText='display:block;min-height:40px;width:100%;max-width:280px;margin:8px 0;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border);border-radius:6px';
- options.forEach((s,i)=>{const o=el('option',s);o.value=String(i);select.append(o)});body.append(select);
- const view=el('div');body.append(view);
- const update=()=>{const series=annual(rows,prov,Number(select.value));view.replaceChildren();const svg=chart(series);if(svg)view.append(svg);else view.append(el('p','No reported values for this metric.'));
-  const table=el('details');table.append(el('summary','Annual values · '+options[Number(select.value)]));const t=el('table');t.style.cssText='width:100%;font-size:12px';for(const [yr,v] of [...series].reverse()){const tr=el('tr');tr.append(el('td',String(yr)),el('td',fmt(v)));t.append(tr)}table.append(t);view.append(table)};
- select.addEventListener('change',update);update();
- const source=el('a',prov==='BC'?'Government of British Columbia · Big Game Harvest Statistics':'Government of Alberta · Hunter harvest reports');source.href=d.source;source.target='_blank';source.rel='noopener noreferrer';body.append(source);
- body.append(el('p',prov==='BC'?'Animals per 100 hunters is a pooled harvest-to-hunter ratio, not the percentage of individual successful hunters. Effort is pooled hunter days divided by harvest. Missing values remain missing.':'Estimates and registration counts are kept distinct. Historical reporting coverage varies; no missing years are estimated.'));
+ const place=prov==='BC'?'WMU '+area[0]+'-'+Number(area.slice(1)):'WMU '+area.replaceAll('/',', ');
+ const window=prov==='BC'?'2015–2024':'2016–2025';
+ body.append(el('p',place+' · '+window+' averages','hs-research-meta'));
+ const tiles=el('div',null,'hs-research-resident-tiles'),stats=metrics(rows,prov);
+ if(prov==='BC')[stats[0],stats[1]]=[stats[1],stats[0]];
+ for(const [label,val,n] of stats.filter(a=>a[1]!==null)){
+   const name=({'Avg annual harvest':'Annual harvest','Avg resident hunters':'Resident hunters','Animals / 100 hunters':'Harvest per 100 hunters','Hunter days / animal':'Hunter days per animal'})[label]||label;
+   const t=el('div',null,'hs-research-tile');t.append(el('span',name),el('strong',fmt(val)),el('small',n+'/10 reported years'));tiles.append(t)
+ }body.append(tiles);
+ const options=prov==='BC'?['Harvest','Hunters','Harvest rate','Effort']:sheep?['Registered harvest']:['Harvest','Success rate'];
+ const header=el('div',null,'hs-research-chart-head');header.append(el('h4','Historical trend'),el('span',rows[0][0]+'–'+rows.at(-1)[0]));body.append(header);
+ const switcher=el('div',null,'hs-research-segments');switcher.setAttribute('role','group');switcher.setAttribute('aria-label','History metric');
+ const view=el('div');
+ const full=prov==='BC'?['Estimated harvest','Estimated resident hunters','Animals / 100 hunters','Hunter days / animal']:sheep?['Registered harvest']:['Estimated harvest','Reported hunter success (%)'];
+ const update=i=>{
+   for(const [j,b] of [...switcher.children].entries())b.setAttribute('aria-pressed',String(j===i));
+   const series=annual(rows,prov,i);view.replaceChildren();const svg=chart(series);if(svg){svg.setAttribute('aria-label',full[i]+' by year');view.append(svg)}else view.append(el('p','No reported values for this metric.'));
+   const table=el('details',null,'hs-research-more');table.append(el('summary','Annual values'));const t=el('table');t.className='hs-research-exact-table';
+   for(const [yr,v] of [...series].reverse()){const tr=el('tr');tr.append(el('td',String(yr)),el('td',fmt(v)));t.append(tr)}table.append(t);view.append(table)
+ };
+ options.forEach((s,i)=>{const b=el('button',s);b.type='button';b.addEventListener('click',()=>update(i));switcher.append(b)});
+ if(options.length>1)body.append(switcher);body.append(view);update(0);
+ const footer=el('div',null,'hs-research-chart-head');footer.append(el('span',rows.length+' reported years'));body.append(footer);
+ const details=el('details',null,'hs-research-more');details.append(el('summary','Data & methodology'));
+ const scope=prov==='BC'?'Resident all-season WMU estimates (general open season and LEH combined). Species-wide totals may include other classes or subspecies. Harvest per 100 hunters is a pooled harvest-to-hunter ratio, not individual success probability. Effort is pooled hunter days divided by harvest.':sheep?'Resident bighorn compulsory registrations; no success denominator is provided.':'Resident government harvest estimates; general and special licences combined.';
+ details.append(el('p',scope+' Missing years are not estimated.'));
+ const source=el('a',prov==='BC'?'BC government · Big Game Harvest Statistics':'Alberta government · Hunter harvest reports');source.href=d.source;source.target='_blank';source.rel='noopener noreferrer';details.append(source);body.append(details);
 }
 async function onOpen(node){
  if(!node.open||node.dataset.hsLoaded==='1'||node.dataset.hsLoading==='1')return;
