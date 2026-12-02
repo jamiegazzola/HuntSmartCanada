@@ -72,6 +72,24 @@ async function image(page, label) {
   await page.screenshot({ path:'mobile-qa-artifacts/' + label + '.png', fullPage:false, animations:'disabled' });
 }
 
+async function assertResearchLayout(panel, originalSelector) {
+  const result=await panel.evaluate((el, originalSelector)=>{
+    const research=el.querySelector('.hs-hunt-research');
+    const trophy=research?.querySelector('.hs-trophy');
+    const harvest=research?.querySelector('.hs-resident-history');
+    const original=[...el.querySelectorAll(originalSelector)].filter(n=>!research?.contains(n));
+    const r=research?.getBoundingClientRect();
+    const p=el.getBoundingClientRect();
+    const t=trophy?.getBoundingClientRect();
+    const h=harvest?.getBoundingClientRect();
+    return {present:!!research&&!!trophy,width:r?.width||0,parentWidth:p.width,trophyWidth:t?.width||0,harvestWidth:h?.width||0,hasHarvest:!!harvest,ordered:!!r&&original.every(n=>n.getBoundingClientRect().bottom<=r.top+3),premium:!!trophy?.querySelector('summary small'),duplicateMaps:research?.querySelectorAll('.hs-trophy-map').length||0};
+  },originalSelector);
+  assert(result.present,'Missing hunt research panel '+JSON.stringify(result));
+  assert(result.width>=result.parentWidth*0.8&&result.trophyWidth>=result.width*0.95,'Trophy panel squeezed into a narrow column '+JSON.stringify(result));
+  if(result.hasHarvest)assert(result.harvestWidth>=result.width*0.95,'Harvest panel squeezed into a narrow column '+JSON.stringify(result));
+  assert(result.ordered&&!result.premium&&!result.duplicateMaps,'Research placement or premium label incorrect '+JSON.stringify(result));
+  console.log('TROPHY_LAYOUT',JSON.stringify(result));
+}
 async function assertMapFirst(page,panelSelector,desktop) {
   const layout=await page.locator(panelSelector).evaluate(el=>{
     const get=sel=>{const n=el.querySelector(sel);if(!n)return null;const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,text:n.textContent.trim().length};};
@@ -87,6 +105,7 @@ async function assertMapFirst(page,panelSelector,desktop) {
     assert(layout.map.b<=layout.terrain.y+2&&layout.map.y<layout.summary.y,'Mobile map should precede terrain and expanded stats '+JSON.stringify(layout));
   }
   if(layout.notes) assert(layout.notes.y>=layout.terrain.b-2&&layout.notes.b<=layout.chart.y+2,'Notes should precede charts');
+  await assertResearchLayout(page.locator(panelSelector),'.hs-bc-zone-panel,.hs-bc-terrain-panel,.expand-grid,.hs-v4-chart-card');
   console.log('MAP_FIRST_LAYOUT',desktop?'desktop':'mobile',JSON.stringify(layout));
 }
 async function assertDetailMapFirst(page,desktop) {
@@ -108,6 +127,7 @@ async function assertDetailMapFirst(page,desktop) {
   });
   assert(layout.map?.h>240&&layout.terrain?.h>0&&layout.body?.h>0&&layout.history.y>=Math.max(layout.map.b,layout.terrain.b)-2,'Detail page field context missing or out of order '+JSON.stringify(layout));
   assert(desktop?Math.abs(layout.map.y-layout.terrain.y)<4&&layout.map.w>layout.terrain.w:layout.map.b<=layout.terrain.y+2,'Detail page responsive field layout '+JSON.stringify(layout));
+  await assertResearchLayout(page.locator('#drawDetailPage .hs-pd-bc'),'.hs-pd-history,.hs-pd-map,.hs-pd-field');
   await image(page,desktop?'desktop-map-first-detail':'390-map-first-detail');
   await page.evaluate(()=>showPage('draws'));
 }
@@ -137,10 +157,11 @@ async function assertABCard(page,desktop){
   assert(layout.analytics.y>=Math.max(layout.map.b,layout.field.b)-2,'Alberta analytics must follow field context '+JSON.stringify(layout));
   if(layout.width>=650&&desktop)assert(Math.abs(layout.map.y-layout.field.y)<3&&layout.map.x<layout.field.x,'AB desktop map must precede terrain '+JSON.stringify(layout));
   else assert(layout.map.b<=layout.field.y+2,'AB mobile map must precede terrain '+JSON.stringify(layout));
+  await assertResearchLayout(card.locator('.card-expand'),'.hs-ab-research,.hs-ab-legacy');
   await image(page,(desktop?'desktop':'390')+'-ab-expanded');
   await panel.getByRole('button',{name:'Full screen',exact:true}).click();
   await page.locator('.hs-ab-map-full').waitFor({state:'visible'});
-  await page.locator('.hs-ab-map-full').getByRole('button',{name:'Close full screen'}).click();
+  await page.locator('.hs-ab-map-full').getByRole('button',{name:'Exit fullscreen',exact:true}).click();
   assert.equal(await page.locator('.hs-ab-map-full').count(),0);
   await card.locator('.expand-toggle').click();
   assert.equal(await card.locator('.expand-toggle').getAttribute('aria-expanded'),'false');
@@ -393,7 +414,7 @@ async function mobile(browser, w, h) {
       'Expanded hunt card hides navigation: '+JSON.stringify(fullscreen));
     const expandedMap=await page.locator('#'+cardId).boundingBox();
     assert(expandedMap&&expandedMap.height>150,'Expanded map has no usable height');
-    await page.locator('.leh-card-fullscreen-overlay button').filter({hasText:'Collapse'}).click();
+    await page.locator('.leh-card-fullscreen-overlay').getByRole('button',{name:'Exit fullscreen',exact:true}).click();
     await page.locator('.leh-card-fullscreen-overlay').waitFor({state:'detached',timeout:6000});
     assert(await page.evaluate(id=>_lehCardMaps[id]===window.__hsQaCardBefore,cardId),'Collapse recreated card map');
     await page.evaluate(id => window.bcCardMapToggleFullscreen(id),cardId);
