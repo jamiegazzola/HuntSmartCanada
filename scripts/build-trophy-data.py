@@ -91,10 +91,20 @@ class Group:
             item = dict(key=key, label=label, unit=unit, n=len(values),
                         mean=round(math.fsum(values)/len(values), 2),
                         p10=quantile(values,.1) if len(values)>=50 else None, p50=quantile(values,.5), p90=quantile(values,.9) if len(values)>=50 else None,
+                        p75=quantile(values,.75) if len(values)>=20 else None,
                         p95=quantile(values,.95) if len(values)>=100 else None,
+                        p99=quantile(values,.99) if len(values)>=500 else None,
+                        maximum=round(values[-1],2),
                         history=[[y,round(math.fsum(obs)/len(obs),2),len(obs)] for y,obs in sorted(annual.items())])
-            if "age" in label.lower() and unit.lower() in ("years", "yr", "yrs"):
+            if unit in ("years", "points", "tines"):
                 item["distribution"] = sorted(Counter(values).items())
+                if unit == "years":
+                    item["atLeast10"] = sum(v >= 10 for v in values)
+                    item["atLeast12"] = sum(v >= 12 for v in values)
+            else:
+                step = 25 if unit == "mm" else 2.5
+                item["histogramStep"] = step
+                item["distribution"] = sorted(Counter(math.floor(v / step) * step for v in values).items())
             metrics.append(item)
         return dict(registrations=sum(self.years.values()), years=sorted(self.years.items()),
                     months=sorted(self.months.items()), dateRange=[str(self.first),str(self.last)] if self.first else None,
@@ -110,7 +120,9 @@ def build(args):
         groups = defaultdict(Group)
         catalog = defaultdict(set)
         record_count = 0
-        for row in reader(source_file(province,path)):
+        audit = Counter()
+        records = reader(source_file(province,path), audit=audit) if province == "BC" else reader(source_file(province,path))
+        for row in records:
             record_count += 1
             name, unit, zone = row["species"], row["wmu"], row.get("zone")
             named_series = [name]
@@ -127,6 +139,8 @@ def build(args):
                             "Roosevelt Elk":"ELK","Rocky Mountain Elk":"ELK"}.get(name,name.upper())
                 if zone and category in zones.get((unit,zone),set()):
                     groups[label,unit,zone].add(row)
+        if province == "BC":
+            print("BC inspection audit:", dict(audit))
         if not groups:
             raise ValueError(f"No {province} registrations")
         zone_list = defaultdict(list)

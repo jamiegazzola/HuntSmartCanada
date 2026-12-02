@@ -10,6 +10,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import math
 
 import openpyxl
 
@@ -20,6 +21,10 @@ DEFINITIONS_SHA256 = "297eded547364d6f738676d2cee801f210dd4ba39f3142a7116f609875
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = {
     "ageYears": ["Age", "years"],
+    "tipSpreadMm": ["Antler tip spread", "mm"],
+    "totalAntlerPoints": ["Total antler points", "points"],
+    "totalBrowTines": ["Total brow tines", "tines"],
+    "skullCombinedMm": ["Combined skull length and width", "mm"],
     "skullLengthMm": ["Skull length", "mm"],
     "skullWidthMm": ["Skull width", "mm"],
     "leftAntlerPoints": ["Left antler points", "points"],
@@ -83,7 +88,7 @@ def measured_age(r, old):
     return next((value for field in fallback if (value := numeric_age(r.get(field))) is not None), None)
 
 
-def measurements(r, old):
+def measurements(r, old, audit=None):
     values = {"ageYears": measured_age(r, old)}
     if old and r["Species"] in CARNIVORES:
         # Old CI defines skull dimensions in mm. Some historical ungulate rows
@@ -92,6 +97,17 @@ def measurements(r, old):
             value = r[field]
             if isinstance(value, (float, int)) and value >= 50:
                 values[key] = value
+    if "skullLengthMm" in values and "skullWidthMm" in values:
+        values["skullCombinedMm"] = values["skullLengthMm"] + values["skullWidthMm"]
+    if not old and r["Species"] == "MOOS":
+        # Inferred mm convention; reject suspect observations, never rescale them.
+        raw = r.get("Tip Spread")
+        if raw is not None and raw != "":
+            valid = type(raw) in (int, float) and math.isfinite(raw) and 250 <= raw <= 2000
+            if valid:
+                values["tipSpreadMm"] = raw
+            if audit is not None:
+                audit["mooseTipSpreadAccepted" if valid else "mooseTipSpreadExcluded"] += 1
     if not old and r["Species"] in ("CARI", "ELK", "MOOS"):
         for side, label in (("Left", "left"), ("Right", "right")):
             total, brow = r[f"Total Tine Points {side}"], r[f"Brow Tines {side}"]
@@ -99,6 +115,9 @@ def measurements(r, old):
                 values[f"{label}AntlerPoints"] = total
             if isinstance(brow, int) and brow >= 0 and (total is None or brow <= total):
                 values[f"{label}BrowTines"] = brow
+    for left, right, total in (("leftAntlerPoints", "rightAntlerPoints", "totalAntlerPoints"), ("leftBrowTines", "rightBrowTines", "totalBrowTines")):
+        if left in values and right in values:
+            values[total] = values[left] + values[right]
     return {key: value for key, value in values.items() if value is not None}
 
 
@@ -177,7 +196,7 @@ def read_bc(workbook_path, audit=None):
                 yield {
                     "province": "BC", "species": species, "subspecies": subspecies, "wmu": wmu, "zone": zone,
                     "date": dt.isoformat() if isinstance(dt, date) else None,
-                    "year": year, "metrics": measurements(r, old),
+                    "year": year, "metrics": measurements(r, old, audit),
                 }
     finally:
         wb.close()
