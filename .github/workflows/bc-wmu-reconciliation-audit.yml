@@ -1,0 +1,39 @@
+name: BC WMU reconciliation audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/bc-wmu-reconciliation]
+    paths:
+      - 'scripts/audit-bc-wmu-reconciliation.cjs'
+      - '.github/workflows/bc-wmu-reconciliation-audit.yml'
+      - 'source-data/bc-harvest/**'
+      - 'draws.json'
+      - 'leh_zones.json'
+      - 'bc-wmu-geojson.js'
+      - 'maps.js'
+      - 'public-harvest-history.js'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inventory and structural validation
+        run: node scripts/audit-bc-wmu-reconciliation.cjs > bc-wmu-audit.json
+      - name: Summarize findings (not legal certification)
+        if: always()
+        run: |
+          node -e 'const r=require("./bc-wmu-audit.json"); console.log(JSON.stringify({scope:r.scope,summary:r.summary,checks:r.checks,historyIssues:{available:r.historyIssues.available,groups:r.historyIssues.groups,annualRows:r.historyIssues.annualRows,missingCurrent:r.historyIssues.missingCurrent.length,legacyAreaGroups:r.historyIssues.legacyAreaGroups.length},trophyAvailable:r.trophyIssues.available},null,2))' >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve reconciliation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bc-wmu-audit
+          path: bc-wmu-audit.json
+          if-no-files-found: error
+          retention-days: 30
