@@ -232,7 +232,10 @@
     } catch (_) {}
 
     currentFeature = feature;
-    setTimeout(function () { renderZoneBadge(feature); }, 0);
+    setTimeout(function () {
+      if(typeof _fullMapSelectedLEHZone!=='undefined'&&_fullMapSelectedLEHZone&&String(_fullMapSelectedLEHZone.id)===String(feature.id??feature.properties?.id))renderZoneBadge(feature);
+      else { currentFeature=null;removeZoneBadge(); }
+    }, 0);
   }
 
   function wrapWMUHitTest() {

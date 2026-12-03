@@ -660,12 +660,14 @@ let _activeLEH         = null;
 let _fullMapSelectedLEHZone = null; // { id, mu, zoneLetter, species, label }
 
 function _fullMapClearLEHZoneFilter(refreshResults = true) {
+  const hadZone=!!_fullMapSelectedLEHZone;
+  document.getElementById('hsSelectedLEHZoneBadge')?.remove();
   if (_activeLEH != null) _setLEHFeatureState(_activeLEH, { active: false });
   _activeLEH = null;
   _fullMapSelectedLEHZone = null;
   _setLEHHoverFilter(null);
   fullMapUpdateChips();
-  if (refreshResults && (fullMapSelRegions.size || fullMapResearchRegion || fullMapSelectedSpecies)) fullMapShowResults();
+  if (hadZone && refreshResults && (fullMapSelRegions.size || fullMapResearchRegion || fullMapSelectedSpecies)) fullMapShowResults();
 }
 
 function _fullMapSelectLEHZoneFeature(feature) {
@@ -1727,7 +1729,7 @@ function fullMapRefreshStyles() {
   geojson.features.forEach((feat, i) => {
     const id = fullMapProvince === 'BC' ? (feat.properties.wmu_id||'') : String(feat.properties.WMUNIT_NUM||'');
     fullMapInstance.setFeatureState({ source: _SRC_WMU, id: i }, {
-      selected: fullMapSelRegions.has(id),
+      selected: fullMapProvince==='BC'?[...fullMapSelRegions].some(mu=>bcMUMatchesPolygon(mu,id)):fullMapSelRegions.has(id),
       matchesSpecies: _fullMapUnitMatchesSpecies(id)
     });
   });
@@ -1970,7 +1972,7 @@ function fullMapShowLEHForMUs(muSet) {
     for (const mu of mus) {
       _lehZoneIdsForMU(muIndex, mu).forEach(id => zoneIds.add(id));
     }
-    const filteredRows = (fullMapResearchRegion || fullMapResearchClass || fullMapResearchSeason) ? DATA.filter(r=>_fullMapRowMatchesBC(r)&&mus.some(mu=>bcMUMatchesPolygon(mu,r.MU))) : null;
+    const filteredRows = (fullMapSelectedSpecies || fullMapResearchRegion || fullMapResearchClass || fullMapResearchSeason) ? DATA.filter(r=>_fullMapRowMatchesBC(r)&&mus.some(mu=>bcMUMatchesPolygon(mu,r.MU))) : null;
     const exactIds = filteredRows && new Set(filteredRows.flatMap(r=>{
       const letter=String(r.Zone||'').trim().match(/^([A-Z])$/);
       if(!letter)return [];
