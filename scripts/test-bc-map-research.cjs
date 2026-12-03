@@ -23,7 +23,24 @@ const source=fs.readFileSync('maps.js','utf8');
 const between=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)+a.length));
 let refresh=0;
 const ctx=vm.createContext({DATA:data,window:{HSMapResearch:research},document:{getElementById:()=>null},fullMapProvince:'BC',fullMapResearchRegion:'6',fullMapResearchClass:'Bull',fullMapResearchSeason:'Sept 15-Sept 30',fullMapSelectedSpecies:'Moose',fullMapSelectedWMU:'',fullMapSelRegions:new Set(),_activeLEH:null,_setLEHFeatureState(){},_setLEHHoverFilter(){},_setLEHActiveFromFeature(){},_lehFormatZoneLabel:()=> 'Zone A',fullMapBuildSelectors(){},fullMapRefreshStyles(){},fullMapUpdateChips(){},fullMapShowResults(){refresh++}});
-vm.runInContext(between('function bcNormalizeMU','function bcRenderMap')+between('function _fullMapNormSpecies','function _fullMapUnitMatchesSpecies')+between('function _lehZoneTypeForSpecies','function _titleCaseSpecies')+between('function _lehNormalizeSpecies','function _lehMUVariants')+between('function _lehZoneLetterFromId','// ── Find the best matching zone ID')+between('let _fullMapSelectedLEHZone','// ── LEH zone type colours'),ctx);
+vm.runInContext(between('function bcNormalizeMU','function bcRenderMap')+between('function _fullMapNormSpecies','function _fullMapUnitMatchesSpecies')+between('function _lehZoneTypeForSpecies','function _titleCaseSpecies')+between('function _lehNormalizeSpecies','function _lehFindWMUFeature')+between('function _lehZoneIdsForMU','function _lehFormatZoneLabel')+between('function _lehZoneLetterFromId','// ── Find the best matching zone ID')+between('let _fullMapSelectedLEHZone','// ── LEH zone type colours'),ctx);
+const exact=(row,z=zones)=>ctx._lehExactZoneIdForDraw(z.zones,z.mu_index,row);
+const example=data.find(row=>row.Code==='4257');
+assert.equal(exact(example),'M_6-19A','overlapping multi-WMU zone must not match');
+assert.equal(exact(data.find(row=>row.Code==='4260')),null,'footnoted zone is not an exact boundary');
+assert.equal(exact({...example,Zone:''}),null);
+assert.equal(exact({...example,Zone:'A+'}),null);
+assert.equal(exact({...example,MU:'6-19*'}),null);
+assert.equal(exact(example,{zones:{'M_6-22A':zones.zones['M_6-22A']},mu_index:{'6-19':['M_6-22A']}}),null);
+const duplicate={'M_6-19A':zones.zones['M_6-19A'],'M_OTHER_A':zones.zones['M_6-19A']};
+assert.equal(exact(example,{zones:duplicate,mu_index:{'6-19':Object.keys(duplicate)}}),null,'ambiguous matches must not be guessed');
+let verified=0, unresolved=0;
+for(const row of data){
+ const id=exact(row);
+ if(id){verified++;assert.equal(research.cleanMU(zones.zones[id].mu),research.cleanMU(row.MU));assert.equal(id.slice(-1),row.Zone.trim());assert.equal(ctx._lehNormalizeSpecies(zones.zones[id].zt),ctx._lehZoneTypeForSpecies(row.Species));}
+ else unresolved++;
+}
+console.log('Exact geometry audit:',verified,'verified draw rows;',unresolved,'whole-unit/footnoted/missing rows without exact zone overlay');
 const f=zones.zones['M_6-19A'];
 assert(f,'6-19A geometry must exist');
 ctx._fullMapSelectLEHZoneFeature({id:'M_6-19A',properties:{id:'M_6-19A',mu:f.mu,zt:f.zt,zoneLetter:'A',label:f.lb}});

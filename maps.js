@@ -680,7 +680,7 @@ function _fullMapSelectLEHZoneFeature(feature) {
   const label = p.label || _lehFormatZoneLabel('', mu, zoneLetter);
   if (!mu || !species) return;
 
-  const matching=DATA.filter(r=>bcMUMatchesPolygon(r.MU,mu)&&_lehZoneTypeForSpecies(r.Species)===species&&String(r.Zone||'').trim().replace(/[^A-Za-z]/g,'').toUpperCase()===zoneLetter&&_fullMapRowMatchesBC(r));
+  const matching=DATA.filter(r=>bcMUMatchesPolygon(r.MU,mu)&&_lehZoneTypeForSpecies(r.Species)===species&&String(r.Zone||'').trim()===zoneLetter&&_fullMapRowMatchesBC(r));
   if (!matching.length) return;
   if(!fullMapSelectedSpecies&&new Set(matching.map(r=>r.Species)).size===1)fullMapSelectedSpecies=matching[0].Species;
   const region=window.HSMapResearch?.regionForMU(mu);
@@ -697,7 +697,7 @@ function _fullMapDrawMatchesLEHZone(row) {
   if (!row || !bcMUMatchesPolygon(row.MU, selected.mu)) return false;
   if (_lehZoneTypeForSpecies(row.Species) !== selected.species) return false;
   if (!selected.zoneLetter) return true;
-  const rowZone = String(row.Zone || '').replace(/[^A-Za-z]/g, '').toUpperCase();
+  const rowZone = String(row.Zone || '').trim();
   return rowZone === selected.zoneLetter;
 }
 
@@ -1972,14 +1972,10 @@ function fullMapShowLEHForMUs(muSet) {
     for (const mu of mus) {
       _lehZoneIdsForMU(muIndex, mu).forEach(id => zoneIds.add(id));
     }
-    const filteredRows = (fullMapSelectedSpecies || fullMapResearchRegion || fullMapResearchClass || fullMapResearchSeason) ? DATA.filter(r=>_fullMapRowMatchesBC(r)&&mus.some(mu=>bcMUMatchesPolygon(mu,r.MU))) : null;
-    const exactIds = filteredRows && new Set(filteredRows.flatMap(r=>{
-      const letter=String(r.Zone||'').trim().match(/^([A-Z])$/);
-      if(!letter)return [];
-      return _lehZoneIdsForMU(muIndex,r.MU).filter(id=>zones[id]&&_lehNormalizeSpecies(zones[id].zt)===_lehZoneTypeForSpecies(r.Species)&&_lehZoneLetterFromId(id)===letter[1]);
-    }));
+    const filteredRows = DATA.filter(r=>_fullMapRowMatchesBC(r)&&mus.some(mu=>bcMUMatchesPolygon(mu,r.MU)));
+    const exactIds = new Set(filteredRows.map(r=>_lehExactZoneIdForDraw(zones,muIndex,r)).filter(Boolean));
     const features = [...zoneIds]
-      .filter(id => zones[id] && _lehNormalizeSpecies(zones[id].zt) === _lehZoneTypeForSpecies(_fullMapLEHSpecies) && (!exactIds || exactIds.has(id)))
+      .filter(id => zones[id] && _lehNormalizeSpecies(zones[id].zt) === _lehZoneTypeForSpecies(_fullMapLEHSpecies) && exactIds.has(id))
       .map(id => {
         const z = zones[id];
         const zoneLetter = _lehZoneLetterFromId(id);
@@ -2532,6 +2528,23 @@ function _lehZoneIdsForMU(muIndex, mu) {
     (muIndex[v] || []).forEach(id => ids.add(id));
   }
   return [...ids];
+}
+
+// An indexed zone can intersect several WMUs; membership in mu_index is
+// not proof that it is the synopsis zone for that WMU. Fail closed on
+// footnotes, multi-WMU geometry, absent geometry, or ambiguous matches.
+function _lehExactZoneIdForDraw(zones, muIndex, row) {
+  const mu = String(row?.MU || '').trim(), zone = String(row?.Zone || '').trim();
+  if (!/^[1-8]-\d+$/.test(mu) || !/^[A-Z]$/.test(zone)) return null;
+  const species = _lehZoneTypeForSpecies(row.Species);
+  if (!species) return null;
+  const matches = _lehZoneIdsForMU(muIndex,mu).filter(id=>{
+    const z=zones[id];
+    return z && z.g && /^[1-8]-\d+$/.test(String(z.mu||'').trim()) &&
+      bcMUMatchesPolygon(mu,z.mu) && _lehNormalizeSpecies(z.zt)===species &&
+      _lehZoneLetterFromId(id)===zone;
+  });
+  return matches.length===1 ? matches[0] : null;
 }
 
 function _lehFormatZoneLabel(label, mu, zoneLetter) {
