@@ -1891,7 +1891,7 @@ function fullMapShowLEHForMUs(muSet) {
   if (!_fullMapLEHSpecies) { _updateLEHBtn(); return; }
   _fullMapLEHLoading = true;
 
-  _lehGetZones().then(data => {
+  _lehGetZones(mus).then(data => {
     _fullMapLEHLoading = false;
     const zones   = data.zones    || data;
     const muIndex = data.mu_index || {};
@@ -2322,7 +2322,26 @@ const _LEH_SPECIES_PREFIX = {
 // ── LEH zones cache & fetch ──
 let _lehZonesCache = null;
 let _lehZonesPromise = null;
-function _lehGetZones() {
+const _lehRegionalRequests = new Map();
+function _lehGetZones(mus) {
+  if (!mus || !mus.length || _lehZonesCache) return _lehGetAllZones();
+  const regions = [...new Set(mus.map(mu => _lehCleanMU(mu).match(/^([1-8])-\d+$/)?.[1]))];
+  if (regions.some(region => !region)) return _lehGetAllZones();
+  return Promise.all(regions.map(region => {
+    if (!_lehRegionalRequests.has(region)) {
+      const request = fetch('/bc-leh-regions/region-' + region + '.json', {cache:'no-cache'})
+        .then(r => { if (!r.ok) throw new Error('Regional LEH HTTP ' + r.status); return r.json(); })
+        .then(data => { if (!data.zones || !data.mu_index) throw new Error('Invalid regional LEH data'); return data; })
+        .catch(error => { _lehRegionalRequests.delete(region); throw error; });
+      _lehRegionalRequests.set(region, request);
+    }
+    return _lehRegionalRequests.get(region);
+  })).then(parts => ({
+    zones: Object.assign({}, ...parts.map(part => part.zones)),
+    mu_index: Object.assign({}, ...parts.map(part => part.mu_index))
+  })).catch(() => _lehGetAllZones());
+}
+function _lehGetAllZones() {
   if (_lehZonesCache) return Promise.resolve(_lehZonesCache);
   // Multiple expanded cards must share the same 4.7 MB zone download and
   // JSON parse. A failed attempt can retry on the next card.
@@ -2541,7 +2560,7 @@ function bcCardMapInit(containerId, mu, zone, speciesType) {
   // Start fetching/decoding LEH polygons in parallel with Mapbox style and
   // imagery; otherwise every card waits for Mapbox's first load before the
   // large LEH-zone request even begins.
-  const zonesReady = _lehGetZones();
+  const zonesReady = _lehGetZones([mu]);
   // Handle early failures while Mapbox style loads; the map's own rejection
   // handler below still reports the real problem to the user.
   zonesReady.catch(() => {});
