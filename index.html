@@ -1042,6 +1042,7 @@ summary.hs-green-detail-toggle:focus-visible,
             <span class="hs-zp-sub" id="gosZonePillSub"></span>
           </div>
           <div class="hs-rail" id="gosRail">
+            <button type="button" class="hs-rb" data-research-open="gos"><span class="hs-rb-i">▤</span><span class="hs-rb-l">Research</span></button>
             <button type="button" class="hs-rb" id="gosRbSearch" onclick="gosOpenModal('search')"><span class="hs-rb-i">&#8981;</span><span class="hs-rb-l">Search</span></button>
             <button type="button" class="hs-rb" id="gosRbFilters" onclick="gosOpenModal('filters')"><span class="hs-rb-i">&#9638;</span><span class="hs-rb-l">Filters</span></button>
             <button type="button" class="hs-rb" id="gosRbLayers" onclick="gosOpenModal('layers')"><span class="hs-rb-i">&#9635;</span><span class="hs-rb-l">Layers</span></button>
@@ -1058,6 +1059,7 @@ summary.hs-green-detail-toggle:focus-visible,
             <div class="hs-modal" id="gosModal" onclick="event.stopPropagation()"></div>
           </div>
         </div>
+        <button type="button" class="hs-map-research-launch" data-research-open="gos" aria-label="Open hunting research panel">Research</button>
         <div class="os-map-control-stack" id="osMapControlStack" aria-label="BC GOS map controls">
           <button type="button" onclick="osZoomIn()" aria-label="Zoom in">+</button>
           <button type="button" onclick="osZoomOut()" aria-label="Zoom out">−</button>
@@ -1086,6 +1088,7 @@ summary.hs-green-detail-toggle:focus-visible,
             <button type="button" onclick="osClearWMU()">Clear WMU</button>
           </div>
         </div>
+        <div id="hsGosResearch"></div>
         <div id="osResultsPanel" class="os-results-panel"></div>
       </aside>
     </div>
@@ -1110,6 +1113,7 @@ summary.hs-green-detail-toggle:focus-visible,
       </div>
 
       <div class="fullmap-toolbar-main fullmap-toolbar-main-v4">
+        <button type="button" class="fullmap-tile-btn hs-map-research-open" data-research-open="leh">Research</button>
         <select id="fullMapSpeciesSelect" class="fullmap-control-select" onchange="fullMapSetSpecies(this.value)" title="Highlight WMUs with draws for this species">
           <option value="">All species</option>
         </select>
@@ -1203,7 +1207,7 @@ summary.hs-green-detail-toggle:focus-visible,
           <div class="hs-rail" id="hsRail">
             <button type="button" class="hs-rb" id="hsRbLayers" onclick="hsOpenModal('layers')"><span class="hs-rb-i">&#9635;</span><span class="hs-rb-l">Layers</span></button>
             <button type="button" class="hs-rb" id="hsRbSearch" onclick="hsOpenModal('search')"><span class="hs-rb-i">&#8981;</span><span class="hs-rb-l">Search</span></button>
-            <button type="button" class="hs-rb" id="hsRbCards" onclick="hsCardsToggle()"><span class="hs-rb-i">&#9636;</span><span class="hs-rb-l">Cards</span></button>
+            <button type="button" class="hs-rb" id="hsRbCards" onclick="hsCardsToggle()"><span class="hs-rb-i">&#9636;</span><span class="hs-rb-l">Research</span></button>
             <button type="button" class="hs-rb" id="hsRbLEH" onclick="hsOpenModal('leh')"><span class="hs-rb-i"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l-6 3v13l6-3l6 3l6-3V4l-6 3l-6-3"/><path d="M9 4v13M15 7v13"/></svg></span><span class="hs-rb-l">LEH</span></button>
           </div>
           <div class="hs-br-cluster" id="hsBrCluster">
@@ -1254,6 +1258,7 @@ summary.hs-green-detail-toggle:focus-visible,
             <button class="fullmap-sort-btn" id="fmSortSuccess" onclick="fullMapSetSort('success',this)">Success Rate</button>
           </div>
         </div>
+        <div id="hsLehResearch"></div>
         <div class="fullmap-results-grid" id="fullMapResultsGrid"></div>
       </div>
 
@@ -1528,6 +1533,8 @@ summary.hs-green-detail-toggle:focus-visible,
 <script defer src="./bc-region-geojson.js?v=20260611e"></script>
 <script defer src="./bc-open-seasons.js?v=20260611e"></script>
 <script defer src="./maps.js?v=20260611e"></script>
+<link rel="stylesheet" href="./bc-map-research.css?v=1">
+<script defer src="./bc-map-research.js?v=1"></script>
 <script defer src="./card-map-3d-fullscreen-fix.js?v=20261126draws"></script>
 <script defer src="./homepage-polish.js?v=20261126draws"></script>
 

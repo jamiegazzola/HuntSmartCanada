@@ -307,6 +307,7 @@
         try {
           if (provinceForFullMap() === 'BC') {
             const rows = bcRowsFor(id);
+            if (typeof _fullMapRowMatchesBC === 'function') return rows.some(_fullMapRowMatchesBC);
             if (typeof fullMapSelectedSpecies === 'undefined' || !fullMapSelectedSpecies) return rows.length > 0;
             return rows.some(row => typeof _fullMapDrawMatchesSpeciesName === 'function'
               ? _fullMapDrawMatchesSpeciesName(row.Species)

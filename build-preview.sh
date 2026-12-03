@@ -41,6 +41,8 @@ FILES=(
   "bc-wmu-geojson.js"
   "bc-region-geojson.js"
   "maps.js"
+  "bc-map-research.js"
+  "bc-map-research.css"
   "card-map-3d-fullscreen-fix.js"
   "world-class-map.css"
   "world-class-map.js"

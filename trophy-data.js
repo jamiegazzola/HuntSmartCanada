@@ -353,7 +353,8 @@
       return;
     }
     const species=node.dataset.species, available=units(province,node.dataset.wmu);
-    const areas=available.map(wmu=>({wmu,label:'WMU '+wmu}));
+    const explicitRegion=province==='BC'&&/^(?:r[1-6]|r7[AB]?|r8)$/.test(node.dataset.wmu)?node.dataset.wmu:'';
+    const areas=explicitRegion?[{wmu:explicitRegion,label:'Region '+explicitRegion.slice(1)}]:available.map(wmu=>({wmu,label:'WMU '+wmu}));
     // Footnoted/partial hunt descriptions do not establish an exact zone key.
     if(province==='BC'&&available.length===1&&/^[A-Z]$/.test(node.dataset.zone)){
       const wmu=available[0],zone=normalizeUnit(wmu)+node.dataset.zone;

@@ -556,7 +556,7 @@ function bcInitLeafletMap() {
 function bcNormalizeMU(mu) {
   // Strip trailing modifier suffixes (* +), then remove leading zeros from
   // the sub-number so "5-01" normalizes to "5-1" to match GeoJSON IDs.
-  const stripped = String(mu || '').replace(/[\*\+]+$/, '').trim();
+  const stripped = String(mu || '').trim().replace(/[\s\*\+]+$/, '').trim();
   return stripped.replace(/^(\d+)-0*(\d+)$/, '$1-$2');
 }
 function bcMUMatchesPolygon(mu, polygonId) {
@@ -640,6 +640,7 @@ let fullMapInstance    = null;
 let fullMapGeoLayer    = null; // kept for pin location lookup
 let fullMapSelRegions  = new Set();
 let fullMapSelectedSpecies = '';
+let fullMapResearchRegion = '', fullMapResearchClass = '', fullMapResearchSeason = '';
 let fullMapSelectedWMU = '';
 let _fullMapUserMarker = null;
 let _fullMapUserAccuracy = null;
@@ -649,6 +650,7 @@ let _fullMapStyle      = 'streets';
 let _fullMapTerrain3D  = false;
 let _fullMapLEHVisible = false;
 let _fullMapLEHLoading = false;
+let fullMapLEHRequestId = 0;
 let _fullMapLEHOpacity = 0.035; // V9: outline-first LEH zones, only a tiny default fill
 let _fullMapWMUOpacity = 1.0; // multiplier: 1 = full, 0 = invisible
 let _fullMapLEHSpecies = ''; // empty = user must select a species before LEH zones draw
@@ -697,6 +699,9 @@ const _BC_REGION_COLORS = {
 function fullMapSetProvince(prov) {
   if (fullMapProvince === prov) return;
   fullMapProvince = prov;
+  document.querySelectorAll('[data-research-open="leh"]').forEach(el=>el.hidden=prov!=='BC');
+  const mobileLabel=document.querySelector('#hsRbCards .hs-rb-l');if(mobileLabel)mobileLabel.textContent=prov==='BC'?'Research':'Cards';
+  fullMapResearchRegion = fullMapResearchClass = fullMapResearchSeason = '';
   fullMapSelRegions.clear();
   fullMapSelectedSpecies = '';
   fullMapSelectedWMU = '';
@@ -931,11 +936,12 @@ function _fullMapInitBC() {
     });
 
     _syncTileButtons();
-    _fullMapFitProvinceOverview('BC');
+    if(fullMapResearchRegion)window.HSMapResearch?.fitLEHRegion(fullMapResearchRegion);else if(!fullMapSelRegions.size)_fullMapFitProvinceOverview('BC');
+    fullMapRefreshStyles();
     // Resize + refit a few frames later so the opening view is correct after
     // nav/topbar layout finishes measuring.
-    setTimeout(() => { if (fullMapProvince === 'BC' && fullMapInstance === map && fullMapSelRegions.size === 0) { map.resize(); _fullMapFitProvinceOverview('BC'); } }, 80);
-    setTimeout(() => { if (fullMapProvince === 'BC' && fullMapInstance === map && fullMapSelRegions.size === 0) { map.resize(); _fullMapFitProvinceOverview('BC'); } }, 250);
+    setTimeout(() => { if (fullMapProvince === 'BC' && fullMapInstance === map && fullMapSelRegions.size === 0 && !fullMapResearchRegion) { map.resize(); _fullMapFitProvinceOverview('BC'); } }, 80);
+    setTimeout(() => { if (fullMapProvince === 'BC' && fullMapInstance === map && fullMapSelRegions.size === 0 && !fullMapResearchRegion) { map.resize(); _fullMapFitProvinceOverview('BC'); } }, 250);
     fullMapUpdateLEHSpeciesDropdown();
     if (_fullMapTerrain3D) _applyTerrain(true);
   });
@@ -1143,7 +1149,7 @@ function _showMapTooltip(e, id, prov) {
     if (lehHit && _showLEHMapTooltip(e, lehHit)) return;
   }
   let cnt = prov === 'BC'
-    ? DATA.filter(r => bcMUMatchesPolygon(r.MU, id) && _fullMapDrawMatchesSpeciesName(r.Species)).length
+    ? DATA.filter(r => bcMUMatchesPolygon(r.MU, id) && _fullMapRowMatchesBC(r)).length
     : (() => { const c = buildABCards().filter(x=>x); return c.filter(x => abCardMatchesWMU(x, id) && _fullMapDrawMatchesSpeciesName(x.species)).length; })();
   const el = _ensureMapTooltip();
   el.style.borderColor = '#3a3a3a';
@@ -1520,6 +1526,7 @@ function _searchFlyToCoords(center, zoom) {
 
 // ── Toggle region ──
 function _fullMapToggleRegion(id, featureId) {
+  if (fullMapProvince==='BC' && fullMapResearchRegion && !window.HSMapResearch?.matchesRegion(id,fullMapResearchRegion)) fullMapResearchRegion='';
   if (fullMapSelRegions.has(id)) {
     fullMapSelRegions.delete(id);
     if (featureId != null) fullMapInstance.setFeatureState({ source: _SRC_WMU, id: featureId }, { selected: false });
@@ -1532,7 +1539,7 @@ function _fullMapToggleRegion(id, featureId) {
   fullMapBuildSelectors();
   fullMapRefreshStyles();
   fullMapUpdateChips();
-  if (fullMapSelRegions.size) fullMapShowResults(); else fullMapHideResults();
+  if (fullMapSelRegions.size || (fullMapProvince==='BC' && fullMapResearchRegion)) fullMapShowResults(); else fullMapHideResults();
   fullMapUpdateLEHSpeciesDropdown();
   fullMapMobileRefresh();
 }
@@ -1546,11 +1553,13 @@ function _fullMapNormSpecies(s) {
 function _fullMapDrawMatchesSpeciesName(species) {
   return !fullMapSelectedSpecies || _fullMapNormSpecies(species) === _fullMapNormSpecies(fullMapSelectedSpecies);
 }
+function _fullMapRowMatchesBC(r) {
+  return _fullMapDrawMatchesSpeciesName(r.Species) && (!window.HSMapResearch || window.HSMapResearch.matchesLEH(r,{region:fullMapResearchRegion,species:'',cls:fullMapResearchClass,season:fullMapResearchSeason}));
+}
 function _fullMapUnitMatchesSpecies(id) {
   if (fullMapProvince === 'BC') {
     if (typeof DATA === 'undefined') return false;
-    if (!fullMapSelectedSpecies) return DATA.some(r => bcMUMatchesPolygon(r.MU, id));
-    return DATA.some(r => bcMUMatchesPolygon(r.MU, id) && _fullMapDrawMatchesSpeciesName(r.Species));
+    return DATA.some(r => bcMUMatchesPolygon(r.MU, id) && _fullMapRowMatchesBC(r));
   }
   if (typeof AB_DATA === 'undefined' || !AB_DATA.length || typeof buildABCards !== 'function') return false;
   const cards = buildABCards().filter(Boolean);
@@ -1592,22 +1601,25 @@ function fullMapBuildSelectors() {
   }
 }
 function fullMapSetSpecies(species) {
-  fullMapSelectedSpecies = String(species || '').trim();
+  const nextSpecies = String(species || '').trim();
+  if (nextSpecies !== fullMapSelectedSpecies) { fullMapResearchClass = ''; fullMapResearchSeason = ''; }
+  fullMapSelectedSpecies = nextSpecies;
   fullMapRefreshStyles();
   fullMapUpdateChips();
-  if (fullMapSelRegions.size) fullMapShowResults(); else fullMapHideResults();
+  if (fullMapSelRegions.size || (fullMapProvince==='BC' && fullMapResearchRegion)) fullMapShowResults(); else fullMapHideResults();
   fullMapUpdateLEHSpeciesDropdown();
   fullMapMobileRefresh();
 }
 function fullMapSelectWMU(id, zoomTo) {
   id = String(id || '').trim();
   fullMapSelectedWMU = id;
+  if (fullMapProvince==='BC' && id && fullMapResearchRegion && !window.HSMapResearch?.matchesRegion(id,fullMapResearchRegion)) fullMapResearchRegion='';
   fullMapSelRegions.clear();
   if (!id) {
     fullMapRefreshStyles();
     fullMapUpdateChips();
-    fullMapHideResults();
-    fullMapBuildSelectors();
+    if(fullMapProvince==='BC'&&fullMapResearchRegion)fullMapShowResults();else fullMapHideResults();
+    fullMapBuildSelectors();fullMapUpdateLEHSpeciesDropdown();
     return;
   }
   fullMapSelRegions.add(id);
@@ -1803,7 +1815,7 @@ function fullMapSetLEHSpecies(species) {
     _removeLEHLayers();
     return;
   }
-  fullMapShowLEHForMUs([...fullMapSelRegions]);
+  fullMapShowLEHForMUs(fullMapResearchMUs());
 }
 
 function _lehDisplaySpeciesName(species) {
@@ -1846,7 +1858,7 @@ function fullMapUpdateLEHSpeciesDropdown() {
 
   if (fullMapProvince !== 'BC') { hideAndClear(); return; }
 
-  const mus = [...fullMapSelRegions];
+  const mus = fullMapResearchMUs();
   if (!mus.length) { hideAndClear(); return; }
 
   const species = _lehSpeciesAvailableFromDraws(mus);
@@ -1860,7 +1872,7 @@ function fullMapUpdateLEHSpeciesDropdown() {
   // to species that actually exist in the selected WMU(s).
   let current = '';
   if (selectedNorm && normalizedSpecies.includes(selectedNorm)) current = selectedNorm;
-  else if (normalizedSpecies.includes(_fullMapLEHSpecies)) current = _fullMapLEHSpecies;
+  else if (!selectedNorm && normalizedSpecies.includes(_fullMapLEHSpecies)) current = _fullMapLEHSpecies;
 
   _fullMapLEHSpecies = current;
 
@@ -1883,15 +1895,20 @@ function fullMapUpdateLEHSpeciesDropdown() {
   _updateLEHBtn();
 }
 
+function fullMapResearchMUs(){
+  return fullMapResearchRegion && fullMapSelectedSpecies && !fullMapSelRegions.size ? [...new Set(DATA.filter(_fullMapRowMatchesBC).map(r=>r.MU))] : [...fullMapSelRegions];
+}
 function fullMapShowLEHForMUs(muSet) {
   if (!fullMapInstance) return;
   const mus = Array.isArray(muSet) ? muSet : [...muSet];
   _removeLEHLayers();
+  const requestId=fullMapLEHRequestId,requestedMap=fullMapInstance;
   if (mus.length === 0 || fullMapProvince !== 'BC') { _updateLEHBtn(); return; }
   if (!_fullMapLEHSpecies) { _updateLEHBtn(); return; }
   _fullMapLEHLoading = true;
 
   _lehGetZones().then(data => {
+    if(requestId!==fullMapLEHRequestId||requestedMap!==fullMapInstance||fullMapProvince!=='BC')return;
     _fullMapLEHLoading = false;
     const zones   = data.zones    || data;
     const muIndex = data.mu_index || {};
@@ -1899,8 +1916,14 @@ function fullMapShowLEHForMUs(muSet) {
     for (const mu of mus) {
       _lehZoneIdsForMU(muIndex, mu).forEach(id => zoneIds.add(id));
     }
+    const filteredRows = (fullMapResearchRegion || fullMapResearchClass || fullMapResearchSeason) ? DATA.filter(r=>_fullMapRowMatchesBC(r)&&mus.some(mu=>bcMUMatchesPolygon(mu,r.MU))) : null;
+    const exactIds = filteredRows && new Set(filteredRows.flatMap(r=>{
+      const letter=String(r.Zone||'').trim().match(/^([A-Z])$/);
+      if(!letter)return [];
+      return _lehZoneIdsForMU(muIndex,r.MU).filter(id=>zones[id]&&_lehNormalizeSpecies(zones[id].zt)===_lehZoneTypeForSpecies(r.Species)&&_lehZoneLetterFromId(id)===letter[1]);
+    }));
     const features = [...zoneIds]
-      .filter(id => zones[id] && _lehNormalizeSpecies(zones[id].zt) === _lehZoneTypeForSpecies(_fullMapLEHSpecies))
+      .filter(id => zones[id] && _lehNormalizeSpecies(zones[id].zt) === _lehZoneTypeForSpecies(_fullMapLEHSpecies) && (!exactIds || exactIds.has(id)))
       .map(id => {
         const z = zones[id];
         const zoneLetter = _lehZoneLetterFromId(id);
@@ -2001,10 +2024,11 @@ function fullMapShowLEHForMUs(muSet) {
 
     _fullMapLEHVisible = true;
     _updateLEHBtn();
-  }).catch(err => { _fullMapLEHLoading = false; console.error('[LEH]', err); _updateLEHBtn(); });
+  }).catch(err => { if(requestId!==fullMapLEHRequestId)return; _fullMapLEHLoading = false; console.error('[LEH]', err); _updateLEHBtn(); });
 }
 
 function _removeLEHLayers() {
+  fullMapLEHRequestId++;_fullMapLEHLoading=false;
   if (!fullMapInstance) return;
   [_LYR_LEH_HOVER_LINE, _LYR_LEH_HOVER_FILL, _LYR_LEH_LINE, _LYR_LEH_FILL].forEach(id => { if (fullMapInstance.getLayer(id)) fullMapInstance.removeLayer(id); });
   if (fullMapInstance.getSource(_SRC_LEH)) fullMapInstance.removeSource(_SRC_LEH);
@@ -2013,7 +2037,7 @@ function _removeLEHLayers() {
   _activeLEH = null;
 }
 
-function _reAddLEHLayer() { fullMapShowLEHForMUs([...fullMapSelRegions]); }
+function _reAddLEHLayer() { fullMapShowLEHForMUs(fullMapResearchMUs()); }
 
 function fullMapToggleLEH() {
   if (_fullMapLEHLoading) return;
@@ -2024,7 +2048,7 @@ function fullMapToggleLEH() {
     _updateLEHBtn();
     return;
   }
-  fullMapShowLEHForMUs([...fullMapSelRegions]);
+  fullMapShowLEHForMUs(fullMapResearchMUs());
 }
 
 function fullMapSetLEHOpacity(val) {
@@ -2092,13 +2116,14 @@ function fullMapRemoveRegion(id) {
   fullMapBuildSelectors();
   fullMapRefreshStyles();
   fullMapUpdateChips();
-  if (!fullMapSelRegions.size) fullMapHideResults(); else fullMapShowResults();
+  if (!fullMapSelRegions.size && !(fullMapProvince==='BC'&&fullMapResearchRegion)) fullMapHideResults(); else fullMapShowResults();
   fullMapUpdateLEHSpeciesDropdown();
   fullMapMobileRefresh();
 }
 
 
 function fullMapClearAll() {
+  fullMapResearchRegion = fullMapResearchClass = fullMapResearchSeason = '';
   fullMapSelRegions.clear();
   fullMapSelectedWMU = '';
   fullMapSelectedSpecies = '';
@@ -2126,6 +2151,7 @@ function fullMapHideResults() {
 
 
 function fullMapCloseResults() {
+  fullMapResearchRegion = fullMapResearchClass = fullMapResearchSeason = '';
   fullMapSelRegions.clear();
   fullMapSelectedWMU = '';
   fullMapRefreshStyles(); fullMapUpdateChips(); fullMapHideResults(); fullMapUpdateLEHSpeciesDropdown();
@@ -2138,7 +2164,7 @@ function fullMapShowResults() {
   let cards;
 
   if (fullMapProvince === 'BC') {
-    cards = DATA.filter(r => regions.some(id => bcMUMatchesPolygon(r.MU, id)) && _fullMapDrawMatchesSpeciesName(r.Species)).map(r => {
+    cards = DATA.filter(r => (regions.length ? regions.some(id => bcMUMatchesPolygon(r.MU, id)) : !!fullMapResearchRegion || !!fullMapSelectedSpecies) && _fullMapRowMatchesBC(r)).map(r => {
       const isNewDraw = (typeof isNewSynopsisHunt === 'function') ? isNewSynopsisHunt(r) : !!r.is_new;
       const drawOdds = getBCDrawOdds(r);
       const harvest = computeHarvestSummary(r.yearly_fill_rates);
@@ -2167,13 +2193,17 @@ function fullMapShowResults() {
   const grid  = document.getElementById('fullMapResultsGrid');
   const title = document.getElementById('fullMapResultsTitle');
   const count = document.getElementById('fullMapResultsCount');
-  if (title) title.textContent = `${fullMapSelectedSpecies ? fullMapSelectedSpecies + ' · ' : ''}${regions.length===1?'WMU '+regions[0]:regions.length+' WMUs'}`;
+  if (title) title.textContent = `${fullMapSelectedSpecies ? fullMapSelectedSpecies + ' · ' : ''}${regions.length===1?'WMU '+regions[0]:regions.length?regions.length+' WMUs':fullMapResearchRegion?'Region '+fullMapResearchRegion:'British Columbia'}`;
   if (count) count.textContent = `${cards.length.toLocaleString()} draw${cards.length!==1?'s':''}`;
 
   if (grid) {
+    const pageSize=60;
+    const scopeKey=JSON.stringify([fullMapProvince,regions,fullMapResearchRegion,fullMapSelectedSpecies,fullMapResearchClass,fullMapResearchSeason,fullMapSortMode]);
+    if(grid._hsScopeKey!==scopeKey){grid._hsScopeKey=scopeKey;grid._hsLimit=pageSize;}
+    const cap=fullMapProvince==='BC'?grid._hsLimit:cards.length;
     grid.innerHTML = cards.length === 0
-      ? '<div class="fm-no-results">No draws found for this species / WMU combination.</div>'
-      : '<div class="fm-comparison-heading" hidden aria-hidden="true"><span>Hunt / Zone</span><span>Odds</span><span>Success</span></div>' + cards.map(c => {
+      ? '<div class="fm-no-results">'+(fullMapProvince==='BC'&&!regions.length&&!fullMapResearchRegion&&!fullMapSelectedSpecies?'Choose a region or species to explore draws.':'No draws found for this selection.')+'</div>'
+      : '<div class="fm-comparison-heading" hidden aria-hidden="true"><span>Hunt / Zone</span><span>Odds</span><span>Success</span></div>' + cards.slice(0,cap).map(c => {
           const cls = c.isNew ? 'new' : (fullMapProvince==='BC' ? ((c.odds||0)>=5?'green':(c.odds||0)>=1?'yellow':'red') : ((c.odds||0)>=20?'green':(c.odds||0)>=5?'yellow':'red'));
           const oddsStr = c.isNew ? 'NEW' : (c.odds!=null ? (((c.odds > 0 && c.odds.toFixed(1)==='0.0') ? c.odds.toFixed(2) : (c.odds>=10?Math.round(c.odds):c.odds.toFixed(1))) + '%') : 'No data');
           const succStr = c.success!=null?((c.success>=10?Math.round(c.success):c.success.toFixed(1))+'%'):null;
@@ -2181,7 +2211,7 @@ function fullMapShowResults() {
           const click = c._type==='BC'?`openBCDrawDetailFromMap('${c.code}','${c.mu}')`:`openABDrawDetailFromMap('${c.code}','${c.mu}')`;
           const areaLabel = c._type === 'BC' ? (c.zone ? `Zone ${c.zone}` : 'Zone —') : (c.code || 'Draw');
           const compactTitle = c.class || c.species;
-          const compactLocation = [c._type === 'BC' && c.zone ? areaLabel : '', !fullMapSelectedSpecies && c.species !== compactTitle ? c.species : '', regions.length > 1 ? 'WMU ' + c.mu : ''].filter(Boolean);
+          const compactLocation = [c._type === 'BC' && c.zone ? areaLabel : '', !fullMapSelectedSpecies && c.species !== compactTitle ? c.species : '', regions.length !== 1 ? 'WMU ' + c.mu : ''].filter(Boolean);
           const compactMeta = compactLocation.join(' · ');
           const compactSuccess = succStr || '—';
           return `<div class="fm-card ${cls}" role="button" tabindex="0" onclick="${click}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="${fullMapEscapeHtml([c.species,c.class,areaLabel,c.season,oddsStr+' draw odds',succStr?succStr+' success, '+c.successBasis:'No success data'].filter(Boolean).join(', '))}" style="cursor:pointer">
@@ -2189,8 +2219,14 @@ function fullMapShowResults() {
             <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success · ${fullMapEscapeHtml(c.successBasis)}</span>`:`<span class="fm-card-success fill-none">No success data</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}</div>
           </div>`;
         }).join('');
+    if(cards.length>cap){
+      const more=document.createElement('button');more.type='button';more.className='hs-map-research-more';more.textContent='Show more draws ('+cap+' of '+cards.length+')';more.onclick=()=>{const top=grid.scrollTop;grid._hsLimit+=pageSize;fullMapShowResults();grid.scrollTop=top;};grid.append(more);
+    }
   }
 
+  const goto=document.getElementById('fullMapGotoBtn');if(goto)goto.hidden=fullMapProvince==='BC'&&!!(fullMapResearchRegion||fullMapResearchClass||fullMapResearchSeason);
+  const research = document.getElementById('hsLehResearch');
+  if(research){research.hidden=fullMapProvince!=='BC';if(!research.hidden)window.HSMapResearch?.renderLEH(research);}
   drawer.style.display = 'flex';
   drawer.style.flexDirection = 'column';
   if (fullMapMobileIsNarrow()) drawer.classList.add('is-collapsed');
@@ -2204,7 +2240,7 @@ function fullMapSetSort(mode, btn) {
   fullMapSortMode = mode;
   document.querySelectorAll('.fullmap-sort-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  if (fullMapSelRegions.size) {
+  if (fullMapSelRegions.size || (fullMapProvince==='BC' && fullMapResearchRegion)) {
     fullMapShowResults();
     // On mobile, changing the sort from inside the Cards drawer should not collapse/close it.
     const drawer = document.getElementById('fullMapResultsDrawer');

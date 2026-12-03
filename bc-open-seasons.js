@@ -48,6 +48,7 @@ const OS_REGION_HIT = 'os-region-hit';
 
 let osSelectedRegion = null;       // '3'
 let osSelectedWMU = null;          // '3-32'
+let osSelClass = '';
 let osSelSpecies = '';             // broad species selected from side panel or dropdown
 let osSelMonth = '';               // optional only — default is all dates
 let osSelMethod = '';              // optional only
@@ -276,6 +277,7 @@ function osMethodMatches(row, method) {
 }
 function osRowPassesGlobalFilters(row, ignoreSpecies=false) {
   if (!ignoreSpecies && osSelSpecies && row.species !== osSelSpecies) return false;
+  if (!ignoreSpecies && osSelClass && row.class !== osSelClass) return false;
   if (osSelMethod && !osMethodMatches(row, osSelMethod)) return false;
   if (osSelMonth && !osRowInMonth(row, osSelMonth)) return false;
   return true;
@@ -691,6 +693,7 @@ function osSelectOpportunity(key) {
   osSelectedOpportunity = String(key || '');
   const lab = osOpportunityLabel(osSelectedOpportunity);
   osSelSpecies = lab.species || osSelSpecies;
+    osSelClass = lab.cls || '';
   osSelectedWMU = null;
   osSyncFilterControls();
   osRefreshMapStates();
@@ -701,7 +704,7 @@ function osSelectOpportunity(key) {
 function osOnSpecies(v) { osSelectSpecies(v); }
 function osOnMethod(v) { osSelMethod = v || ''; osSelectedWMU = null; osSelectedOpportunity = ''; osRefreshMapStates(); osRenderPanel(); if (!osSelectedRegion) osFitBC(); }
 function osOnMonth(v) { osSelMonth = v || ''; osSelectedWMU = null; osSelectedOpportunity = ''; osRefreshMapStates(); osRenderPanel(); if (!osSelectedRegion) osFitBC(); }
-function osClearFilters() { osSelSpecies = ''; osSelMonth = ''; osSelMethod = ''; osSelectedOpportunity = ''; osSelectedWMU = null; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); if (!osSelectedRegion) osFitBC(); }
+function osClearFilters() { osSelClass = ''; osSelSpecies = ''; osSelMonth = ''; osSelMethod = ''; osSelectedOpportunity = ''; osSelectedWMU = null; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); if (!osSelectedRegion) osFitBC(); }
 function osBackToProvince() { osSelectedRegion = null; osSelectedWMU = null; osSelectedOpportunity = ''; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); osFitBC(); }
 function osClearWMU() { osSelectedWMU = null; osRefreshMapStates(); osRenderPanel(); }
 
@@ -1553,6 +1556,7 @@ function osSelectWMU(wmu) {
 function osSelectSpecies(species) {
   const next = String(species || '');
   osSelSpecies = (osSelSpecies === next) ? '' : next;
+  osSelClass = '';
   osSelectedOpportunity = '';
   osSelectedWMU = null;
   osSyncFilterControls();
@@ -1570,6 +1574,7 @@ function osSelectOpportunity(key) {
     osSelectedOpportunity = next;
     const lab = osOpportunityLabel(osSelectedOpportunity);
     osSelSpecies = lab.species || osSelSpecies;
+    osSelClass = lab.cls || '';
   }
   osSelectedWMU = null;
   osSyncFilterControls();
@@ -1582,7 +1587,7 @@ function osSelectOpportunity(key) {
 function osOnSpecies(v) { osSelectSpecies(v); }
 function osOnMethod(v) { osSelMethod = v || ''; osSelectedWMU = null; osSelectedOpportunity = ''; osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
 function osOnMonth(v) { osSelMonth = v || ''; osSelectedWMU = null; osSelectedOpportunity = ''; osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
-function osClearFilters() { osSelSpecies = ''; osSelMonth = ''; osSelMethod = ''; osSelectedOpportunity = ''; osSelectedWMU = null; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
+function osClearFilters() { osSelClass = ''; osSelSpecies = ''; osSelMonth = ''; osSelMethod = ''; osSelectedOpportunity = ''; osSelectedWMU = null; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
 function osBackToProvince() { osSelectedRegions.clear(); osSyncSelectedRegionVar(); osSelectedWMU = null; osRefreshMapStates(); osRenderPanel(); osFitBC(true); }
 function osClearWMU() { osSelectedWMU = null; osRefreshMapStates(); osRenderPanel(); }
 
@@ -2152,6 +2157,7 @@ function osSelectRegion(regionKey) { osToggleRegionSelection(regionKey); }
 function osSelectSpecies(species) {
   const next = String(species || '');
   osSelSpecies = (osSelSpecies === next) ? '' : next;
+  osSelClass = '';
   osSelectedOpportunity = '';
   osSelectedWMU = null;
   osUserClosedPanel = false;
@@ -2170,6 +2176,7 @@ function osSelectOpportunity(key) {
     osSelectedOpportunity = next;
     const lab = osOpportunityLabel(osSelectedOpportunity);
     osSelSpecies = lab.species || osSelSpecies;
+    osSelClass = lab.cls || '';
   }
   osSelectedWMU = null;
   osUserClosedPanel = false;
@@ -2184,7 +2191,7 @@ function osSelectOpportunity(key) {
 function osOnSpecies(v) { osSelectSpecies(v); }
 function osOnMethod(v) { osSelMethod = v || ''; osSelectedWMU = null; osSelectedOpportunity = ''; osUserClosedPanel = false; osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
 function osOnMonth(v) { osSelMonth = v || ''; osSelectedWMU = null; osSelectedOpportunity = ''; osUserClosedPanel = false; osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
-function osClearFilters() { osSelSpecies = ''; osSelMonth = ''; osSelMethod = ''; osSelectedOpportunity = ''; osSelectedWMU = null; osUserClosedPanel = false; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
+function osClearFilters() { osSelClass = ''; osSelSpecies = ''; osSelMonth = ''; osSelMethod = ''; osSelectedOpportunity = ''; osSelectedWMU = null; osUserClosedPanel = false; osSyncFilterControls(); osRefreshMapStates(); osRenderPanel(); if (!osHasSelectedRegions()) osFitBC(true); }
 function osBackToProvince() { osSelectedRegions.clear(); osSyncSelectedRegionVar(); osSelectedWMU = null; osUserClosedPanel = false; osRefreshMapStates(); osRenderPanel(); osFitBC(true); }
 function osClearWMU() { osSelectedWMU = null; osUserClosedPanel = false; osRefreshMapStates(); osRenderPanel(); }
 
@@ -2527,6 +2534,7 @@ function osToggleFilterPanel() { osTogglePanelById('osFilterPanel', 'Filters'); 
 function osCloseFilterPanel() { osCloseDockPanels(); }
 
 function osClearAllGOS() {
+  osSelClass = '';
   osSelSpecies = '';
   osSelMonth = '';
   osSelMethod = '';
@@ -3030,6 +3038,7 @@ function osRenderPanel() {
   if (count) count.textContent = osHasSelectedRegions && osHasSelectedRegions() ? `${rows.length} rows` : (osAnyHighlightActive && osAnyHighlightActive() ? `${rows.length} matching rows` : 'Select a region');
   if (crumbs && typeof osCrumbsHTML === 'function') crumbs.innerHTML = osCrumbsHTML();
 
+  window.HSMapResearch?.renderGOS(document.getElementById('hsGosResearch'));
   if (!(osHasSelectedRegions && osHasSelectedRegions())) {
     if (typeof osSetPanelOpen === 'function') osSetPanelOpen(false, false);
     panel.innerHTML = '';
@@ -3308,6 +3317,7 @@ Object.assign(window, {
   osSelectSpecies = function(species) {
     const next = String(species || '');
     osSelSpecies = next;
+    osSelClass = '';
     osSelectedOpportunity = '';
     osSelectedWMU = null;
     // Reset regions when changing species so all matching regions across BC are shown.
@@ -5272,6 +5282,8 @@ Object.assign(window, {
     const p = new URLSearchParams();
     p.set('gos','1');
     const sp = currentSpecies(); if (sp) p.set('species', sp);
+    if(osSelClass)p.set('class',osSelClass);
+    if(osSelectedOpportunity)p.set('opportunity',osSelectedOpportunity);
     const regs = selectedRegionKeys(); if (regs.length) p.set('regions', regs.join(','));
     const w = currentWMU(); if (w) p.set('wmu', w);
     try { if (typeof osSelMonth !== 'undefined' && osSelMonth) p.set('month', osSelMonth); } catch(e) {}
@@ -5307,10 +5319,10 @@ Object.assign(window, {
     const sp = p.get('species') || '';
     const regs = (p.get('regions') || '').split(',').map(x => x.trim()).filter(Boolean);
     const w = normWMU(p.get('wmu') || '');
-    try { osSelSpecies = sp; } catch(e) {}
+    try { osSelSpecies = sp; osSelClass = ''; } catch(e) {}
     try { osSelMonth = p.get('month') || ''; } catch(e) {}
     try { osSelMethod = p.get('method') || ''; } catch(e) {}
-    try { osSelectedOpportunity = ''; } catch(e) {}
+    try { osSelClass = p.get('class') || ''; osSelectedOpportunity = p.get('opportunity') || ''; } catch(e) {}
     try { osSelectedWMU = w || null; } catch(e) {}
     try { if (typeof osSelectedRegions !== 'undefined') osSelectedRegions = new Set(regs); } catch(e) {}
     try { if (typeof osSyncSelectedRegionVar === 'function') osSyncSelectedRegionVar(); } catch(e) {}
