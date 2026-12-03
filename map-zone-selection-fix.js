@@ -206,6 +206,7 @@
   function clearSelectedZone() {
     currentFeature = null;
     try {
+      if(typeof _fullMapClearLEHZoneFilter==='function')_fullMapClearLEHZoneFilter(true);
       if (typeof _activeLEH !== 'undefined' && _activeLEH != null) {
         if (typeof _setLEHFeatureState === 'function') {
           _setLEHFeatureState(_activeLEH, { active: false, hovered: false });

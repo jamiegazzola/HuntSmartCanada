@@ -54,9 +54,9 @@
     const cls=sr.map(r=>r.Class);
     const cr=sr.filter(r=>!s.cls||r.Class===s.cls);
     const seasons=cr.map(r=>r.Season);
-    const rows=cr.filter(r=>(!s.season||r.Season===s.season)&&(!selection.length||selection.includes(cleanMU(r.MU))));
+    const rows=cr.filter(r=>(!s.season||r.Season===s.season)&&(!selection.length||selection.includes(cleanMU(r.MU)))&&_fullMapDrawMatchesLEHZone(r));
     const wmu=selection.length===1?selection[0]:'';
-    const zone=wmu&&rows.length===1&&/^[A-Z]$/.test(rows[0].Zone||'')?rows[0].Zone:'';
+    const zone=wmu&&rows.length&&rows.every(r=>/^[A-Z]$/.test(r.Zone||'')&&r.Zone===rows[0].Zone)?rows[0].Zone:'';
     const mus=[...new Set(rows.map(r=>cleanMU(r.MU)))];
     const fields=(wmu?'<button type="button" class="hs-map-research-back" data-research-back="leh">← Region '+esc(region)+' overview</button>':'')+dropdown('region','Region',regionOptions,region,'All BC')+
       dropdown('species','Species',asChoices(species),s.species,'All species')+
@@ -123,6 +123,7 @@
     if(boxes.length)fullMapInstance.fitBounds([[Math.min(...boxes.map(x=>x[0][0])),Math.min(...boxes.map(x=>x[0][1]))],[Math.max(...boxes.map(x=>x[1][0])),Math.max(...boxes.map(x=>x[1][1]))]],{padding:44,duration:600,maxZoom:8});
   }
   function applyLEH(key,value){
+    _fullMapClearLEHZoneFilter(false);
     if(key==='region'){fullMapResearchRegion=value;fullMapSelRegions.clear();fullMapSelectedWMU='';fullMapSelectedSpecies='';fullMapResearchClass='';fullMapResearchSeason='';}
     if(key!=='region'&&!fullMapResearchRegion&&fullMapSelectedWMU)fullMapResearchRegion=regionForMU(fullMapSelectedWMU);
     if(key==='species'){fullMapSelectedSpecies=value;fullMapResearchClass='';fullMapResearchSeason='';fullMapSelRegions.clear();fullMapSelectedWMU='';}
@@ -162,6 +163,7 @@
       const aliases={'Bighorn Mountain Sheep':'Bighorn Sheep','Thinhorn Mountain Sheep':'Thinhorn Sheep','Elk':region==='1'||region==='2'?'Roosevelt Elk':region?'Rocky Mountain Elk':''};
       const name=aliases[old.species]??old.species;
       showPage('map');if(fullMapProvince!=='BC')fullMapSetProvince('BC');
+      _fullMapClearLEHZoneFilter(false);
       fullMapResearchRegion=region;fullMapResearchClass='';fullMapResearchSeason='';
       fullMapSelectedSpecies=DATA.some(r=>r.Species===name&&matchesRegion(r.MU,region))?name:'';
       fullMapSelRegions.clear();fullMapSelectedWMU='';
@@ -189,6 +191,7 @@
     const cr=sr.filter(x=>!c||x.Class===c),d=species&&cr.some(x=>x.Season===season)?season:'';
     const mus=(p.get('wmu')||'').split(',').map(cleanMU).filter(x=>cr.some(row=>cleanMU(row.MU)===x&&(!d||row.Season===d)));
     showPage('map');if(fullMapProvince!=='BC')fullMapSetProvince('BC');
+    _fullMapClearLEHZoneFilter(false);
     fullMapResearchRegion=r;fullMapSelectedSpecies=species;fullMapResearchClass=c;fullMapResearchSeason=d;fullMapSelRegions=new Set(mus);fullMapSelectedWMU=mus.length===1?mus[0]:'';
     fullMapBuildSelectors();fullMapRefreshStyles();fullMapUpdateChips();fullMapShowResults();fullMapUpdateLEHSpeciesDropdown();fitLEHRegion(r);
     return true;
@@ -221,7 +224,7 @@
       if(!btn)return;
       if(btn.dataset.researchShare)share(btn.dataset.researchShare,btn);
       else if(btn.dataset.researchWmu)focusWMU(btn.dataset.mode,btn.dataset.researchWmu);
-      else if(btn.dataset.researchBack==='leh'){fullMapResearchRegion=regionForMU(fullMapSelectedWMU);fullMapSelRegions.clear();fullMapSelectedWMU='';fullMapRefreshStyles();fullMapUpdateChips();fullMapShowResults();fullMapUpdateLEHSpeciesDropdown();}
+      else if(btn.dataset.researchBack==='leh'){_fullMapClearLEHZoneFilter(false);fullMapResearchRegion=regionForMU(fullMapSelectedWMU);fullMapSelRegions.clear();fullMapSelectedWMU='';fullMapRefreshStyles();fullMapUpdateChips();fullMapShowResults();fullMapUpdateLEHSpeciesDropdown();}
       else if(btn.dataset.researchBack==='gos')osClearWMU();
       else if(btn.dataset.researchCollapse==='leh'){fullMapHideResults();document.getElementById('fullMapResultsDrawer')?.classList.remove('hs-drawer-open');}
       else if(btn.dataset.researchCollapse==='gos')osSetPanelOpen(false,true);
