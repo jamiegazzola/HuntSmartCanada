@@ -58,8 +58,8 @@ details.hs-trophy,details.hs-resident-history {
   transform:rotate(45deg);
 }
 :is(details.hs-trophy,details.hs-resident-history)[open]>summary::after { transform:rotate(-135deg) }
-details.hs-resident-history>[data-hs-resident-body] { padding-bottom:12px; font-size:13px; color:var(--text-secondary); line-height:1.5; overflow-wrap:anywhere }
-details.hs-resident-history>[data-hs-resident-body]:empty { display:none }
+details.hs-resident-history>:is([data-hs-resident-body],[data-hs-extra-body],[data-legal-body]) { padding-bottom:12px; font-size:13px; color:var(--text-secondary); line-height:1.5; overflow-wrap:anywhere }
+details.hs-resident-history>:is([data-hs-resident-body],[data-hs-extra-body],[data-legal-body]):empty { display:none }
 .hs-research-filters { margin:4px 0 8px; font-size:13px; }
 .hs-trophy .hs-research-filters>summary { padding:6px 0; color:var(--text-secondary); font-weight:500; }
 
@@ -112,3 +112,9 @@ details.hs-resident-history>[data-hs-resident-body]:empty { display:none }
   .hs-research-resident-tiles .hs-research-tile { padding:10px; }
   .hs-trophy .hs-trophy-bars > div { gap:6px; }
 }
+
+/* Supplemental sources retain the existing compact research-card design. */
+.hs-bc-extra-history a,.hs-legal-reference a { color:var(--text-primary);text-decoration:underline; }
+.hs-legal-reference [data-legal-body] .hs-research-meta { display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 0;border-bottom:1px solid var(--border); }
+.hs-legal-reference [data-legal-body] .hs-research-meta strong { color:var(--text-primary); }
+.hs-research-segments button:disabled { opacity:.45;cursor:default; }

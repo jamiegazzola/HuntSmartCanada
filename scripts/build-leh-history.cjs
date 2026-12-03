@@ -103,3 +103,5 @@ fs.mkdirSync(path.dirname(dest),{recursive:true});
 fs.writeFileSync(dest,JSON.stringify(result));
 console.log('Official LEH WMU snapshot built:',result.meta.accepted_records,'records; ambiguous excluded:',result.meta.rejected_ambiguous);
 console.log('BISO hunt rows excluded from WMU estimates:',result.meta.excluded_bison_hunt_rows);
+
+require('./test-bc-leh-research.cjs');

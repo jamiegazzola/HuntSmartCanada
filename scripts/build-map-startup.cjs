@@ -20,7 +20,7 @@ for (const id of ['hsLehResearch','hsGosResearch']) {
 }
 
 // Content-version changed startup scripts so the PWA and browser revalidate them.
-for (const name of ['data.js','maps.js','ab-cards.js','bc-draws.js','bc-detail.js','bc-saved-compare.js','bc-open-seasons.js','terrain-intelligence.js','map-performance-runtime.js','map-vector-runtime.js','map-prewarm-runtime.js','bc-map-research.js','bc-map-research.css','trophy-data.js']) {
+for (const name of ['data.js','maps.js','ab-cards.js','bc-draws.js','bc-detail.js','bc-saved-compare.js','bc-open-seasons.js','terrain-intelligence.js','map-performance-runtime.js','map-vector-runtime.js','map-prewarm-runtime.js','bc-map-research.js','bc-map-research.css','trophy-data.js','trophy-data.css']) {
   const hash = crypto.createHash('sha256').update(fs.readFileSync('site/'+name)).digest('hex').slice(0,16);
   html = html.replace(new RegExp('('+name.replaceAll('.', '\\.')+')(?:\\?[^"\\s<]*)?', 'g'), `$1?v=${hash}`);
 }

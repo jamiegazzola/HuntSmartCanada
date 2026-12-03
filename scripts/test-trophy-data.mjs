@@ -140,3 +140,47 @@ try {
   }
   console.log('PASS actual bundled function entry point, independent cwd, catalog and WMU 3-46 species');
 } finally {process.chdir(originalCwd)}
+
+// Real-data scope selection: never substitute Peace for Omineca, and never
+// silently broaden a network error. Explicit selection remains exact.
+const fallback=windowStub.HSTrophyData;
+const areas=fallback.reportingAreas('BC','7-41','');
+assert.deepEqual(Array.from(areas,a=>a.wmu),['7-41','r7A','r7','all']);
+assert.deepEqual(Array.from(fallback.reportingAreas('BC','7-42',''),a=>a.wmu),['7-42','r7B','r7','all']);
+const filters={window:'all',sex:'all'};
+const realFetch=async payload=>{
+  const response=await deployedHandler(req(payload));
+  if(!response.ok)throw Object.assign(Error('Request failed'),{status:response.status});
+  return response.json();
+};
+const missingLocal=await fallback.bestReport('BC','Moose',areas,filters,'trophy',realFetch);
+assert.equal(missingLocal.area.wmu,'r7A');
+assert.equal(missingLocal.data.registrations,30);
+assert.equal(missingLocal.missing[0].area.wmu,'7-41');
+assert.equal(missingLocal.missing[0].registrations,0);
+const timing=await fallback.bestReport('BC','Moose',areas,filters,'timing',realFetch);
+assert.equal(timing.area.wmu,'r7A');
+const exactLocal=await fallback.bestReport('BC','Moose',fallback.reportingAreas('BC','6-19',''),filters,'trophy',realFetch);
+assert.equal(exactLocal.area.wmu,'6-19');
+assert.equal(exactLocal.data.registrations,618);
+const zone=fallback.reportingAreas('BC','6-19','A');
+assert.equal(zone[0].zone,'6-19A');
+assert.equal(zone[1].wmu,'6-19');
+assert.equal(fallback.reportingAreas('BC','6-19','A*')[0].zone,undefined);
+let checked=0;
+await assert.rejects(fallback.bestReport('BC','Moose',areas,filters,'trophy',async()=>{checked++;throw Object.assign(Error('Unavailable'),{status:503})}),/Unavailable/);
+assert.equal(checked,1);
+const none=await fallback.bestReport('BC','Moose',areas,filters,'trophy',async()=>{throw Object.assign(Error('Missing'),{status:404})});
+assert.equal(none.data,null);
+const wrong=await assert.rejects(fallback.bestReport('BC','Moose',areas,filters,'trophy',async()=>({wmu:'r7B',registrations:246,metrics:[{n:1,mean:1}]})),/Reporting area mismatch/);
+console.log('PASS best available BC trophy and timing: exact WMU, 7A/7B, exact zone, missing data and network-error safeguards');
+const allElk=await realFetch({province:'BC',species:'All Elk',wmu:'all'});
+const allSheep=await realFetch({province:'BC',species:'All Mountain Sheep',wmu:'all'});
+assert.ok(allElk.registrations>moose.registrations*0.5);
+assert.ok(allElk.registrations>data.groups['BC|Elk|all|'].registrations);
+assert.ok(allSheep.registrations>data.groups['BC|Thinhorn Sheep|all|'].registrations);
+assert.match(allElk.source.scope,/once per source inspection/);
+assert.equal(windowStub.HSTrophyData.reportingAreas('BC','7-41','')[1].wmu,'r7A');
+const region7Local=data.catalog.BC.find(x=>x.name==='Moose').wmus.find(x=>/^7-(?:[1-9]|1[0-8]|2[3-9]|30|3[7-9]|4[01])$/.test(x));
+if(region7Local){const record=await realFetch({province:'BC',species:'Moose',wmu:region7Local});assert.ok(record.comparisons.some(c=>c.label==='Region 7A'));}
+console.log('PASS inclusive elk and sheep aggregates and correct regional comparison');

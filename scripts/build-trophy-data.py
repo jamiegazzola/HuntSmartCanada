@@ -120,7 +120,13 @@ def build(args):
             named_series = [name]
             if row.get("subspecies"):
                 named_series.append(row["subspecies"])
-            for label in named_series:
+            # Each source record contributes once to the inclusive parent series;
+            # the original "Elk" and "Mountain Sheep" series remain unspecified.
+            if province=="BC" and name in ("Elk","Rocky Mountain Elk","Roosevelt Elk"):
+                named_series.append("All Elk")
+            if province=="BC" and name in ("Mountain Sheep","Bighorn Sheep","Thinhorn Sheep"):
+                named_series.append("All Mountain Sheep")
+            for label in dict.fromkeys(named_series):
                 groups[label,"all",""].add(row)
                 catalog[label]
                 if province == "BC" and row.get("region"):

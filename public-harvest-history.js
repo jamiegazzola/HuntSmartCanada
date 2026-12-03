@@ -5,15 +5,15 @@
 const bcCodes={'black bear':'BEAB','grizzly bear':'BEAG','bobcat':'BOBC','caribou':'CARI','cougar':'COUG','mule deer (black-tailed)':'DEMU','bighorn mountain sheep':'SHEE','thinhorn mountain sheep':'SHEE','mule deer':'DEMU','black-tailed deer':'DEMU','black tailed deer':'DEMU','white-tailed deer':'DEWT','white tailed deer':'DEWT','whitetail deer':'DEWT','elk':'ELK','roosevelt elk':'ELK','rocky mountain elk':'ELK','rocky elk':'ELK','mountain goat':'GOAT','goat':'GOAT','lynx':'LYNX','moose':'MOOS','mountain sheep':'SHEE','bighorn sheep':'SHEE','stone sheep':'SHEE',"stone's sheep":'SHEE','thinhorn sheep':'SHEE','dall sheep':'SHEE',"dall's sheep":'SHEE','sheep':'SHEE','wolf':'WOLF'};
 const abCodes={'elk':'elk','moose':'moose','mule deer':'mule-deer','white-tailed deer':'white-tailed-deer','white tailed deer':'white-tailed-deer','whitetail deer':'white-tailed-deer','black bear':'black-bear','sheep':'bighorn-sheep','bighorn sheep':'bighorn-sheep','antelope':'pronghorn','pronghorn':'pronghorn'};
 function species(v,map){return map[String(v??'').trim().toLowerCase()]??null}
-function bcArea(v){const m=String(v??'').trim().match(/^([1-8])\s*-\s*(\d{1,2})[*+]*$/);return m&&Number(m[2])>0&&Number(m[2])<99?m[1]+m[2].padStart(2,'0'):null}
+function bcArea(v){const m=String(v??'').trim().replace(/[\s*+]+$/,'').match(/^([1-8])\s*-\s*(\d{1,2})$/);return m&&Number(m[2])>0&&Number(m[2])<99?m[1]+m[2].padStart(2,'0'):null}
 function abArea(v){const parts=String(v??'').trim().split(/\s*[/,]\s*/);return parts.every(p=>/^\d{3}[A-Z]?$/.test(p))?[...new Set(parts)].sort().join('/'):null}
 function bcKey(r){const s=species(r.Species,bcCodes),a=bcArea(r.MU);return s&&a?[s,a]:null}
 function abKey(c){const s=species(c.species,abCodes),a=abArea(c.wmu);return s&&a?[s,a]:null}
 function markup(province,key){if(!key)return '';return '<details class="hs-resident-history" data-hs-province="'+province+'" data-hs-species="'+key[0]+'" data-hs-area="'+key[1]+'"><summary>Resident WMU harvest &amp; hunting effort</summary><div data-hs-resident-body></div></details>'}
 function bcMarkup(r){return markup('BC',bcKey(r))}
-function mapMarkup(name,region,wmu){
- const s=species(name,bcCodes),a=wmu?bcArea(wmu):/^(?:[1-6]|7[AB]?|8)$/.test(region)?'r'+region:null;
- return s&&a?markup('BC',[s,a]).replace('Resident WMU harvest &amp; hunting effort',wmu?'Resident WMU harvest &amp; hunting effort':'Reported regional harvest &amp; hunting effort'):'';
+function mapMarkup(name,region,wmu,expanded=false){
+ const s=species(name,bcCodes),a=wmu?bcArea(wmu):region==='all'?'all':/^(?:[1-6]|7[AB]?|8)$/.test(region)?'r'+region:null;
+ return s&&a?markup('BC',[s,a]).replace('Resident WMU harvest &amp; hunting effort',wmu?'WMU harvest &amp; hunting effort':region==='all'?'Provincial harvest &amp; hunting effort':'Regional harvest &amp; hunting effort').replace('<details ',expanded?' <details open ': '<details '):'';
 }
 function mountAB(panel,c){const key=abKey(c);if(!key||panel.querySelector('.hs-resident-history'))return;const wrapper=document.createElement('div');wrapper.innerHTML=markup('AB',key);panel.append(wrapper.firstElementChild)}
 const finite=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
@@ -23,6 +23,7 @@ const fmt=v=>finite(v)?v.toLocaleString('en-CA',{maximumFractionDigits:1}):'—'
 function aggregateBCRegion(areas,region,regionForMU){
  const scoped=Object.entries(areas).filter(([area])=>{
   if(!/^[1-8][0-9]{2}$/.test(area)||area.endsWith('00'))return false;
+  if(region==='all')return true;
   if(region==='7A'||region==='7B')return regionForMU?.(area[0]+'-'+Number(area.slice(1)))===region;
   return area[0]===region;
  });
@@ -53,7 +54,7 @@ function annual(rows,prov,metric,regional){if(regional&&metric===2)rows=regional
 const cache=new Map();
 function get(prov,s){
  const k=prov+'|'+s;
- if(!cache.has(k))cache.set(k,fetch('/public-harvest-history/'+prov.toLowerCase()+'/'+s+'.json').then(r=>{if(!r.ok)throw Error('History unavailable');return r.json()}).then(d=>{if(d.schema!==1||d.species!==s||!d.areas)throw Error('Invalid history');return d}).catch(e=>{cache.delete(k);throw e}));
+ if(!cache.has(k))cache.set(k,fetch('/public-harvest-history/'+prov.toLowerCase()+'/'+s+'.json'+(prov==='BC'?'?v=20261202-bc-research':'')).then(r=>{if(!r.ok)throw Error('History unavailable');return r.json()}).then(d=>{if(d.schema!==1||d.species!==s||!d.areas)throw Error('Invalid history');return d}).catch(e=>{cache.delete(k);throw e}));
  return cache.get(k);
 }
 async function mapComparison(name,mus,odds={}){
@@ -79,30 +80,58 @@ function chart(series){
  }
  return svg;
 }
-function render(d,body,prov,area){
- const region=prov==='BC'&&area.startsWith('r')?area.slice(1):'';
+function resolveSeries(d,area,residency='resident'){
+ const region=area==='all'?'all':area.startsWith('r')?area.slice(1):'';
+ if(residency==='nonresident')return {rows:d.nonresident?.[area]||[],regional:null,official:!!region};
+ const official=region&&d.official?.[area];
+ if(official?.length)return {rows:official,regional:null,official:true};
  const regional=region?aggregateBCRegion(d.areas,region,globalThis.HSMapResearch?.regionForMU):null;
- const rows=regional?regional.rows:d.areas[area];const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;if(cls)n.className=cls;return n};
+ return {rows:regional?regional.rows:d.areas[area]||[],regional,official:false};
+}
+function totals(rows){
+ const valid=rows.filter(r=>finite(r[2]));
+ return {harvest:valid.length?valid.reduce((n,r)=>n+r[2],0):null,years:valid.length,first:valid[0]?.[0],last:valid.at(-1)?.[0]};
+}
+function render(d,body,prov,area,residency='resident'){
+ const region=prov==='BC'&&area.startsWith('r')?area.slice(1):'';
+ const scoped=prov==='BC'?resolveSeries(d,area,residency):{rows:d.areas[area],regional:null,official:false};
+ const {rows,regional,official}=scoped;
+ const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;if(cls)n.className=cls;return n};
  body.replaceChildren();
- if(!rows?.length){body.append(el('p',region?'No reported resident WMU records for this region.':'No exact reported resident WMU match.'));return}
+ const place=area==='all'?'All BC':region?'Region '+region:prov==='BC'?'WMU '+area[0]+'-'+Number(area.slice(1)):'WMU '+area.replaceAll('/',', ');
+ if(prov==='BC'){
+  const scope=el('div',null,'hs-research-segments');
+  for(const [key,label] of [['resident','Resident'],['nonresident','Non-resident']]){
+   const btn=el('button',label);btn.type='button';btn.setAttribute('aria-pressed',String(key===residency));btn.disabled=key==='nonresident'&&!d.nonresident?.[area]?.some(r=>r.slice(1).some(finite));btn.addEventListener('click',()=>render(d,body,prov,area,key));scope.append(btn);
+  }
+  body.append(scope);
+ }
+ if(!rows?.some(r=>r.slice(1,prov==='BC'?4:3).some(finite))){body.append(el('p','No exact reported '+(residency==='resident'?'resident':'non-resident')+' harvest records for '+place+'.'));return}
  const sheep=prov==='AB'&&d.species==='bighorn-sheep';
- const place=region?'Region '+region:prov==='BC'?'WMU '+area[0]+'-'+Number(area.slice(1)):'WMU '+area.replaceAll('/',', ');
  const window=prov==='BC'?'2015–2024':'2016–2025';
  body.append(el('p',place+' · '+window+' averages','hs-research-meta'));
+ if(prov==='BC'&&['ELK','SHEE','DEMU'].includes(d.species))body.append(el('p','Source category: '+({ELK:'Elk (all subspecies)',SHEE:'Mountain sheep (all subspecies)',DEMU:'Mule deer, including black-tailed deer'})[d.species]+'. Not specific to an animal class or subspecies.','hs-map-research-note'));
+ if(official)body.append(el('p','Official published '+(region?'regional':'provincial')+' figures; participation is recalculated at this reporting level.','hs-map-research-note'));
  if(regional){
    const latest=regional.coverage.at(-1);
    body.append(el('p','Reported WMU totals, not an official complete region estimate. '+latest.year+': '+latest.harvestWMUs+' WMUs reported harvest; '+latest.hunterWMUs+' reported hunters. Reporting coverage varies by year. Hunters may be counted in multiple WMUs.','hs-map-research-note'));
  }
  if(prov==='BC'){
-   const latest=rows.at(-1),summary=el('div',null,'hs-research-resident-tiles');
-   for(const [label,i] of [['Latest reported harvest',2],[regional?'Summed WMU hunter estimates':'Resident hunter estimates',1]]) {
-    const t=el('div',null,'hs-research-tile');t.append(el('span',label),el('strong',fmt(latest[i])),el('small',String(latest[0])));summary.append(t);
-   }body.append(summary);
+   const summary=el('div',null,'hs-research-resident-tiles'),total=totals(rows);
+   function tile(label,value,detail){const t=el('div',null,'hs-research-tile');t.append(el('span',label),el('strong',fmt(value)),el('small',detail));summary.append(t)}
+   if(total.harvest!==null)tile('Total Harvest',total.harvest,total.first+'–'+total.last+' · '+total.years+' reported years');
+   const lastHarvest=rows.filter(r=>finite(r[2])).at(-1);
+   const lastHunters=rows.filter(r=>finite(r[1])).at(-1);
+   if(lastHarvest)tile(lastHarvest[0]+' Harvest',lastHarvest[2],residency==='resident'?'Resident harvest':'Non-resident harvest');
+   if(lastHunters)tile(lastHunters[0]+' Hunters',lastHunters[1],regional?'Summed WMU hunter estimates':'Reported hunter estimates');
+   body.append(summary);
+   const recent=rows.filter(r=>r[0]>=2015&&r[0]<=2024&&finite(r[1])&&finite(r[2]));
+   if(recent.some(r=>r[2]>r[1]||r[1]<10))body.append(el('p','Some annual hunter estimates are small or harvest exceeds the estimated hunter count. Harvest per 100 Hunters is not an individual success probability.','hs-map-research-note'));
  }
  const tiles=el('div',null,'hs-research-resident-tiles'),stats=metrics(rows,prov,regional);
  if(prov==='BC')[stats[0],stats[1]]=[stats[1],stats[0]];
  for(const [label,val,n] of stats.filter(a=>a[1]!==null)){
-   const name=({'Avg annual harvest':'Annual harvest','Avg resident hunters':regional?'Avg summed WMU hunters':'Resident hunters','Animals / 100 hunters':'Harvest per 100 hunters','Hunter days / animal':'Hunter days per animal'})[label]||label;
+   const name=({'Avg annual harvest':'10-Year Avg. Harvest','Avg resident hunters':regional?'Avg. Summed WMU Hunters':'10-Year Avg. Hunters','Animals / 100 hunters':'Harvest per 100 Hunters','Hunter days / animal':'Hunter Days per Animal'})[label]||label;
    const t=el('div',null,'hs-research-tile');t.append(el('span',name),el('strong',fmt(val)),el('small',n+'/10 reported years'));tiles.append(t)
  }body.append(tiles);
  const options=prov==='BC'?['Harvest','Hunters','Harvest rate','Effort']:sheep?['Registered harvest']:['Harvest','Success rate'];
@@ -120,8 +149,8 @@ function render(d,body,prov,area){
  if(options.length>1)body.append(switcher);body.append(view);update(0);
  const footer=el('div',null,'hs-research-chart-head');footer.append(el('span',rows.length+' reported years'));body.append(footer);
  const details=el('details',null,'hs-research-more');details.append(el('summary','Data & methodology'));
- const scope=prov==='BC'?'Resident all-season WMU estimates (general open season and LEH combined). Species-wide totals may include other classes or subspecies. Harvest per 100 hunters is a pooled harvest-to-hunter ratio, not individual success probability. Effort is pooled hunter days divided by harvest.':sheep?'Resident bighorn compulsory registrations; no success denominator is provided.':'Resident government harvest estimates; general and special licences combined.';
- details.append(el('p',scope+' Missing years are not estimated.'));
+ const scope=prov==='BC'?(residency==='resident'?'Resident':'Non-resident')+' all-season '+(region||area==='all'?'reporting area':'WMU')+' estimates (general open season and LEH combined). Species-wide totals may include other classes or subspecies. Harvest per 100 hunters is a pooled harvest-to-hunter ratio, not individual success probability. Effort is pooled hunter days divided by harvest.':sheep?'Resident bighorn compulsory registrations; no success denominator is provided.':'Resident government harvest estimates; general and special licences combined.';
+ details.append(el('p',scope+' Missing years are not estimated. Some harvest counts come from compulsory inspections rather than survey estimates; reporting methods vary by species and year. Historical WMU boundaries may differ.'));
  const source=el('a',prov==='BC'?'BC government · Big Game Harvest Statistics':'Alberta government · Hunter harvest reports');source.href=d.source;source.target='_blank';source.rel='noopener noreferrer';details.append(source);body.append(details);
 }
 async function onOpen(node){
@@ -130,8 +159,102 @@ async function onOpen(node){
  const {hsProvince:prov,hsSpecies:s,hsArea:a}=node.dataset;node.dataset.hsLoading='1';body.textContent='Loading government harvest history…';
  try{const d=await get(prov,s);if(!node.isConnected)return;render(d,body,prov,a);node.dataset.hsLoaded='1'}catch(e){body.textContent='Historical data unavailable. Close and reopen to retry.'}finally{delete node.dataset.hsLoading}
 }
-if(typeof document!=='undefined')document.addEventListener('toggle',e=>{if(e.target.matches?.('.hs-resident-history'))onOpen(e.target)},true);
-const api={chart,bcArea,abArea,bcKey,abKey,metrics,annual,bcMarkup,mountAB,mapMarkup,aggregateBCRegion,mapComparison};
+if(typeof document!=='undefined')document.addEventListener('toggle',e=>{if(e.target.matches?.('.hs-resident-history:not(.hs-bc-extra-history)'))onOpen(e.target)},true);
+// Secondary official datasets are loaded only when requested.
+const extraCache=new Map();
+function extraGet(url,check){
+ if(!extraCache.has(url))extraCache.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('Source unavailable');return r.json()}).then(d=>{if(!check(d))throw Error('Invalid source');return d}).catch(e=>{extraCache.delete(url);throw e}));
+ return extraCache.get(url);
+}
+const LEH_URL='/species-map/data/bc-leh-single-wmu-1984-2023.json?v=bison-20261123a';
+const CI_URL='/species-map/data/bc-recorded-harvests.json?v=roosevelt-audit-20261119b';
+const subtypeCode={'Rocky Mountain Elk':['ELK',['Rocky Mountain']],'Roosevelt Elk':['ELK',['Roosevelt']],'Bighorn Sheep':['SHEE',['California Bighorn','Rocky Mtn Bighorn']],'Bighorn Mountain Sheep':['SHEE',['California Bighorn','Rocky Mtn Bighorn']],'Thinhorn Sheep':['SHEE',['Dall Sheep','Stone Sheep']],'Thinhorn Mountain Sheep':['SHEE',['Dall Sheep','Stone Sheep']],'Stone Sheep':['SHEE',['Stone Sheep']],'Dall Sheep':['SHEE',['Dall Sheep']]};
+const ciCodes={...bcCodes,bison:'BISO',turkey:'TURK',wolverine:'WOLV'};
+function extraMarkup(name,wmu){
+ const area=bcArea(wmu);if(!area)return '';
+ const label=String(name||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const code=species(name,bcCodes),ci=species(name,ciCodes);
+ const panel=(type,title)=>'<details class="hs-resident-history hs-bc-extra-history" data-extra-type="'+type+'" data-extra-area="'+area+'" data-extra-species="'+label+'"><summary>'+title+'</summary><div data-hs-extra-body></div></details>';
+ let html='';
+ if(['MOOS','ELK','GOAT','CARI','SHEE','DEMU','DEWT'].includes(code))html+=panel('leh','LEH Harvest History');
+ if(ci)html+=panel('ci','Recorded Harvests · LEH / GOS');
+ if(code==='MOOS'&&area==='724')html+=panel('survey','Population Survey');
+ return html;
+}
+function lehRows(data,name,wmu){
+ const code=species(name,bcCodes),key=bcArea(wmu);if(!code||!key)return [];
+ const mu=key[0]+'-'+Number(key.slice(1));
+ return Object.entries(data.species?.[code]?.[mu]||{}).map(([year,row])=>[Number(year),row[0],row[1],null]).filter(r=>Number.isInteger(r[0])&&r[0]>=1984&&r[0]<=2024&&finite(r[1])&&r[1]>0&&finite(r[2])&&r[2]<=r[1]).sort((a,b)=>a[0]-b[0]);
+}
+function inspectionRows(data,name,wmu){
+ const key=bcArea(wmu);if(!key)return [];
+ const mu=key[0]+'-'+Number(key.slice(1)),mapped=subtypeCode[name],code=mapped?.[0]||species(name,ciCodes);
+ const result=new Map();
+ for(const [sp,sub,unit,year,mode,n] of data.rows||[]){
+  if(sp!==code||unit!==mu||(mapped&&!mapped[1].includes(sub))||!['leh','gos'].includes(mode)||!Number.isInteger(n)||n<=0||!/^20\d{2}\/\d{2}$/.test(year))continue;
+  if(!result.has(year))result.set(year,{leh:null,gos:null});
+  const r=result.get(year);r[mode]=(r[mode]??0)+n;
+ }
+ return [...result].sort((a,b)=>a[0].localeCompare(b[0])).map(([year,v])=>[year,v.leh,v.gos]);
+}
+async function openExtra(node){
+ if(!node.open||node.dataset.hsLoaded==='1'||node.dataset.hsLoading==='1')return;
+ node.dataset.hsLoading='1';
+ const target=node.querySelector('[data-hs-extra-body]'),{extraType:type,extraArea:a,extraSpecies:name}=node.dataset;
+ const mu=a[0]+'-'+Number(a.slice(1));
+ const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;if(cls)n.className=cls;return n};
+ const text=t=>target.append(el('p',t,'trophy-caption'));
+ const link=(title,url)=>{const a=el('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';target.append(a)};
+ const tiles=el('div',null,'hs-research-resident-tiles');
+ const tile=(label,v,detail,digits=1)=>{const t=el('div',null,'hs-research-tile');t.append(el('span',label),el('strong',finite(v)?v.toLocaleString('en-CA',{maximumFractionDigits:digits}):'—'),el('small',detail));tiles.append(t)};
+ target.textContent='Loading government records…';
+ try{
+ if(type==='leh'){
+  const d=await extraGet(LEH_URL,d=>d?.meta?.publisher==='Government of British Columbia'&&d?.meta?.first_year===1984&&d?.species?.MOOS);
+  const rows=lehRows(d,name,mu);if(!node.isConnected)return;target.replaceChildren();
+  if(!rows.length){text('No verified LEH survey estimates for this reported WMU and species category.');}
+  else{
+   const recent=rows.filter(r=>r[0]>=2015&&r[0]<=2024),all=totals(rows);
+   target.append(el('p','WMU '+mu+' · '+all.first+'–'+all.last,'hs-research-meta'));
+   tile('Total Harvest',all.harvest,all.years+' reported years');
+   if(recent.length){const kill=recent.reduce((n,r)=>n+r[2],0),hunters=recent.reduce((n,r)=>n+r[1],0);
+    tile('10-Year Avg. Harvest',kill/recent.length,recent.length+'/10 reported years');
+    tile('Harvest per 100 Hunters',100*kill/hunters,'Estimated hunt-code participation');
+    tile('10-Year Avg. Hunters',hunters/recent.length,recent.length+'/10 reported years');}
+   target.append(tiles);
+   if(['ELK','SHEE','DEMU'].includes(species(name,bcCodes)))text('Source species category combines subspecies; this is not a subspecies-specific series.');
+   const c=chart(rows.map(r=>[r[0],r[2]]));if(c){c.setAttribute('aria-label','Estimated LEH harvest by reported hunt year');target.append(c)}
+   const table=el('details',null,'hs-research-more');table.append(el('summary','Annual values'));const t=el('table',null,'hs-research-exact-table');const head=el('tr');for(const label of ['Year','Hunters','Harvest'])head.append(el('th',label));t.append(head);
+   for(const r of [...rows].reverse()){const tr=el('tr');tr.append(el('td',String(r[0])),el('td',fmt(r[1])),el('td',fmt(r[2])));t.append(tr)}table.append(t);target.append(table);
+  }
+  text('Published LEH survey estimates grouped by reported WMU and hunt code. Hunter participation may count an individual more than once. Historical hunt areas may differ; multi-WMU attribution is not guaranteed. Do not subtract these estimates from combined harvest to infer GOS.');
+  link('BC government · LEH Survey Estimates','https://catalogue.data.gov.bc.ca/dataset/limited-entry-hunting-survey-estimates-1984-to-2023');
+ }else if(type==='ci'){
+  const d=await extraGet(CI_URL,d=>d?.meta?.sha256==='7b2c0eda9da6ac11baeda2989852d4746703ca85893fd320f2e07b9ddbc20514'&&Array.isArray(d.rows));
+  const rows=inspectionRows(d,name,mu);if(!node.isConnected)return;target.replaceChildren();
+  if(!rows.length)text('No matching hunt-type inspection records for this WMU. This does not establish zero harvest.');
+  else{
+   const t=el('table',null,'hs-research-exact-table');const header=el('tr');for(const label of ['Licence year','LEH','GOS'])header.append(el('th',label));t.append(header);
+   for(const [year,leh,gos] of rows){const tr=el('tr');tr.append(el('td',year),el('td',fmt(leh)),el('td',fmt(gos)));t.append(tr)}target.append(t);
+  }
+  text('Recorded WILD compulsory inspections with an explicit hunt-type flag; all residencies. Missing counts are not zeros. These records overlap the trophy archive and are not added to total harvest. No hunter-success denominator is available.');
+  if(name==='Mule Deer (Black-tailed)')text('The source does not distinguish black-tailed deer within mule deer.');
+  link('BC government · Compulsory Inspection','https://catalogue.data.gov.bc.ca/dataset/compulsory-inspection-data-1900-to-2023-24');
+ }else{
+  const d=await extraGet('/species-map/data/moose-724-survey-context.geojson',d=>d?.features?.length===1&&d.features[0].properties?.wmu==='7-24');
+  const p=d.features[0].properties;if(!node.isConnected)return;target.replaceChildren();
+  tile('Estimated Population',p.estimate,'Standard error ±'+fmt(p.estimate_standard_error));
+  tile('Estimated Density',p.estimated_density_per_km2,'Animals/km² · SE ±'+p.density_standard_error,2);
+  tile('Survey Area',p.survey_area_km2,'km²');target.append(tiles);
+  text('Survey '+p.survey_year+'; estimates apply to the surveyed area only, not to other WMUs or current population.');
+  link('Population survey report',d.source);
+ }
+ node.dataset.hsLoaded='1';
+ }catch(e){if(node.isConnected)target.textContent='Research source unavailable. Close and reopen to retry.'}
+ finally{delete node.dataset.hsLoading}
+}
+if(typeof document!=='undefined')document.addEventListener('toggle',e=>{if(e.target.matches?.('.hs-bc-extra-history'))openExtra(e.target)},true);
+const api={chart,bcArea,abArea,bcKey,abKey,metrics,annual,bcMarkup,mountAB,mapMarkup,aggregateBCRegion,mapComparison,resolveSeries,totals,extraMarkup,lehRows,inspectionRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof window!=='undefined')window.HSPublicHarvest=api;
 })();

@@ -49,6 +49,7 @@ export function handler({load}) {
       if (!group) return reply(404,{error:'No matching registration series'})
       const source = {...sources[province]}
       if (province === 'BC' && ['Elk','Mountain Sheep'].includes(species)) source.scope += ' This series covers inspections without a recorded subspecies.'
+      if (province === 'BC' && ['All Elk','All Mountain Sheep'].includes(species)) source.scope += ' Includes all recorded subspecies and unclassified records, once per source inspection.'
       if (province === 'AB') source.scope += ' Left and right horn measurements are available through 2024. The 2025 column order supports only the verified longest horn and mean base circumference.'
       const key = [province,species,wmu,zone].join('|')
       const provincialKey = [province,species,'all',''].join('|')
@@ -63,9 +64,13 @@ export function handler({load}) {
       const comparisons = []
       if(wmu!=='all'){
         if(province==='BC'&&!wmu.startsWith('r')){
-          const region = 'r'+wmu[0]
-          const regional = data.observations[[province,species,region,''].join('|')]
-          if(regional)comparisons.push({label:'Region '+wmu[0],metrics:benchmark(filtered(regional,opts),metadata)})
+          const n=Number(wmu.split('-')[1]),r=wmu[0]==='7'?(n>=1&&n<=18||n>=23&&n<=30||n>=37&&n<=41?'7A':n>=19&&n<=22||n>=31&&n<=36||n>=42&&n<=58?'7B':'7'):wmu[0]
+          const regional = data.observations[[province,species,'r'+r,''].join('|')]
+          if(regional)comparisons.push({label:'Region '+r,metrics:benchmark(filtered(regional,opts),metadata)})
+          else if(r.startsWith('7')&&r!=='7'){
+            const combined=data.observations[[province,species,'r7',''].join('|')]
+            if(combined)comparisons.push({label:'Combined Region 7',metrics:benchmark(filtered(combined,opts),metadata)})
+          }
         }
         comparisons.push({label:province==='BC'?'All BC':'All Alberta',metrics:benchmark(filtered(provincial,opts),metadata)})
       }

@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const h=require('../public-harvest-history.js');
+const le=require('../site/species-map/data/bc-leh-single-wmu-1984-2023.json');
+const lr=h.lehRows(le,'Moose','7-41');
+assert.equal(lr.length,25);
+assert.deepEqual(lr.at(-1),[2024,11.731,3.096,null]);
+assert.equal(lr.filter(r=>r[0]>=2015).length,7);
+assert.ok(Math.abs(lr.filter(r=>r[0]>=2015).reduce((a,r)=>a+r[2],0)-25.392)<1e-8);
+assert.deepEqual(h.lehRows(le,'Bison','7-41'),[]);
+console.log('PASS 7-41 LEH survey history and ambiguous bison exclusion');

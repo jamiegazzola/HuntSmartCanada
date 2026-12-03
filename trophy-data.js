@@ -153,12 +153,14 @@
     const years=metric.history||[], span=years.length?(years[0][0]===years.at(-1)[0]?String(years[0][0]):years[0][0]+'–'+years.at(-1)[0]):'';
     lead.append(el('small',number(metric.n)+' measured animals'+(span?' · '+span:'')));
     hero.append(lead);
-    if(regional&&regional[1].mean>0){
+    if(regional&&regional[1].mean>0&&metric.n>=20&&regional[1].n>=20&&metric.key!=='tipSpreadIn'){
       const change=100*(metric.mean/regional[1].mean-1),delta=group('hs-research-delta');
       delta.append(el('strong',(change>=0?'+':'')+number(change)+'%'),el('small',(change>=0?'Above ':'Below ')+regional[0]+' average'));
       hero.append(delta)
     }
     target.append(hero);
+    if(metric.key==='tipSpreadIn')target.append(el('p','Provisional units: source tip-spread values are assumed to be millimetres and converted to inches. The source does not specify units.','trophy-caption'));
+    if(metric.n<20)target.append(el('p','Small sample (n = '+number(metric.n)+'). Not a reliable estimate of trophy potential.','trophy-caption'));
     const tiles=group('hs-research-stats');
     meta(tiles,'Median',fmt(metric.p50));
     if(metric.maximum)meta(tiles,'Largest',fmt(metric.maximum.value));
@@ -264,8 +266,8 @@
     if(node.dataset.view==='timing'){renderTiming(target,data);info(target,data);return}
     const measurements=data.metrics||[], preferred=preferredMetric(data.species,node.dataset.province,measurements);
     const views=[...measurements.map(m=>[m.key,metricName(m)+(unitLabel(m.unit)?' ('+unitLabel(m.unit)+')':'')]),['counts','Registration history']];
-    if(/turkey/i.test(data.species)&&data.dated)views.unshift(['dates','Harvest timing']);
-    const initial=/turkey/i.test(data.species)&&data.dated?'dates':preferred?.key||'counts';
+    if(!measurements.length&&data.dated)views.unshift(['dates','Harvest timing']);
+    const initial=!measurements.length&&data.dated?'dates':preferred?.key||'counts';
     views.sort((a,b)=>a[0]===initial?-1:b[0]===initial?1:0);
     const view=el('section',null,'hs-research-measurement');
     function update(key) {
@@ -285,6 +287,53 @@
   function provinceLabel(node){return node.dataset.province==='BC'?'All BC':'All Alberta'}
   function normalizeUnit(id) {
     return String(id).toUpperCase().replace(/^([1-8])-0(\d)/,'$1-$2');
+  }
+  // Region 7 is divided into distinct reporting areas. Never infer 7B
+  // from a leading 7, or describe a regional observation as a local one.
+  function bcReportingRegion(wmu) {
+    const m=normalizeUnit(wmu).match(/^([1-8])-(\d{1,2})$/);
+    if(!m)return '';
+    if(m[1]!=='7')return m[1];
+    const n=Number(m[2]);
+    return n>=1&&n<=18||n>=23&&n<=30||n>=37&&n<=41?'7A':n>=19&&n<=22||n>=31&&n<=36||n>=42&&n<=58?'7B':'';
+  }
+  function reportingAreas(province,wmu,zone) {
+    const available=units(province,wmu);
+    const explicitRegion=province==='BC'&&/^(?:r[1-6]|r7[AB]?|r8)$/.test(wmu)?wmu:'';
+    const areas=explicitRegion?[{wmu:explicitRegion,label:'Region '+explicitRegion.slice(1)}]:available.map(w=>({wmu:normalizeUnit(w),label:'WMU '+normalizeUnit(w)}));
+    if(province==='BC'&&available.length===1&&/^[A-Z]$/.test(zone||'')){
+      const unit=normalizeUnit(available[0]),id=unit+zone;
+      areas.unshift({wmu:unit,zone:id,label:'Hunt zone '+id});
+    }
+    if(province==='BC'){
+      const regions=[...new Set(available.map(bcReportingRegion).filter(Boolean))];
+      for(const r of regions)areas.push({wmu:'r'+r,label:'Region '+r});
+      if(regions.some(r=>r==='7A'||r==='7B')||/^r7[AB]$/.test(explicitRegion))areas.push({wmu:'r7',label:'Combined Region 7 (Omineca and Peace)'});
+    }
+    areas.push({wmu:'all',label:province==='BC'?'All BC':'All Alberta'});
+    return areas;
+  }
+  function usableReport(data,view) {
+    return data.registrations>0&&(view==='timing'?data.dated>0:(data.metrics||[]).some(m=>m.n>0&&Number.isFinite(m.mean)));
+  }
+  // Only broaden a confirmed absent/empty series, never an API/network failure.
+  // Preserve the user's filters and return the actual reporting-area identity.
+  async function bestReport(province,species,areas,filters,view,fetchSummary=getSummary) {
+    let firstRecord=null,missing=[];
+    for(const area of areas){
+      try{
+        const data=await fetchSummary({province,species,wmu:area.wmu,...filters,...(area.zone?{zone:area.zone}:{})});
+        if(normalizeUnit(data.wmu)!==normalizeUnit(area.wmu)||normalizeUnit(data.zone||'')!==normalizeUnit(area.zone||''))throw Error('Reporting area mismatch');
+        const result={area,data,missing:[...missing]};
+        if(usableReport(data,view)||(/turkey/i.test(species)&&data.dated>0))return result;
+        if(data.registrations>0&&!firstRecord)firstRecord=result;
+        missing.push({area,registrations:data.registrations||0});
+      }catch(error){
+        if(error.status!==404)throw error;
+        missing.push({area,registrations:0});
+      }
+    }
+    return firstRecord||{area:null,data:null,missing};
   }
   function status(response,target,retry) {
     const message=el('p');message.setAttribute('role','status');target.replaceChildren(message);
@@ -320,7 +369,7 @@
     const from=el('input'),to=el('input');for(const field of [from,to]){field.type='number';field.min='1900';field.max='2100';field.step='1'}
     const fromLabel=el('label','From calendar year'),toLabel=el('label','To calendar year');fromLabel.append(from);toLabel.append(to);
     from.value='2000';to.value=String(new Date().getFullYear()-1);
-    function refreshArea(){if(selectedArea)fetchValues(...selectedArea)}
+    let refreshArea=()=>{if(selectedArea)fetchValues(...selectedArea)};
     custom.append(fromLabel,toLabel,action('Apply range',()=>{
       const start=Number(from.value),end=Number(to.value);
       if(!from.checkValidity()||!to.checkValidity()||!from.value||!to.value||start>end){status(400,target,refreshArea);return}
@@ -352,25 +401,43 @@
       },retry);
       return;
     }
-    const species=node.dataset.species, available=units(province,node.dataset.wmu);
-    const explicitRegion=province==='BC'&&/^(?:r[1-6]|r7[AB]?|r8)$/.test(node.dataset.wmu)?node.dataset.wmu:'';
-    const areas=explicitRegion?[{wmu:explicitRegion,label:'Region '+explicitRegion.slice(1)}]:available.map(wmu=>({wmu,label:'WMU '+wmu}));
-    // Footnoted/partial hunt descriptions do not establish an exact zone key.
-    if(province==='BC'&&available.length===1&&/^[A-Z]$/.test(node.dataset.zone)){
-      const wmu=available[0],zone=normalizeUnit(wmu)+node.dataset.zone;
-      areas.push({wmu,zone,label:'Hunt zone '+zone});
+    const species=node.dataset.species, areas=reportingAreas(province,node.dataset.wmu,node.dataset.zone);
+    if(province!=='BC'){
+      const chooseAB=i=>{const a=areas[i];fetchValues(species,a.wmu,a.zone)};
+      if(areas.length>1)optional.append(selector('Reporting area',areas.map((area,i)=>[String(i),area.label]),chooseAB));
+      controls.append(optional);chooseAB(0);return;
     }
-    if(province==='BC')for(const region of [...new Set(available.map(w=>w[0]))])areas.push({wmu:'r'+region,label:'Region '+region});
-    areas.push({wmu:'all',label:provinceLabel(node)});
-    function selectArea(i){const a=areas[i];fetchValues(species,a.wmu,a.zone)}
-    if(areas.length>1)optional.append(selector('Reporting area',areas.map((area,i)=>[String(i),area.label]),selectArea));
-    controls.append(optional);
-    selectArea(0);
+    const areaControl=selector('Reporting area',[['best','Best available data'],...areas.map((area,i)=>[String(i),area.label])],selectArea);
+    const areaSelect=areaControl.querySelector('select');
+    controls.append(areaControl,optional);
+    async function chooseBest(){
+      selectedArea=null;
+      const seq=++state.sequence;
+      target.replaceChildren(el('p','Finding the best available records…','trophy-caption'));
+      try{
+        const result=await bestReport(province,species,areas,filters,node.dataset.view);
+        if(!current(seq))return;
+        if(!result.data){target.replaceChildren(el('p',species+' · '+areas[0].label+': no verified registration measurements are available for these filters. See the separate resident harvest and hunting effort section where available.','trophy-caption'));return}
+        const {area,data,missing}=result;
+        render(node,target,state,data,area.wmu,area.zone);
+        if(!usableReport(data,node.dataset.view))target.prepend(el('p','Registration records exist, but no usable '+(node.dataset.view==='timing'?'harvest dates':'individual measurements')+' are available for these filters.','trophy-caption'));
+        if(area!==areas[0]){
+          const local=missing.find(x=>x.area===areas[0]);
+          const note=local?.registrations>0?number(local.registrations)+' local registrations, but no usable '+(node.dataset.view==='timing'?'dated records':'measurements')+' for these filters.':'No matching local registration records for these filters.';
+          const banner=el('div',null,'hs-research-meta');
+          banner.append(el('strong','Selected area: '+areas[0].label),el('p',note+' Showing '+area.label+' for comparison only; these are not records specific to '+areas[0].label+'.','trophy-caption'));
+          target.prepend(banner);
+        }
+      }catch(error){if(current(seq))status(error.status||0,target,chooseBest)}
+    }
+    function selectArea(i){if(i==='best')return chooseBest();const a=areas[i];if(a)fetchValues(species,a.wmu,a.zone)}
+    refreshArea=()=>selectArea(areaSelect.value);
+    chooseBest();
   }
   function refresh(){document.querySelectorAll('details.hs-trophy[open]').forEach(node=>open(node))}
   document.addEventListener('toggle',e=>{if(e.target.matches?.('details.hs-trophy'))open(e.target)},true);
   document.addEventListener('visibilitychange',refresh);
   window.addEventListener('pagehide',e=>{if(!e.persisted){document.querySelectorAll('details.hs-trophy').forEach(reset);summaries.clear()}});
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
-  window.HSTrophyData={markup,bcMarkup,mountAB,setZone,preferredMetric,metricValue,getSummary};
+  window.HSTrophyData={markup,bcMarkup,mountAB,setZone,preferredMetric,metricValue,getSummary,reportingAreas,bestReport};
 })();
