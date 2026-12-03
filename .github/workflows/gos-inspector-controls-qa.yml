@@ -58,21 +58,29 @@ jobs:
                 const controls = box('#bcOpenSeasonsPage #osMapControlStack');
                 const panel = box('#bcOpenSeasonsPage .os-panel');
                 const list = document.querySelector('#bcOpenSeasonsPage .os-results-panel');
-                const old = list.scrollTop;
+                // Unified research uses a single scrollable outer inspector.
+                // Keep the synthetic tall results, but test the actual owner of scrolling.
+                const inspector = document.querySelector('#bcOpenSeasonsPage .os-panel');
+                const research = inspector.querySelector('#hsGosResearch');
+                const scroller = research ? inspector : list;
+                const old = scroller.scrollTop;
                 list.innerHTML = '<div style="height:2200px" aria-hidden="true"></div>';
-                list.scrollTop = 100;
+                scroller.scrollTop = old + 100;
                 return {
+                  scrollOwner: research ? 'inspector' : 'results',
                   panelLeft: panel.left, controlsRight: controls.right,
                   right: getComputedStyle(document.getElementById('osMapControlStack')).right,
                   scrollbarWidth: getComputedStyle(list).scrollbarWidth,
-                  overflow: getComputedStyle(list).overflowY,
-                  canScroll: list.scrollTop > old
+                  overflow: getComputedStyle(scroller).overflowY,
+                  nestedOverflow: getComputedStyle(list).overflowY,
+                  canScroll: scroller.scrollTop > old
                 };
               });
               console.log('GOS open:', JSON.stringify(open));
               assert(open.controlsRight <= open.panelLeft - 8, 'Zoom/3D controls are overlapped by open GOS inspector');
               assert(open.scrollbarWidth === 'none', 'Results scrollbar is still visible');
-              assert(open.overflow === 'auto' && open.canScroll, 'Results list no longer scrolls');
+              assert(open.overflow === 'auto' && open.canScroll, 'Active GOS inspector no longer scrolls');
+              if (open.scrollOwner === 'inspector') assert(open.nestedOverflow === 'visible', 'Nested results must not create a competing scroll pane');
               // Explicitly close the inspector, even if a species filter remains active.
               await page.locator('#osPanelCloseBtn').click();
               await page.waitForFunction(() => !document.querySelector('#bcOpenSeasonsPage .os-panel.open'), null, { timeout: 15000 });
