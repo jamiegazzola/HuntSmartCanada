@@ -71,7 +71,7 @@ for href in research_hrefs:
 # name signals SEO/research/discovery links.
 text = re.sub(
     r'<(?P<tag>div|nav|section)\b(?P<attrs>[^>]*(?:seo|research|discovery|crawl|answer)[^>]*)>\s*</(?P=tag)>',
-    '',
+    lambda match: match.group(0) if re.search(r'\bdata-hs-app-mount\b', match.group('attrs')) else '',
     text,
     flags=re.I | re.S,
 )

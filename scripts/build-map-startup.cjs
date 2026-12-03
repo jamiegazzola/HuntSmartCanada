@@ -15,6 +15,10 @@ source = source.replace(/https:\/\/raw\.githubusercontent\.com\/jamiegazzola\/Hu
 });
 fs.writeFileSync(file, source);
 let html = fs.readFileSync('site/index.html','utf8');
+for (const id of ['hsLehResearch','hsGosResearch']) {
+  if ((html.match(new RegExp('id="'+id+'"','g'))||[]).length!==1) throw Error('Required BC research mount missing or duplicated: '+id);
+}
+
 // Content-version changed startup scripts so the PWA and browser revalidate them.
 for (const name of ['data.js','maps.js','ab-cards.js','bc-draws.js','bc-detail.js','bc-saved-compare.js','bc-open-seasons.js','terrain-intelligence.js','map-performance-runtime.js','map-vector-runtime.js','map-prewarm-runtime.js','bc-map-research.js','bc-map-research.css','trophy-data.js']) {
   const hash = crypto.createHash('sha256').update(fs.readFileSync('site/'+name)).digest('hex').slice(0,16);
