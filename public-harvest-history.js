@@ -179,6 +179,31 @@ function extraMarkup(name,wmu){
  if(['MOOS','ELK','GOAT','CARI','SHEE','DEMU','DEWT'].includes(code))html+=panel('leh','LEH Harvest History');
  if(ci)html+=panel('ci','Recorded Harvests · LEH / GOS');
  if(code==='MOOS'&&area==='724')html+=panel('survey','Population Survey');
+ if(code==='MOOS'&&['438','439'].includes(area))html+=panel('revelstoke','Revelstoke Population Survey · 2025');
+ return html;
+}
+// Published population ranges and research-area means are deliberately
+// independent of WMU harvest and compulsory-inspection records.
+const inches=v=>finite(v)?v/25.4:null;
+function inchClass(value){return String(value).replace(/\d+(?:\.\d+)?/g,n=>(Number(n)/25.4).toFixed(1)).replace(/_/g,'–');}
+function populationNames(name){
+ const n=String(name||'').toLowerCase().trim();
+ if(n==='mule deer (black-tailed)'||n==='mule deer')return ['Mule Deer','Black-tailed Deer'];
+ if(n==='black-tailed deer'||n==='black tailed deer')return ['Black-tailed Deer'];
+ if(n.includes('elk'))return ['Elk'];
+ if(n.includes('bighorn'))return ['Bighorn Sheep'];
+ if(/thinhorn|stone|dall/.test(n))return ['Thinhorn Sheep'];
+ if(n==='mountain sheep'||n==='sheep')return ['Bighorn Sheep','Thinhorn Sheep'];
+ return ({moose:['Moose'],'mountain goat':['Mountain Goat'],goat:['Mountain Goat'],'white-tailed deer':['White-tailed Deer'],bison:['Bison']})[n]||[];
+}
+function populationMarkup(name,region,wmu){
+ const names=populationNames(name);
+ if(!names.length)return '';
+ const scope=/^(?:[1-6]|7[AB]|8)$/.test(region||'')?region:'all';
+ const label=String(name||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const panel=(kind,title)=>'<details class="hs-resident-history hs-bc-extra-history" data-extra-type="'+kind+'" data-extra-area="'+scope+'" data-extra-species="'+label+'"><summary>'+title+'</summary><div data-hs-extra-body></div></details>';
+ let html=panel('population','Population Estimates · '+(scope==='all'?'BC':'Region '+scope)+' (2022)');
+ if(/thinhorn|stone/i.test(name)&&['6','7B','all'].includes(scope))html+=panel('stone','Historical Stone Sheep Horn Research');
  return html;
 }
 function lehRows(data,name,wmu){
@@ -240,6 +265,51 @@ async function openExtra(node){
   text('Recorded WILD compulsory inspections with an explicit hunt-type flag; all residencies. Missing counts are not zeros. These records overlap the trophy archive and are not added to total harvest. No hunter-success denominator is available.');
   if(name==='Mule Deer (Black-tailed)')text('The source does not distinguish black-tailed deer within mule deer.');
   link('BC government · Compulsory Inspection','https://catalogue.data.gov.bc.ca/dataset/compulsory-inspection-data-1900-to-2023-24');
+ }else if(type==='population'){
+  const d=await extraGet('/public-harvest-history/bc/population-2022.json',d=>d?.schema===1&&d.year===2022&&d.series?.Moose);
+  if(!node.isConnected)return;target.replaceChildren();
+  const scopes=a==='all'?['all']:[a,'all'];
+  for(const n of populationNames(name)){
+   for(const scope of scopes){
+    const r=d.series[n]?.[scope];if(!r)continue;
+    const box=el('div',null,'hs-research-tile');
+    box.append(el('span',n+' · '+(scope==='all'?'British Columbia':'Region '+scope)),el('strong',fmt(r[0])+(r[0]===r[1]?'':'–'+fmt(r[1]))),el('small','2022 estimate'+(r[2]?' · '+r[2]+' vs. 2017':'')));
+    tiles.append(box);
+   }
+   text(d.method?.[n]||'Published population estimate.');
+  }
+  target.append(tiles);
+  text('Regional and provincial estimates, not the selected WMU population. Published ranges are independent, not additive. Elk includes both subspecies; thinhorn includes Stone and Dall sheep; estimates retain the original species categories and coverage. This is a dated 2022 snapshot, not a current census.');
+  link('BC government · 2022 Large Ungulate Abundance',d.source);
+ }else if(type==='stone'){
+  const d=await extraGet('/public-harvest-history/bc/stone-sheep-study.json',d=>d?.schema===1&&d.age?.Skeena&&d.age?.Peace);
+  if(!node.isConnected)return;target.replaceChildren();
+  text(d.study);
+  const regions=a==='6'?['Skeena']:a==='7B'?['Peace']:['Skeena','Peace'];
+  const table=(title,labels,rows)=>{
+   const details=el('details',null,'hs-research-more');details.append(el('summary',title));
+   const t=el('table',null,'hs-research-exact-table'),h=el('tr');for(const l of labels)h.append(el('th',l));t.append(h);
+   for(const row of rows){const tr=el('tr');for(const v of row)tr.append(el('td',typeof v==='number'?fmt(v):v==null?'—':String(v)));t.append(tr)}
+   details.append(t);target.append(details);
+  };
+  for(const r of regions){
+   target.append(el('p',r+' historical study area','hs-research-meta'));
+   const rows=d.age[r]||[];
+   const c=chart(rows.map(x=>[x[0],inches(x[1])]));if(c){c.setAttribute('aria-label','Historical mean horn length in inches by ram age');target.append(c)}
+   text('Mean horn length by ram age (inches; converted from mm).');
+   table('Age, horn length and circumference',['Age','Length (in)','SE (in)','Circ. (in)','SE (in)'],rows.map(x=>[x[0],...x.slice(1).map(inches)]));
+   table('Birth cohort and age-class horn length',['Cohort','Age class','Mean (in)','SE (in)'],(d.cohort[r]||[]).map(x=>[x[0],x[1],...x.slice(2).map(inches)]));
+   table('Early horn growth by birth cohort',['Cohort','Mean (in)','SE (in)'],(d.growth[r]||[]).map(x=>[x[0],...x.slice(1).map(inches)]));
+   table('Historical hunters and study area',['Year','Hunters','Area (km²)'],d.hunters[r]||[]);
+   table('Early growth class and harvest age',['Growth class (in)','Mean age','SE'],(d.earlyAge[r]||[]).map(x=>[inchClass(x[0]),...x.slice(1)]));
+  }
+  text('These are figure-level averages with standard errors, not individual trophies. No WMU-specific sample size or contemporary prediction is inferred.');
+  link('Dryad · original research figures',d.source);link('Research paper',d.paper);
+ }else if(type==='revelstoke'){
+  const d=await extraGet('/species-map/data/moose-revelstoke-2025-context.geojson',d=>d?.features?.length===1&&d.features[0].properties?.wmu==='4-38 and 4-39');
+  const p=d.features[0].properties;if(!node.isConnected)return;target.replaceChildren();
+  tile('Survey-area population estimate',p.estimate,'2025 · 4-38 and 4-39 reference');target.append(tiles);
+  text(p.method+'. '+p.boundary+'. Not an estimate for either individual WMU.');link('BC government · Revelstoke survey project',d.source);
  }else{
   const d=await extraGet('/species-map/data/moose-724-survey-context.geojson',d=>d?.features?.length===1&&d.features[0].properties?.wmu==='7-24');
   const p=d.features[0].properties;if(!node.isConnected)return;target.replaceChildren();
@@ -254,7 +324,7 @@ async function openExtra(node){
  finally{delete node.dataset.hsLoading}
 }
 if(typeof document!=='undefined')document.addEventListener('toggle',e=>{if(e.target.matches?.('.hs-bc-extra-history'))openExtra(e.target)},true);
-const api={chart,bcArea,abArea,bcKey,abKey,metrics,annual,bcMarkup,mountAB,mapMarkup,aggregateBCRegion,mapComparison,resolveSeries,totals,extraMarkup,lehRows,inspectionRows};
+const api={chart,bcArea,abArea,bcKey,abKey,metrics,annual,bcMarkup,mountAB,mapMarkup,aggregateBCRegion,mapComparison,resolveSeries,totals,extraMarkup,inches,inchClass,populationNames,populationMarkup,lehRows,inspectionRows};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof window!=='undefined')window.HSPublicHarvest=api;
 })();

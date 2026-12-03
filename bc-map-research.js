@@ -43,6 +43,7 @@
     if(wmu&&region)html+=(api?.mapMarkup?.(species,region,'')||'');
     if(region||wmu)html+=(api?.mapMarkup?.(species,'all','')||'');
     if(wmu)html+=(api?.extraMarkup?.(species,wmu)||'');
+    html+=(api?.populationMarkup?.(species,region,wmu)||'');
     if(species==='Mule Deer (Black-tailed)')html+='<p class="hs-map-research-note">Government harvest and trophy records use the broader Mule Deer category; black-tailed deer are not separately identified.</p>';
     if(reportArea)html+=root.HSTrophyData?.markup('BC',trophySpecies(species),reportArea,zone||'')||'';
     return html?'<p class="hs-map-research-note">Historical research covers reported species and areas, not the selected season or animal class unless specified in the data.</p>'+html:'';
@@ -73,7 +74,7 @@
   // A simple, exact list or same-region range is the only shape that
   // supports filtering. Keep every footnote in the displayed source text.
   function legalUnits(text,region){
-    const source=String(text).replace(/\*/g,'').trim();
+    const source=String(text).replace(/\*/g,'').replace(/\s+(?:and|&)\s+/gi,',').replace(/;/g,',').trim();
     const out=new Set();
     for(const part of source.split(/\s*,\s*/)){
       const m=part.match(/^(\d)-0*(\d+)(?:\s+to\s+(\d)-0*(\d+))?$/i);
@@ -84,7 +85,7 @@
     }
     return [...out];
   }
-  const legalTaxa={'Moose':'MOOSE','Elk':'ELK','Bison':'BISON','Mountain Goat':'MOUNTAIN GOAT','Bighorn Mountain Sheep':'MOUNTAIN SHEEP','Thinhorn Mountain Sheep':'MOUNTAIN SHEEP','Mule Deer (Black-tailed)':'MULE (Black-tailed) DEER','White-tailed Deer':'WHITE-TAILED DEER','Turkey':'TURKEY','Black Bear':'BLACK BEAR','Bobcat':'BOBCAT','Cougar':'COUGAR','Lynx':'LYNX','Wolf':'WOLF','Wolverine':'WOLVERINE','Fallow Deer':'FALLOW DEER','Coyote':'COYOTE','Raccoon':'RACCOON','Snowshoe Hare':'SNOWSHOE HARE','Ptarmigan':'PTARMIGAN','California Quail':'CALIFORNIA QUAIL','Quail':'QUAIL','Common Snipe':'COMMON SNIPE','Coots':'COOTS','Ducks':'DUCKS','Brant':'BRANT','Raven':'RAVEN','Chukar Partridge':'CHUKAR PARTRIDGE','Columbian Ground Squirrel':'COLUMBIAN GROUND SQUIRREL','Sharp-Tailed Grouse':'SHARP-TAILED GROUSE'};
+  const legalTaxa={'Moose':'MOOSE','Elk':'ELK','Bison':'BISON','Mountain Goat':'MOUNTAIN GOAT','Bighorn Mountain Sheep':'MOUNTAIN SHEEP','Thinhorn Mountain Sheep':'MOUNTAIN SHEEP','Mountain Sheep':'MOUNTAIN SHEEP','Mule Deer (Black-tailed)':'MULE (Black-tailed) DEER','White-tailed Deer':'WHITE-TAILED DEER','Turkey':'TURKEY','Black Bear':'BLACK BEAR','Bobcat':'BOBCAT','Cougar':'COUGAR','Lynx':'LYNX','Wolf':'WOLF','Wolverine':'WOLVERINE','Fallow Deer':'FALLOW DEER','Coyote':'COYOTE','Raccoon':'RACCOON','Snowshoe Hare':'SNOWSHOE HARE','Ptarmigan':'PTARMIGAN','California Quail':'CALIFORNIA QUAIL','Quail':'QUAIL','Common Snipe':'COMMON SNIPE','Coots':'COOTS','Ducks':'DUCKS','Brant':'BRANT','Raven':'RAVEN','Chukar Partridge':'CHUKAR PARTRIDGE','Columbian Ground Squirrel':'COLUMBIAN GROUND SQUIRREL','Sharp-Tailed Grouse':'SHARP-TAILED GROUSE'};
   function legalRows(data,name,region,wmu){
     const taxon=legalTaxa[name];
     if(name&&!taxon)return [];
@@ -92,8 +93,8 @@
       if(region&&Number(region[0])!==r.region)return false;
       if(taxon&&!(name==='Turkey'?/^(?:BEARDED )?TURKEY(?: |$)/i.test(r.animal):r.animal.toLowerCase().startsWith(taxon.toLowerCase())))return false;
       const mus=legalUnits(r.units,r.region);
-      if(wmu)return (!region||matchesRegion(wmu,region))&&!!mus&&mus.includes(cleanMU(wmu));
-      if(region&&/^7[AB]$/.test(region))return !!mus&&mus.some(mu=>regionForMU(mu)===region);
+      if(wmu)return (!region||matchesRegion(wmu,region))&&(mus?mus.includes(cleanMU(wmu)):true);
+      if(region&&/^7[AB]$/.test(region))return !mus||mus.some(mu=>regionForMU(mu)===region);
       return true;
     });
   }
@@ -101,7 +102,7 @@
     const scope=region||regionForMU(wmu)||'';
     const suffix=synopsisRegions[scope];
     const pdf=synopsisBase+(suffix?'-region-'+suffix:'')+'.pdf';
-    return '<details class="hs-resident-history hs-legal-reference" data-legal-species="'+esc(name||'')+'" data-legal-region="'+esc(scope)+'" data-legal-wmu="'+esc(wmu||'')+'"><summary>Current Regulations · 2026–2028</summary><div class="hs-map-research-note">The map below uses the expired 2024–2026 archive. Consult the current official synopsis, its corrections, and the law before hunting. This schedule reference is not a complete eligibility check.</div><p><a href="'+pdf+'" target="_blank" rel="noopener noreferrer">Official '+(suffix?'regional':'BC')+' synopsis</a> · <a href="'+legalBase+(scope?'#Schedule'+scope[0]:'')+'" target="_blank" rel="noopener noreferrer">Hunting Regulation</a></p><div data-legal-body></div></details>';
+    return '<details class="hs-resident-history hs-legal-reference" data-legal-species="'+esc(name||'')+'" data-legal-region="'+esc(scope)+'" data-legal-wmu="'+esc(wmu||'')+'"><summary>Current Regulations · 2026–2028</summary><div class="hs-map-research-note">The map uses 2026–2028 reporting-WMU references. Highlighting is not a legal boundary or eligibility determination. Partial zones and complex date rules may appear only in the original reference. Consult the current official synopsis, its corrections, and the law before hunting. This schedule reference is not a complete eligibility check.</div><p><a href="'+pdf+'" target="_blank" rel="noopener noreferrer">Official '+(suffix?'regional':'BC')+' synopsis</a> · <a href="'+legalBase+(scope?'#Schedule'+scope[0]:'')+'" target="_blank" rel="noopener noreferrer">Hunting Regulation</a></p><div data-legal-body></div></details>';
   }
   let legalPromise;
   async function loadLegal(node){
@@ -119,7 +120,7 @@
       if(!rows.length)target.append(el('p','No simple matching table row in this reference. This does not establish that hunting is closed; check the complete official rules.'));
       for(const r of rows){
         const card=el('div',null,'hs-research-meta');
-        card.append(el('strong',r.animal),el('span',r.season),el('small','MUs '+r.units+' · bag limit '+r.bag+' · Schedule '+r.region+', item '+r.item));
+        card.append(el('strong',r.animal+(!legalUnits(r.units,r.region)?' · complex area reference (not necessarily this WMU)':'')),el('span',r.season),el('small','MUs '+r.units+' · bag limit '+r.bag+' · Schedule '+r.region+', item '+r.item));
         target.append(card);
       }
       target.append(el('p','Legal table references preserve the source animal class, units, dates and bag limit. Method restrictions, youth seasons, closures, footnotes, area maps, provincial limits, federal migratory-bird rules and later amendments may change eligibility. Mountain sheep rows do not identify subspecies. Read the original regulation and current synopsis.','trophy-caption'));
@@ -130,20 +131,20 @@
   function renderGOS(container){
     if(!container)return;
     const s=stateGOS();
-    // Use the existing corrected archive and quality guard, independent of
+    // Use the current source references and quality guard, independent of
     // the currently selected class/season so controls can change selection.
     const scope=BC_OS_DATA.filter(r=>!root.osGOSRowQualityIssue?.(r)&&
       (!s.regions.length||osParseMUs(r.management_units).some(mu=>s.regions.includes(osWMURegion(mu))))&&
       (!osSelMethod||osMethodMatches(r,osSelMethod))&&(!osSelMonth||osRowInMonth(r,osSelMonth)));
     const sr=scope.filter(r=>!s.species||r.species===s.species);
     const cr=sr.filter(r=>!s.cls||r.class===s.cls);
-    const opportunities=[...new Map(cr.map(r=>[osOpportunityKey(r),osSeasonText(r)+' · '+(osMethodDisplayName(r.weapon_type)||'Rifle')+' · '+(r.class||'Any')])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+    const opportunities=[...new Map(cr.map(r=>[osOpportunityKey(r),osSeasonText(r)+' · '+(osMethodDisplayName(r.weapon_type)||'Verify method')+' · '+(r.class||'Any')])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
     const fields=(s.wmu?'<button type="button" class="hs-map-research-back" data-research-back="gos">← Region overview</button>':'')+dropdown('region','Region',regionOptions,s.regions.length===1?s.regions[0]:'',s.regions.length>1?'Multiple regions':'All BC')+
       dropdown('species','Species',asChoices(scope.map(r=>r.species)),s.species,'All species')+
       dropdown('class','Animal class',s.species?asChoices(sr.map(r=>r.class)):[],s.cls,'All classes')+
       dropdown('season','Season / method',s.species?opportunities:[],s.opportunity,'All dates & methods');
     const rows=osPanelRows(),mus=s.wmu?(rows.length?[cleanMU(s.wmu)]:[]):osWMUsForRows(rows).map(cleanMU);
-    mount(container,shell('gos',fields,rows.length+' matching archived season rows · '+mus.length+' WMUs. Expired 2024–2026 archive; see Current Regulations before hunting.',legalMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'')+historyMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'', '')+rankingMarkup(s.species,s.regions.length===1?s.regions[0]:'',mus,'gos',[])));
+    mount(container,shell('gos',fields,rows.length+' matching current season references · '+mus.length+' WMUs. 2026–2028 reference; verify all restrictions and current rules before hunting.',legalMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'')+historyMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'', '')+rankingMarkup(s.species,s.regions.length===1?s.regions[0]:'',mus,'gos',[])));
   }
   function rankingMarkup(species,region,mus,mode,rows){
     if(!species||!region||!mus.length)return '';

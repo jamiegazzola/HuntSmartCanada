@@ -52,3 +52,22 @@ assert.equal(research.legalUnits("Those portions of 4-3 to 4-5 as shown on map '
 assert.equal(research.legalUnits('7-39 to 6-41',7),null);
 assert.equal(research.legalRows(reg,'Moose','7B','7-41').length,0);
 console.log('PASS official aggregates, WMU 7-41 historical/nonresident data, population scope, and legal reference filtering');
+
+const pop=require('../site/public-harvest-history/bc/population-2022.json');
+assert.equal(Object.keys(pop.series).length,9);
+assert.equal(Object.values(pop.series).reduce((n,r)=>n+Object.keys(r).length,0),90);
+assert.deepEqual(pop.series.Moose['7A'],[23500,39000,'stable']);
+assert.deepEqual(pop.series.Moose.all,[115000,192000,null]);
+assert.deepEqual(h.populationNames('Thinhorn Mountain Sheep'),['Thinhorn Sheep']);
+assert.match(h.populationMarkup('Moose','7A','7-41'),/Region 7A \(2022\)/);
+assert.match(h.populationMarkup('Thinhorn Mountain Sheep','6','6-20'),/Historical Stone Sheep Horn Research/);
+assert.doesNotMatch(h.populationMarkup('Thinhorn Mountain Sheep','7A','7-41'),/Historical Stone Sheep/);
+assert.match(h.extraMarkup('Moose','4-38'),/Revelstoke Population Survey/);
+assert.match(h.extraMarkup('Moose','4-39'),/Revelstoke Population Survey/);
+const stone=require('../site/public-harvest-history/bc/stone-sheep-study.json');
+assert.equal(stone.age.Skeena.length,10);
+assert.equal(stone.age.Peace.length,10);
+assert.equal(h.inches(25.4),1);
+assert.equal(h.inches(null),null);
+assert.equal(h.inchClass('200_250'),'7.9–9.8');
+console.log('PASS population and Stone sheep data, geographic scope and unit conversions');

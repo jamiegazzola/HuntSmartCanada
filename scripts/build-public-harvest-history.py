@@ -51,3 +51,11 @@ reg=json.loads(reference)
 assert reg["schema"]==1 and reg["consolidation"]=="2026-11-17" and len(reg["rows"])==317
 assert set(row["region"] for row in reg["rows"])==set(range(1,9))
 Path("site/public-harvest-history/bc/current-regulation-reference.json").write_bytes(reference)
+
+blob=Path("source-data/bc-harvest/population-2022.json").read_bytes()
+assert hashlib.sha256(blob).hexdigest()=="9384b40c18e8227ca4f3585a0ae675031cceae4f958096175da3c1e62ea82f43"
+Path("site/public-harvest-history/bc/population-2022.json").write_bytes(blob)
+
+blob=Path("source-data/bc-harvest/stone-sheep-study.json").read_bytes()
+assert hashlib.sha256(blob).hexdigest()=="fdb43da597d5a0cf4bfb22d9a2fa662d116217f8efd6f5fe745bcaee2e9caf5a"
+Path("site/public-harvest-history/bc/stone-sheep-study.json").write_bytes(blob)

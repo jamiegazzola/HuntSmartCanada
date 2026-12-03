@@ -1,0 +1,33 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const d=require('../source-data/bc-harvest/gos-current-2026-2028.json');
+const statutory=require('../source-data/bc-harvest/current-regulation-reference.json');
+const source=fs.readFileSync('bc-open-seasons.js','utf8');
+const raw=JSON.parse(source.match(/const BC_OS_DATA_RAW = (\[[\s\S]*?\]);/)[1]);
+assert.deepEqual(raw,d.rows,'Runtime source must match pinned reviewed reference');
+assert.equal(d.edition,'2026-2028');assert.equal(d.consolidation,statutory.consolidation);
+assert.equal(raw.length,432);assert.equal(Object.keys(d.pdfs).length,9);
+const region=require('../bc-map-research.js').regionForMU;
+const lookup=new Map(statutory.rows.map(r=>[r.region+'|'+r.item,r]));
+const seen=new Set();
+for(const r of raw){
+ assert.equal(r.source_edition,d.edition);
+ assert.match(r.management_units,/^[1-8]-\d+(?:, [1-8]-\d+)*$/);
+ assert(r.management_units.split(', ').every(mu=>region(mu)===r.source_region));
+ assert(r.season_open&&r.season_text&&r.species&&r.class);
+ assert(['General · verify restrictions','Verify method','Bow Only','Youth Only','Youth Bow Only','Youth/Senior Only','Shotgun Only'].includes(r.weapon_type));
+ assert.match(r.notes,/verify all restrictions/i);
+ assert.equal(r.source_synopsis,d.pdfs[r.source_region].url);
+ const key=JSON.stringify([r.species,r.class,r.weapon_type,r.management_units,r.season_text]);assert(!seen.has(key));seen.add(key);
+ if(r.source_item!=null)assert(lookup.has(r.region+'|'+r.source_item));else assert(Number.isInteger(r.source_page));
+}
+const find=(species,mu,cls)=>raw.filter(r=>r.species===species&&r.management_units.split(', ').includes(mu)&&(!cls||r.class===cls));
+assert(find('Moose','7-41','Spike-fork Bulls').some(r=>r.season_text==='Aug 15 - Nov 5'));
+assert(find('Elk','7-41','6 Point Bulls').some(r=>r.season_text==='Aug 15 - Oct 31'));
+assert(find('Thinhorn Mountain Sheep','7-41','Full Curl Thinhorn Rams').length);
+assert(!raw.some(r=>r.species==='Bison'),'Partial bison zones must not be promoted to full WMUs');
+assert(!raw.some(r=>r.region===3&&r.source_item==='13'),'Partial 3-17 sheep zone must not be promoted to full WMU');
+assert(!raw.some(r=>r.region===4&&['4.1','7.1'].includes(r.source_item)),'Cranbrook partial WMU zone must not be promoted');
+assert(!raw.some(r=>r.region===2&&r.source_item==='6.1'),'2-11 partial zone must not be promoted');
+assert(d.unmapped.some(r=>r.item==='13.1'&&r.region===7),'Unmapped bison law must remain in source appendix');
+console.log('PASS current GOS source, all regions, class and exact full-unit constraints');
