@@ -24,6 +24,10 @@ const between=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+a.length);if(i<0||j
 const ctx=vm.createContext({});
 vm.runInContext(spans.map(([a,b])=>between(source,a,b)).join('\n'),ctx);
 const exactZone=ctx._lehExactZoneIdForDraw;
+const chehalis=draws.find(r=>r.Code==='2110');
+const chehalisZone=chehalis&&exactZone(zones.zones,zones.mu_index,chehalis);
+if(chehalisZone!=='E_2-19A'||zones.zones[chehalisZone]?.hunt_area_id!=='219A'||zones.zones[chehalisZone]?.g?.type!=='Polygon')throw Error('Chehalis 2110 must resolve to its official Zone A polygon');
+if(!['2-18','2-19'].every(mu=>zones.zones[chehalisZone].mus.includes(mu)))throw Error('Chehalis polygon reporting-unit coverage changed');
 const {bcKey}=require('../public-harvest-history.js');
 function audit({geo,gos,statute,draws,zones,exactZone,history=null,supplement=null,trophy=null,bcKey}){
  const sort=(a,b)=>a.localeCompare(b,undefined,{numeric:true});

@@ -214,6 +214,9 @@ def main(folder):
             if key==(2,'6.1'):
                 entry['weapon_type']='Youth/Senior Only'
                 entry['notes']+=' Restricted to under 18 or age 65 and older (Schedule 2 Part 2 s.11(2)).'
+            if key in {(3,'10'),(4,'7')}:
+                entry['class']='Antlerless'
+                entry['notes']+=' Youth restriction applies to antlerless deer; the separate buck season is not youth-only. See Schedule '+str(key[0])+' Part 2 '+('s.9(c).' if key[0]==3 else 's.23(b).')
             if key in youth and method not in ('Bow Only','Youth Bow Only'):
                 entry['weapon_type']='Youth Only'
                 entry['notes']+=' Youth season; consult Schedule '+str(key[0])+' Part 2.'

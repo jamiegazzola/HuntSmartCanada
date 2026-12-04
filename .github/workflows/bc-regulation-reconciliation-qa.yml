@@ -29,3 +29,9 @@ jobs:
           node scripts/test-public-harvest-history.cjs
           node scripts/audit-bc-wmu-reconciliation.cjs > /tmp/bc-audit.json
           python3 -c 'import json; print(json.load(open("/tmp/bc-audit.json"))["summary"])'
+      - name: Preserve reviewed source exceptions
+        uses: actions/upload-artifact@v4
+        with:
+          name: bc-reconciliation-report
+          path: /tmp/bc-audit.json
+          retention-days: 14

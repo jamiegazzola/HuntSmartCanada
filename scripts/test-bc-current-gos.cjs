@@ -63,6 +63,11 @@ for(const [region,item,name] of [[2,'20','Grouse: Sooty/Dusky (Blue), Ruffed & S
  const rows=raw.filter(r=>r.region===region&&r.source_item===item);
  assert(rows.length&&rows.every(r=>r.species===name));
 }
+for(const [rg,item,mu] of [[3,'10','3-17'],[4,'7','4-23']]){
+ const row=raw.find(r=>r.region===rg&&r.source_item===item);
+ assert.equal(row.class,'Antlerless');assert.equal(row.weapon_type,'Youth Only');
+ assert(find('White-tailed Deer',mu,'Bucks').some(r=>!r.weapon_type.includes('Youth')&&r.season_open==='Sept 10'));
+}
 const vm=require('node:vm');
 const ctx=vm.createContext({});
 vm.runInContext(source.slice(0,source.indexOf('function osRowAppliesToWMU'))+'\n globalThis.reviewedRows=BC_OS_DATA;',ctx);
