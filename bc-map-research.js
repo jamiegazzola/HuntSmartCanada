@@ -86,15 +86,25 @@
     return [...out];
   }
   const legalTaxa={'Moose':'MOOSE','Elk':'ELK','Bison':'BISON','Mountain Goat':'MOUNTAIN GOAT','Bighorn Mountain Sheep':'MOUNTAIN SHEEP','Thinhorn Mountain Sheep':'MOUNTAIN SHEEP','Mountain Sheep':'MOUNTAIN SHEEP','Mule Deer (Black-tailed)':'MULE (Black-tailed) DEER','White-tailed Deer':'WHITE-TAILED DEER','Turkey':'TURKEY','Black Bear':'BLACK BEAR','Bobcat':'BOBCAT','Cougar':'COUGAR','Lynx':'LYNX','Wolf':'WOLF','Wolverine':'WOLVERINE','Fallow Deer':'FALLOW DEER','Coyote':'COYOTE','Raccoon':'RACCOON','Snowshoe Hare':'SNOWSHOE HARE','Ptarmigan':'PTARMIGAN','California Quail':'CALIFORNIA QUAIL','Quail':'QUAIL','Common Snipe':'COMMON SNIPE','Coots':'COOTS','Ducks':'DUCKS','Brant':'BRANT','Raven':'RAVEN','Chukar Partridge':'CHUKAR PARTRIDGE','Columbian Ground Squirrel':'COLUMBIAN GROUND SQUIRREL','Sharp-Tailed Grouse':'SHARP-TAILED GROUSE'};
-  function legalRows(data,name,region,wmu){
+  function legalRows(data,name,region,wmu,mappedRows=[]){
     const taxon=legalTaxa[name];
-    if(name&&!taxon)return [];
+    const indexed=new Map();
+    for(const row of mappedRows){
+      if(row.source_item==null)continue;
+      const key=row.region+'|'+row.source_item;
+      if(!indexed.has(key))indexed.set(key,[]);
+      indexed.get(key).push(row);
+    }
     return (data.rows||[]).filter(r=>{
       if(region&&Number(region[0])!==r.region)return false;
-      if(taxon&&!(name==='Turkey'?/^(?:BEARDED )?TURKEY(?: |$)/i.test(r.animal):r.animal.toLowerCase().startsWith(taxon.toLowerCase())))return false;
+      const matches=(indexed.get(r.region+'|'+r.item)||[]).filter(row=>!name||row.species===name);
+      const taxonMatch=!name||!!taxon&&(name==='Turkey'?/^(?:BEARDED )?TURKEY(?: |$)/i.test(r.animal):r.animal.toLowerCase().startsWith(taxon.toLowerCase()));
+      if(!taxonMatch&&!matches.length)return false;
       const mus=legalUnits(r.units,r.region);
-      if(wmu)return (!region||matchesRegion(wmu,region))&&(mus?mus.includes(cleanMU(wmu)):true);
-      if(region&&/^7[AB]$/.test(region))return !mus||mus.some(mu=>regionForMU(mu)===region);
+      const reviewed=[...new Set(matches.flatMap(row=>row.management_units.split(', ').map(cleanMU)))];
+      const scope=mus||reviewed;
+      if(wmu)return (!region||matchesRegion(wmu,region))&&scope.includes(cleanMU(wmu));
+      if(region&&/^7[AB]$/.test(region))return scope.length?scope.some(mu=>regionForMU(mu)===region):!wmu;
       return true;
     });
   }
@@ -113,7 +123,7 @@
       if(!legalPromise)legalPromise=fetch('/public-harvest-history/bc/current-regulation-reference.json?v=2026-11-17').then(r=>{if(!r.ok)throw Error('Source unavailable');return r.json()}).then(d=>{if(d.schema!==1||d.consolidation!=='2026-11-17'||d.rows?.length!==317)throw Error('Invalid reference');return d}).catch(e=>{legalPromise=null;throw e});
       const data=await legalPromise;if(!node.isConnected)return;
       const {legalSpecies:name,legalRegion:region,legalWmu:wmu}=node.dataset;
-      const rows=legalRows(data,name,region,wmu);
+      const rows=legalRows(data,name,region,wmu,typeof BC_OS_DATA!=='undefined'?BC_OS_DATA:[]);
       target.replaceChildren();
       const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
       target.append(el('p','Provincial schedule cells · consolidation Nov. 17, 2026','trophy-caption'));
@@ -131,7 +141,7 @@
   function partialMarkup(rows){
     const partial=rows.filter(r=>r.partial_area);
     if(!partial.length)return '';
-    return '<section class="hs-map-research-note" aria-label="Partial-area seasons"><strong>Partial-area seasons · official boundary required</strong>'+partial.map(r=>'<div class="hs-research-meta"><strong>'+esc(r.species)+' · '+esc(r.class)+'</strong><span>'+esc(r.management_units)+' · '+esc(r.season_text)+'</span><small>'+esc(r.source_units)+'</small><a href="'+esc(r.source_synopsis)+'" target="_blank" rel="noopener noreferrer">Official regional map and restrictions</a></div>').join('')+'</section>';
+    return '<section class="hs-map-research-note" aria-label="Partial-area seasons"><strong>Partial-area seasons · official boundary required</strong>'+partial.map(r=>'<div class="hs-research-meta"><strong>'+esc(r.species)+' · '+esc(r.class)+'</strong><span>'+esc(r.management_units)+' · '+esc(r.season_text)+'</span><small>'+esc(r.source_units)+'</small><p>'+esc(r.weapon_type)+' · '+esc(r.notes)+'</p><a href="'+esc(r.source_synopsis)+'" target="_blank" rel="noopener noreferrer">Official regional map and restrictions</a></div>').join('')+'</section>';
   }
   function gosAuditNotes(rows,wmu){
     const notices=[];

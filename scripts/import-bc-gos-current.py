@@ -208,7 +208,9 @@ def main(folder):
             if row.get('region')==3 and row.get('item')=='27': entry['notes']+=' Private land only; landowner permission required.'
             # Part 2 restrictions are not encoded in the Part 1 table's class/method.
             key=(row.get('region'),row.get('item'))
-            youth={(7,'2.3'),(7,'2.5'),(7,'7'),(7,'7.1'),(7,'12.1'),(8,'5'),(8,'7'),(8,'9.1')}
+            youth={(4,'4'),(4,'7'),(5,'4.1'),(5,'4.3'),(5,'20.1'),(5,'20.3'),(6,'8.1'),(6,'8.2'),(6,'8.4'),(7,'10'),(7,'2.3'),(7,'2.5'),(7,'7'),(7,'7.1'),(7,'12.1'),(8,'5'),(8,'7'),(8,'9.1')}
+            reviewed_names={(2,'20'):'Grouse: Sooty/Dusky (Blue), Ruffed & Spruce',(6,'29'):'Grouse: Sooty/Dusky (Blue), Ruffed & Spruce',(5,'20'):'Blue (Sooty & Dusky) Grouse',(5,'20.1'):'Blue (Sooty & Dusky) Grouse'}
+            if key in reviewed_names: entry['species']=reviewed_names[key]
             if key==(2,'6.1'):
                 entry['weapon_type']='Youth/Senior Only'
                 entry['notes']+=' Restricted to under 18 or age 65 and older (Schedule 2 Part 2 s.11(2)).'

@@ -6,7 +6,7 @@ const source=fs.readFileSync('bc-open-seasons.js','utf8');
 const raw=JSON.parse(source.match(/const BC_OS_DATA_RAW = (\[[\s\S]*?\]);/)[1]);
 assert.deepEqual(raw,d.rows,'Runtime source must match pinned reviewed reference');
 assert.equal(d.edition,'2026-2028');assert.equal(d.consolidation,statutory.consolidation);
-assert.equal(raw.length,479);assert.equal(Object.keys(d.pdfs).length,9);
+assert.equal(raw.length,475);assert.equal(Object.keys(d.pdfs).length,9);
 const region=require('../bc-map-research.js').regionForMU;
 const lookup=new Map(statutory.rows.map(r=>[r.region+'|'+r.item,r]));
 const seen=new Set();
@@ -57,4 +57,14 @@ assert.equal(calendar.length,28);
 assert(calendar.every(r=>r.season_end_date>=r.season_start_date&&r.notes.includes('Year-specific')));
 assert.deepEqual(find('Ducks','1-1').filter(r=>r.season_start_date).map(r=>[r.season_start_date,r.season_end_date]),[['2026-10-10','2027-01-24'],['2027-10-09','2028-01-23']]);
 assert.deepEqual(calendar.filter(r=>r.region===1&&r.source_item==='23').map(r=>[r.season_start_date,r.season_end_date]),[['2026-10-10','2026-11-22'],['2026-11-23','2026-12-18'],['2026-12-19','2027-01-10'],['2027-01-11','2027-01-24'],['2027-10-09','2027-11-21'],['2027-11-22','2027-12-17'],['2027-12-18','2028-01-09'],['2028-01-10','2028-01-23']]);
+const reviewedYouth=new Set(['4|4','4|7','5|4.1','5|4.3','5|20.1','5|20.3','6|8.1','6|8.2','6|8.4','7|10']);
+for(const r of raw.filter(r=>reviewedYouth.has(r.region+'|'+r.source_item)))assert(['Youth Only','Bow Only','Youth Bow Only'].includes(r.weapon_type),r.source_item);
+for(const [region,item,name] of [[2,'20','Grouse: Sooty/Dusky (Blue), Ruffed & Spruce'],[6,'29','Grouse: Sooty/Dusky (Blue), Ruffed & Spruce'],[5,'20','Blue (Sooty & Dusky) Grouse'],[5,'20.1','Blue (Sooty & Dusky) Grouse']]){
+ const rows=raw.filter(r=>r.region===region&&r.source_item===item);
+ assert(rows.length&&rows.every(r=>r.species===name));
+}
+const vm=require('node:vm');
+const ctx=vm.createContext({});
+vm.runInContext(source.slice(0,source.indexOf('function osRowAppliesToWMU'))+'\n globalThis.reviewedRows=BC_OS_DATA;',ctx);
+assert.equal(ctx.reviewedRows.length,raw.length,'Reviewed rows must survive actual runtime sanitizer');
 console.log('PASS current GOS source, all regions, class and exact full-unit constraints');

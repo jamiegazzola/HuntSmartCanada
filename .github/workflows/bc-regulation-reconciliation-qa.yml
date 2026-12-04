@@ -1,0 +1,31 @@
+name: BC Regulation Reconciliation QA
+on:
+  push:
+    branches: [fix/bc-regulation-reconciliation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify reviewed BC data and source code
+        run: |
+          node --check bc-open-seasons.js
+          node --check bc-map-research.js
+          node --check maps.js
+          python3 -m py_compile scripts/import-bc-gos-current.py scripts/reconcile-bc-leh-notes.py
+          python3 scripts/reconcile-bc-leh-notes.py --check
+          node scripts/test-bc-current-gos.cjs
+          python3 scripts/build-public-harvest-history.py
+          node scripts/test-public-harvest-history.cjs
+          node scripts/audit-bc-wmu-reconciliation.cjs > /tmp/bc-audit.json
+          python3 -c 'import json; print(json.load(open("/tmp/bc-audit.json"))["summary"])'

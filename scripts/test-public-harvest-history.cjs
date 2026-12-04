@@ -51,6 +51,12 @@ assert.equal(refs[0].season,'Aug. 15 to Nov. 5');
 assert.equal(research.legalUnits("Those portions of 4-3 to 4-5 as shown on map '2025 4-20'",4),null);
 assert.equal(research.legalUnits('7-39 to 6-41',7),null);
 assert.equal(research.legalRows(reg,'Moose','7B','7-41').length,0);
+const gos=require('../source-data/bc-harvest/gos-current-2026-2028.json').rows;
+assert(research.legalRows(reg,'Bighorn Mountain Sheep','3','3-17',gos).some(r=>r.item==='13'));
+assert(!research.legalRows(reg,'Bighorn Mountain Sheep','3','3-18',gos).some(r=>r.item==='13'));
+assert(research.legalRows(reg,'Mule Deer (Black-tailed)','2','2-11',gos).some(r=>r.item==='6.1'));
+assert(!research.legalRows(reg,'Mule Deer (Black-tailed)','2','2-10',gos).some(r=>r.item==='6.1'));
+assert(research.legalRows(reg,'Grouse: Sooty/Dusky (Blue), Ruffed & Spruce','6','6-20',gos).some(r=>r.item==='29'));
 console.log('PASS official aggregates, WMU 7-41 historical/nonresident data, population scope, and legal reference filtering');
 
 const pop=require('../site/public-harvest-history/bc/population-2022.json');
