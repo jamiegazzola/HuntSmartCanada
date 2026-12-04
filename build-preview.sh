@@ -89,6 +89,7 @@ cat public-harvest-history.js >> site/bc-draws.js
 node --check site/bc-draws.js
 node scripts/test-public-harvest-history.cjs
 node scripts/test-bc-current-gos.cjs
+node scripts/audit-bc-wmu-reconciliation.cjs >/dev/null
 
 # Alberta source assets must be generated from the reviewed 2026 shapefile.
 # Prefer a pre-generated directory; only fetch the pinned source on a fresh preview build.

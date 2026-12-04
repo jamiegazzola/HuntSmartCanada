@@ -57,12 +57,14 @@
   #mapPage.hs-premium-map .fullmap-topbar {
     left: 252px !important;
     right: auto !important;
-    width: auto !important;
-    max-width: 310px !important;
+    width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
   }
   #mapPage.hs-premium-map .fullmap-toolbar-main {
-    width: auto !important;
-    max-width: 310px !important;
+    width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
   }
   #mapPage.hs-premium-map .fullmap-basemap-buttons,
   #mapPage.hs-premium-map .fullmap-toolbar-main > *:has(input[type="range"]),
@@ -71,9 +73,9 @@
     display: none !important;
   }
   #mapPage.hs-premium-map #fullMapSpeciesSelect {
-    width: 136px !important;
-    min-width: 136px !important;
-    max-width: 136px !important;
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 210px !important;
   }
   #mapPage.hs-premium-map #hsWorldSettingsBtn {
     min-width: 78px !important;
@@ -403,9 +405,9 @@
   #mapPage.hs-premium-map .fullmap-topbar { left: 217px !important; }
   #mapPage.hs-premium-map #hsWorldSettingsPanel { left: 217px !important; }
   #mapPage.hs-premium-map #fullMapSpeciesSelect {
-    width: 122px !important;
-    min-width: 122px !important;
-    max-width: 122px !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
   }
 }
 

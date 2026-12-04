@@ -2530,19 +2530,21 @@ function _lehZoneIdsForMU(muIndex, mu) {
   return [...ids];
 }
 
-// An indexed zone can intersect several WMUs; membership in mu_index is
-// not proof that it is the synopsis zone for that WMU. Fail closed on
-// footnotes, multi-WMU geometry, absent geometry, or ambiguous matches.
+// Intersecting a WMU is not proof that a zone belongs to its draw.
+ // Match official hunt-area ID first; legacy data must have an exact single-WMU anchor.
 function _lehExactZoneIdForDraw(zones, muIndex, row) {
   const mu = String(row?.MU || '').trim(), zone = String(row?.Zone || '').trim();
-  if (!/^[1-8]-\d+$/.test(mu) || !/^[A-Z]$/.test(zone)) return null;
+  const m = mu.match(/^([1-8])-(\d{1,2})$/);
+  if (!m || !/^[A-Z]$/.test(zone)) return null;
   const species = _lehZoneTypeForSpecies(row.Species);
   if (!species) return null;
+  const area = m[1] + m[2].padStart(2,'0') + zone;
   const matches = _lehZoneIdsForMU(muIndex,mu).filter(id=>{
     const z=zones[id];
-    return z && z.g && /^[1-8]-\d+$/.test(String(z.mu||'').trim()) &&
-      bcMUMatchesPolygon(mu,z.mu) && _lehNormalizeSpecies(z.zt)===species &&
-      _lehZoneLetterFromId(id)===zone;
+    if (!z?.g || _lehNormalizeSpecies(z.zt)!==species) return false;
+    if (z.hunt_area_id) return z.hunt_area_id===area;
+    return /^[1-8]-\d+$/.test(String(z.mu||'').trim()) &&
+      bcMUMatchesPolygon(mu,z.mu) && _lehZoneLetterFromId(id)===zone;
   });
   return matches.length===1 ? matches[0] : null;
 }
@@ -2565,27 +2567,17 @@ function _lehZoneLetterFromId(id) {
 // Zone IDs in leh_zones.json are formatted as: PREFIX_MU+ZONE  e.g. "S_4-23B"
 // prefix = species letter, MU = management unit, ZONE = zone letter
 function _lehFindZoneId(zones, muIndex, mu, zone, speciesType) {
-  const prefix = _LEH_SPECIES_PREFIX[_lehZoneTypeForSpecies(speciesType)] || 'S';
-  const cleanZone = String(zone || '').replace(/[^A-Za-z]/g, '').toUpperCase();
-  const variants = _lehMUVariants(mu);
-  const candidates = _lehZoneIdsForMU(muIndex, mu).filter(id => id.startsWith(prefix + '_'));
-
-  // Strategy 1: exact match using all MU variants, e.g. C_6-20B or C_6-20, 6-18B
-  if (cleanZone) {
-    for (const v of variants) {
-      const exact = prefix + '_' + v + cleanZone;
-      if (zones[exact]) return exact;
-    }
-    const byZone = candidates.find(id => id.endsWith(cleanZone));
-    if (byZone) return byZone;
-  }
-
-  // Strategy 2: first zone for this MU/species
-  if (candidates.length) return candidates[0];
-
-  // Never fall back to another species inside cards — that caused turkey/goat/etc.
-  // zones to appear on unrelated species cards.
-  return null;
+  if (zone) return _lehExactZoneIdForDraw(zones,muIndex,{MU:mu,Zone:zone,Species:speciesType});
+  const m=String(mu||'').trim().match(/^([1-8])-(\d{1,2})$/);
+  if(!m) return null;
+  const area=m[1]+m[2].padStart(2,'0');
+  const species=_lehZoneTypeForSpecies(speciesType);
+  const candidates=_lehZoneIdsForMU(muIndex,mu).filter(id=>{
+    const z=zones[id];
+    return z?.g && _lehNormalizeSpecies(z.zt)===species &&
+      (z.hunt_area_id ? z.hunt_area_id===area : bcMUMatchesPolygon(mu,z.mu)&&!_lehZoneLetterFromId(id));
+  });
+  return candidates.length===1?candidates[0]:null;
 }
 
 function _lehSpeciesForSelectedMUsFromData(data, mus) {
@@ -2844,7 +2836,7 @@ function bcCardMapInit(containerId, mu, zone, speciesType) {
         }
 
         // ── Highlight layer: the specific drawn zone ──
-        const resolvedId = _lehFindZoneId(zones, muIndex, mu, cleanZone, speciesType);
+        const resolvedId = _lehFindZoneId(zones, muIndex, mu, zone, speciesType);
         let highlightBounds = null;
 
         if (resolvedId && zones[resolvedId]) {

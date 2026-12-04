@@ -102,7 +102,7 @@
     const scope=region||regionForMU(wmu)||'';
     const suffix=synopsisRegions[scope];
     const pdf=synopsisBase+(suffix?'-region-'+suffix:'')+'.pdf';
-    return '<details class="hs-resident-history hs-legal-reference" data-legal-species="'+esc(name||'')+'" data-legal-region="'+esc(scope)+'" data-legal-wmu="'+esc(wmu||'')+'"><summary>Current Regulations · 2026–2028</summary><div class="hs-map-research-note">The map uses 2026–2028 reporting-WMU references. Highlighting is not a legal boundary or eligibility determination. Partial zones and complex date rules may appear only in the original reference. Consult the current official synopsis, its corrections, and the law before hunting. This schedule reference is not a complete eligibility check.</div><p><a href="'+pdf+'" target="_blank" rel="noopener noreferrer">Official '+(suffix?'regional':'BC')+' synopsis</a> · <a href="'+legalBase+(scope?'#Schedule'+scope[0]:'')+'" target="_blank" rel="noopener noreferrer">Hunting Regulation</a></p><div data-legal-body></div></details>';
+    return '<details class="hs-resident-history hs-legal-reference" data-legal-species="'+esc(name||'')+'" data-legal-region="'+esc(scope)+'" data-legal-wmu="'+esc(wmu||'')+'"><summary>Current Regulations · 2026–2028</summary><div class="hs-map-research-note">The map uses 2026–2028 reporting-WMU references. Highlighting is not a legal boundary or eligibility determination. Dashed outlines locate partial-area opportunities; they are not legal zone boundaries. Complex date rules may appear only in the original reference. Consult the current official synopsis, its corrections, and the law before hunting. This schedule reference is not a complete eligibility check.</div><p><a href="'+pdf+'" target="_blank" rel="noopener noreferrer">Official '+(suffix?'regional':'BC')+' synopsis</a> · <a href="'+legalBase+(scope?'#Schedule'+scope[0]:'')+'" target="_blank" rel="noopener noreferrer">Hunting Regulation</a></p><div data-legal-body></div></details>';
   }
   let legalPromise;
   async function loadLegal(node){
@@ -128,6 +128,20 @@
     }catch(e){target.textContent='Current reference unavailable. Use the official links above.'}
     finally{delete node.dataset.loading}
   }
+  function partialMarkup(rows){
+    const partial=rows.filter(r=>r.partial_area);
+    if(!partial.length)return '';
+    return '<section class="hs-map-research-note" aria-label="Partial-area seasons"><strong>Partial-area seasons · official boundary required</strong>'+partial.map(r=>'<div class="hs-research-meta"><strong>'+esc(r.species)+' · '+esc(r.class)+'</strong><span>'+esc(r.management_units)+' · '+esc(r.season_text)+'</span><small>'+esc(r.source_units)+'</small><a href="'+esc(r.source_synopsis)+'" target="_blank" rel="noopener noreferrer">Official regional map and restrictions</a></div>').join('')+'</section>';
+  }
+  function gosAuditNotes(rows,wmu){
+    const notices=[];
+    if(cleanMU(wmu)==='3-17'){
+      const source=BC_OS_DATA.find(r=>r.region===3&&r.source_item==='13');
+      if(source)notices.push('<strong>WMU 3-17 · area restrictions</strong><p>Marble Canyon Provincial Park has a no-shooting or hunting area (Map C14). The mature ram season applies only to Zone C (Map C2).</p><a href="'+esc(source.source_synopsis)+'" target="_blank" rel="noopener noreferrer">Official Region 3 maps and restrictions</a>');
+    }
+    for(const r of rows.filter(r=>r.notes&&r.notes.includes('synopsis prints June 30')))notices.push('<strong>Black bear · source discrepancy</strong><p>The current regulation ends June 20 for these WMUs; the synopsis prints June 30. Verify amendments before hunting.</p>');
+    return notices.length?'<section class="hs-map-research-note" aria-label="Regulatory restrictions">'+notices.join('')+'</section>':'';
+  }
   function renderGOS(container){
     if(!container)return;
     const s=stateGOS();
@@ -144,7 +158,7 @@
       dropdown('class','Animal class',s.species?asChoices(sr.map(r=>r.class)):[],s.cls,'All classes')+
       dropdown('season','Season / method',s.species?opportunities:[],s.opportunity,'All dates & methods');
     const rows=osPanelRows(),mus=s.wmu?(rows.length?[cleanMU(s.wmu)]:[]):osWMUsForRows(rows).map(cleanMU);
-    mount(container,shell('gos',fields,rows.length+' matching current season references · '+mus.length+' WMUs. 2026–2028 reference; verify all restrictions and current rules before hunting.',legalMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'')+historyMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'', '')+rankingMarkup(s.species,s.regions.length===1?s.regions[0]:'',mus,'gos',[])));
+    mount(container,shell('gos',fields,rows.length+' matching current season references · '+mus.length+' WMUs. 2026–2028 reference; verify all restrictions and current rules before hunting.',gosAuditNotes(rows,s.wmu)+partialMarkup(rows)+legalMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'')+historyMarkup(s.species,s.regions.length===1?s.regions[0]:'',s.wmu?cleanMU(s.wmu):'', '')+rankingMarkup(s.species,s.regions.length===1?s.regions[0]:'',mus,'gos',[])));
   }
   function rankingMarkup(species,region,mus,mode,rows){
     if(!species||!region||!mus.length)return '';

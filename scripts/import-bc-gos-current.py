@@ -6,6 +6,7 @@ method/class. Explicitly mapped portions are not promoted into whole WMUs.
 from pathlib import Path
 from collections import defaultdict, Counter
 import json, re, hashlib, sys
+from datetime import date, timedelta
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'source-data/bc-harvest/current-regulation-reference.json'
 REGIONS={'1':'Vancouver Island','2':'Lower Mainland','3':'Thompson','4':'Kootenay','5':'Cariboo','6':'Skeena','7A':'Omineca','7B':'Peace','8':'Okanagan'}
@@ -20,6 +21,32 @@ def dates(text):
         if not (1<=int(b)<=31 and 1<=int(d)<=31):continue
         result.append((MONTHS[a[:3].lower()]+' '+str(int(b)),MONTHS[c[:3].lower()]+' '+str(int(d))))
     return result
+# Resolve only the exact reviewed statutory calendar expressions.
+def calendar_periods(text, year):
+    def after(d, weekday):
+        return d + timedelta(days=(weekday-d.weekday()-1)%7+1)
+    def before(d, weekday):
+        return d - timedelta(days=(d.weekday()-weekday-1)%7+1)
+    def first(month, weekday):
+        return after(date(year,month,1)-timedelta(days=1),weekday)
+    fall = after(first(10,0),5)
+    end = after(date(year+1,1,19),6)
+    basic = 'The first Saturday after the first Monday in October to the first Sunday after January 19'
+    geese = 'The first Saturday after the first Monday in October to the first Sunday after November 17 The first Monday after November 18 to the last Friday before the third Saturday in December The third Saturday in December to the first Sunday after January 5 The first Monday after January 6 to the first Sunday after January 19'
+    if text == basic: return [(fall,end)]
+    if text == 'Saturday preceding Thanksgiving to Nov. 30':
+        return [(before(first(10,0)+timedelta(days=7),5),date(year,11,30))]
+    if text == geese:
+        third = first(12,5)+timedelta(days=14)
+        return [(fall,after(date(year,11,17),6)),
+                (after(date(year,11,18),0),before(third,4)),
+                (third,after(date(year+1,1,5),6)),
+                (after(date(year+1,1,6),0),end)]
+    return []
+
+def month_day(d):
+    return MONTHS[d.strftime('%b').lower()]+' '+str(d.day)
+
 def region_for(mu):
     a,b=map(int,mu.split('-'))
     if a!=7:return str(a)
@@ -169,7 +196,7 @@ def main(folder):
     rows=[];omitted=[];matched=set();index=defaultdict(list)
     for i,p in enumerate(candidates):
         index[(int(p['region'][0]),family(p['species']),tuple(p['dates']))].append((i,p))
-    def make(row,sp,cls,method,area,dt,ref,bag,pdf=None):
+    def make(row,sp,cls,method,area,dt,ref,bag,pdf=None,partial=False,calendar=None):
         area=sorted(set(area)&mapped,key=lambda x:(int(x.split('-')[0]),int(x.split('-')[1])))
         if not area:return
         r=region_for(area[0]);regions={region_for(u) for u in area}
@@ -177,12 +204,85 @@ def main(folder):
             scope=[u for u in area if region_for(u)==rg]
             if not scope:continue
             entry={'region':int(rg[0]),'region_name':REGIONS[rg],'species':sp,'class':cls,'weapon_type':method,'management_units':', '.join(scope),'season_open':dt[0],'season_close':dt[1],'season_text':dt[0]+(' - '+dt[1] if dt[1] else ''),'bag_limit':bag,'notes':'Schedule reference only; verify all restrictions, closures and current official rules. '+ref,'source_edition':'2026-2028','source_item':row.get('item'),'source_units':row.get('units'),'source_region':rg,'source_synopsis':pdfs[rg]['url'],'source_page':pdf['page'] if pdf else None}
+            if row.get('region')==3 and row.get('item')=='12' and '3-32' in scope: entry['notes']+=' WMU 3-32 contains a sheep closure (Map C21); consult Schedule 3 Part 2 s.2(4).'
+            if row.get('region')==3 and row.get('item')=='27': entry['notes']+=' Private land only; landowner permission required.'
+            # Part 2 restrictions are not encoded in the Part 1 table's class/method.
+            key=(row.get('region'),row.get('item'))
+            youth={(7,'2.3'),(7,'2.5'),(7,'7'),(7,'7.1'),(7,'12.1'),(8,'5'),(8,'7'),(8,'9.1')}
+            if key==(2,'6.1'):
+                entry['weapon_type']='Youth/Senior Only'
+                entry['notes']+=' Restricted to under 18 or age 65 and older (Schedule 2 Part 2 s.11(2)).'
+            if key in youth and method not in ('Bow Only','Youth Bow Only'):
+                entry['weapon_type']='Youth Only'
+                entry['notes']+=' Youth season; consult Schedule '+str(key[0])+' Part 2.'
+            if key==(6,'12'): entry['notes']+=' LEH-only areas excluded; see Schedule 6 Part 2 s.6.'
+            if key in {(6,'15'),(6,'16'),(6,'17')}:
+                entry['notes']+=' Consult Schedule 6 Part 2 s.3 for goat closures and LEH-only areas.'
+            if key==(7,'2.1'): entry['notes']+=' At least four points on one antler, excluding the brow tine (Part 2 s.2).'
+            if key==(8,'10'): entry['notes']+=' At most two points on one antler (Part 2 s.8).'
+            if key in {(7,'20'),(7,'20.1')}:
+                entry['class']='Spike-fork / 3-brow / 10-point Bulls'
+                entry['notes']+=' Schedule 7 Part 2 s.13(5): at most two points on one antler, or a distinct brow palm with at least three points, or at least ten tines on one antler. Check mapped closures and the Zone A of 7-43 exception.'
+            if calendar:
+                a,b=calendar
+                entry.update(season_year=a.year,season_start_date=a.isoformat(),season_end_date=b.isoformat(),season_text=month_day(a)+' '+str(a.year)+' - '+month_day(b)+' '+str(b.year))
+            if partial: entry['partial_area']=True
             rows.append(entry)
     for row in statute['rows']:
         region=row['region'];name=taxon(row['animal']);area=units(row['units'],region);periods=dates(row['season'])
+        if name and not periods and area and calendar_periods(row['season'],2026):
+            for year in (2026,2027):
+                for a,b in calendar_periods(row['season'],year):
+                    make(row,name,klass(row['animal'],name),'Verify method',area,(month_day(a),month_day(b)),
+                         'Year-specific dates calculated from Schedule '+str(region)+' item '+row['item']+'. '+row['season']+'. Migratory game birds also require compliance with federal regulations, which may be more restrictive.',row['bag'],calendar=(a,b))
+            continue
         if not name or not periods:
             omitted.append({'region':region,'item':row['item'],'reason':'unclassified source species/date','source':row});continue
         cls=klass(row['animal'],name)
+        # Reviewed Schedule 3 Part 2 sections 1, 2, 5, 6 and 9.
+        if (region==3 and row['item'] in ('11','11.1','11.2')) or (region==8 and row['item']=='10'):
+            cls='Spike-fork Bulls'
+        if region==3 and row['item'] in ('7','10','28.1'):
+            # These are youth seasons under Part 2; bow-only rows are separate.
+            for dt in periods:
+                make(row,name,cls,'Youth Only',area,dt,'Schedule 3 Part 2, section 9; age and other restrictions apply.',row['bag'])
+            continue
+        if region==8 and row['item']=='11':
+            make(row,name,cls,'Bow Only',area,('Sept 1','Sept 9'),'Schedule 8 Part 2 s.14; six-point minimum.',row['bag'])
+            make(row,name,cls,'General · verify restrictions',area,('Sept 10','Oct 20'),'Schedule 8 Part 1 item 11 and Part 2 ss.2,14.',row['bag'])
+            continue
+        if (region,row['item']) in {(4,'17'),(8,'14')}:
+            make(row,name,cls,'Verify method',area,('Aug 1','Aug 31'),
+                 'PARTIAL AREA ONLY — private property only; WMU outline is a locator, not the open zone. Schedule '+str(region)+' Part 2 '+('s.21' if region==4 else 's.13')+'. Landowner permission and other restrictions apply.',row['bag'],partial=True)
+        # Each scope is independently reviewed against the statutory wording.
+        # These WMUs are locators, NOT legal zone polygons.
+        partial_units={
+            (2,'6.1'):'2-11',
+            (3,'13'):'3-17',
+            (4,'4.1'):'4-3 to 4-5, 4-20',
+            (4,'7.1'):'4-3 to 4-5, 4-20',
+            (6,'15'):'6-20 to 6-29',
+            (6,'17'):'6-9',
+            (7,'12'):'7-20',
+            (7,'12.1'):'7-20',
+            (7,'13.1'):'7-42, 7-57, 7-58',
+            (7,'22'):'7-42',
+            (7,'23'):'7-20, 7-21, 7-43, 7-46',
+            (7,'24'):'7-20, 7-43',
+            (7,'25'):'7-42',
+            (7,'26'):'7-42',
+            (7,'27.11'):'7-20, 7-43',
+        }
+        partial=partial_units.get((region,row['item']))
+        if partial:
+            for dt in periods:
+                sp,pc=name,cls
+                if region==3 and row['item']=='13':sp,pc='Bighorn Mountain Sheep','Mature Bighorn Rams'
+                make(row,sp,pc,'Verify method',units(partial,region),dt,
+                     'PARTIAL AREA ONLY — WMU outline is a locator, not the open zone. '+row['units']+'. Consult the official area map and restrictions.',row['bag'],partial=True)
+        if region==6 and row['item']=='39.2':
+            area=units(row['units'].replace('6.2','6-2').replace('6.4','6-4'),region)
+
         # Hand-reviewed whole-WMU clauses of mixed whole/partial entries.
         # All remaining partial/ambiguous scope stays in the original reference.
         mixed_whole={
@@ -191,6 +291,7 @@ def main(folder):
             (7,'12'):'7-2 to 7-18, 7-23 to 7-30, 7-32 to 7-34, 7-37 to 7-41',
             (7,'12.1'):'7-2 to 7-5, 7-7 to 7-10, 7-12, 7-13, 7-15, 7-17, 7-32 to 7-34',
             (7,'22'):'7-49, 7-50',
+            (7,'23'):'7-19, 7-22, 7-31, 7-36',
             (7,'24'):'7-35, 7-44, 7-45, 7-58',
             (7,'25'):'7-37, 7-41, 7-57',
             (7,'26'):'7-48, 7-49, 7-50',
@@ -218,18 +319,33 @@ def main(folder):
                     matched.add(i);remaining-=a
                 if remaining:
                     method='Youth Only' if 'youth season' in row['animal'].lower() else 'Verify method'
-                    make(row,name,cls,method,remaining,dt,'Schedule '+str(region)+', item '+row['item']+'. Method not independently matched; see official synopsis.',row['bag'])
+                    note='Schedule '+str(region)+', item '+row['item']+'. Method not independently matched; see official synopsis.'
+                    if region==3 and row['item']=='14' and dt[0]=='Apr 1':note+=' Current regulation ends June 20 for these WMUs; synopsis prints June 30. Confirm any subsequent amendments before hunting.'
+                    if region==3 and row['item']=='27':note+=' Private land only; landowner permission required (Schedule 3 Part 2 s.5).'
+                    make(row,name,cls,method,remaining,dt,note,row['bag'])
             else:
                 # Do not use arbitrary regex to map portions. Reviewed whole
                 # WMU sublists from the independent regional synopsis may be
                 # admitted only when they appear before the first zone clause.
                 omitted.append({'region':region,'item':row['item'],'reason':'mapped portion or complex unit text; use official reference','source':row})
+    # Schedule 3 Part 2 s.1(7)(a): mule deer bow-only season. Source table
+    # item 1 is the corresponding youth opportunity; the method is separate.
+    row=next(r for r in statute['rows'] if r['region']==3 and r['item']=='1')
+    make(row,'Mule Deer (Black-tailed)','Bucks','Bow Only',units(row['units'],3),('Sept 1','Sept 9'),
+         'Schedule 3 Part 2, section 1(7)(a).',row['bag'])
+    # Additional Part 2 method rules, sourced directly from legislation.
+    row=next(r for r in statute['rows'] if r['region']==7 and r['item']=='26')
+    make(row,'Elk','3 Point Bulls','Bow Only',['7-50'],('Sept 10','Oct 31'),
+         'Schedule 7 Part 2 ss.11(9)-(10); three-point minimum.',row['bag'])
     # Explicit method-only seasons printed in the current synopsis; exact unit
     # syntax and class required. Do not promote a partial-area statutory row.
     # If a matching statute explicitly describes a mapped portion, the PDF
     # reference remains in the source appendix and is not highlighted.
     complex_index={(r['region'],family(taxon(r['animal'])),d) for r in statute['rows'] if taxon(r['animal']) and not units(r['units'],r['region']) for d in dates(r['season'])}
     for i,p in enumerate(candidates):
+        if p['region']=='8' and p['species']=='Elk' and p['method']=='Bow Only':continue
+        if p['region']=='7B' and p['species']=='Elk' and p['method']=='Bow Only' and p['units']==['7-50']:continue
+        if p['region']=='3' and p['method']=='Youth Only'  and p['species'] in ('White-tailed Deer','Grouse: Dusky (Blue), Ruffed & Spruce'):continue
         if p['method'] not in ('Bow Only','Youth Only','Youth Bow Only','Youth/Senior Only','Shotgun Only') or i in matched:continue
         key=(int(p['region'][0]),family(p['species']),tuple(p['dates']))
         if key in complex_index:
@@ -244,5 +360,11 @@ def main(folder):
     out={'schema':1,'edition':'2026-2028','consolidation':statute['consolidation'],'statute':statute['source'],'pdfs':pdfs,'rows':rows,'unmapped':omitted,'synopsis_candidates':candidates}
     dest=ROOT/'source-data/bc-harvest/gos-current-2026-2028.json'
     dest.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
-    print('Current GOS:',len(rows),'reference rows;',len(candidates),'independent synopsis candidates;',len(omitted),'unmapped/complex references; regions',Counter(r['region_name'] for r in rows),'methods',Counter(r['weapon_type'] for r in rows))
+    runtime=ROOT/'bc-open-seasons.js'
+    raw=runtime.read_text()
+    replacement='const BC_OS_DATA_RAW = '+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+';'
+    raw,n=re.subn(r'const BC_OS_DATA_RAW = \[.*?\];',lambda _:replacement,raw,count=1,flags=re.S)
+    assert n==1,'Missing runtime data anchor'
+    runtime.write_text(raw)
+    print('Current GOS:', len(rows),'reference rows;',len(candidates),'independent synopsis candidates;',len(omitted),'unmapped/complex references; regions',Counter(r['region_name'] for r in rows),'methods',Counter(r['weapon_type'] for r in rows))
 if __name__=='__main__':main(Path(sys.argv[1]))

@@ -5,7 +5,7 @@
   'use strict';
   if (window.__HS_GOS_TOOLBAR_ROW_FINAL__) return;
   window.__HS_GOS_TOOLBAR_ROW_FINAL__ = true;
-  window.__HS_GOS_TOOLBAR_ROW_VERSION__ = '2.0.0';
+  window.__HS_GOS_TOOLBAR_ROW_VERSION__ = '2.1.0';
 
   var STYLE_ID = 'hsGosToolbarRowFinalStyles';
   var ROW_ID = 'hsGosPrimaryRow';
@@ -26,9 +26,9 @@
     top:14px!important;
     left:14px!important;
     right:auto!important;
-    width:500px!important;
-    min-width:500px!important;
-    max-width:500px!important;
+    width:550px!important;
+    min-width:0!important;
+    max-width:calc(100vw - 28px)!important;
     height:42px!important;
     display:block!important;
     margin:0!important;
@@ -87,10 +87,10 @@
     position:relative!important;
     inset:auto!important;
     order:2!important;
-    flex:0 0 136px!important;
-    width:136px!important;
-    min-width:136px!important;
-    max-width:136px!important;
+    flex:0 0 210px!important;
+    width:210px!important;
+    min-width:210px!important;
+    max-width:210px!important;
     height:42px!important;
     margin:0!important;
     transform:none!important;
@@ -116,9 +116,9 @@
 }
 @media (min-width:769px) and (max-width:1120px){
   #bcOpenSeasonsPage .os-topbar.os-horizontal-toolbar{
-    width:440px!important;
-    min-width:440px!important;
-    max-width:440px!important;
+    width:468px!important;
+    min-width:0!important;
+    max-width:calc(100vw - 28px)!important;
   }
   #bcOpenSeasonsPage #hsGosPrimaryRow{gap:7px!important}
   #bcOpenSeasonsPage #hsGosPrimaryRow #osSearchWrap,
@@ -129,10 +129,10 @@
     max-width:190px!important;
   }
   #bcOpenSeasonsPage #hsGosPrimaryRow #osSpeciesSel{
-    flex-basis:124px!important;
-    width:124px!important;
-    min-width:124px!important;
-    max-width:124px!important;
+    flex-basis:180px!important;
+    width:180px!important;
+    min-width:180px!important;
+    max-width:180px!important;
   }
   #bcOpenSeasonsPage #hsGosPrimaryRow #osUnifiedSettingsBtn{
     flex-basis:84px!important;

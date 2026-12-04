@@ -36,7 +36,7 @@ function aggregateBCRegion(areas,region,regionForMU){
  const rows=[],harvestPairs=[],effortPairs=[],coverage=[];
  for(const [year,observations] of [...by.entries()].sort((a,b)=>a[0]-b[0])){
   rows.push([year,sum(observations,1),sum(observations,2),sum(observations,3)]);
-  const h=observations.filter(r=>finite(r[1])&&finite(r[2]));
+  const h=observations.filter(r=>finite(r[1])&&r[1]>0&&finite(r[2]));
   const e=observations.filter(r=>finite(r[2])&&finite(r[3]));
   harvestPairs.push([year,sum(h,1),sum(h,2),null]);
   effortPairs.push([year,null,sum(e,2),sum(e,3)]);
@@ -47,7 +47,7 @@ function aggregateBCRegion(areas,region,regionForMU){
 function metrics(rows,prov,regional){
  const end=prov==='BC'?2024:2025, recent=rows.filter(r=>r[0]>=end-9&&r[0]<=end);
  function avg(i){const a=recent.filter(r=>finite(r[i]));return [a.length?a.reduce((s,r)=>s+r[i],0)/a.length:null,a.length]}
- function ratio(num,den,factor){const base=regional?(num===2?regional.harvestPairs:regional.effortPairs).filter(r=>r[0]>=end-9&&r[0]<=end):recent;const a=base.filter(r=>finite(r[num])&&finite(r[den])),s=a.reduce((t,r)=>t+r[den],0);return [s>0?factor*a.reduce((t,r)=>t+r[num],0)/s:null,a.length]}
+ function ratio(num,den,factor){const base=regional?(num===2?regional.harvestPairs:regional.effortPairs).filter(r=>r[0]>=end-9&&r[0]<=end):recent;const a=base.filter(r=>finite(r[num])&&finite(r[den])&&(den!==1||r[den]>0)),s=a.reduce((t,r)=>t+r[den],0);return [s>0?factor*a.reduce((t,r)=>t+r[num],0)/s:null,a.length]}
  return prov==='BC'?[['Avg resident hunters',...avg(1)],['Avg annual harvest',...avg(2)],['Animals / 100 hunters',...ratio(2,1,100)],['Hunter days / animal',...ratio(3,2,1)]]:[['Avg annual harvest',...avg(1)],['Mean annual reported success (%)',...avg(2)]];
 }
 function annual(rows,prov,metric,regional){if(regional&&metric===2)rows=regional.harvestPairs;if(regional&&metric===3)rows=regional.effortPairs;return rows.map(r=>[r[0],prov==='AB'?(metric===0?r[1]:r[2]):metric===0?r[2]:metric===1?r[1]:metric===2?(finite(r[1])&&r[1]>0&&finite(r[2])?100*r[2]/r[1]:null):finite(r[2])&&r[2]>0&&finite(r[3])?r[3]/r[2]:null])}

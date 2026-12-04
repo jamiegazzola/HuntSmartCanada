@@ -37,9 +37,13 @@ assert.equal(exact(example,{zones:duplicate,mu_index:{'6-19':Object.keys(duplica
 let verified=0, unresolved=0;
 for(const row of data){
  const id=exact(row);
- if(id){verified++;assert.equal(research.cleanMU(zones.zones[id].mu),research.cleanMU(row.MU));assert.equal(id.slice(-1),row.Zone.trim());assert.equal(ctx._lehNormalizeSpecies(zones.zones[id].zt),ctx._lehZoneTypeForSpecies(row.Species));}
+ if(id){verified++;assert.equal(research.cleanMU(zones.zones[id].mu),research.cleanMU(row.MU));assert.equal(zones.zones[id].hunt_area_id,history.bcArea(row.MU)+row.Zone.trim());assert.equal(ctx._lehNormalizeSpecies(zones.zones[id].zt),ctx._lehZoneTypeForSpecies(row.Species));}
  else unresolved++;
 }
+assert.equal(data.filter(row=>/^[1-8]-\d+$/.test(row.MU)&&/^[A-Z]$/.test(row.Zone||'')&&!exact(row)).length,0,'every plain lettered draw needs an official polygon');
+const anomalous=history.aggregateBCRegion({'601':[[2024,20,5,50]],'602':[[2024,0,7,10]]},'6',research.regionForMU);
+assert.deepEqual(anomalous.harvestPairs,[[2024,20,5,null]]);
+assert.equal(history.metrics([[2023,0,7,10],[2024,20,5,50]],'BC')[2][1],25);
 console.log('Exact geometry audit:',verified,'verified draw rows;',unresolved,'whole-unit/footnoted/missing rows without exact zone overlay');
 const f=zones.zones['M_6-19A'];
 assert(f,'6-19A geometry must exist');
