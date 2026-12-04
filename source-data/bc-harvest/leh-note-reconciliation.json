@@ -1,0 +1,170 @@
+{
+  "edition": "2026–2027",
+  "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/limited-entry-hunting/leh-regulations-synopsis.pdf",
+  "sha256": "6ff7158e101fa49a1ba8c2a50de103536e751dc17db3dad47d1767a2b91641cf",
+  "method": "Reviewed table-local footnotes and hunt codes. Preserve all draw statistics. Unverified notes retained for further review.",
+  "corrections": [
+    {
+      "code": "2205",
+      "page": 7,
+      "species": "Rocky Mountain Elk",
+      "mu": "7-07*",
+      "zone": "",
+      "previous_notes": "Includes portions of M.U. 8-04, 8-05, 8-06 New 2026/27 hunt — no prior draw odds or harvest results yet.",
+      "notes": "Age restricted: under 18 on the eligibility date (18th birthday on or after August 1, 2026); valid FWID and active hunting or exemption credential required. Hunters under 18 must be closely supervised by a qualified adult supervising hunter. Private land only within M.U.s 7-07, 7-08, 7-09, 7-10, 7-15 and 7-24. New 2026/27 hunt — no prior draw odds or harvest results yet."
+    },
+    {
+      "code": "2206",
+      "page": 7,
+      "species": "Rocky Mountain Elk",
+      "mu": "7-12**",
+      "zone": "",
+      "previous_notes": "Restricted to PRIVATE LAND ONLY",
+      "notes": "Age restricted: under 18 on the eligibility date (18th birthday on or after August 1, 2026); valid FWID and active hunting or exemption credential required. Hunters under 18 must be closely supervised by a qualified adult supervising hunter. Private land only within M.U.s 7-12, 7-13, 7-14 and 7-25."
+    },
+    {
+      "code": "4222",
+      "page": 9,
+      "species": "Moose",
+      "mu": "6-04***",
+      "zone": "",
+      "previous_notes": "Includes portions of M.U. 6-17 and 6-18. See Map 6G",
+      "notes": "Includes M.U.s 6-05 and 6-06. See the Skeena early-season moose table and official maps."
+    },
+    {
+      "code": "4227",
+      "page": 9,
+      "species": "Moose",
+      "mu": "6-08**",
+      "zone": "",
+      "previous_notes": "Includes portions of M.U. 6-23. See Map 6K",
+      "notes": "Includes M.U. 6-09. See the Skeena early-season moose table and official maps."
+    },
+    {
+      "code": "4230",
+      "page": 9,
+      "species": "Moose",
+      "mu": "6-10+",
+      "zone": "B",
+      "previous_notes": "Includes portions of M.U. 6-19 and 6-21. See Map 6K",
+      "notes": "Includes Zones A of M.U.s 6-10 and 6-15 (Map 6N). See the official hunt-area restrictions."
+    },
+    {
+      "code": "5019",
+      "page": 12,
+      "species": "Mountain Goat",
+      "mu": "3-42",
+      "zone": "A***",
+      "previous_notes": "Includes a portion of M.U. 6-22",
+      "notes": "Includes a portion of M.U. 3-41."
+    },
+    {
+      "code": "5057",
+      "page": 12,
+      "species": "Mountain Goat",
+      "mu": "4-23",
+      "zone": "K*",
+      "previous_notes": "Includes a portion of M.U. 6-04",
+      "notes": "No September 1–9 bow-only season in Zone K of M.U. 4-23."
+    },
+    {
+      "code": "5105",
+      "page": 12,
+      "species": "Mountain Goat",
+      "mu": "6-08",
+      "zone": "A",
+      "previous_notes": "Includes a portion of M.U. 6-07",
+      "notes": "See the official Skeena mountain goat hunt-area map and restrictions."
+    },
+    {
+      "code": "5137",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "6-20",
+      "zone": "C",
+      "previous_notes": "Includes a portion of M.U. 6-22",
+      "notes": "See the official Spatsizi mountain goat hunt-area map and restrictions."
+    },
+    {
+      "code": "5174",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-21",
+      "zone": "A*",
+      "previous_notes": "Excludes Monkman Park (closed to hunting)",
+      "notes": "Includes a portion of M.U. 7-19."
+    },
+    {
+      "code": "5175",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-21",
+      "zone": "B*",
+      "previous_notes": "Excludes Monkman Park (closed to hunting)",
+      "notes": "Includes a portion of M.U. 7-19."
+    },
+    {
+      "code": "5176",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-21",
+      "zone": "C**",
+      "previous_notes": "",
+      "notes": "Excludes Monkman Park, which is closed to hunting."
+    },
+    {
+      "code": "5177",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-21",
+      "zone": "D**",
+      "previous_notes": "Includes a portion of M.U. 7-22",
+      "notes": "Excludes Monkman Park, which is closed to hunting."
+    },
+    {
+      "code": "5178",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-21",
+      "zone": "E",
+      "previous_notes": "Includes portions of M.U. 7-21",
+      "notes": "See the official Peace River mountain goat hunt-area map and restrictions."
+    },
+    {
+      "code": "5179",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-21",
+      "zone": "K+",
+      "previous_notes": "Includes portions of M.U. 7-21",
+      "notes": "Includes a portion of M.U. 7-22."
+    },
+    {
+      "code": "5180",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-22",
+      "zone": "A++",
+      "previous_notes": "",
+      "notes": "Includes portions of M.U. 7-21."
+    },
+    {
+      "code": "5181",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-22",
+      "zone": "B++",
+      "previous_notes": "",
+      "notes": "Includes portions of M.U. 7-21."
+    },
+    {
+      "code": "5185",
+      "page": 13,
+      "species": "Mountain Goat",
+      "mu": "7-50",
+      "zone": "A",
+      "previous_notes": "Includes M.U. 8-02. No hunting within 0.4 km of Hwy 3 between Hedley-Keremeos",
+      "notes": "See the official Kluachesi mountain goat hunt-area map and restrictions."
+    }
+  ]
+}

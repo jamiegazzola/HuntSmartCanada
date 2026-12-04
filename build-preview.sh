@@ -89,6 +89,7 @@ cat public-harvest-history.js >> site/bc-draws.js
 node --check site/bc-draws.js
 node scripts/test-public-harvest-history.cjs
 node scripts/test-bc-current-gos.cjs
+python3 scripts/reconcile-bc-leh-notes.py --check
 node scripts/audit-bc-wmu-reconciliation.cjs >/dev/null
 
 # Alberta source assets must be generated from the reviewed 2026 shapefile.
