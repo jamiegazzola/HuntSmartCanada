@@ -519,7 +519,7 @@ async function species(browser, w, h) {
      assert.equal(await page.locator('.hs-species-recovery').count(),1,'Species loading recovery is missing');
     assert.equal(await page.locator('#hsSpeciesTabbar [aria-current="page"]').count(),1,'Species map active tab missing');
     await page.locator('#hsHuntingMapLink').waitFor({state:'visible',timeout:12000});
-    assert.equal(await page.locator('#hsHuntingMapLink').getAttribute('href'),'/?map=interactive',
+    assert.equal(await page.locator('#hsHuntingMapLink').getAttribute('href'),'/interactive-map/',
       'Species map route back to hunting is missing');
     const nav = await page.evaluate(() => {
       const r=document.getElementById('hsSpeciesTabbar').getBoundingClientRect();
@@ -554,9 +554,9 @@ async function species(browser, w, h) {
     assert(await page.locator('#terrain-toggle').isHidden(), 'Species 3D control visible');
     assert(await page.locator('#era-control').count() === 1, 'Preview distribution period controls absent');
   }
-  if (fullViewer) assert.equal(await page.locator(backSelector).getAttribute('href'),'/?map=interactive');
+  if (fullViewer) assert.equal(await page.locator(backSelector).getAttribute('href'),'/interactive-map/');
   if (w === 390) {
-    assert.equal(await page.locator('#hsSpeciesTabbar [data-tab="draws"]').getAttribute('href'),'/?hsTab=draws');
+    assert.equal(await page.locator('#hsSpeciesTabbar [data-tab="draws"]').getAttribute('href'),'/bc-leh/');
     await page.locator('#hsSpeciesTabbar [data-tab="draws"]').click();
     await page.locator('#hsDrawsSheetBackdrop.open').waitFor({state:'visible',timeout:30000});
     assert(await page.locator('#hsMobileTabbar').isVisible(),'Main navigation missing after returning from species map');

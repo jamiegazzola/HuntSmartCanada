@@ -24,26 +24,53 @@ const between=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.inde
 let refresh=0;
 const ctx=vm.createContext({DATA:data,window:{HSMapResearch:research},document:{getElementById:()=>null},fullMapProvince:'BC',fullMapResearchRegion:'6',fullMapResearchClass:'Bull',fullMapResearchSeason:'Sept 15-Sept 30',fullMapSelectedSpecies:'Moose',fullMapSelectedWMU:'',fullMapSelRegions:new Set(),_activeLEH:null,_setLEHFeatureState(){},_setLEHHoverFilter(){},_setLEHActiveFromFeature(){},_lehFormatZoneLabel:()=> 'Zone A',fullMapBuildSelectors(){},fullMapRefreshStyles(){},fullMapUpdateChips(){},fullMapShowResults(){refresh++}});
 vm.runInContext(between('function bcNormalizeMU','function bcRenderMap')+between('function _fullMapNormSpecies','function _fullMapUnitMatchesSpecies')+between('function _lehZoneTypeForSpecies','function _titleCaseSpecies')+between('function _lehNormalizeSpecies','function _lehFindWMUFeature')+between('function _lehZoneIdsForMU','function _lehFormatZoneLabel')+between('function _lehZoneLetterFromId','// ── Find the best matching zone ID')+between('let _fullMapSelectedLEHZone','// ── LEH zone type colours'),ctx);
-const exact=(row,z=zones)=>ctx._lehExactZoneIdForDraw(z.zones,z.mu_index,row);
-const example=data.find(row=>row.Code==='4257');
-assert.equal(exact(example),'M_6-19A','overlapping multi-WMU zone must not match');
-assert.equal(exact(data.find(row=>row.Code==='4260')),null,'footnoted zone is not an exact boundary');
-assert.equal(exact({...example,Zone:''}),null);
-assert.equal(exact({...example,Zone:'A+'}),null);
-assert.equal(exact({...example,MU:'6-19*'}),null);
-assert.equal(exact(example,{zones:{'M_6-22A':zones.zones['M_6-22A']},mu_index:{'6-19':['M_6-22A']}}),null);
-const duplicate={'M_6-19A':zones.zones['M_6-19A'],'M_OTHER_A':zones.zones['M_6-19A']};
-assert.equal(exact(example,{zones:duplicate,mu_index:{'6-19':Object.keys(duplicate)}}),null,'ambiguous matches must not be guessed');
-let verified=0, unresolved=0;
+const audit=require('../docs/bc-leh-boundary-audit.json');
+const parts=Array.from({length:8},(_,i)=>require('../site/bc-leh-regions/region-'+(i+1)+'.json'));
+const wmus=require('../site/map-tiles/bc-success-boundaries.json').bc.index.features;
+const lookup=mu=>wmus.find(f=>research.cleanMU(f.properties.wmu_id)===research.cleanMU(mu));
+const ids=(row,z=zones)=>Array.from(ctx._lehZoneIdsForDraw(z.zones,z.mu_index,row));
+const features=rows=>Array.from(ctx._lehFeaturesForDraws(zones.zones,zones.mu_index,rows,lookup));
+let verified=0,whole=0,multi=0;
+const bySpecies={};
 for(const row of data){
- const id=exact(row);
- if(id){verified++;assert.equal(research.cleanMU(zones.zones[id].mu),research.cleanMU(row.MU));assert.equal(id.slice(-1),row.Zone.trim());assert.equal(ctx._lehNormalizeSpecies(zones.zones[id].zt),ctx._lehZoneTypeForSpecies(row.Species));}
- else unresolved++;
+ const expected=audit.rows[row.Code];
+ assert(expected,row.Code);
+ assert.deepEqual([row.MU,row.Zone,row.Species],[expected.mu,expected.zone,expected.species]);
+ const part=parts[Number(row.MU[0])-1];
+ assert.deepEqual(ids(row).sort(),expected.ids.slice().sort(),row.Code);
+ assert.deepEqual(ids(row,part).sort(),expected.ids.slice().sort(),row.Code+' regional asset');
+ const f=features([row]);
+ assert(f.length,row.Code+' no boundary');
+ assert.equal(f.length,expected.ids.length||1);
+ assert(f.every(x=>x.properties.huntCodes===row.Code&&x.geometry&&x.properties.mu===research.cleanMU(row.MU)));
+ if(expected.ids.length){verified++;if(expected.ids.length>1)multi++;}
+ else {whole++;assert.equal(f[0].properties.boundaryKind,'wmu-context');}
+ bySpecies[row.Species]=(bySpecies[row.Species]||0)+1;
 }
-console.log('Exact geometry audit:',verified,'verified draw rows;',unresolved,'whole-unit/footnoted/missing rows without exact zone overlay');
-const f=zones.zones['M_6-19A'];
-assert(f,'6-19A geometry must exist');
-ctx._fullMapSelectLEHZoneFeature({id:'M_6-19A',properties:{id:'M_6-19A',mu:f.mu,zt:f.zt,zoneLetter:'A',label:f.lb}});
+assert.deepEqual([verified,whole,multi],[1163,13,8]);
+assert.deepEqual(ids(data.find(r=>r.Code==='2110')),['E_2-19A']);
+const example=data.find(row=>row.Code==='4257');
+assert.deepEqual(ids(example),['M_6-19A']);
+assert.deepEqual(ids({...example,Zone:''}),[]);
+assert.deepEqual(ids({...example,Code:'9999'}),[]);
+assert.deepEqual(ids({...example,Species:'Caribou'}),[]);
+const duplicate={'M_6-19A':zones.zones['M_6-19A'],'M_OTHER_A':zones.zones['M_6-19A']};
+assert.deepEqual(ids(example,{zones:duplicate,mu_index:{'6-19':Object.keys(duplicate)}}),[]);
+const scoped=(mu,sp)=>data.filter(r=>research.cleanMU(r.MU)===mu&&r.Species===sp);
+for(const [mu,sp,expected] of [['3-17','Moose',1],['3-17','Mule Deer',1],['3-17','Bighorn Sheep',4],['6-25','Caribou',3],['2-19','Roosevelt Elk',1],['3-31','Bighorn Sheep',4],['6-19','Moose',1],['7-50','Caribou',1],['6-20','Caribou',1]]){
+ const f=features(scoped(mu,sp));
+ assert.equal(f.length,expected,mu+' '+sp);
+ assert(f.every(x=>x.properties.mu===mu));
+}
+const moose317=features(scoped('3-17','Moose'))[0];
+assert.equal(moose317.properties.huntCodes,'4023,4054');
+assert.equal(moose317.properties.areaLabel,'Hunt Area 3-17');
+assert.equal(features(scoped('3-17','Mule Deer'))[0].properties.huntCodes,'7009');
+assert.equal(features(scoped('6-20','Caribou'))[0].properties.huntCodes,'1004,1005,1006,1007');
+assert(!features(scoped('2-18','Roosevelt Elk')).some(f=>f.id==='E_2-19A'));
+console.log('PASS province-wide hunt-code audit:',verified,'official polygon draws;',whole,'whole-WMU context draws;',multi,'multi-polygon draws;',JSON.stringify(bySpecies));
+ctx._contextLEHFeatures=features([example]);
+ctx._fullMapSelectLEHZoneFeature(ctx._contextLEHFeatures[0]);
 assert.equal(ctx.fullMapSelectedWMU,'6-19');
 assert.equal(refresh,1);
 const matching=data.filter(row=>ctx._fullMapRowMatchesBC(row)&&ctx._fullMapDrawMatchesLEHZone(row));

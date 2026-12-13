@@ -96,7 +96,7 @@
       if (!api) throw new Error('WMU vector runtime was not ready');
 
       const manifestStarted = now();
-      await api.loadManifest();
+      await Promise.all([api.loadManifest(),api.prepareGOSRegions?.()]);
       state.manifestMs = round(now() - manifestStarted);
       await prefetchFirstTiles(api);
       state.completed = true;
@@ -107,7 +107,7 @@
   }
 
   function installIntentPrewarm() {
-    const selector = '#navMap, #mNavMap, [data-tab="map"], [data-section="map"], [data-page="map"]';
+    const selector = '#navMap, #mNavMap, [data-tab="map"], [data-tab="seasons"], #navBCOS, #mNavBCOS, [data-hs-im-mode], [data-section="map"], [data-page="map"]';
     const warmFromIntent = event => {
       const target = event.target && event.target.closest ? event.target.closest(selector) : null;
       if (target) prewarm();

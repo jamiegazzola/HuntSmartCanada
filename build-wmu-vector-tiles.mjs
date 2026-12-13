@@ -194,6 +194,7 @@ function main() {
   // production vector geometry so version bumps cannot break mobile Success.
   fs.writeFileSync(path.join(SITE, 'map-tiles', 'bc-success-boundaries.json'),
     JSON.stringify({version:RUNTIME_VERSION,bc:{index:manifest.bc.index}}));
+  fs.writeFileSync(path.join(SITE,'map-tiles','ab-trophy-boundaries.json'), JSON.stringify(manifest.ab.index));
   injectRuntime();
   console.log('WMU vector tile build complete:', JSON.stringify({
     version:RUNTIME_VERSION,

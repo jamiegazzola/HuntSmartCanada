@@ -303,10 +303,10 @@ function renderAbProfilePage() {
           style="width:64px;padding:7px 10px;background:var(--bg-primary);border:1.5px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:15px;text-align:center;font-weight:600">
       </div>`;
     }).join('');
-    return `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px">
-      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px">${group}</div>
+    return `<details class="hs-ab-priority-group" ${matchMedia('(min-width:768px)').matches?'open':''} style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 16px;margin-bottom:10px">
+      <summary style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)">${group}</summary>
       ${rows}
-    </div>`;
+    </details>`;
   }).join('');
 
   const savedMsg = document.getElementById('abProfileSavedMsg');
@@ -319,6 +319,7 @@ function renderAbProfilePage() {
         <div style="font-size:13px;color:var(--text-muted);line-height:1.5">Set your residency and priority points once. The app uses this to personalize your Alberta draw odds.</div>
       </div>
 
+      <button type="button" class="hs-ab-profile-skip-top" onclick="showPage('abFilter')">Explore without a profile →</button>
       <!-- Eligibility -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px">
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:14px">Eligibility</div>

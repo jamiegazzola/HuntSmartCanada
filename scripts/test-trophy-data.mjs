@@ -49,6 +49,34 @@ for (const g of Object.values(data.groups)) {
 }
 console.log('Passed registration totals, public guest access, aggregate-only responses, geographic identity and no-store')
  
+// Historical coastal elk: retain source series and inclusive totals.
+const coastalRoose=await (await allowed(req({province:'BC',species:'Roosevelt Elk',wmu:'all'}))).json()
+assert.equal(coastalRoose.registrations,2114)
+assert.equal(coastalRoose.inferredRegistrations,1445)
+assert.equal(coastalRoose.metrics.find(m=>m.key==='ageYears').n,1666)
+assert.equal(coastalRoose.metrics.find(m=>m.key==='combinedAntlerPoints').n,225)
+assert.equal(coastalRoose.metrics.find(m=>m.key==='combinedAntlerPoints').maximum.value,18)
+assert.equal(coastalRoose.dateRange[0].slice(0,4),'1990')
+const coastalAllElk=await (await allowed(req({province:'BC',species:'All Elk',wmu:'all'}))).json()
+assert.equal(coastalAllElk.registrations,9514)
+const coastalLegacy=await (await allowed(req({province:'BC',species:'Elk',wmu:'all'}))).json()
+assert.equal(coastalLegacy.registrations,8612)
+const coastalHistorical=await (await allowed(req({province:'BC',species:'Roosevelt Elk',wmu:'all',window:'custom',from:1900,to:2021}))).json()
+assert.equal(coastalHistorical.inferredRegistrations,1444)
+assert.equal(coastalHistorical.registrations,1444)
+assert.ok(!coastalHistorical.metrics.some(m=>m.key==='combinedAntlerPoints'))
+const coastalRm=await (await allowed(req({province:'BC',species:'Rocky Mountain Elk',wmu:'all'}))).json()
+assert.equal(coastalRm.registrations,7399)
+assert.equal(coastalRm.metrics.find(m=>m.key==='combinedAntlerPoints').maximum.value,16)
+assert.equal(coastalRm.metrics.find(m=>m.key==='combinedAntlerPoints').n,213)
+console.log('PASS coastal coastalHistorical inference, inclusive totals, measurement preservation and filtered provenance')
+
+const sheepExpected=[['Bighorn Sheep',5683,12,362],['Thinhorn Sheep',17806,107,3029],['Stone Sheep',17384,89,2949],['Dall Sheep',404,0,68],['Rocky Mountain Bighorn Sheep',2473,4,161],['California Bighorn Sheep',3206,4,201],['All Mountain Sheep',23518,0,3391],['Mountain Sheep',148,0,89]]
+for(const [species,total,inferred,ages] of sheepExpected){
+ const response=await allowed(req({province:'BC',species,wmu:'all'}));assert.equal(response.status,200,species)
+ const d=await response.json();assert.equal(d.registrations,total,species);assert.equal(d.inferredRegistrations,inferred,species);assert.equal(d.metrics.find(m=>m.key==='ageYears').n,ages,species)
+}
+console.log('PASS audited sheep classification and unchanged inclusive totals')
 const regional = await (await allowed(req({province:'BC',species:'Mountain Goat',wmu:'r6',sex:'male'}))).json()
 assert.ok(regional.registrations>100)
 assert.equal(regional.wmu,'r6')
@@ -160,6 +188,16 @@ assert.equal(missingLocal.missing[0].area.wmu,'7-41');
 assert.equal(missingLocal.missing[0].registrations,0);
 const timing=await fallback.bestReport('BC','Moose',areas,filters,'timing',realFetch);
 assert.equal(timing.area.wmu,'r7A');
+for(const wmu of ['r7A','r7B','r7','all','6-19']){
+  const report=await realFetch({province:'BC',species:'Moose',wmu,...filters});
+  const counts=report.timing.calendar;
+  assert.equal(counts.length,366,wmu);
+  assert.equal(counts.reduce((a,b)=>a+b,0),report.dated,wmu);
+  for(const {period,n} of report.timing.monthly){
+    const day=m=>(Date.UTC(2000,m,1)-Date.UTC(2000,0,1))/86400000;
+    assert.equal(counts.slice(day(period-1),day(period)).reduce((a,b)=>a+b,0),n,wmu+' month '+period);
+  }
+}
 const exactLocal=await fallback.bestReport('BC','Moose',fallback.reportingAreas('BC','6-19',''),filters,'trophy',realFetch);
 assert.equal(exactLocal.area.wmu,'6-19');
 assert.equal(exactLocal.data.registrations,618);
@@ -184,3 +222,28 @@ assert.equal(windowStub.HSTrophyData.reportingAreas('BC','7-41','')[1].wmu,'r7A'
 const region7Local=data.catalog.BC.find(x=>x.name==='Moose').wmus.find(x=>/^7-(?:[1-9]|1[0-8]|2[3-9]|30|3[7-9]|4[01])$/.test(x));
 if(region7Local){const record=await realFetch({province:'BC',species:'Moose',wmu:region7Local});assert.ok(record.comparisons.some(c=>c.label==='Region 7A'));}
 console.log('PASS inclusive elk and sheep aggregates and correct regional comparison');
+
+// BC timing uses independent filtered populations for each reporting area.
+const {timingAreas,timingDefault,seasonCalendar}=fallback;
+assert.deepEqual(Array.from(timingAreas('7-41','A'),a=>a.zone||a.wmu),['7-41A','7-41','r7A']);
+assert.deepEqual(Array.from(timingAreas('r7B',''),a=>a.wmu),['r7B']);
+assert.deepEqual(Array.from(timingAreas('all',''),a=>a.wmu),['all']);
+const sample=(n,y)=>({n,years:Array(y)});
+assert.equal(timingDefault([sample(50,3),sample(500,20)]),0);
+assert.equal(timingDefault([sample(49,8),sample(50,3),sample(500,20)]),1);
+assert.equal(timingDefault([sample(80,2),sample(90,5)]),1);
+assert.equal(timingDefault([sample(0,0),sample(24,9)]),1);
+const oct=[{start:'2026-10-01',end:'2026-10-09'}];
+const seasonMask=seasonCalendar(Array(366).fill(0),oct).mask.map(Number).join('');
+for(const [wmu,n,total] of [['6-8',12,38],['r6',30,91]]){
+  const report=await realFetch({province:'BC',species:'All Elk',wmu,...filters,seasonMask});
+  const local=seasonCalendar(report.timing.calendar,oct);
+  assert.equal(local.dated,n);
+  assert.equal(report.dated,total);
+  assert.equal(report.timing.seasonYears.length,1);
+  assert.equal(report.timing.seasonYears[0][1],n);
+  assert.equal(local.timing.weekly.reduce((a,b)=>a+b.n,0),n);
+}
+const wrap=seasonCalendar(Array(366).fill(1),[{start:'2026-12-30',end:'2027-01-02'},{start:'2027-01-01',end:'2027-01-03'}]);
+assert.equal(wrap.dated,5);
+console.log('PASS BC timing thresholds, region limits, filtered years, overlapping dates and year rollover');

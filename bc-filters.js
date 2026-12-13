@@ -1,144 +1,101 @@
 // BAP / Management Area filter state (kept for apply logic, UI removed)
 let fpSelBap = new Set();
 
-// BC filter page map state
-let fpBcMapOpen = false;
-let fpBcMapInitialized = false;
-let fpBcLeafletInstance = null;
-let fpBcGeoLayer = null;
-let fpBcSelWMU = new Set(); // WMU full IDs selected on filter page map
-let fpSelMUsFull = fpBcSelWMU; // alias for apply function
-
-function fpBcToggleMap() {
-  const panel = document.getElementById('fpBcMapPanel');
-  const btn = document.getElementById('fpBcMapBtn');
-  if (!panel || !btn) return;
-  fpBcMapOpen = !fpBcMapOpen;
-  panel.style.display = fpBcMapOpen ? 'block' : 'none';
-  btn.style.background = fpBcMapOpen ? 'rgba(74,222,128,.22)' : 'rgba(74,222,128,.1)';
-  btn.innerHTML = fpBcMapOpen
-    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Close Map`
-    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg> Filter by Map`;
-  if (fpBcMapOpen) {
-    const container = document.getElementById('fpBcLeafletMap');
-    if (!fpBcMapInitialized || (container && !container._leaflet_id)) {
-      fpBcMapInitialized = false; fpBcLeafletInstance = null; fpBcGeoLayer = null;
-      fpBcInitMap();
-    } else {
-      setTimeout(() => fpBcLeafletInstance && fpBcLeafletInstance.invalidateSize(), 150);
-    }
-  }
+// Map-first BC landing page. All selections use the real draw inventory.
+let fpBcMapOpen=true,fpBcMapInitialized=false,fpBcLeafletInstance=null,fpBcGeoLayer=null;
+let fpBcSelWMU=new Set(),fpSelMUsFull=fpBcSelWMU;
+const fpBcRegions=new Set(),fpBcZones=new Map(),fpBcRegionNames={'1':'Vancouver Island','2':'Lower Mainland','3':'Thompson','4':'Kootenay','5':'Cariboo','6':'Skeena','7A':'Omineca','7B':'Peace','8':'Okanagan'};
+let fpBcFocus='',fpBcIndex=null,fpBcMapPending=null,fpBcZoneLayer=null,fpBcZoneOpen=false,fpBcZoneSerial=0,fpBcZoneFeatures=[],fpBcMatches=new Set(),fpBcHover=null,fpBcRegionLabels=null,fpBcRegionLayer=null,fpBcCounts=new Map(),fpBcRegionCounts=new Map();
+const fpBcRegion=id=>window.HSMapResearch.regionForMU(id);
+const fpBcId=f=>bcNormalizeMU(f.properties.wmu_id||f.properties.WMUNIT_NUM);
+const fpBcSelected=id=>fpBcSelWMU.has(id)||fpBcRegions.has(fpBcRegion(id));
+const fpBcRegionSelected=r=>fpBcRegions.has(r)||[...fpBcSelWMU].some(id=>fpBcRegion(id)===r);
+const fpBcHasArea=()=>fpBcSelWMU.size>0||fpBcRegions.size>0;
+const fpBcCode=r=>String(r.Code).padStart(4,'0');
+function fpBcZoneCodes(){return new Set([...fpBcZones.values()].flatMap(f=>f.properties.huntCodes.split(',')));}
+function fpBcMatchesRow(r,ignoreArea=false){
+  if(fpSelSpecies.size&&!fpSelSpecies.has(r.Species))return false;
+  if(fpSelMUs.size&&!fpSelMUs.has(bcDrawRegion(r)))return false;
+  if(!ignoreArea&&fpBcHasArea()&&!fpBcSelected(bcNormalizeMU(r.MU)))return false;
+  if(fpSelBap.size&&!fpSelBap.has(r.Area))return false;
+  if(!bcMatchesMinOdds(r,fpMinOdds))return false;
+  if(fpMinHarvest>0){const hr=computeHarvestAvg(r.yearly_fill_rates);if(hr===null||hr<fpMinHarvest)return false;}
+  if(fpSelClass.size){const cls=(r.Class||'').toLowerCase();if(![...fpSelClass].some(c=>c==='Antlered'?(cls.includes('antlered')||cls.includes('bull'))&&!cls.includes('antlerless'):c==='Antlerless'?cls.includes('antlerless')||cls.includes('cow'):c==='Any'&&!/antlered|antlerless|bull|cow/.test(cls)))return false;}
+  return true;
 }
-
-function fpBcInitMap() {
-  if (fpBcMapInitialized) return;
-  fpBcMapInitialized = true;
-  function doInit() {
-    const container = document.getElementById('fpBcLeafletMap');
-    if (!container) return;
-    if (typeof bcWmuGeoJSON !== 'undefined' && bcWmuGeoJSON) {
-      fpBcRenderMap(bcWmuGeoJSON);
-    } else if (typeof BC_WMU_GEOJSON !== 'undefined' && BC_WMU_GEOJSON) {
-      bcWmuGeoJSON = BC_WMU_GEOJSON;
-      fpBcRenderMap(BC_WMU_GEOJSON);
-    }
-  }
-  if (typeof L !== 'undefined') doInit();
-  else {
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
-    s.onload = doInit;
-    document.head.appendChild(s);
-  }
+function fpBcOpenMap(){
+  fpBcRefreshChips();if(fpBcLeafletInstance){requestAnimationFrame(()=>fpBcLeafletInstance.invalidateSize({animate:false}));return;}if(fpBcMapPending)return;
+  const host=document.getElementById('fpBcLeafletMap');if(!host)return;
+  const waitL=()=>new Promise((resolve,reject)=>{let tries=0;const check=()=>{if(window.L)return resolve();if(++tries>100)return reject(Error('Map library unavailable'));setTimeout(check,100);};check();});
+  fpBcMapPending=Promise.all([waitL(),window.HSWMUHover.load('BC').then(({collection})=>{if(collection?.features?.length!==225)throw Error('Incomplete WMU boundaries');return collection;}),window.__HS_WMU_VECTOR_TILES__?.prepareGOSRegions()]).then(([,geo])=>{
+    fpBcRenderMap(geo,typeof BC_REGION_GEOJSON!=='undefined'?BC_REGION_GEOJSON:null);fpBcMapInitialized=true;
+  }).catch(err=>{console.error('[BC filter map]',err);if(fpBcLeafletInstance){fpBcLeafletInstance.remove();fpBcLeafletInstance=null;fpBcGeoLayer=null;}host.replaceChildren();const b=document.createElement('button');b.className='fp-map-loading';b.textContent='Map unavailable · Retry';b.onclick=fpBcOpenMap;host.append(b);}).finally(()=>{fpBcMapPending=null;});
 }
-
-function fpBcRenderMap(geojson) {
-  const container = document.getElementById('fpBcLeafletMap');
-  if (!container) return;
-  if (container._leaflet_id) { container.innerHTML = ''; delete container._leaflet_id; }
-
-  fpBcLeafletInstance = L.map('fpBcLeafletMap', {
-    center: [54.0, -124.0], zoom: 5, minZoom: 2, maxZoom: 13,
-    zoomSnap: 0.25, zoomDelta: 0.5,
-    zoomControl: true, scrollWheelZoom: true, touchZoom: true, attributionControl: false
-  });
-  hsAddDarkLeafletTiles(fpBcLeafletInstance);
-  hsInstallLeafletExpandControl('fpBcLeafletMap', fpBcLeafletInstance, 'BC');
-
-  const wmusWithDraws = new Set(DATA.map(r => bcNormalizeMU(r.MU)));
-
-  fpBcGeoLayer = L.geoJSON(geojson, {
-    style: feature => fpBcGetStyle(feature, fpBcSelWMU.has(feature.properties.wmu_id || '')),
-    onEachFeature: (feature, layer) => {
-      const id = feature.properties.wmu_id || '';
-      const hasDraws = wmusWithDraws.has(id);
-
-      layer.on('mouseover', function(e) {
-        const sel = fpBcSelWMU.has(id);
-        this.setStyle(sel
-          ? { fillColor: '#4ade80', fillOpacity: 0.92, weight: 3, color: '#fff' }
-          : { fillColor: '#fff', fillOpacity: 0.4, weight: 1.5, color: '#ffffff' });
-        const cnt = DATA.filter(r => bcNormalizeMU(r.MU) === id && (fpSelSpecies.size === 0 || (typeof bcSpeciesMatchesAnySelected === 'function' ? bcSpeciesMatchesAnySelected(r.Species, fpSelSpecies) : fpSelSpecies.has(r.Species)))).length;
-        const tipText = cnt > 0
-          ? `<b style="color:#4ade80">WMU ${id}</b><br><span style="font-size:11px;color:#aaa">${cnt} draw${cnt !== 1 ? 's' : ''} available</span>`
-          : `<b>WMU ${id}</b><br><span style="font-size:11px;color:#888">No draws</span>`;
-        this.bindTooltip(tipText, { sticky: true, direction: 'top', offset: [0, -4], opacity: 1, className: 'hs-filter-map-tip ab-wmu-tip' }).openTooltip(e.latlng);
-      });
-      layer.on('mouseout', function() {
-        this.setStyle(fpBcGetStyle(feature, fpBcSelWMU.has(id)));
-        this.closeTooltip();
-      });
-      layer.on('click', function() {
-        if (!hasDraws) return;
-        fpBcSelWMU.has(id) ? fpBcSelWMU.delete(id) : fpBcSelWMU.add(id);
-        fpBcRefreshAllStyles();
-        fpBcRefreshChips();
-        fpUpdateCta();
-      });
-    }
-  }).addTo(fpBcLeafletInstance);
-  fpBcLeafletInstance.invalidateSize({ animate: false });
-  fpBcLeafletInstance.fitBounds([[48.3, -139.0], [60.0, -114.0]], {
-    padding: [12, 12], animate: false
-  });
+function fpBcToggleMap(){fpBcOpenMap();}
+function fpBcInitMap(){fpBcOpenMap();}
+function fpBcRegionColor(region){return region==='7A'?'#a28c51':region==='7B'?'#7786aa':bcWmuFillColor(region+'-1');}
+function fpBcRegionStyle(f){const r=f.properties.region_id,available=(fpBcRegionCounts.get(r)||0)>0,selected=fpBcRegionSelected(r);return{fillColor:available?fpBcRegionColor(r):'#48524a',fillOpacity:available?(selected?.66:.43):.13,color:selected&&available?'#e5f1df':'#829185',weight:selected&&available?2:1.1,opacity:available?.95:.5};}
+function fpBcGetStyle(f){const id=fpBcId(f),available=fpBcMatches.has(id),explicit=fpBcSelWMU.has(id),region=fpBcRegion(id),inside=!fpBcFocus||region===fpBcFocus;
+  if(!inside)return{fillColor:'#29342e',fillOpacity:.07,color:'#667268',weight:.6,opacity:.2};
+  if(!available)return{fillColor:'#48524a',fillOpacity:.19,color:explicit?'#b3b7ad':'#788379',weight:explicit?1.5:.7,opacity:.65,dashArray:explicit?'4 3':null};
+  return{fillColor:explicit?'#4ade80':fpBcRegionColor(region),fillOpacity:explicit?.68:!fpBcFocus&&fpBcRegions.has(region)?.60:.48,color:explicit?'#fff':'#b4c1b5',weight:explicit?2.5:fpBcFocus?1:.65,opacity:.95,dashArray:null};
 }
-
-function fpBcGetStyle(feature, isSelected) {
-  const id = feature.properties.wmu_id || '';
-  const hasAnyDraws = DATA.length === 0 || DATA.some(r => bcNormalizeMU(r.MU) === id);
-  const speciesActive = fpSelSpecies && fpSelSpecies.size > 0;
-  const matchesSpecies = !speciesActive || hsBcWMUHasSpecies(id, fpSelSpecies, DATA);
-  return {
-    fillColor:   isSelected ? '#4ade80' : (matchesSpecies ? (typeof bcWmuFillColor === 'function' ? bcWmuFillColor(id) : '#6aab76') : '#1f2933'),
-    fillOpacity: isSelected ? 0.75 : (!hasAnyDraws ? 0.10 : (speciesActive ? (matchesSpecies ? 0.46 : 0.08) : 0.38)),
-    color:       isSelected ? '#ffffff' : (speciesActive && matchesSpecies ? 'rgba(255,255,255,.22)' : '#18241e'),
-    weight:      isSelected ? 2.5 : 0.7,
-    opacity:     isSelected ? 1.0 : (speciesActive && !matchesSpecies ? 0.28 : 0.85)
-  };
+function fpBcClearHover(){if(!fpBcHover)return;const layer=fpBcHover;fpBcHover=null;layer.closeTooltip();layer.setStyle(layer.feature.properties.region_id?fpBcRegionStyle(layer.feature):fpBcGetStyle(layer.feature));}
+function fpBcHoverLayer(layer,text,point){if(fpBcHover===layer)return;fpBcClearHover();fpBcHover=layer;layer.setStyle({color:'#fff',weight:2.5,opacity:1});if(text)layer.bindTooltip(text,{direction:'center',className:'fp-centered-map-label',interactive:false,opacity:1}).openTooltip(point);}
+function fpBcRenderMap(geo,regions){
+ const host=document.getElementById('fpBcLeafletMap');if(fpBcLeafletInstance||!host)return;host.replaceChildren();fpBcIndex=window.HSWMUHover.index(geo);
+ const m=fpBcLeafletInstance=L.map(host,{center:[54,-124],zoom:5,minZoom:3,maxZoom:13,zoomSnap:.25,zoomDelta:.5,zoomControl:true,scrollWheelZoom:true,touchZoom:true,attributionControl:true});
+ hsAddDarkLeafletTiles(m);hsInstallLeafletExpandControl(host.id,m,'BC');
+ for(const el of [document.querySelector('#fpBcMapPanel .fp-map-toolbar'),document.getElementById('fpBcMapHint')])if(el){host.append(el);L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el);}
+ m.createPane('fpLehZones');m.getPane('fpLehZones').style.zIndex=450;
+ fpBcGeoLayer=L.geoJSON(geo,{style:fpBcGetStyle,onEachFeature:(f,layer)=>{
+   const id=fpBcId(f);
+   layer.on('mouseover',()=>{if(fpBcFocus&&fpBcRegion(id)!==fpBcFocus)return;const row=fpBcIndex.byId.get(id);if(!row)return;const [lng,lat]=HSWMUHover.center(row),n=fpBcCounts.get(id)||0;fpBcHoverLayer(layer,'WMU '+id+' · '+n+' '+(n===1?'draw':'draws'),[lat,lng]);});
+   layer.on('mouseout',()=>{if(fpBcHover===layer)fpBcClearHover();});
+   layer.on('click',()=>{if(!fpBcFocus)fpBcEnterRegion(fpBcRegion(id));else fpBcToggleUnit(id);});
+ }});
+ // Region geometry is used only for the province camera extent. The visible layer always shows WMUs.
+ const fallback={type:'FeatureCollection',features:Object.keys(fpBcRegionNames).map(r=>({type:'Feature',properties:{region_id:r},geometry:{type:'MultiPolygon',coordinates:geo.features.filter(f=>fpBcRegion(fpBcId(f))===r).flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)}}))};
+ fpBcRegionLayer=L.geoJSON(regions||fallback,{style:fpBcRegionStyle,onEachFeature:(f,layer)=>{
+   const r=f.properties.region_id;
+   layer.on('mouseover',()=>fpBcHoverLayer(layer,null));
+   layer.on('mouseout',()=>{if(fpBcHover===layer)fpBcClearHover();});
+   layer.on('click',()=>fpBcEnterRegion(r));
+ }});
+ fpBcRegionLabels=L.layerGroup();
+ for(const [region,name] of Object.entries(fpBcRegionNames)){const rows=[...fpBcIndex.byId.values()].filter(row=>fpBcRegion(row.id)===region);if(!rows.length)continue;const extent=L.featureGroup(fpBcGeoLayer.getLayers().filter(l=>fpBcRegion(fpBcId(l.feature))===region)).getBounds().getCenter();const center=rows.map(row=>HSWMUHover.center(row)).sort((a,b)=>Math.hypot((a[0]-extent.lng)*.6,a[1]-extent.lat)-Math.hypot((b[0]-extent.lng)*.6,b[1]-extent.lat))[0];L.marker([center[1],center[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'fp-region-map-label',html:region+'<small>'+name+'</small>',iconSize:[96,30],iconAnchor:[48,15]})}).addTo(fpBcRegionLabels);}
+ m.on('mouseout',fpBcClearHover);m.on('zoomstart',fpBcClearHover);fpBcBackToProvince();
 }
-
-function fpBcRefreshAllStyles() {
-  if (!fpBcGeoLayer) return;
-  fpBcGeoLayer.eachLayer(layer => {
-    const id = layer.feature.properties.wmu_id || '';
-    layer.setStyle(fpBcGetStyle(layer.feature, fpBcSelWMU.has(id)));
-  });
+function fpBcEnterRegion(region){
+ if(!(fpBcRegionCounts.get(region)>0)&&!fpBcRegionSelected(region))return;
+ if(!fpBcRegionSelected(region)){fpBcClearZones();fpBcRegions.add(region);}
+ fpBcFocusRegion(region);
 }
-
-function fpBcRefreshChips() {
-  const chips = document.getElementById('fpBcMapChips');
-  if (!chips) return;
-  if (fpBcSelWMU.size === 0) {
-    chips.innerHTML = '<span style="font-size:11px;color:var(--text-muted)">Click WMUs to filter</span>';
-    return;
-  }
-  chips.innerHTML = [...fpBcSelWMU].sort().map(id =>
-    `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 10px;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.35);border-radius:12px;font-size:11px;font-weight:700;color:#4ade80">WMU&nbsp;${id}<span onclick="fpBcSelWMU.delete('${id}');fpBcRefreshAllStyles();fpBcRefreshChips();fpUpdateCta()" style="cursor:pointer;opacity:.65;font-size:14px;line-height:1;margin-left:1px">×</span></span>`
-  ).join('');
-  if (fpBcSelWMU.size > 1) {
-    chips.innerHTML += `<span onclick="fpBcSelWMU.clear();fpBcRefreshAllStyles();fpBcRefreshChips();fpUpdateCta()" style="font-size:11px;color:var(--text-muted);text-decoration:underline;cursor:pointer;padding:3px 6px">Clear all</span>`;
-  }
+function fpBcToggleUnit(id){
+ if(!fpBcFocus||fpBcRegion(id)!==fpBcFocus)return;
+ if(!fpBcMatches.has(id)&&!fpBcSelWMU.has(id))return;
+ fpBcClearZones();
+ if(fpBcRegions.delete(fpBcFocus))fpBcSelWMU.add(id);
+ else if(fpBcSelWMU.has(id))fpBcSelWMU.delete(id);
+ else fpBcSelWMU.add(id);
+ // Removing the final specific WMU returns to the region scope, not all BC.
+ if(!fpBcRegionSelected(fpBcFocus))fpBcRegions.add(fpBcFocus);
+ fpBcRefreshChips();fpUpdateCta();
 }
+function fpBcSelectWholeRegion(){if(!fpBcFocus)return;fpBcClearZones();for(const id of fpBcSelWMU)if(fpBcRegion(id)===fpBcFocus)fpBcSelWMU.delete(id);fpBcRegions.add(fpBcFocus);fpBcRefreshChips();fpUpdateCta();}
+function fpBcFit(bounds){const m=fpBcLeafletInstance;if(!m||!bounds?.isValid())return;m.invalidateSize({animate:false});const phone=matchMedia('(max-width:767px)').matches;m.fitBounds(bounds,{paddingTopLeft:phone?[12,40]:[20,60],paddingBottomRight:phone?[12,30]:[20,46],animate:false,maxZoom:9});}
+function fpBcFocusRegion(region){fpBcClearHover();fpBcFocus=region;fpBcSyncMapUi();const layers=fpBcGeoLayer?.getLayers().filter(l=>fpBcRegion(fpBcId(l.feature))===region)||[];if(layers.length)fpBcFit(L.featureGroup(layers).getBounds());fpBcRefreshChips();fpUpdateCta();}
+function fpBcBackToProvince(){fpBcClearHover();fpBcFocus='';fpBcSyncMapUi();if(fpBcRegionLayer)fpBcFit(fpBcRegionLayer.getBounds());fpBcRefreshChips();fpUpdateCta();}
+function fpBcSyncMapUi(){
+ const m=fpBcLeafletInstance;if(m&&fpBcGeoLayer){fpBcRegionLayer?.remove();if(!m.hasLayer(fpBcGeoLayer))fpBcGeoLayer.addTo(m);if(fpBcFocus){fpBcRegionLabels.remove();if(fpBcZoneLayer&&fpBcSelWMU.size===1&&fpBcRegion([...fpBcSelWMU][0])===fpBcFocus)fpBcZoneLayer.addTo(m);}else{fpBcZoneLayer?.remove();fpBcRegionLabels.addTo(m);}}
+ const btn=document.getElementById('fpBcMapBtn'),scope=document.getElementById('fpBcMapScope');if(btn)btn.hidden=!fpBcFocus;if(scope)scope.textContent=fpBcFocus?'Region '+fpBcFocus+' · '+fpBcRegionNames[fpBcFocus]:'British Columbia';const whole=document.getElementById('fpBcAllRegion');if(whole){whole.hidden=!fpBcFocus;whole.textContent=fpBcFocus?'All Region '+fpBcFocus:'';}
+}
+function fpBcRefreshAllStyles(){fpBcClearHover();if(fpBcGeoLayer)fpBcGeoLayer.eachLayer(l=>l.setStyle(fpBcGetStyle(l.feature)));if(fpBcRegionLayer)fpBcRegionLayer.eachLayer(l=>l.setStyle(fpBcRegionStyle(l.feature)));}
+function fpBcClearZones(){++fpBcZoneSerial;fpBcZoneOpen=false;fpBcZones.clear();fpBcZoneFeatures=[];if(fpBcZoneLayer){fpBcZoneLayer.remove();fpBcZoneLayer=null;}const btn=document.getElementById('fpBcZoneBtn');if(btn){btn.textContent='Show LEH zones';btn.disabled=false;}const c=document.getElementById('fpBcZoneChips');if(c)c.replaceChildren();}
+function fpBcRefreshChips(){const chips=document.getElementById('fpBcMapChips');if(!chips)return;chips.replaceChildren();const add=(label,action)=>{const b=document.createElement('button');b.type='button';b.className='fp-chip active';b.textContent=label+' ×';b.onclick=action;chips.append(b);};if(!fpBcHasArea()){const t=document.createElement('span');t.className='fp-area-hint';t.textContent='All of British Columbia';chips.append(t);}for(const r of fpBcRegions)add('Region '+r,()=>{fpBcRegions.delete(r);fpBcClearZones();if(fpBcFocus===r&&!fpBcRegionSelected(r))fpBcBackToProvince();else{fpBcRefreshChips();fpUpdateCta();}});for(const id of [...fpBcSelWMU].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})))add('WMU '+id,()=>{fpBcSelWMU.delete(id);fpBcClearZones();if(fpBcFocus&&!fpBcRegionSelected(fpBcFocus))fpBcBackToProvince();else{fpBcRefreshChips();fpUpdateCta();}});const z=document.getElementById('fpBcZoneOptions');if(z)z.hidden=!(fpBcSelWMU.size===1&&!fpBcRegions.size&&fpSelSpecies.size===1);}
+function fpBcPaintZones(){if(!fpBcZoneLayer)return;fpBcZoneLayer.eachLayer(l=>l.setStyle({color:fpBcZones.has(l.feature.id)?'#fff':'#eac36b',weight:fpBcZones.has(l.feature.id)?3:1.8,fillColor:'#eac36b',fillOpacity:fpBcZones.has(l.feature.id)?.55:.15,dashArray:l.feature.properties.boundaryKind==='wmu-context'?'5 5':null}));const c=document.getElementById('fpBcZoneChips');c.replaceChildren();for(const f of fpBcZoneFeatures){const b=document.createElement('button');b.type='button';b.className='fp-chip'+(fpBcZones.has(f.id)?' active':'');b.textContent=f.properties.areaLabel+(bcMUMatchesPolygon(f.properties.mu,[...fpBcSelWMU][0])?'':' · '+f.properties.mu);b.title=f.properties.label;b.onclick=()=>fpBcSelectZone(f);c.append(b);}}
+function fpBcSelectZone(f){fpBcZones.has(f.id)?fpBcZones.delete(f.id):fpBcZones.set(f.id,f);fpBcPaintZones();fpUpdateCta();}
+async function fpBcToggleZones(){if(fpBcZoneOpen){fpBcClearZones();fpUpdateCta();return;}if(fpBcSelWMU.size!==1||fpBcRegions.size||fpSelSpecies.size!==1)return;const mu=[...fpBcSelWMU][0];if(fpBcFocus!==fpBcRegion(mu))fpBcFocusRegion(fpBcRegion(mu));const serial=++fpBcZoneSerial,sp=[...fpSelSpecies][0],btn=document.getElementById('fpBcZoneBtn');btn.disabled=true;btn.textContent='Loading zones…';try{const d=await _lehGetZones([mu]);if(serial!==fpBcZoneSerial)return;const ids=new Set(_lehZoneIdsForMU(d.mu_index,mu).filter(id=>_lehNormalizeSpecies(d.zones[id]?.zt)===_lehZoneTypeForSpecies(sp)));const adjacentCodes=new Set([...ids].flatMap(id=>d.zones[id]?.hunt_codes||[]));const rows=DATA.filter(r=>r.Species===sp&&(bcMUMatchesPolygon(r.MU,mu)||adjacentCodes.has(fpBcCode(r))));fpBcZoneFeatures=_lehFeaturesForDraws(d.zones,d.mu_index,rows,id=>fpBcIndex.byId.get(id)?.f).filter(f=>ids.has(f.id)||f.properties.boundaryKind==='wmu-context'&&bcMUMatchesPolygon(f.properties.mu,mu));fpBcZoneOpen=true;fpBcZoneLayer=L.geoJSON({type:'FeatureCollection',features:fpBcZoneFeatures},{pane:'fpLehZones',onEachFeature:(f,l)=>{l.bindTooltip(f.properties.label,{sticky:false});l.on('click',e=>{L.DomEvent.stopPropagation(e);fpBcSelectZone(f);});}}).addTo(fpBcLeafletInstance);fpBcPaintZones();btn.textContent=fpBcZoneFeatures.length?'Hide LEH zones':'No mapped zones · Close';if(fpBcZoneFeatures.length)fpBcFit(fpBcZoneLayer.getBounds());}catch(e){console.error(e);if(serial===fpBcZoneSerial)btn.textContent='Retry LEH zones';}finally{if(serial===fpBcZoneSerial)btn.disabled=false;}}
 
 function fpBuildBapChips() {
   // BAP chip UI removed; kept so fpReset() doesn't error
@@ -176,9 +133,9 @@ function fpBuildMU() {
   const wrap = document.getElementById('fpMUGrid');
   if (!wrap) return;
   const relevant = fpSelSpecies.size===0 ? DATA : DATA.filter(r=>fpSelSpecies.has(r.Species));
-  const nums = [...new Set(relevant.map(r=>r.MU_General))].sort((a,b)=>a-b);
+  const nums = [...new Set(relevant.map(bcDrawRegion))].sort();
   wrap.innerHTML = nums.map(n =>
-    `<div class="fp-mu-btn${fpSelMUs.has(n)?' active':''}" onclick="fpToggleMU(${n})">
+    `<div class="fp-mu-btn${fpSelMUs.has(n)?' active':''}" onclick="fpToggleMU('${n}')">
       <div class="fp-mu-num">${n}</div>
       <div class="fp-mu-name">${MU_NAMES[n]||''}</div>
     </div>`
@@ -189,8 +146,9 @@ function fpBuildMU() {
 
 function fpToggleSpecies(s) {
   if (fpSelSpecies.has(s)) fpSelSpecies.delete(s); else fpSelSpecies.add(s);
+  fpBcClearZones();fpBcRefreshChips();
   const relevant = fpSelSpecies.size===0 ? DATA : DATA.filter(r=>fpSelSpecies.has(r.Species));
-  const validMUs = new Set(relevant.map(r=>r.MU_General));
+  const validMUs = new Set(relevant.map(bcDrawRegion));
   fpSelMUs.forEach(m => { if (!validMUs.has(m)) fpSelMUs.delete(m); });
   fpBuildChips(); fpBuildMU(); fpBcRefreshAllStyles(); fpUpdateCta();
 }
@@ -201,11 +159,11 @@ function fpToggleMU(n) {
 }
 
 function fpClearFilter(type) {
-  if (type==='species') { fpSelSpecies.clear(); fpBuildChips(); fpBuildMU(); fpBcRefreshAllStyles(); }
+  if (type==='species') { fpBcClearZones(); fpSelSpecies.clear();fpBcRefreshChips(); fpBuildChips(); fpBuildMU(); fpBcRefreshAllStyles(); }
   if (type==='class') { fpSelClass.clear(); fpBuildClassChips(); }
   if (type==='mu') { fpSelMUs.clear(); fpBuildMU(); }
   if (type==='bap') { fpSelBap.clear(); }
-  if (type==='map') { fpBcSelWMU.clear(); fpBcRefreshAllStyles(); fpBcRefreshChips(); }
+  if (type==='map') { fpBcRegions.clear();fpBcClearZones();fpBcSelWMU.clear(); fpBcRefreshAllStyles(); fpBcRefreshChips(); }
   fpUpdateCta();
 }
 
@@ -228,51 +186,45 @@ function fpOnHarvestSlider(v) {
 }
 
 function fpReset() {
+  fpBcRegions.clear();fpBcClearZones();
   fpSelSpecies.clear(); fpSelClass.clear(); fpSelMUs.clear(); fpSelBap.clear(); fpBcSelWMU.clear(); fpMinOdds=0; fpMinHarvest=0;
   const sl = document.getElementById('fpOddsSlider');
   if (sl) { sl.value=0; fpOnSlider(0); }
   const hs = document.getElementById('fpHarvestSlider');
   if (hs) { hs.value=0; fpOnHarvestSlider(0); }
+  fpBuildChips();fpBcBackToProvince();
 }
 
 function fpUpdateCta() {
-  const count = DATA.filter(r => {
-    if (fpSelSpecies.size>0 && !fpSelSpecies.has(r.Species)) return false;
-    if (fpSelMUs.size>0 && !fpSelMUs.has(r.MU_General)) return false;
-    if (fpBcSelWMU.size>0 && !fpBcSelWMU.has(bcNormalizeMU(r.MU))) return false;
-    if (fpSelBap.size>0 && !fpSelBap.has(r.Area)) return false;
-    if ((r['%']||0) < fpMinOdds) return false;
-    if (fpMinHarvest > 0) {
-      const hr = computeHarvestAvg(r.yearly_fill_rates);
-      if (hr === null || hr < fpMinHarvest) return false;
-    }
-    if (fpSelClass.size > 0) {
-      const cls = (r.Class || '').toLowerCase();
-      const match = [...fpSelClass].some(c => {
-        if (c === 'Antlered') return (cls.includes('antlered') || cls.includes('bull')) && !cls.includes('antlerless');
-        if (c === 'Antlerless') return cls.includes('antlerless') || cls.includes('cow');
-        if (c === 'Any') return !cls.includes('antlered') && !cls.includes('antlerless') && !cls.includes('bull') && !cls.includes('cow');
-        return false;
-      });
-      if (!match) return false;
-    }
-    return true;
-  }).length;
+  const candidates=DATA.filter(r=>fpBcMatchesRow(r,true));
+  fpBcCounts=new Map();fpBcRegionCounts=new Map();for(const r of candidates){const id=bcNormalizeMU(r.MU),region=fpBcRegion(id);fpBcCounts.set(id,(fpBcCounts.get(id)||0)+1);fpBcRegionCounts.set(region,(fpBcRegionCounts.get(region)||0)+1);}fpBcMatches=new Set(fpBcCounts.keys());
+  const codes=fpBcZoneCodes();
+  const count=candidates.filter(r=>codes.size?codes.has(fpBcCode(r)):!fpBcHasArea()||fpBcSelected(bcNormalizeMU(r.MU))).length;
+  fpBcRefreshAllStyles();
+  const hint=document.getElementById('fpBcMapHint'),areaHint=document.getElementById('fpBcAreaHint'),whole=document.getElementById('fpBcAllRegion');
+  if(hint){const units=[...fpBcMatches].filter(id=>fpBcRegion(id)===fpBcFocus).length;hint.textContent=fpBcFocus?units+' matching WMU'+(units===1?'':'s')+' · select to narrow':'Click a WMU to open its region';}
+  if(areaHint)areaHint.textContent=fpBcFocus?(fpBcRegions.has(fpBcFocus)?'All matching draws in Region '+fpBcFocus+'. Click an available WMU to narrow.':'Selected WMUs only. Add more or choose All Region '+fpBcFocus+'.'):'Select a region on the map, then narrow down to individual WMUs.';
+  if(whole)whole.disabled=fpBcRegions.has(fpBcFocus);
+  const cta=document.querySelector('#filterPage .fp-cta');if(cta)cta.disabled=count===0;
   const num = document.getElementById('fpMatchNum');
   if (num) num.textContent = count.toLocaleString();
   const lbl = document.getElementById('fpCtaLabel');
-  if (lbl) lbl.textContent = 'Show Results';
+  if (lbl) lbl.textContent = `Show ${count.toLocaleString()} ${count===1?'Draw':'Draws'}`;
   const mobileLabel = document.getElementById('fpMobileCtaLabel');
   if (mobileLabel) mobileLabel.textContent = `Show ${count.toLocaleString()} ${count === 1 ? 'Draw' : 'Draws'}`;
 }
 
 function applyFiltersAndGoToDraws() {
+  if(document.querySelector('#filterPage .fp-cta')?.disabled)return;
   // ── AUTH GATE ─────────────────────────────────────────────────
   if (!window._authUser) {
     window._pendingShowResults = 'bc';
     window.openAuthModal && window.openAuthModal();
     return;
   }
+  selFpZoneCodes=fpBcZoneCodes();
+  selSpecialTags.clear();selSeasonFrom='';selSeasonTo='';syncSeasonDateControls();
+  const search=document.getElementById('search');if(search)search.value='';
   selSpecies = new Set(fpSelSpecies);
   selClass = new Set(fpSelClass);
   selMUs = new Set(fpSelMUs);
@@ -283,7 +235,7 @@ function applyFiltersAndGoToDraws() {
   // Apply WMU full IDs from filter page map
   if (typeof selMUsFull !== 'undefined') {
     selMUsFull.clear();
-    fpBcSelWMU.forEach(id => selMUsFull.add(id));
+    if(fpBcHasArea())DATA.forEach(r=>{const id=bcNormalizeMU(r.MU);if(fpBcSelected(id))selMUsFull.add(id);});
   }
   // Sync the draws-page slider before showPage so applyFilters picks it up
   const idx = ODDS_STEPS.indexOf(fpMinOdds);

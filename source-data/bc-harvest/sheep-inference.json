@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "source": "https://catalogue.data.gov.bc.ca/dataset/bc-wild-mountain-sheep-registry-distribution",
+  "range_sha256": "63fe85992a024ea3768271c84a19f7976c7f6fc559191992a0759c3ae03df209",
+  "wmu_sha256": "d1debaaa0f0f638ae6c48a913cf0f3efdecf89be909d95edc417b44761ddaba2",
+  "method": "Each listed WMU has a positive area intersection with exactly one official broad sheep range. Stone inferred only in reviewed Region 7 WMUs, supported by provincial CDC northcentral/northeastern range. Bighorn subspecies inferred only where source records and regional distribution support a single taxon; mixed Thompson units and all Skeena units remain broad. Current range is not individual identification.",
+  "subspecies_sources": [
+    "https://a100.gov.bc.ca/pub/eswp/speciesSummary.do?id=14665",
+    "https://a100.gov.bc.ca/pub/eswp/esr.do?id=18422",
+    "https://a100.gov.bc.ca/pub/eswp/esr.do?id=16396"
+  ],
+  "units": {
+    "3-17": [
+      "Bighorn Sheep"
+    ],
+    "3-29": [
+      "Bighorn Sheep",
+      "California Bighorn Sheep"
+    ],
+    "3-31": [
+      "Bighorn Sheep"
+    ],
+    "3-32": [
+      "Bighorn Sheep",
+      "California Bighorn Sheep"
+    ],
+    "4-1": [
+      "Bighorn Sheep",
+      "Rocky Mountain Bighorn Sheep"
+    ],
+    "4-23": [
+      "Bighorn Sheep",
+      "Rocky Mountain Bighorn Sheep"
+    ],
+    "4-25": [
+      "Bighorn Sheep",
+      "Rocky Mountain Bighorn Sheep"
+    ],
+    "6-18": [
+      "Thinhorn Sheep"
+    ],
+    "6-19": [
+      "Thinhorn Sheep"
+    ],
+    "6-21": [
+      "Thinhorn Sheep"
+    ],
+    "6-23": [
+      "Thinhorn Sheep"
+    ],
+    "6-25": [
+      "Thinhorn Sheep"
+    ],
+    "6-26": [
+      "Thinhorn Sheep"
+    ],
+    "6-27": [
+      "Thinhorn Sheep"
+    ],
+    "7-36": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-37": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-40": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-42": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-50": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-51": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-52": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-54": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ],
+    "7-57": [
+      "Thinhorn Sheep",
+      "Stone Sheep"
+    ]
+  }
+}

@@ -914,7 +914,7 @@ function renderAbProfileBanner() {
      label.append(points);analytics.append(label);
      const result=node('div',null,'hs-ab-observed');result.setAttribute('role','status');analytics.append(result);
      const bars=node('div',null,'hs-ab-bars');analytics.append(node('h3','Draw odds by priority · '+y.year),bars);
-     const history=node('details');history.open=true;history.append(node('summary','Historical draw odds & priority thresholds'));
+     const history=node('details');history.open=!matchMedia('(max-width:767px)').matches;history.append(node('summary','Historical draw odds & priority thresholds'));
      const chart=node('div');history.append(chart);
      const overall=Object.fromEntries(years.filter(v=>v.total>0).map(v=>[v.year,100*v.drawn/v.total]));
      if(Object.keys(overall).length>=2&&typeof buildOddsLineChart==='function'){chart.innerHTML=buildOddsLineChart(overall,'abchoice_'+(++serial),null,'Overall draw odds by year')}

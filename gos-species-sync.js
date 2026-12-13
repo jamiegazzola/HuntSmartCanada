@@ -58,6 +58,11 @@
   }
 
   function partitionSpecies(species) {
+    if(window.HSMapResearch){
+      const byCategory=c=>species.filter(v=>HSMapResearch.gosSpeciesCategory(v)===c).sort(alpha);
+      const small=byCategory('Small Game'), birds=byCategory('Birds');
+      return {big:byCategory('Big Game'),small,birds,other:small.concat(birds)};
+    }
     return {
       big: species.filter(function (name) { return BIG_GAME.has(name); }).sort(alpha),
       other: species.filter(function (name) { return !BIG_GAME.has(name); }).sort(alpha)
@@ -112,7 +117,8 @@
     select.replaceChildren();
     select.appendChild(option('', 'All species'));
     appendGroup(select, 'Big Game', parts.big);
-    appendGroup(select, 'Small Game & Birds', parts.other);
+    appendGroup(select, 'Small Game', parts.small||parts.other);
+    if(parts.birds)appendGroup(select, 'Birds', parts.birds);
     select.value = expected.includes(current) ? current : '';
     select.dataset.built = '1';
     select.dataset.hsSpeciesSynced = '1';

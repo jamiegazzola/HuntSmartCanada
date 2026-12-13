@@ -34,7 +34,7 @@ const fmt=n=>typeof n==='number'&&Number.isFinite(n)?n.toLocaleString('en-CA',{m
 function mount(panel,card,choices,code){
  if(!supported.has(code)||panel.querySelector('.hs-ab-special-survey'))return;
  const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n};
- const section=el('details',null,'hs-ab-pane hs-ab-special-survey');section.open=true;
+ const section=el('details',null,'hs-ab-pane hs-ab-special-survey');section.open=!matchMedia('(max-width:767px)').matches;
  section.append(el('summary','Special licence harvest & hunting effort'));
  section.append(el('p','Official 2024–2025 survey estimates · resident and non-resident participants. Separate from resident WMU-wide harvest history.'));
  let selected=choices[0]??null,selection=null;

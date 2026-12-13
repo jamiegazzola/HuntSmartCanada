@@ -25,6 +25,8 @@ FILES=(
   "drive-time.js"
   "bc-draws.js"
   "bc-detail.js"
+  "trophy-sort.js"
+  "wmu-hover.js"
   "trophy-data.js"
   "trophy-data.css"
   "bc-filters.js"
@@ -43,6 +45,9 @@ FILES=(
   "maps.js"
   "bc-map-research.js"
   "bc-map-research.css"
+  "bc-gos-research.js"
+  "bc-gos-research.css"
+  "mobile-map-shell-finalizer.js"
   "card-map-3d-fullscreen-fix.js"
   "world-class-map.css"
   "world-class-map.js"
@@ -63,6 +68,7 @@ FILES=(
   "preview.jpg"
   "blog.html"
   "blog.css"
+  "blog-article-enhancements.css"
   "blog.js"
   "how-to-use-huntsmart.html"
   "how-does-bc-leh-work.html"
@@ -76,6 +82,11 @@ for file in "${FILES[@]}"; do
   test -f "$file" || { echo "Missing required preview file: $file" >&2; exit 1; }
   cp -p "$file" "site/$file"
 done
+
+if [ -s netlify/generated/trophy-payload.mjs ]; then
+  node scripts/build-bc-trophy-rankings.mjs
+  node scripts/test-bc-trophy-sort.cjs
+fi
 
 # Generate version-matched Alberta draw and resident-harvest data from pinned source captures.
 python3 scripts/import-ab-draw-results.py --source source-data/alberta-relm --out site
@@ -159,12 +170,12 @@ js = js.replace('mapbox://styles/mapbox/satellite-streets-v12',
 
 # Add the public Resources section to desktop, mobile, and home footer navigation.
 # Keep these as ordinary links so the standalone SEO pages remain crawlable.
-desktop_saved = '<a class="nav-link" id="navSaved" onclick="showPage(\'saved\')">Saved <span class="saved-count-badge" id="savedBadge" style="display:none">0</span></a>'
+desktop_saved = '<a class="nav-link" id="navSaved"'
 if 'id="navResources"' not in html and desktop_saved in html:
     html = html.replace(desktop_saved,
         '<a class="nav-link" id="navResources" href="/blog/">Resources</a>\n' + desktop_saved, 1)
 
-mobile_saved = '<a class="nav-link" id="mNavSaved" onclick="showPage(\'saved\');closeNavMenu()">Saved <span class="saved-count-badge" id="savedBadgeMobile" style="display:none">0</span></a>'
+mobile_saved = '<a class="nav-link" id="mNavSaved"'
 if 'id="mNavResources"' not in html and mobile_saved in html:
     html = html.replace(mobile_saved,
         '<a class="nav-link" id="mNavResources" href="/blog/">Resources</a>\n' + mobile_saved, 1)
@@ -413,6 +424,7 @@ cat > site/_headers <<'EOF'
   X-Robots-Tag: noindex, nofollow, noarchive
 EOF
 
+node scripts/check-bc-journey.cjs --render
 # Validate the files most likely to break the whole app before Netlify publishes.
 node --check site/maps.js >/dev/null
 node --check site/world-class-map.js >/dev/null
@@ -420,6 +432,7 @@ node --check site/imagery-lab.js >/dev/null
 node --check site/terrain-intelligence.js >/dev/null
 node --check site/homepage-polish.js >/dev/null
 node --check site/bc-open-seasons.js >/dev/null
+node --check site/bc-gos-research.js >/dev/null
 node --check site/bc-filters.js >/dev/null
 node --check site/ab-filters.js >/dev/null
 node --check site/blog.js >/dev/null

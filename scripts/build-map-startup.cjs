@@ -25,6 +25,6 @@ for (const name of ['data.js','maps.js','ab-cards.js','bc-draws.js','bc-detail.j
   html = html.replace(new RegExp('('+name.replaceAll('.', '\\.')+')(?:\\?[^"\\s<]*)?', 'g'), `$1?v=${hash}`);
 }
 const drawUrl = source.match(/const DATA_URL = '([^']+)'/)[1];
-html = html.replace('</head>', `<meta name="huntsmart-startup-commit" content="${process.env.COMMIT_REF || 'local'}">\n<link rel="preload" as="fetch" crossorigin href="${drawUrl}">\n</head>`);
+html = html.replace('</head>', `<meta name="huntsmart-startup-commit" content="${process.env.COMMIT_REF || 'local'}">\n<script>if(!location.pathname.startsWith('/bc-gos')&&!location.hash.toLowerCase().startsWith('#bcgos?')&&new URLSearchParams(location.search).get('hsTab')!=='seasons'){var hsDrawPreload=document.createElement('link');hsDrawPreload.rel='preload';hsDrawPreload.as='fetch';hsDrawPreload.crossOrigin='anonymous';hsDrawPreload.href=${JSON.stringify(drawUrl)};document.head.appendChild(hsDrawPreload)}</script>\n</head>`);
 fs.writeFileSync('site/index.html',html);
 console.log('Map startup: deployed, compact, content-versioned draw data.');

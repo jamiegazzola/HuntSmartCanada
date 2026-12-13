@@ -1,0 +1,309 @@
+{
+  "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/134_93_02",
+  "retrieved": "2026-12-12",
+  "sourceSha256": "7c4acbabe21a40577f6a003619ea49bb40fa31b6866ba37e63fe446dbe7f7b9d",
+  "edition": "2026-27",
+  "restriction": "Youth only",
+  "matched": [
+    {
+      "code": "2151",
+      "item": "297*",
+      "species": "Rocky Mountain Elk",
+      "area": "Grasmere Y",
+      "mu": "4-02",
+      "zone": "C",
+      "season": "Aug 15-Aug 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "2152",
+      "item": "298*",
+      "species": "Rocky Mountain Elk",
+      "area": "Creston Y",
+      "mu": "4-06*",
+      "zone": "B",
+      "season": "Aug 15-Aug 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "2153",
+      "item": "299*",
+      "species": "Rocky Mountain Elk",
+      "area": "Fort Steele Y",
+      "mu": "4-22**",
+      "zone": "E",
+      "season": "Aug 15-Aug 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7048",
+      "item": "472*",
+      "species": "Mule Deer",
+      "area": "Cariboo Y",
+      "mu": "5-01",
+      "zone": "",
+      "season": "Oct 1-Nov 30",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7049",
+      "item": "473*",
+      "species": "Mule Deer",
+      "area": "Cariboo Y",
+      "mu": "5-02",
+      "zone": "",
+      "season": "Oct 1-Nov 30",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7050",
+      "item": "474*",
+      "species": "Mule Deer",
+      "area": "Cariboo Y",
+      "mu": "5-03",
+      "zone": "",
+      "season": "Oct 1-Nov 30",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7051",
+      "item": "475*",
+      "species": "Mule Deer",
+      "area": "Cariboo Y",
+      "mu": "5-13",
+      "zone": "",
+      "season": "Oct 1-Nov 30",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7052",
+      "item": "476*",
+      "species": "Mule Deer",
+      "area": "Cariboo Y",
+      "mu": "5-14",
+      "zone": "",
+      "season": "Oct 1-Nov 30",
+      "class": "Antlerless"
+    },
+    {
+      "code": "2205",
+      "item": "1081*",
+      "species": "Rocky Mountain Elk",
+      "area": "Prince George Y",
+      "mu": "7-07*",
+      "zone": "",
+      "season": "Oct 15-Nov 14",
+      "class": "Antlerless"
+    },
+    {
+      "code": "2206",
+      "item": "1082*",
+      "species": "Rocky Mountain Elk",
+      "area": "Prince George Y",
+      "mu": "7-12**",
+      "zone": "",
+      "season": "Oct 15-Nov 14",
+      "class": "Antlerless"
+    },
+    {
+      "code": "2217",
+      "item": "1102*",
+      "species": "Rocky Mountain Elk",
+      "area": "Peace River Y",
+      "mu": "7-20",
+      "zone": "A*",
+      "season": "Dec 1-Feb 28",
+      "class": "Either Sex"
+    },
+    {
+      "code": "7074",
+      "item": "1103*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-01",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7075",
+      "item": "1105*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-02",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7076",
+      "item": "1106*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-03",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7077",
+      "item": "1107*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-04",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7078",
+      "item": "1108*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-05",
+      "zone": "A",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7079",
+      "item": "1109*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-05",
+      "zone": "B",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7080",
+      "item": "1110*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-06",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7081",
+      "item": "1111*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-07",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7082",
+      "item": "1112*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-08",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7083",
+      "item": "1113*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-09",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7084",
+      "item": "1116*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-10",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7085",
+      "item": "1117*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-11",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7086",
+      "item": "1118*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-12",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7087",
+      "item": "1119*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-14",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7088",
+      "item": "1120*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-15",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7089",
+      "item": "1121*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-22",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7090",
+      "item": "1122*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-23",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7091",
+      "item": "1123*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-24",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    },
+    {
+      "code": "7092",
+      "item": "1124*",
+      "species": "Mule Deer",
+      "area": "Okanagan Y",
+      "mu": "8-25",
+      "zone": "",
+      "season": "Oct 20-Oct 31",
+      "class": "Antlerless"
+    }
+  ]
+}

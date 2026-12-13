@@ -279,31 +279,61 @@ body.bc-black-bear-history .layer-note:not([hidden]){display:block!important}
 .hs-province-status { padding:4px 3px 0; color:#d5e6d9; font-size:12px; }
 .hs-province-status:empty { padding:0; }
 .hs-map-toolbar .hs-success-tools { flex-wrap:wrap; }
-#hs-wmu-lookup {
-  display:grid;
-  grid-template-columns:minmax(0, 1fr) auto;
-  gap:6px;
-  flex:1 0 100%;
-}
-#hs-wmu-lookup[hidden] { display:none; }
-#hs-wmu-query,#hs-wmu-lookup button {
-  min-width:0;
-  min-height:44px;
-  padding:0 9px;
-  border:1px solid #506458;
-  border-radius:9px;
-  background:#252d28;
-  color:#fff;
-  font:inherit;
-  font-size:13px;
-}
-#hs-wmu-query::placeholder { color:#c4d0c5; }
-#hs-wmu-query:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-#hs-wmu-lookup-status { grid-column:1 / -1; color:#d5e6d9; font-size:12px; }
-#hs-wmu-lookup-status:empty { display:none; }
 .hs-map-toolbar .hs-harvest-panel {
   position:absolute;
   top:calc(100% + 8px);
   left:0;
   width:100%;
 }
+
+/* WMU research panel: annual observations plus independently synchronized history. */
+#hs-wmu-card{box-sizing:border-box;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain}
+#hs-wmu-card .hs-wmu-meta{line-height:1.4}
+#hs-wmu-card .hs-wmu-annual{margin-top:12px;background:#233027;border:1px solid #394a3d;border-radius:9px;padding:10px}
+#hs-wmu-card .hs-wmu-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+#hs-wmu-card #hs-wmu-year{max-width:118px;color:#fff;background:#283b2d;border:1px solid #536b56;border-radius:6px;padding:5px 7px;font:600 12px inherit}
+#hs-wmu-card .hs-wmu-annual-grid{margin-top:8px;padding:0;border:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#hs-wmu-card .hs-wmu-stats span,#hs-wmu-card .hs-wmu-history-grid span{font-size:11px;line-height:1.3;color:#b9c9ba}
+#hs-wmu-card .hs-wmu-context{font-size:10px;color:#b9c9ba;line-height:1.4;margin-top:6px}
+#hs-wmu-card .hs-wmu-context:empty{display:none}
+#hs-wmu-card .hs-wmu-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+#hs-wmu-card .hs-wmu-history-grid button{min-width:0;text-align:left;cursor:pointer;padding:7px 9px;background:#1e2b22;border:1px solid #3c4c3e;border-radius:7px;color:#f2f6ee;font:inherit}
+#hs-wmu-card .hs-wmu-history-grid button[aria-pressed=true]{background:#294333;border-color:#7caa82}
+#hs-wmu-card .hs-wmu-history-grid strong{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+#hs-wmu-card .hs-wmu-history-grid span{display:block;margin-top:3px}
+#hs-wmu-card .hs-trend-header{gap:4px;flex-wrap:wrap}
+#hs-wmu-card .hs-trend-header strong{font-size:12px}
+#hs-wmu-card .hs-trend-key{font-weight:600;color:#c0d5c2}
+#hs-wmu-card .hs-trend-readout{display:block;color:#b6c6b8;line-height:1.4}
+#hs-wmu-card .hs-wmu-total{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#b9c9ba;margin-top:6px}
+#hs-wmu-card .hs-wmu-total strong{color:#f1f5ed;font-variant-numeric:tabular-nums}
+#hs-wmu-card .hs-trend-axis{font-size:10px}
+@media(max-width:768px){body.hs-species-has-tabs #hs-wmu-card{max-height:min(68dvh,calc(100dvh - var(--hs-species-tab-height) - 100px))}}
+
+/* Map research cards retain scrolling without a distracting browser scrollbar. */
+.hs-wmu-card{scrollbar-width:none;-ms-overflow-style:none}
+.hs-wmu-card::-webkit-scrollbar{display:none;width:0;height:0}
+
+
+/* Shared compact harvest/trophy selector geometry. */
+body.hunter-success-only .hs-map-toolbar .hs-success-tools{display:grid;gap:6px;margin-top:8px}
+.hs-map-toolbar .hs-success-tools .hs-metric-switch{padding:0;background:transparent}
+.hs-map-toolbar #hs-harvest-metric{width:100%;min-width:0;height:35px;background:#28352d;color:#eef4ee;border:1px solid #455749;border-radius:8px;padding:5px 9px;font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.hs-success-tools .hs-year-presets{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.hs-success-tools .hs-year-presets button,.hs-success-tools #hs-harvest-inline-year{min-width:0;height:31px;min-height:31px;padding:0 4px;border:0;border-radius:7px;background:#28352d;color:#e2ebe3;font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.hs-success-tools .hs-year-presets button[aria-pressed=true],.hs-success-tools #hs-harvest-inline-year.is-selected{background:#527b56;color:#fff}
+.hs-harvest-panel{top:calc(env(safe-area-inset-top,0px) + 222px)}
+.hs-harvest-legend-title{flex-basis:100%;font-size:11px;font-weight:650}
+.hs-wmu-map-metric{font-size:11px;color:#b9d7bf;margin-top:4px;font-weight:600}
+
+/* Distribution legend: same anchor and colours as the other map modes. */
+.hs-modern-legend-items{display:flex;flex-wrap:wrap;gap:3px 8px}.hs-modern-legend-items span{margin:0;white-space:nowrap}.hs-modern-legend-note{margin-top:4px;font-size:10px;line-height:1.35;color:#bac7bc}.hs-modern-legend-links{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:4px}.hs-modern-legend-links a{color:#aad0b1;font-size:10px;text-decoration:underline;text-underline-offset:2px}.hs-modern-legend-links a:focus-visible{outline:2px solid #aad0b1;outline-offset:2px}
+
+@media(max-width:700px){
+ .hs-success-tools .hs-year-presets button,.hs-success-tools #hs-harvest-inline-year,
+ .hs-map-toolbar .hs-success-tools .hs-metric-switch button,
+ .hs-map-toolbar .hs-success-tools .hs-year-trigger,
+ .hs-map-toolbar .hs-success-tools select{min-height:44px!important;height:auto!important;font-size:12px}
+}
+
+.hs-province-label{display:inline-flex;align-items:center;justify-content:center;min-width:32px;color:#a3b0b8;font-size:12px;font-weight:600;flex:0 0 auto}

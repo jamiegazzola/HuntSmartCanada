@@ -121,30 +121,62 @@ function boundaryPreview(container,r){
     const scale=Math.min(276/((maxX-minX)*cos),164/(maxY-minY));
     const width=(maxX-minX)*cos*scale,height=(maxY-minY)*scale;
     function path(g){return polys(g).flat().map(ring=>{const step=Math.max(1,Math.ceil(ring.length/900));return ring.filter((_,i)=>i%step===0||i===ring.length-1).map((p,i)=>(i?'L':'M')+((320-width)/2+(p[0]-minX)*cos*scale).toFixed(1)+' '+((250-height)/2+(maxY-p[1])*scale).toFixed(1)).join(' ')+'Z'}).join(' ')}
-    preview.innerHTML='<svg viewBox="0 0 320 250" role="img" aria-label="Simplified hunt boundary preview" xmlns="http://www.w3.org/2000/svg"><path d="'+path(unitGeom)+'" fill="#253c2c" stroke="#9bac9e" stroke-width="1.2" fill-rule="evenodd"/><path d="'+path(zoneGeom)+'" fill="#795d2a" stroke="#f1c76d" stroke-width="1.6" fill-rule="evenodd"/><text x="12" y="238" fill="#a4b0a7" font-size="9">Boundary preview · not for navigation</text></svg>';
-    if(status)status.textContent=zoneGeom?'Zone '+r.Zone+' · boundary preview':'WMU '+r.MU+' · boundary preview';
+    preview.innerHTML='<svg viewBox="0 0 320 250" role="img" aria-label="Simplified hunt boundary preview" xmlns="http://www.w3.org/2000/svg"><path d="'+path(unitGeom)+'" fill="#253c2c" stroke="#9bac9e" stroke-width="1.2" fill-rule="evenodd"/><path d="'+path(zoneGeom)+'" fill="#346b50" stroke="#e3f5e9" stroke-width="1.6" fill-rule="evenodd"/><text x="12" y="238" fill="#a4b0a7" font-size="9">Boundary preview · not for navigation</text></svg>';
+    if(status)status.textContent=zoneGeom?(r.Zone?'Zone '+r.Zone:'Hunt Area '+r.MU)+' · boundary preview · Select Satellite or Topo to retry':'WMU '+r.MU+' · boundary preview · Select Satellite or Topo to retry';
   }
   let unit=null;
   try{unit=_lehFindWMUFeature(String(r.MU||''))?.geometry||null}catch(_){}
   draw(null,unit);
-  if(typeof _lehGetZones==='function'&&r.Zone){
-    _lehGetZones([r.MU]).then(data=>{
+  if(typeof _lehGetZones==='function'){
+    Promise.all([_lehGetZones([r.MU]),_lehEnsureWMUFeature(r.MU)]).then(([data,wmuFeature])=>{
       if(!current())return;
       const zones=data.zones||data,idx=data.mu_index||{};
-      const id=_lehFindZoneId(zones,idx,String(r.MU),String(r.Zone).replace(/[^A-Za-z]/g,''),String(r.Species||''));
-      if(id&&zones[id]?.g)draw(zones[id].g,unit);
+      unit=wmuFeature?.geometry||unit;
+      const features=_lehFeaturesForDraws(zones,idx,[r],()=>wmuFeature);
+      if(features.length){const polygons=features.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates);draw({type:'MultiPolygon',coordinates:polygons},unit);}
       else if(!unit&&status)status.textContent='Boundary unavailable · open full map';
     }).catch(()=>{if(current()&&!unit&&status)status.textContent='Boundary unavailable · open full map'});
   }else if(!unit&&status)status.textContent='Boundary unavailable · open full map';
 }
-window.ddLoadInteractiveMap=function(tile){
+window.ddLoadInteractiveMap=async function(tile){
   const container=document.getElementById('ddPremiumMap'),r=_drawDetailData?.data;
-  if(!container||!r||_drawDetailData.type!=='BC')return;
+  if(!container||!r||_drawDetailData.type!=='BC'||!['satellite','topo'].includes(tile))return;
   if(typeof _lehCardMaps!=='undefined'&&_lehCardMaps.ddPremiumMap){bcCardMapSetLayer('ddPremiumMap',tile);return}
+  const current=()=>container.isConnected&&container===document.getElementById('ddPremiumMap')&&_drawDetailData?.data===r;
+  const buttons=container.parentElement.querySelectorAll('.hs-pd-mapstyles .leh-map-btn');
+  function highlight(value){
+    for(const btn of buttons){
+      const on=btn.dataset.tile===value;
+      btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));
+    }
+  }
+  highlight(tile);
   container.dataset.tile=tile;
-  container.querySelector('.hs-pd-boundary')?.remove();
-  for(const btn of container.parentElement.querySelectorAll('.leh-map-btn'))btn.classList.toggle('active',btn.dataset.tile===tile);
-  try{bcCardMapInit('ddPremiumMap',String(r.MU),String(r.Zone||''),String(r.Species||''))}catch(err){console.warn('[detail map]',err);container.innerHTML='<div class="hs-pd-boundary-message">Interactive map unavailable. Open the full map or retry.</div>'}
+  if(container.dataset.pending)return;
+  container.dataset.pending='1';
+  function fallback(){
+    if(!current())return;
+    disposeDetailMap();
+    highlight('');
+    container.classList.remove('mapboxgl-map','hs-hunt-card-map');
+    container.innerHTML='<div class="hs-pd-boundary"><div class="hs-pd-boundary-message">Imagery unavailable. Choose a map below to retry.</div></div>';
+    const status=document.getElementById('ddPremiumMap_status');
+    if(status)status.textContent='Imagery unavailable';
+    boundaryPreview(container,r);
+    const note=document.createElement('div');
+    note.className='hs-pd-boundary-message';note.textContent='Imagery unavailable · Select Satellite or Topo to retry';
+    if(status)status.prepend(note);
+  }
+  container.onDetailFallback&&container.removeEventListener('hs-map-unavailable',container.onDetailFallback);
+  container.onDetailFallback=fallback;
+  container.addEventListener('hs-map-unavailable',fallback,{once:true});
+  try{
+    await ensureHuntMapLibrary();
+    if(!current())return;
+    container.replaceChildren();
+    bcCardMapInit('ddPremiumMap',String(r.MU),String(r.Zone||''),String(r.Species||''),String(r.Code||''));
+  }catch(err){console.warn('[detail map]',err);fallback()}
+  finally{delete container.dataset.pending}
 };
 function disposeDetailMap(){
   if(typeof _lehCardMaps==='undefined'||!_lehCardMaps.ddPremiumMap)return;
@@ -152,18 +184,19 @@ function disposeDetailMap(){
   delete _lehCardMaps.ddPremiumMap;
 }
 
-function renderBC(page,r){css();disposeDetailMap();const previewLocked=window.HSResearchPreview?.locked('BC',r)||false;const drawOdds=getBCDrawOdds(r),tr=trend(r,drawOdds),hv=harvest(r),yrs=+(r.fill_rate_years||Object.keys(r.yearly_fill_rates||{}).length||0),cf=conf(yrs),dr=drive(r),saved=ddDetailIsSaved?.()||false,ratio=r.Synopsis_Odds||'—',map='ddPremiumMap';let chart='';if(tr.h.length>=2&&typeof buildOddsLineChart==='function'){const d={};tr.h.forEach(x=>d[x[0]]=x[1]);try{chart=buildOddsLineChart(d,'ddPremiumOdds',tr.ten==null?undefined:+tr.ten.toFixed(1))}catch(_){}}let hchart='';const fills=Object.entries(r.yearly_fill_rates||{}).map(([y,v])=>{v=n(v);return[y,v!=null&&v<=1?v*100:v]}).filter(x=>x[1]!=null);if(fills.length>=3&&typeof buildGreenBarChart==='function'){const d={};fills.forEach(x=>d[x[0]]=x[1]);try{hchart=buildGreenBarChart(d,'ddPremiumHarvest')}catch(_){}}
+function renderBC(page,r){css();disposeDetailMap();const previewLocked=window.HSResearchPreview?.locked('BC',r)||false;const presentation=bcHuntPresentation(r),drawOdds=getBCDrawOdds(r),tr=trend(r,drawOdds),hv=harvest(r),yrs=+(r.fill_rate_years||Object.keys(r.yearly_fill_rates||{}).length||0),cf=conf(yrs),dr=drive(r),saved=ddDetailIsSaved?.()||false,ratio=r.Synopsis_Odds||'—',map='ddPremiumMap';let chart='';if(tr.h.length>=2&&typeof buildOddsLineChart==='function'){const d={};tr.h.forEach(x=>d[x[0]]=x[1]);try{chart=buildOddsLineChart(d,'ddPremiumOdds',tr.ten==null?undefined:+tr.ten.toFixed(1))}catch(_){}}let hchart='';const fills=Object.entries(r.yearly_fill_rates||{}).map(([y,v])=>{v=n(v);return[y,v!=null&&v<=1?v*100:v]}).filter(x=>x[1]!=null);if(fills.length>=3&&typeof buildGreenBarChart==='function'){const d={};fills.forEach(x=>d[x[0]]=x[1]);try{hchart=buildGreenBarChart(d,'ddPremiumHarvest')}catch(_){}}
 const area=['MU '+(r.MU||'—'),r.Zone?'Zone '+r.Zone:'',r.MU_Name||r.Area||''].filter(Boolean).join(' · '),note=String(r.Notes||'').replace(/^📝\s*/,'')||'BC Limited Entry Hunting data and current provincial regulations.',wu=String(r.writeup||(typeof getWriteup==='function'?getWriteup(r):'')||'').split('|||');
 page.innerHTML=`<div class="draw-detail-wrap hs-dd-v80-wrap hs-pd hs-pd-bc"><div class="hs-pd-top"><button class="hs-pd-btn" onclick="ddReturnToPreviousPage('draws')">${window.__drawDetailReturnPage==='map'?'← Back to map':'← Back to draws'}</button><div class="hs-pd-actions"><button class="hs-pd-btn ${saved?'green':''}" onclick="ddToggleDetailSave()">${saved?'★ Saved':'☆ Save hunt'}</button><button class="hs-pd-btn" onclick="ddPremiumCompare()">⇄ Compare</button></div></div>
-<section class="hs-pd-hero"><div><div class="hs-pd-eye">BC · Limited Entry</div><h1 class="hs-pd-title">${e(r.Species||'Hunt')}</h1><div class="hs-pd-class">${e(r.Class||'Limited Entry Hunt')}</div><div class="hs-pd-area">${e(area)}</div></div><div class="hs-pd-odd"><b>${e(r.is_new?'NEW':drawOdds.pct===null?'—':fmt(drawOdds.pct))}</b><span>${e(r.is_new?'Draw odds':drawOdds.basis)}</span></div></section>
-<section class="hs-pd-quick"><div class="hs-pd-q"><div class="hs-pd-l">Draw code</div><div class="hs-pd-v">${e(r.Code||'—')}</div><div class="hs-pd-m">Limited Entry Hunt</div></div><div class="hs-pd-q"><div class="hs-pd-l">Season</div><div class="hs-pd-v">${e(r.Season||'—')}</div><div class="hs-pd-m">LEH season</div></div><div class="hs-pd-q"><div class="hs-pd-l">Tags / quota</div><div class="hs-pd-v">${e(r.Tags??'—')}</div><div class="hs-pd-m">Authorizations</div></div><div class="hs-pd-q"><div class="hs-pd-l">Drive estimate</div><div class="hs-pd-v">${e(dr[0])}</div><div class="hs-pd-m">${e(dr[1])}</div></div></section>
+<section class="hs-pd-hero"><div><div class="hs-pd-eye">BC · Limited Entry</div><h1 class="hs-pd-title">${e(r.Species||'Hunt')}</h1><div class="hs-pd-class">${e(r.Class||'Limited Entry Hunt')}</div>${bcRestrictionLabels(r)}${bcBowSeasonNote(r)}<div class="hs-pd-area">${e(area)}</div></div><div class="hs-pd-odd hs-bc-detail-status hs-bc-state-${presentation.state}"><b>${e(presentation.title)}</b><span>${e(presentation.sub)}</span></div></section>
+<section class="hs-pd-quick"><div class="hs-pd-q"><div class="hs-pd-l">Draw code</div><div class="hs-pd-v">${e(r.Code||'—')}</div><div class="hs-pd-m">Limited Entry Hunt</div></div><div class="hs-pd-q"><div class="hs-pd-l">Season</div><div class="hs-pd-v">${e(bcSeasonDisplay(r))}</div><div class="hs-pd-m">LEH season</div></div><div class="hs-pd-q"><div class="hs-pd-l">${e(presentation.quotaLabel)}</div><div class="hs-pd-v">${e(presentation.quota??'—')}</div><div class="hs-pd-m">${e(presentation.quotaBasis)}</div></div><div class="hs-pd-q"><div class="hs-pd-l">Drive estimate</div><div class="hs-pd-v">${e(dr[0])}</div><div class="hs-pd-m">${e(dr[1])}</div></div></section>
+${bcHuntStatusNote(r)}
 ${window.HSResearchPreview?.panel("BC",r)||""}
-<section class="hs-pd-main hs-pd-field-grid">${previewLocked?'<div class="hs-pd-panel hs-pd-pad"><div class="hs-pd-h">Detailed hunt zone map</div><div class="hs-pd-sub">Unlock hunt research to view the interactive map.</div></div>':`<div class="hs-pd-panel hs-pd-map leh-card-map-wrap"><div id="${map}" data-mu="${e(r.MU||'')}" data-zone="${e(r.Zone||'')}" data-species-type="${e(r.Species||'')}"><div class="hs-pd-boundary"><div class="hs-pd-boundary-message">Hunt boundary preview · choose Satellite or Topo for imagery</div></div></div><div class="hs-pd-mapstyles"><button id="${map}_btn_satellite" class="leh-map-btn" data-tile="satellite" onclick="ddLoadInteractiveMap('satellite')">Satellite</button><button id="${map}_btn_topo" class="leh-map-btn" data-tile="topo" onclick="ddLoadInteractiveMap('topo')">Topo</button></div><div id="${map}_status" class="hs-pd-mapstatus">${e(r.Zone?'Zone '+r.Zone:'MU '+(r.MU||''))}</div><button class="hs-pd-btn green hs-pd-open" onclick="ddPremiumMap()">Open full map ↗</button></div>`}<section class="hs-pd-panel hs-pd-pad hs-pd-field"><div class="hs-pd-k">Field context</div><div class="hs-pd-h">Terrain &amp; access</div><div class="hs-pd-field-content">${fieldMarkup(previewLocked?[wu[0]]:wu,typeof WRITEUPS!=='undefined'&&!WRITEUPS)}</div></section></section>
+<section class="hs-pd-main hs-pd-field-grid">${previewLocked?'<div class="hs-pd-panel hs-pd-pad"><div class="hs-pd-h">Detailed hunt zone map</div><div class="hs-pd-sub">Unlock hunt research to view the interactive map.</div></div>':`<div class="hs-pd-panel hs-pd-map leh-card-map-wrap"><div id="${map}" data-mu="${e(r.MU||'')}" data-zone="${e(r.Zone||'')}" data-species-type="${e(r.Species||'')}" data-hunt-code="${e(r.Code||'')}"><div class="hs-pd-boundary"><div class="hs-pd-boundary-message">Loading satellite imagery…</div></div></div><div class="hs-pd-mapstyles"><button id="${map}_btn_satellite" class="leh-map-btn" data-tile="satellite" onclick="ddLoadInteractiveMap('satellite')">Satellite</button><button id="${map}_btn_topo" class="leh-map-btn" data-tile="topo" onclick="ddLoadInteractiveMap('topo')">Topo</button></div><div id="${map}_status" class="hs-pd-mapstatus">${e(r.Zone?'Zone '+r.Zone:'MU '+(r.MU||''))}</div><button class="hs-pd-btn green hs-pd-open" onclick="ddPremiumMap()">Open full map ↗</button></div>`}<section class="hs-pd-panel hs-pd-pad hs-pd-field"><div class="hs-pd-k">Field context</div><div class="hs-pd-h">Terrain &amp; access</div><div class="hs-pd-field-content">${fieldMarkup(previewLocked?[wu[0]]:wu,typeof WRITEUPS!=='undefined'&&!WRITEUPS)}</div></section></section>
 ${r.Notes?`<section class="hs-pd-wide hs-pd-notes"><div class="hs-pd-h">Hunt notes &amp; restrictions</div><div class="hs-pd-sub">${e(r.Notes)}</div></section>`:''}
-${previewLocked?'<section class="hs-pd-panel hs-pd-pad"><div class="hs-pd-h">Historical harvest success</div><div class="hs-pd-sub">Unlock hunt research to view success rates and data confidence.</div></section>':`<section class="hs-pd-intel"><div class="hs-pd-i"><div class="hs-pd-l">Harvest success</div><b class="green">${e(pct(hv))}</b><p>${yrs?'All-time result across '+yrs+' reporting year'+(yrs===1?'':'s')+'.':'No harvest reporting history available.'}</p></div><div class="hs-pd-i"><div class="hs-pd-l">Harvest data confidence</div><b class="${e(cf[1])}">${e(cf[0])}</b><p>${e(cf[2])} · sample size matters when judging success.</p></div></section>`}
+${previewLocked?'<section class="hs-pd-panel hs-pd-pad"><div class="hs-pd-h">Historical harvest success</div><div class="hs-pd-sub">Unlock hunt research to view success rates and data confidence.</div></section>':`<section class="hs-pd-intel"><div class="hs-pd-i"><div class="hs-pd-l">Harvest success</div><b class="green">${e(hv==null?presentation.missingHarvest:pct(hv))}</b><p>${yrs?'All-time result across '+yrs+' reporting year'+(yrs===1?'':'s')+'.':'No harvest series matched this hunt.'}</p></div><div class="hs-pd-i"><div class="hs-pd-l">Harvest data confidence</div><b class="${e(cf[1])}">${e(cf[0])}</b><p>${e(cf[2])} · sample size matters when judging success.</p></div></section>`}
 <section class="hs-pd-history"><div class="hs-pd-panel hs-pd-pad"><div class="hs-pd-ph"><div><div class="hs-pd-k">Draw history</div><div class="hs-pd-h">Draw odds trend</div><div class="hs-pd-sub">Historical draw odds</div></div><div class="hs-pd-badge">${e(tr.msg)}</div></div><div class="hs-pd-chart">${chart||'<div class="hs-pd-sub" style="padding:36px 0">Not enough historical draw data to chart this hunt yet.</div>'}</div><div class="hs-pd-chartfoot"><span>${tr.h.length?tr.h.length+' years of draw results':'No draw history'}</span><span>${tr.ten==null?'':'Historical avg '+pct(tr.ten)}</span></div></div>${!previewLocked&&hchart?`<section class="hs-pd-panel hs-pd-pad hs-pd-harvest"><div class="hs-pd-k">Historical data</div><div class="hs-pd-h">Harvest success history</div><div class="hs-pd-sub">Year-by-year hunter success where provincial reporting is available.</div>${hchart}</section>`:''}</section>
 ${window.HSTrophyData?.bcMarkup(r)||window.HSPublicHarvest?.bcMarkup(r)||''}
-<section class="hs-pd-src"><div><div class="hs-pd-h">Official sources</div><div class="hs-pd-sub">HuntSmart should be used alongside current provincial regulations and official zone maps.</div></div><div class="hs-pd-links"><a href="${LEH}" target="_blank" rel="noopener">BC LEH ↗</a><a href="${ZONES}" target="_blank" rel="noopener">Zone maps ↗</a><a href="${REG}" target="_blank" rel="noopener">Regulation ↗</a></div></section></div>`;
+<section class="hs-pd-panel hs-pd-pad"><div class="hs-pd-h">Actual draw results &amp; allocation</div><div class="hs-pd-quick">${bcActualResultFields(r).map(([label,value])=>`<div class="hs-pd-q"><div class="hs-pd-l">${e(label)}</div><div class="hs-pd-v">${e(value)}</div></div>`).join('')}</div><div class="hs-pd-sub">${e(bcActualResultNote(r))}</div></section><section class="hs-pd-src"><div><div class="hs-pd-h">Official sources</div><div class="hs-pd-sub">HuntSmart should be used alongside current provincial regulations and official zone maps.</div></div><div class="hs-pd-links"><a href="${LEH}" target="_blank" rel="noopener">BC LEH ↗</a><a href="${ZONES}" target="_blank" rel="noopener">Zone maps ↗</a><a href="${REG}" target="_blank" rel="noopener">Regulation ↗</a></div></section></div>`;
 // When opened from a map before descriptions finish loading, hydrate just
 // the field section. Do not rebuild the map or reset the user's camera.
 if(!previewLocked&&!wu[0]&&!wu[1]&&typeof loadWriteups==='function') {
@@ -173,7 +206,9 @@ if(!previewLocked&&!wu[0]&&!wu[1]&&typeof loadWriteups==='function') {
   }).catch(()=>{if(field?.isConnected)field.innerHTML=fieldMarkup([],false);});
 }
 const container=page.querySelector('#ddPremiumMap');
-if(container)requestAnimationFrame(()=>setTimeout(()=>{if(container.isConnected)boundaryPreview(container,r)},0));
+if(container)requestAnimationFrame(()=>{
+  if(container.isConnected&&_drawDetailData?.data===r&&!container.dataset.tile)window.ddLoadInteractiveMap('satellite');
+});
 }
 const base=typeof renderDrawDetailPage==='function'?renderDrawDetailPage:null;if(!base)return;
 renderDrawDetailPage=function(){

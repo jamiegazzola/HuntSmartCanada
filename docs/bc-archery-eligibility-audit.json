@@ -1,0 +1,2790 @@
+{
+  "edition": "2026-27",
+  "reviewed": "2026-12-12",
+  "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/134_93_00_multi",
+  "notes": "2026\u201327 synopsis verified full-season and additional-season listings. Full-season label for 2001 and Smithers relies on named synopsis entries; section wording/item references differ, so detail cautions remain. Other unresolved older notes remain check, not verified restrictions. Additional dates do not independently authorize GOS. Zone 4-23K (5057) excluded. Turkey bow or shot is not bow-only.",
+  "matches": {
+    "2001": {
+      "kind": "full",
+      "section": "Synopsis p. 5",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "A***",
+        "Sept 1-Oct 10",
+        "Antlerless"
+      ],
+      "note": "Synopsis lists archery-only; section 21 refers to either-sex elk. Check authorization and official rules."
+    },
+    "2002": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "A***",
+        "Sept 1-Oct 10",
+        "Either sex"
+      ]
+    },
+    "2003": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "A***",
+        "Oct 15-Nov 10",
+        "Either sex"
+      ]
+    },
+    "2004": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "A***",
+        "Nov 15-Dec 10",
+        "Either sex"
+      ]
+    },
+    "2005": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "A***",
+        "Dec 15-Jan 10",
+        "Either sex"
+      ]
+    },
+    "2006": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-05",
+        "D***",
+        "Oct 10-Dec 15",
+        "Either sex"
+      ]
+    },
+    "2007": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-06",
+        "A***",
+        "Sept 10-Sept 30",
+        "Either sex"
+      ]
+    },
+    "2008": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-06",
+        "A***",
+        "Oct 10-Dec 24",
+        "Either sex"
+      ]
+    },
+    "2009": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-06",
+        "B***",
+        "Sept 10-Dec 15",
+        "Either sex"
+      ]
+    },
+    "2010": {
+      "kind": "full",
+      "section": "21",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-12",
+        "C",
+        "Sept 10-Dec 15",
+        "Either sex"
+      ]
+    },
+    "2012": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "B***",
+        "Dec 1-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2013": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "C***",
+        "Dec 1-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2014": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-05",
+        "C***",
+        "Dec 1-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2031": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "B***",
+        "Oct 10-Nov 20",
+        "Bull"
+      ]
+    },
+    "2032": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-04",
+        "C***",
+        "Oct 10-Nov 20",
+        "Bull"
+      ]
+    },
+    "2033": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-05",
+        "A***",
+        "Oct 10-Nov 29",
+        "Bull"
+      ]
+    },
+    "2034": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-05",
+        "B***",
+        "Oct 10-Nov 29",
+        "Bull"
+      ]
+    },
+    "2035": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-05",
+        "C***",
+        "Oct 10-Nov 20",
+        "Bull"
+      ]
+    },
+    "2036": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Vancouver Island",
+        "1-06",
+        "D***",
+        "Oct 10-Nov 20",
+        "Bull"
+      ]
+    },
+    "2062": {
+      "kind": "partial",
+      "section": "Synopsis p. 6, geographic restriction",
+      "identity": [
+        "Roosevelt Elk",
+        "Sechelt",
+        "2-05*",
+        "A***",
+        "Oct 1-Oct 9",
+        "Bull"
+      ]
+    },
+    "2064": {
+      "kind": "full",
+      "section": "23",
+      "identity": [
+        "Roosevelt Elk",
+        "Sechelt",
+        "2-05",
+        "C***",
+        "Oct 1-Oct 31",
+        "Bull"
+      ]
+    },
+    "2065": {
+      "kind": "full",
+      "section": "23",
+      "identity": [
+        "Roosevelt Elk",
+        "Sechelt",
+        "2-05",
+        "C***",
+        "Nov 1-Nov 30",
+        "Bull"
+      ]
+    },
+    "2078": {
+      "kind": "full",
+      "section": "23",
+      "identity": [
+        "Roosevelt Elk",
+        "Rainy-Grey",
+        "2-05",
+        "J***",
+        "Oct 1-Oct 31",
+        "Bull"
+      ]
+    },
+    "2079": {
+      "kind": "full",
+      "section": "23",
+      "identity": [
+        "Roosevelt Elk",
+        "Rainy-Grey",
+        "2-05",
+        "J***",
+        "Nov 1-Nov 30",
+        "Bull"
+      ]
+    },
+    "2093": {
+      "kind": "full",
+      "section": "23",
+      "identity": [
+        "Roosevelt Elk",
+        "Powell River",
+        "2-12",
+        "B***",
+        "Oct 1-Oct 31",
+        "Bull"
+      ]
+    },
+    "2094": {
+      "kind": "full",
+      "section": "23",
+      "identity": [
+        "Roosevelt Elk",
+        "Powell River",
+        "2-12",
+        "B***",
+        "Nov 1-Nov 30",
+        "Bull"
+      ]
+    },
+    "2113": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Sechelt",
+        "2-05",
+        "C***",
+        "Oct 15-Nov 15",
+        "Antlerless"
+      ]
+    },
+    "2114": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Sechelt",
+        "2-05",
+        "C***",
+        "Nov 16-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2121": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Rainy-Grey",
+        "2-05",
+        "J***",
+        "Oct 1-Oct 31",
+        "Antlerless"
+      ]
+    },
+    "2122": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Roosevelt Elk",
+        "Rainy-Grey",
+        "2-05",
+        "J***",
+        "Nov 1-Nov 30",
+        "Antlerless"
+      ]
+    },
+    "2143": {
+      "kind": "full",
+      "section": "26(5)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Grasmere",
+        "4-02",
+        "C",
+        "Sept 1-Sept 9",
+        "Antlerless"
+      ]
+    },
+    "2144": {
+      "kind": "full",
+      "section": "26(5)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Cranbrook",
+        "4-03*",
+        "I",
+        "Sept 1-Sept 9",
+        "Antlerless"
+      ]
+    },
+    "2145": {
+      "kind": "full",
+      "section": "26(5)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Creston",
+        "4-06**",
+        "B",
+        "Sept 1-Sept 9",
+        "Antlerless"
+      ]
+    },
+    "2146": {
+      "kind": "full",
+      "section": "26(5)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Fort Steele",
+        "4-22***",
+        "E",
+        "Sept 1-Sept 9",
+        "Antlerless"
+      ]
+    },
+    "2151": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Grasmere Y",
+        "4-02",
+        "C",
+        "Aug 15-Aug 31",
+        "Antlerless"
+      ]
+    },
+    "2152": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Creston Y",
+        "4-06*",
+        "B",
+        "Aug 15-Aug 31",
+        "Antlerless"
+      ]
+    },
+    "2153": {
+      "kind": "check",
+      "section": "Existing synopsis note; current restriction scope not independently verified",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Fort Steele Y",
+        "4-22**",
+        "E",
+        "Aug 15-Aug 31",
+        "Antlerless"
+      ]
+    },
+    "2160": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-04",
+        "A*",
+        "Dec 1-Dec 15",
+        "Bull"
+      ]
+    },
+    "2161": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-04",
+        "A*",
+        "Dec 16-Dec 31",
+        "Bull"
+      ]
+    },
+    "2162": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-08",
+        "A*",
+        "Dec 1-Dec 15",
+        "Bull"
+      ]
+    },
+    "2163": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-08",
+        "A*",
+        "Dec 16-Dec 31",
+        "Bull"
+      ]
+    },
+    "2164": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-09",
+        "A*",
+        "Dec 1-Dec 15",
+        "Bull"
+      ]
+    },
+    "2165": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-09",
+        "A*",
+        "Dec 16-Dec 31",
+        "Bull"
+      ]
+    },
+    "2166": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-04",
+        "A*",
+        "Dec 1-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2167": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-04",
+        "A*",
+        "Dec 16-Dec 31",
+        "Antlerless"
+      ]
+    },
+    "2168": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-08",
+        "A*",
+        "Dec 1-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2169": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-08",
+        "A*",
+        "Dec 16-Dec 31",
+        "Antlerless"
+      ]
+    },
+    "2170": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-09",
+        "A*",
+        "Dec 1-Dec 15",
+        "Antlerless"
+      ]
+    },
+    "2171": {
+      "kind": "full",
+      "section": "27.2(1)",
+      "identity": [
+        "Rocky Mountain Elk",
+        "Skeena",
+        "6-09",
+        "A*",
+        "Dec 16-Dec 31",
+        "Antlerless"
+      ]
+    },
+    "4219": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-01",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4220": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-02",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4221": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-04",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4222": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-04***",
+        "",
+        "Sept 1-Sept 9 & Nov 16-Nov 20",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4223": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-05",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4224": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-06",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4225": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-07",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4226": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-08",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4227": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-08**",
+        "",
+        "Sept 1-Sept 9 & Nov 16-Nov 20",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4228": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-09",
+        "",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4229": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-10*",
+        "A",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4230": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-10+",
+        "B",
+        "Sept 1-Sept 9 & Nov 16-Nov 20",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4231": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-15",
+        "A",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4232": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-30",
+        "A",
+        "Sept 1-Sept 9 & Nov 16-Nov 20",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "4233": {
+      "kind": "full",
+      "section": "Synopsis p. 9; s.27.3 named areas and dates",
+      "identity": [
+        "Moose",
+        "Smithers",
+        "6-30",
+        "A",
+        "Oct 1-Oct 19",
+        "Bull"
+      ],
+      "note": "Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."
+    },
+    "2063": {
+      "kind": "partial",
+      "section": "Synopsis p. 6, geographic restriction",
+      "identity": [
+        "Roosevelt Elk",
+        "Sechelt",
+        "2-05*",
+        "A***",
+        "Oct 10-Nov 20",
+        "Bull"
+      ]
+    },
+    "2092": {
+      "kind": "partial",
+      "section": "Synopsis p. 6, geographic restriction",
+      "identity": [
+        "Roosevelt Elk",
+        "Powell River",
+        "2-12**",
+        "A***",
+        "Oct 10-Nov 20",
+        "Bull"
+      ]
+    },
+    "4089": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-01",
+        "A",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4090": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-01",
+        "B",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4091": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-02",
+        "A",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4092": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-02",
+        "B",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4093": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-03",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4094": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-04",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4095": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-05",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4096": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-06",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4097": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-07",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4098": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-08",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4099": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-09",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4100": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-14",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4101": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-15",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4102": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-16",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4103": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-17",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4104": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-18",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4105": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-19",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4106": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-20",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4107": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-21",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4108": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-22",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4109": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-23",
+        "A",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4110": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-23",
+        "B",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4111": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-24",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4112": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-25",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4113": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-26",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4114": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-27",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4115": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-28",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4116": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-29",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4117": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-30",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4118": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-31",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4119": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-32",
+        "A",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4120": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-32",
+        "B",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4121": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-33",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4122": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-34",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4123": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-35",
+        "",
+        "Oct 15-Nov 15",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Oct 14"
+    },
+    "4124": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-36",
+        "",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4125": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-37",
+        "",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4126": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-38",
+        "D",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4127": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-38",
+        "E",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4128": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-38",
+        "F",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4129": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-39",
+        "D",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4130": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-39",
+        "E",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4131": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-39",
+        "F",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4132": {
+      "kind": "early",
+      "section": "Synopsis p. 8; s.26(2)\u2013(3)",
+      "identity": [
+        "Moose",
+        "Kootenay",
+        "4-40",
+        "",
+        "Sept 20-Nov 15",
+        "Bull**"
+      ],
+      "additionalSeason": "Sept 1-Sept 19"
+    },
+    "4345": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-02",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4346": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-03",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4347": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-04",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4348": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-05",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4349": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-06",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4350": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-07",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4351": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-08",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4352": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-09",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4353": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-10",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4354": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-11",
+        "",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4355": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-12",
+        "A",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4356": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-12",
+        "B",
+        "Sept 10-Nov 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4357": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-13",
+        "A",
+        "Sept 10-Oct 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4359": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-13",
+        "B",
+        "Sept 10-Oct 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4361": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-14",
+        "",
+        "Sept 10-Oct 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "4363": {
+      "kind": "early",
+      "section": "Synopsis p. 10; s.29.1",
+      "identity": [
+        "Moose",
+        "Prince George",
+        "7-15",
+        "",
+        "Sept 10-Oct 5",
+        "Bull*"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5021": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-01",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5022": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-01",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5023": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-01",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5024": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-01",
+        "D",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5025": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-01",
+        "E",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5026": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-01",
+        "F",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5027": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-02",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5028": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-06",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5029": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-16",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5030": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-16",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5031": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-16",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5032": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-17",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5033": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-17",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5034": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-18",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5035": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-19",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5036": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-19",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5037": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-20",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5038": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-20",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5039": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-20",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5040": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-20",
+        "D",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5041": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-21",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5042": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-21",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5043": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5044": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5045": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5046": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "D",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5047": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "E",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5048": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "F",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5049": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-22",
+        "G",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5050": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5051": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5052": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5053": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "E",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5054": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "F",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5055": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "G",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5056": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-23",
+        "J",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5058": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-24",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5059": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-24",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5060": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-24",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5061": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-24",
+        "D",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5062": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-24",
+        "E",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5063": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-24",
+        "F",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5064": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-25",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5065": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-25",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5066": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-25",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5067": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-25",
+        "D",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5068": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-25",
+        "E",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5069": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-26",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5070": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-26",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5071": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-26",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5072": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-26",
+        "D",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5073": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-27",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5074": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-27",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5075": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-27",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5076": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-31",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5077": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-31",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5078": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-32",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5079": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-33",
+        "",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5080": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-34",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5081": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-34",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5082": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-34",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5083": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-35",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5084": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-35",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5085": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-36",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5086": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-36",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5087": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-37",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5088": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-38",
+        "A",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5089": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-38",
+        "B",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "5090": {
+      "kind": "early",
+      "section": "Synopsis p. 12; s.26(1)",
+      "identity": [
+        "Mountain Goat",
+        "Kootenay",
+        "4-38",
+        "C",
+        "Sept 10-Nov 30",
+        "Adult"
+      ],
+      "additionalSeason": "Sept 1-Sept 9"
+    },
+    "9001": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-02",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9002": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-03",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9003": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-04",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9004": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-05",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9005": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-06",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9006": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-07",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9007": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-08",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9008": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-09",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9009": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-14",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9010": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-15",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9011": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-16",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9012": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-17",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9013": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-18",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9014": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-19",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9015": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-20",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9016": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-21",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9017": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-22",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9018": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-23",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9019": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-24",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9020": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-25",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9021": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-26",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9022": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-27",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9023": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-34",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    },
+    "9024": {
+      "kind": "bowshot",
+      "section": "s.26.1",
+      "identity": [
+        "Turkey",
+        "Kootenay",
+        "4-35",
+        "",
+        "Dec 1-Dec 31",
+        "Any turkey"
+      ]
+    }
+  },
+  "synopsis": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/limited-entry-hunting/leh-regulations-synopsis.pdf",
+  "synopsisSha256": "6ff7158e101fa49a1ba8c2a50de103536e751dc17db3dad47d1767a2b91641cf",
+  "counts": {
+    "full": 47,
+    "check": 16,
+    "partial": 3,
+    "early": 129,
+    "bowshot": 24
+  }
+}

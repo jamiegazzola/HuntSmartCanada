@@ -69,11 +69,11 @@
 
   /* Map each stat element to its real end value */
   var statData = [
-    { suffix: '',  end: 1138 },   /* BC draw codes      */
-    { suffix: '',  end: 1236 },   /* Alberta draws      */
+    { suffix: '',  end: Number(document.querySelectorAll(".home-stat-num")[0].textContent.replace(/\D/g,"")) },   /* BC draw codes      */
+    { suffix: '',  end: Number(document.querySelectorAll('.home-stat-num')[1].textContent.replace(/\D/g,'')) },   /* Alberta draws      */
     { suffix: '+', end: 25   },   /* Years of BC data   */
-    { suffix: '',  end: 10   },   /* BC species         */
-    { suffix: '',  end: 8    }    /* AB species         */
+    { suffix: '',  end: Number(document.querySelectorAll(".home-stat-num")[3].textContent) },   /* BC species         */
+    { suffix: '',  end: Number(document.querySelectorAll('.home-stat-num')[4].textContent) }    /* AB species         */
   ];
 
   function animateCounter(el, endVal, suffix, duration) {

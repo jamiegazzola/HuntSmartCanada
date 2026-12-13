@@ -54,7 +54,7 @@
       if(!target)return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      if(typeof window.showPage==='function')window.showPage('map');
+      if(typeof window.openHuntMap==='function')window.openHuntMap();else if(typeof window.showPage==='function')window.showPage('map');
     },true);
     return true;
   }
@@ -94,56 +94,19 @@
     document.documentElement.classList.remove('hs-map-route-pending');
   }
 
-  function returnToInteractiveMap() {
-    var url = new URL(window.location.href);
-    if (url.searchParams.get('map') !== 'interactive') return;
-    whenMainAppReady(function () {
-      revealHuntingMap();
-      url.searchParams.delete('map');
-      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-    });
-  }
-
-  // The standalone species viewer navigates back to the existing app.
-  // Deep links should restore the requested tab instead of resetting to Home.
+  // Legacy tab/hash URLs are resolved by HSAppRoutes during main-app startup.
+  // Account is a modal rather than a page; retain its existing entry point.
+  function returnToInteractiveMap() {}
   function restoreIncomingTab() {
-    var url = new URL(window.location.href);
-    var tab = url.searchParams.get('hsTab');
-    if (!['home', 'draws', 'seasons', 'maps', 'saved', 'account'].includes(tab)) return;
-    var tries = 0;
-    function run() {
-      if (typeof window.showPage !== 'function' ||
-          (window.matchMedia('(max-width:768px)').matches &&
-            !document.querySelector('#hsMobileTabbar [data-tab="home"]'))) {
-        if (++tries < 45) setTimeout(run, 100);
-        return;
-      }
-      var mobile = window.matchMedia('(max-width:768px)').matches;
-      var buttonName = tab === 'maps' ? 'map' : tab;
-      if (tab === 'account' && (typeof window.openAuthMenu !== 'function' ||
-          !document.getElementById('authNavBtn'))) {
-        if (++tries < 70) setTimeout(run, 100);
-        return;
-      }
+    if(new URL(location.href).searchParams.get('hsTab')!=='account')return;
+    whenMainAppReady(function run(){
+      const button=document.getElementById('authNavBtn');
+      if(!button){setTimeout(run,100);return;}
+      const url=new URL(location.href);
       url.searchParams.delete('hsTab');
-      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-      if (tab === 'maps') {
-        // Startup has already restored this route; do not initialize Mapbox twice.
-        revealHuntingMap();
-        return;
-      }
-      if (mobile && tab === 'draws') {
-        document.querySelector('#hsMobileTabbar [data-tab="' + buttonName + '"]')?.click();
-        return;
-      }
-      if (tab === 'account') {
-        document.getElementById('authNavBtn')?.click();
-        return;
-      }
-      var page = {home:'home', draws:'filter', seasons:'bcOpenSeasons', maps:'map', saved:'saved'}[tab];
-      if (page) window.showPage(page);
-    }
-    whenMainAppReady(run);
+      history.replaceState(history.state,'',url.href);
+      button.click();
+    });
   }
 
 

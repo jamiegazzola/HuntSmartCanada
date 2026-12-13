@@ -55,3 +55,5 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 /* Keep the private ZIP importer clear of 3D terrain settings on phones. */
 body.province-alberta.terrain-3d-on .alberta-personal-panel{top:calc(env(safe-area-inset-top,0px) + 245px);max-height:min(28vh,250px)}
 @media(max-width:520px){body.province-alberta.terrain-3d-on .alberta-personal-panel{top:calc(env(safe-area-inset-top,0px) + 238px);max-height:min(25vh,180px)}}
+
+.hs-wmu-hover-label{pointer-events:none!important;white-space:nowrap;text-shadow:0 1px 3px #111,1px 0 3px #111,-1px 0 3px #111,0 -1px 3px #111;letter-spacing:.2px}

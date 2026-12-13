@@ -509,15 +509,12 @@
     const navMap = document.getElementById('navMap');
     if (navMap) {
       navMap.textContent = 'Interactive Map';
-      navMap.onclick = function () { openInteractive('leh', { province:'BC' }); };
+
     }
     const mobileMap = document.getElementById('mNavMap');
     if (mobileMap) {
       mobileMap.textContent = 'Interactive Map';
-      mobileMap.onclick = function () {
-        openInteractive('leh', { province:'BC' });
-        try { closeNavMenu(); } catch (_) {}
-      };
+
     }
     ['navBCOS','mNavBCOS'].forEach(id => {
       const el = document.getElementById(id);

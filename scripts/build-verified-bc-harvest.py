@@ -69,7 +69,7 @@ def compile_data(input_dir, output_dir):
             by_year = {}
             for year, record in years.items():
                 ensure(year.isdecimal() and 1976 <= int(year) <= 2024, code + "/" + unit + ": invalid year " + year)
-                ensure(isinstance(record, list) and len(record) == 2 and all(nonnegative(v) for v in record),
+                ensure(isinstance(record, list) and len(record) in (2, 3) and all(nonnegative(v) for v in record),
                        code + "/" + unit + "/" + year + ": invalid hunters/kills")
                 rate, quality = classify(record[0], record[1])
                 by_year[year] = [rate, quality]
@@ -102,9 +102,9 @@ def compile_data(input_dir, output_dir):
                        code + "/" + unit + ": invalid 2024 measures")
                 historical = historical_years.get("2024")
                 if annual[0] is not None or annual[1] is not None:
-                    ensure(historical == annual[:2], code + "/" + unit + ": 2024 source mismatch")
+                    ensure(historical is not None and historical[:2] == annual[:2], code + "/" + unit + ": 2024 source mismatch")
                 else:
-                    ensure(historical is None or historical == [None, None],
+                    ensure(historical is None or historical[:2] == [None, None],
                            code + "/" + unit + ": missing 2024 conflict")
                 counters["current_rows_checked"] += 1
             if "p5" in value:

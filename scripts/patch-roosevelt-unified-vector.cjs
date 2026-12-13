@@ -27,6 +27,11 @@ const absoluteDensityBlock = `  for (const feature of features) {
     density_scale:'absolute_elk_per_km2',
     density_thresholds:{ rare_below:0.004, low_min:0.004, moderate_min:0.1, high_min:0.4 },
   }`;
+// The source now contains the final absolute-density implementation and installer.
+if (speciesData.includes(absoluteDensityBlock) && fs.readFileSync('scripts/install-private-heatmaps.cjs','utf8').includes('One Roosevelt Elk layer. Island and coastal range')) {
+  console.log('Final Roosevelt absolute-density implementation already present.');
+  process.exit(0);
+}
 if (!speciesData.includes(relativeDensityBlock)) throw new Error('Roosevelt relative-density block is missing');
 speciesData = speciesData.replace(relativeDensityBlock, absoluteDensityBlock);
 fs.writeFileSync(speciesDataPath, speciesData);

@@ -50,6 +50,7 @@ ZONE_TAXON = {
     "Bighorn Sheep": "MOUNTAIN SHEEP", "Thinhorn Sheep": "MOUNTAIN SHEEP",
 }
 CARNIVORES = {"BEAB", "BEAG", "COUG", "WOLF", "BOBC", "LYNX", "WOLV"}
+SHEEP_INFERENCE = json.loads((ROOT / "source-data/bc-harvest/sheep-inference.json").read_text())["units"]
 
 
 def geography():
@@ -60,7 +61,7 @@ def geography():
     geom = json.loads(asset[len(prefix):].removesuffix(";"))
     wmus = {f["properties"]["WMUNIT_NUM"] for f in geom["features"]}
     zones = set()
-    for filename in ("leh_zones.json", "leh_sheep_zones.json"):
+    for filename in ("source-data/bc-harvest/historical-leh-reporting-registry.json", "leh_sheep_zones.json"):
         data = json.loads((ROOT / filename).read_text())
         for key, feature in data.get("zones", data).items():
             parsed = re.fullmatch(r"[A-Z]+_(\d)-(\d+)([A-Z])", key)
@@ -206,8 +207,20 @@ def read_bc(workbook_path, audit=None):
                     wmu = None
                     audit["unmappedWmu"] += 1
                 region = reporting_region(r, wmu)
-                if species == "Elk" and region and region[0] in "345678":
-                    subspecies = "Rocky Mountain Elk"
+                # Keep the source "Elk" series intact; inferred subspecies
+                # are an additional view, not new independent observations.
+                # Region 2 includes interior/hybrid herds, so restrict the
+                # inference to reviewed coastal Roosevelt hunt WMUs.
+                if species == "Elk" and region:
+                    if region[0] in "345678":
+                        subspecies = "Rocky Mountain Elk"
+                    elif (region == "1" and wmu and wmu.startswith("1-")) or (
+                        region == "2" and wmu in {"2-5", "2-6", "2-8", "2-12", "2-14", "2-15"}
+                    ):
+                        subspecies = "Roosevelt Elk"
+                inferred_taxa = []
+                if species == "Mountain Sheep" and wmu and region and region[0] == wmu[0]:
+                    inferred_taxa = SHEEP_INFERENCE.get(wmu, [])
                 area = str(r["LEH Hunt Area"] or "").strip().upper()
                 zone = None
                 if wmu and re.fullmatch(rf"{unit}[A-Z]", area) and (old or r["LEH Flag"] == 1):
@@ -216,7 +229,7 @@ def read_bc(workbook_path, audit=None):
                         zone = candidate
                 audit[sheet_name] += 1
                 yield {
-                    "province": "BC", "species": species, "subspecies": subspecies, "wmu": wmu, "zone": zone,
+                    "province": "BC", "species": species, "subspecies": subspecies, "inferred_taxa": inferred_taxa, "wmu": wmu, "zone": zone,
                     "date": dt.isoformat() if isinstance(dt, date) and dt.year != 1900 else None,
                     "region": region, "sex": animal_sex(r, old),
                     "year": year, "metrics": measurements(r, old),

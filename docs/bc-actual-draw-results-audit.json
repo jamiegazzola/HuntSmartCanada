@@ -1,0 +1,1169 @@
+{
+  "source": "https://catalogue.data.gov.bc.ca/dataset/50555048-1ab7-4f50-bb4a-8b8142f0cba5/resource/321110dd-b95c-4cc0-8a36-b98d9e284a58/download/leh-draw-hunt-code-report-2002-to-fall-2025.csv",
+  "source_sha256": "042d792b7d7e115734cff31aadc5ff4d22cbb88a37aee72a2610d89a8cb482cb",
+  "source_rows": 25768,
+  "source_years": [
+    2002,
+    2025
+  ],
+  "current_hunts": 1176,
+  "matched": 1013,
+  "actual_odds_available": 1002,
+  "historical_odds_available": 1013,
+  "zero_first_choice_applicants": 11,
+  "changed_class_references": 72,
+  "historical_observations": 14210,
+  "match_reasons": {
+    "exact_signature_area_code": 574,
+    "exact_signature_code_area_label_changed": 12,
+    "new_hunt": 71,
+    "season_changed_same_area_class": 43,
+    "exact_signature_area": 384,
+    "no_exact_latest_signature": 19,
+    "ambiguous_signature": 1,
+    "class_changed_prior_reference": 72
+  },
+  "unmatched": [
+    {
+      "code": "1018",
+      "species": "Caribou",
+      "mu": "7-50",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "1019",
+      "species": "Caribou",
+      "mu": "7-51",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "1020",
+      "species": "Caribou",
+      "mu": "7-52",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "1021",
+      "species": "Caribou",
+      "mu": "7-54",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2062",
+      "species": "Roosevelt Elk",
+      "mu": "2-05*",
+      "zone": "A***",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2066",
+      "species": "Roosevelt Elk",
+      "mu": "2-05",
+      "zone": "D",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2072",
+      "species": "Roosevelt Elk",
+      "mu": "2-05",
+      "zone": "G",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2074",
+      "species": "Roosevelt Elk",
+      "mu": "2-05",
+      "zone": "H",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2080",
+      "species": "Roosevelt Elk",
+      "mu": "2-05",
+      "zone": "K",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2084",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "A*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2086",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2087",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2089",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "C",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2091",
+      "species": "Roosevelt Elk",
+      "mu": "2-09",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2110",
+      "species": "Roosevelt Elk",
+      "mu": "2-19",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2126",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "A*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2127",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "A*",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "2128",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2129",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2131",
+      "species": "Roosevelt Elk",
+      "mu": "2-08",
+      "zone": "B",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "2143",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-02",
+      "zone": "C",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2144",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-03*",
+      "zone": "I",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2145",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-06**",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2146",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-22***",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2147",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-02",
+      "zone": "C",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2148",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-03*",
+      "zone": "I",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2149",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-06**",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2150",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-22***",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2151",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-02",
+      "zone": "C",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2152",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-06*",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2153",
+      "species": "Rocky Mountain Elk",
+      "mu": "4-22**",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "2205",
+      "species": "Rocky Mountain Elk",
+      "mu": "7-07*",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4157",
+      "species": "Moose",
+      "mu": "5-03",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4158",
+      "species": "Moose",
+      "mu": "5-03",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4159",
+      "species": "Moose",
+      "mu": "5-03",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4163",
+      "species": "Moose",
+      "mu": "5-04 *",
+      "zone": "D",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4164",
+      "species": "Moose",
+      "mu": "5-04 *",
+      "zone": "D",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4165",
+      "species": "Moose",
+      "mu": "5-04 *",
+      "zone": "D",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4169",
+      "species": "Moose",
+      "mu": "5-06",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4170",
+      "species": "Moose",
+      "mu": "5-06",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4171",
+      "species": "Moose",
+      "mu": "5-06",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4172",
+      "species": "Moose",
+      "mu": "5-06",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4218",
+      "species": "Moose",
+      "mu": "6-20",
+      "zone": "A",
+      "reason": "ambiguous_signature"
+    },
+    {
+      "code": "4270",
+      "species": "Moose",
+      "mu": "6-23",
+      "zone": "C p",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4271",
+      "species": "Moose",
+      "mu": "6-23",
+      "zone": "C p",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4287",
+      "species": "Moose",
+      "mu": "6-25",
+      "zone": "D",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4288",
+      "species": "Moose",
+      "mu": "6-25",
+      "zone": "D",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4289",
+      "species": "Moose",
+      "mu": "6-25",
+      "zone": "D",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4290",
+      "species": "Moose",
+      "mu": "6-25",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4291",
+      "species": "Moose",
+      "mu": "6-25",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4292",
+      "species": "Moose",
+      "mu": "6-25",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4294",
+      "species": "Moose",
+      "mu": "6-30",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4295",
+      "species": "Moose",
+      "mu": "6-30",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4420",
+      "species": "Moose",
+      "mu": "7-19",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4421",
+      "species": "Moose",
+      "mu": "7-19",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4422",
+      "species": "Moose",
+      "mu": "7-19",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4423",
+      "species": "Moose",
+      "mu": "7-19",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4424",
+      "species": "Moose",
+      "mu": "7-19",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4425",
+      "species": "Moose",
+      "mu": "7-20",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4426",
+      "species": "Moose",
+      "mu": "7-20",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4427",
+      "species": "Moose",
+      "mu": "7-20",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4428",
+      "species": "Moose",
+      "mu": "7-20",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4429",
+      "species": "Moose",
+      "mu": "7-20",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4430",
+      "species": "Moose",
+      "mu": "7-21",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4431",
+      "species": "Moose",
+      "mu": "7-21",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4432",
+      "species": "Moose",
+      "mu": "7-21",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4433",
+      "species": "Moose",
+      "mu": "7-21",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4434",
+      "species": "Moose",
+      "mu": "7-21",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4435",
+      "species": "Moose",
+      "mu": "7-22",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4436",
+      "species": "Moose",
+      "mu": "7-22",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4437",
+      "species": "Moose",
+      "mu": "7-22",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4438",
+      "species": "Moose",
+      "mu": "7-22",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4439",
+      "species": "Moose",
+      "mu": "7-22",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4440",
+      "species": "Moose",
+      "mu": "7-31",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4441",
+      "species": "Moose",
+      "mu": "7-31",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4442",
+      "species": "Moose",
+      "mu": "7-31",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4443",
+      "species": "Moose",
+      "mu": "7-31",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4444",
+      "species": "Moose",
+      "mu": "7-31",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4445",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4446",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4447",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4448",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4449",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4450",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "B",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4451",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "B",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4452",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "B",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4453",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "B",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4454",
+      "species": "Moose",
+      "mu": "7-32",
+      "zone": "B",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4455",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "A",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4456",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "A",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4457",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4458",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "A",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4459",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "A",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4460",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "B*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4461",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "B*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4462",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "B*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4463",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "B*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4464",
+      "species": "Moose",
+      "mu": "7-33",
+      "zone": "B*",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4465",
+      "species": "Moose",
+      "mu": "7-34",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4466",
+      "species": "Moose",
+      "mu": "7-34",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4467",
+      "species": "Moose",
+      "mu": "7-34",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4468",
+      "species": "Moose",
+      "mu": "7-34",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4469",
+      "species": "Moose",
+      "mu": "7-34",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4470",
+      "species": "Moose",
+      "mu": "7-35",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4471",
+      "species": "Moose",
+      "mu": "7-35",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4472",
+      "species": "Moose",
+      "mu": "7-35",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4473",
+      "species": "Moose",
+      "mu": "7-35",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4474",
+      "species": "Moose",
+      "mu": "7-35",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4475",
+      "species": "Moose",
+      "mu": "7-43",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4476",
+      "species": "Moose",
+      "mu": "7-43",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4477",
+      "species": "Moose",
+      "mu": "7-43",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4478",
+      "species": "Moose",
+      "mu": "7-43",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4479",
+      "species": "Moose",
+      "mu": "7-43",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4480",
+      "species": "Moose",
+      "mu": "7-44",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4481",
+      "species": "Moose",
+      "mu": "7-44",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4482",
+      "species": "Moose",
+      "mu": "7-44",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4483",
+      "species": "Moose",
+      "mu": "7-44",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4484",
+      "species": "Moose",
+      "mu": "7-44",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4485",
+      "species": "Moose",
+      "mu": "7-45",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4486",
+      "species": "Moose",
+      "mu": "7-45",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4487",
+      "species": "Moose",
+      "mu": "7-45",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4488",
+      "species": "Moose",
+      "mu": "7-45",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4489",
+      "species": "Moose",
+      "mu": "7-45",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4490",
+      "species": "Moose",
+      "mu": "7-46",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4491",
+      "species": "Moose",
+      "mu": "7-46",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4492",
+      "species": "Moose",
+      "mu": "7-46",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4493",
+      "species": "Moose",
+      "mu": "7-46",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4494",
+      "species": "Moose",
+      "mu": "7-46",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4495",
+      "species": "Moose",
+      "mu": "7-47",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4496",
+      "species": "Moose",
+      "mu": "7-47",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4497",
+      "species": "Moose",
+      "mu": "7-47",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4498",
+      "species": "Moose",
+      "mu": "7-47",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4499",
+      "species": "Moose",
+      "mu": "7-47",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4500",
+      "species": "Moose",
+      "mu": "7-48",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4501",
+      "species": "Moose",
+      "mu": "7-48",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4502",
+      "species": "Moose",
+      "mu": "7-48",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4503",
+      "species": "Moose",
+      "mu": "7-48",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4504",
+      "species": "Moose",
+      "mu": "7-48",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4505",
+      "species": "Moose",
+      "mu": "7-49",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4506",
+      "species": "Moose",
+      "mu": "7-49",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4507",
+      "species": "Moose",
+      "mu": "7-49",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4508",
+      "species": "Moose",
+      "mu": "7-49",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4509",
+      "species": "Moose",
+      "mu": "7-49",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4510",
+      "species": "Moose",
+      "mu": "7-52",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4511",
+      "species": "Moose",
+      "mu": "7-52",
+      "zone": "A",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4512",
+      "species": "Moose",
+      "mu": "7-55",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4513",
+      "species": "Moose",
+      "mu": "7-55",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4514",
+      "species": "Moose",
+      "mu": "7-55",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4515",
+      "species": "Moose",
+      "mu": "7-55",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4516",
+      "species": "Moose",
+      "mu": "7-55",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4517",
+      "species": "Moose",
+      "mu": "7-56",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4518",
+      "species": "Moose",
+      "mu": "7-56",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4519",
+      "species": "Moose",
+      "mu": "7-56",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4520",
+      "species": "Moose",
+      "mu": "7-56",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4521",
+      "species": "Moose",
+      "mu": "7-56",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4522",
+      "species": "Moose",
+      "mu": "7-58",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4523",
+      "species": "Moose",
+      "mu": "7-58",
+      "zone": "",
+      "reason": "class_changed_prior_reference"
+    },
+    {
+      "code": "4524",
+      "species": "Moose",
+      "mu": "7-58",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "4525",
+      "species": "Moose",
+      "mu": "7-58",
+      "zone": "",
+      "reason": "no_exact_latest_signature"
+    },
+    {
+      "code": "4526",
+      "species": "Moose",
+      "mu": "7-58",
+      "zone": "",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "5100",
+      "species": "Mountain Goat",
+      "mu": "5-12",
+      "zone": "A",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "5103",
+      "species": "Mountain Goat",
+      "mu": "5-15",
+      "zone": "E",
+      "reason": "new_hunt"
+    },
+    {
+      "code": "6038",
+      "species": "Bighorn Sheep",
+      "mu": "5-04",
+      "zone": "C",
+      "reason": "new_hunt"
+    }
+  ]
+}

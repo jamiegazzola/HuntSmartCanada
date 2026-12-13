@@ -56,6 +56,10 @@ let osSelectedOpportunity = '';    // exact species/class/method/date key from t
 let osMapInitialized = false;
 let osMapInstance = null;
 let osMapStyle = 'streets';
+try {
+ const saved=JSON.parse(localStorage.getItem('huntsmart_world_map_v1')||'{}').basemap;
+ if(['streets','satellite','topo'].includes(saved))osMapStyle=saved;
+}catch{}
 let osTerrain3D = false;
 let osHoveredWMU = null;
 let osHoveredRegion = null;
@@ -194,8 +198,11 @@ function osValidRow(r) {
 }
 
 function osParseMUs(text) {
+  const key=String(text || '');
+  const cache=osParseMUs.cache ||= new Map();
+  if(cache.has(key))return cache.get(key).slice();
   const out = new Set();
-  let s = String(text || '')
+  let s = key
     .replace(/\([^)]*portion[^)]*\)/ig, '')
     .replace(/[\u0000-\u001f]/g, ' ')
     .replace(/\s+/g, ' ');
@@ -212,7 +219,9 @@ function osParseMUs(text) {
   let m;
   const singleRe = /\b(\d+)\s*-\s*0*(\d+)\b/g;
   while ((m = singleRe.exec(s)) !== null) out.add(`${parseInt(m[1],10)}-${parseInt(m[2],10)}`);
-  return [...out];
+  const result=[...out];
+  if(cache.size<4096)cache.set(key,result);
+  return result.slice();
 }
 function osRowAppliesToWMU(row, wmu) {
   const id = osNormalizeWMU(wmu);
@@ -432,7 +441,7 @@ function osAddMapLayers(wmuGeo, regGeo) {
     map.addLayer({ id: OS_WMU_LINE, type:'line', source: OS_WMU_SRC, paint: {
       'line-color': ['case',
         ['boolean', ['feature-state','selectedWMU'], false], '#ffffff',
-        ['boolean', ['feature-state','activeMatch'], false], '#f0b429',
+        ['boolean', ['feature-state','activeMatch'], false], '#dce6e1',
         ['boolean', ['feature-state','inRegion'], false], 'rgba(255,255,255,0.26)',
         'rgba(255,255,255,0.10)'
       ],
@@ -468,7 +477,7 @@ function osAddMapLayers(wmuGeo, regGeo) {
   if (regGeo && !map.getLayer(OS_REGION_LINE)) {
     map.addLayer({ id: OS_REGION_LINE, type:'line', source: OS_REGION_SRC, paint: {
       'line-color': ['case',
-        ['boolean', ['feature-state','activeMatch'], false], '#f0b429',
+        ['boolean', ['feature-state','activeMatch'], false], '#dce6e1',
         ['boolean', ['feature-state','selected'], false], '#ffffff',
         ['boolean', ['feature-state','hovered'], false], '#ffffff',
         osRegionColorExpr('region_id')],
@@ -616,7 +625,7 @@ function osUpdateMapStatus() {
     if (osSelectedOpportunity) {
       const lab = osOpportunityLabel(osSelectedOpportunity);
       const regs = osActiveRegions().size;
-      el.innerHTML = `<b>${osEscape(lab.species)} · ${osEscape(lab.cls)}</b><span>${regs} matching region${regs === 1 ? '' : 's'} highlighted with gold borders. Tap a region for WMUs and dates.</span>`;
+      el.innerHTML = `<b>${osEscape(lab.species)} · ${osEscape(lab.cls)}</b><span>${regs} matching region${regs === 1 ? '' : 's'} highlighted on the map. Tap a region for WMUs and dates.</span>`;
     } else if (osSelSpecies || osSelMethod || osSelMonth) {
       const regs = osActiveRegions().size;
       const label = osSelSpecies || (osSelMethod ? osMethodDisplayName(osSelMethod) : 'Filtered opportunities');
@@ -794,7 +803,7 @@ function osRegionPanel(rows) {
 }
 function osSpeciesPanel(rows) {
   const wmus = osWMUsForRows(rows);
-  return `<div class="os-region-summary"><b>${osEscape(osSelSpecies)} in ${osEscape(osRegionName(osSelectedRegion))}</b><span>${wmus.length} matching WMUs. Gold outlines on the map show every WMU with this species in the selected region.</span></div>${osWmuChips(wmus)}${osRowsGroupedByOpportunity(rows)}`;
+  return `<div class="os-region-summary"><b>${osEscape(osSelSpecies)} in ${osEscape(osRegionName(osSelectedRegion))}</b><span>${wmus.length} matching WMUs. Map highlights show every WMU with this species in the selected region.</span></div>${osWmuChips(wmus)}${osRowsGroupedByOpportunity(rows)}`;
 }
 function osOpportunityPanel(rows) {
   const lab = osOpportunityLabel(osSelectedOpportunity);
@@ -1280,7 +1289,7 @@ function osAddMapLayers(wmuGeo, regGeo) {
   if (!map.getLayer(OS_REGION_LINE) && regGeo) {
     map.addLayer({ id: OS_REGION_LINE, type:'line', source: OS_REGION_SRC, paint: {
       'line-color': ['case',
-        ['boolean', ['feature-state','activeMatch'], false], '#f0b429',
+        ['boolean', ['feature-state','activeMatch'], false], '#dce6e1',
         ['boolean', ['feature-state','selected'], false], '#ffffff',
         ['boolean', ['feature-state','hovered'], false], '#ffffff',
         osRegionColorExpr('region_id')],
@@ -1319,7 +1328,7 @@ function osAddMapLayers(wmuGeo, regGeo) {
     map.addLayer({ id: OS_WMU_LINE, type:'line', source: OS_WMU_SRC, paint: {
       'line-color': ['case',
         ['boolean', ['feature-state','selectedWMU'], false], '#ffffff',
-        ['boolean', ['feature-state','activeMatch'], false], '#f0b429',
+        ['boolean', ['feature-state','activeMatch'], false], '#dce6e1',
         ['boolean', ['feature-state','inRegion'], false], 'rgba(255,255,255,0.28)',
         'rgba(255,255,255,0.08)'],
       'line-width': ['case',
@@ -1484,7 +1493,7 @@ function osUpdateMapStatus() {
     if (osSelectedOpportunity) {
       const lab = osOpportunityLabel(osSelectedOpportunity);
       const regs = osActiveRegions().size;
-      el.innerHTML = `<b>${osEscape(lab.species)} · ${osEscape(lab.cls)}</b><span>${regs} matching region${regs === 1 ? '' : 's'} highlighted with gold borders. Select a region to see WMUs and dates.</span>`;
+      el.innerHTML = `<b>${osEscape(lab.species)} · ${osEscape(lab.cls)}</b><span>${regs} matching region${regs === 1 ? '' : 's'} highlighted on the map. Select a region to see WMUs and dates.</span>`;
     } else if (osSelSpecies || osSelMethod || osSelMonth) {
       const regs = osActiveRegions().size;
       const label = osSelSpecies || (osSelMethod ? osMethodDisplayName(osSelMethod) : 'Filtered opportunities');
@@ -1644,7 +1653,7 @@ function osRegionPanel(rows) {
 }
 function osSpeciesPanel(rows) {
   const wmus = osWMUsForRows(rows);
-  return `<div class="os-region-summary"><b>${osEscape(osSelSpecies)} in ${osEscape(osSelectedRegionLabel())}</b><span>${wmus.length} matching WMUs. Gold outlines on the map show every WMU with this species in the selected region set.</span></div>${osWmuChips(wmus)}${osRowsGroupedByOpportunity(rows)}`;
+  return `<div class="os-region-summary"><b>${osEscape(osSelSpecies)} in ${osEscape(osSelectedRegionLabel())}</b><span>${wmus.length} matching WMUs. Map highlights show every WMU with this species in the selected region set.</span></div>${osWmuChips(wmus)}${osRowsGroupedByOpportunity(rows)}`;
 }
 function osOpportunityPanel(rows) {
   const lab = osOpportunityLabel(osSelectedOpportunity);
@@ -1747,7 +1756,8 @@ function osApplyOverlayOpacity(m) {
       osMapInstance.setPaintProperty(OS_WMU_LINE, 'line-opacity', ['case',
         ['boolean', ['feature-state','wmuHidden'], false], 0,
         ['boolean', ['feature-state','selectedWMU'], false], Math.max(m, .35),
-        ['boolean', ['feature-state','activeMatch'], false], Math.max(m, .45),
+        ['boolean', ['feature-state','hovered'], false], .98,
+      ['boolean', ['feature-state','activeMatch'], false], .66*Math.max(m,.45),
         ['boolean', ['feature-state','inRegion'], false], 0.50 * m,
         0]);
     }
@@ -1908,7 +1918,7 @@ function osAddMapLayers(wmuGeo, regGeo) {
   if (regGeo && !map.getLayer(OS_REGION_LINE)) {
     map.addLayer({ id: OS_REGION_LINE, type:'line', source: OS_REGION_SRC, paint: {
       'line-color': ['case',
-        ['boolean', ['feature-state','activeMatch'], false], '#f0b429',
+        ['boolean', ['feature-state','activeMatch'], false], '#dce6e1',
         ['boolean', ['feature-state','selected'], false], '#ffffff',
         ['boolean', ['feature-state','hovered'], false], '#ffffff',
         osRegionColorExpr('region_id')],
@@ -1947,7 +1957,7 @@ function osAddMapLayers(wmuGeo, regGeo) {
     map.addLayer({ id: OS_WMU_LINE, type:'line', source: OS_WMU_SRC, paint: {
       'line-color': ['case',
         ['boolean', ['feature-state','selectedWMU'], false], '#ffffff',
-        ['boolean', ['feature-state','activeMatch'], false], '#f0b429',
+        ['boolean', ['feature-state','activeMatch'], false], '#dce6e1',
         ['boolean', ['feature-state','inRegion'], false], 'rgba(255,255,255,0.22)',
         'rgba(255,255,255,0.05)'],
       'line-width': ['case',
@@ -2208,26 +2218,40 @@ function osSetOverlayOpacity(val) {
 function osApplyOverlayOpacity(m) {
   if (!osMapInstance) return;
   m = Math.max(0, Math.min(1, Number(m == null ? 1 : m)));
+  const filtered=!!osSelSpecies;
+  const flag=k=>['boolean',['feature-state',k],false];
   try {
+    if(osMapInstance.getLayer(OS_REGION_FILL))osMapInstance.setPaintProperty(OS_REGION_FILL,'fill-color',
+      filtered?['case',flag('activeMatch'),osRegionColorExpr('region_id'),'#242828']:osRegionColorExpr('region_id'));
     if (osMapInstance.getLayer(OS_WMU_FILL)) osMapInstance.setPaintProperty(OS_WMU_FILL, 'fill-opacity', ['case',
       ['boolean', ['feature-state','wmuHidden'], false], 0,
-      ['boolean', ['feature-state','selectedWMU'], false], 0.64 * m,
+      ['boolean', ['feature-state','selectedWMU'], false], 0.36 * m,
       ['boolean', ['feature-state','outsideRegion'], false], 0,
-      ['boolean', ['feature-state','activeMatch'], false], 0.40 * m,
+      ['boolean', ['feature-state','activeMatch'], false], filtered?['case',flag('hovered'),0.49*m,0.32*m]:0.40*m,
       ['boolean', ['feature-state','noMatch'], false], 0.06 * m,
       ['boolean', ['feature-state','inRegion'], false], 0.16 * m,
       0]);
+    if(osMapInstance.getLayer(OS_WMU_LINE)){
+      const selected=flag('selectedWMU'),hover=flag('hovered'),match=flag('activeMatch');
+      osMapInstance.setPaintProperty(OS_WMU_LINE,'line-color',['case',selected,'#ffffff',hover,'#ffffff',match,'#dce6e1','#697570']);
+      osMapInstance.setPaintProperty(OS_WMU_LINE,'line-width',bcUnitLineWidth(selected,hover,match,flag('wmuHidden')));
+    }
+    if(osMapInstance.getLayer(OS_REGION_LINE)){
+      osMapInstance.setPaintProperty(OS_REGION_LINE,'line-color',['case',flag('selected'),'#ffffff',flag('hovered'),'#ffffff','#dce6e1']);
+      osMapInstance.setPaintProperty(OS_REGION_LINE,'line-width',['case',['has','fallback_region_piece'],.55,flag('selected'),2.5,flag('hovered'),2,1.5]);
+    }
     if (osMapInstance.getLayer(OS_WMU_LINE)) osMapInstance.setPaintProperty(OS_WMU_LINE, 'line-opacity', ['case',
       ['boolean', ['feature-state','wmuHidden'], false], 0,
       ['boolean', ['feature-state','selectedWMU'], false], Math.max(m, .35),
-      ['boolean', ['feature-state','activeMatch'], false], Math.max(m, .45),
-      ['boolean', ['feature-state','inRegion'], false], 0.42 * m,
+      ['boolean', ['feature-state','hovered'], false], .98,
+      ['boolean', ['feature-state','activeMatch'], false], .66*Math.max(m,.45),
+      ['boolean', ['feature-state','inRegion'], false], filtered?0.28*m:0.42*m,
       0]);
     if (osMapInstance.getLayer(OS_REGION_FILL)) osMapInstance.setPaintProperty(OS_REGION_FILL, 'fill-opacity', ['case',
-      ['boolean', ['feature-state','selected'], false], 0.46 * m,
-      ['boolean', ['feature-state','activeMatch'], false], 0.50 * m,
-      ['boolean', ['feature-state','noMatch'], false], 0.055 * m,
-      ['boolean', ['feature-state','dimmed'], false], 0.055 * m,
+      ['boolean', ['feature-state','selected'], false], filtered?0:0.46*m,
+      ['boolean', ['feature-state','activeMatch'], false], filtered?['case',flag('hovered'),0.68*m,0.58*m]:0.50*m,
+      ['boolean', ['feature-state','noMatch'], false], filtered?0.035*m:0.055*m,
+      ['boolean', ['feature-state','dimmed'], false], filtered?0.035*m:0.055*m,
       ['boolean', ['feature-state','hovered'], false], 0.44 * m,
       0.34 * m]);
     if (osMapInstance.getLayer(OS_REGION_LINE)) osMapInstance.setPaintProperty(OS_REGION_LINE, 'line-opacity', ['case',
@@ -2307,8 +2331,8 @@ function osInitMap() {
   const map = new mapboxgl.Map({
     container: 'osMap',
     style: OS_MAP_STYLES[osMapStyle] || OS_MAP_STYLES.streets,
-    center: [-126.3, 54.4],
-    zoom: 4.15,
+    bounds: [[-140.2,47.6],[-112.8,60.6]],
+    fitBoundsOptions: {padding:window.innerWidth<=600 ? {top:116,bottom:74,left:12,right:12} : {top:120,bottom:70,left:55,right:55},duration:0},
     minZoom: 3,
     maxZoom: 20,
     projection: 'mercator',
@@ -2322,10 +2346,11 @@ function osInitMap() {
     osMapInstance = null;
     osMapInitialized = false;
   });
-  map.on('load', () => {
+  // Local polygons do not depend on the basemap finishing its tile requests.
+  map.once('style.load', () => {
     osAddMapLayers(wmuGeo, regGeo);
-    osRefreshMapStates();
-    osFitBC(false);
+    // osAddMapLayers already refreshes feature states, opacity and the camera.
+    // Avoid a second pass through all map sources during the first frame.
   });
   map.on('error', e => console.warn('[Open Seasons map]', e.error || e));
 }
@@ -2405,7 +2430,7 @@ function osSetTile(tile) {
   osMapStyle = OS_MAP_STYLES[tile] ? tile : 'streets';
   if (osMapInstance) {
     osMapInstance.setStyle(OS_MAP_STYLES[osMapStyle]);
-    osMapInstance.once('styledata', () => {
+    osMapInstance.once('style.load', () => {
       const wmuGeo = osGetWMUGeoJSON();
       const regGeo = osGetRegionGeoJSON();
       if (wmuGeo) osAddMapLayers(wmuGeo, regGeo);
@@ -2858,7 +2883,7 @@ function osBindMapEvents() {
 function osFitBC(animated=false) {
   if (!osMapInstance) return;
   osMapInstance.fitBounds([[-140.2,47.6],[-112.8,60.6]], {
-    padding:{ top:120, bottom:70, left:55, right:55 },
+    padding:window.innerWidth<=600 ? {top:116,bottom:74,left:12,right:12} : { top:120, bottom:70, left:55, right:55 },
     duration:animated ? 650 : 0,
     bearing:0,
     pitch: osTerrain3D ? osMapInstance.getPitch() : 0
@@ -4422,6 +4447,8 @@ Object.assign(window, {
     const map = (typeof osMapInstance !== 'undefined' && osMapInstance) || window.osMapInstance;
     if (!map || !map.getLayer(OS_WMU_FILL)) return null;
     const p = point;
+    const fill = map.queryRenderedFeatures(p, {layers:[OS_WMU_FILL]});
+    if (fill.length) return fill[0];
     const box = [[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]];
     const layers = [OS_WMU_LINE, OS_WMU_FILL].filter(id => map.getLayer(id));
     const hits = map.queryRenderedFeatures(box, { layers });
@@ -4521,7 +4548,7 @@ Object.assign(window, {
       const all = osSortRows(BC_OS_DATA.filter(r => osRowHasAnyWMUInSelectedRegions(r) && osRowPassesGlobalFilters(r, true) && osRowAppliesToWMU(r, currentWmu)));
       const primary = rows && rows.length ? rows : all.filter(r => !v62Species() || r.species === v62Species());
       const other = all.filter(r => !primary.includes(r));
-      return `<div class="os-region-summary"><b>WMU ${osEscape(currentWmu)}</b><span>${osEscape(typeof osSelectedRegionLabel === 'function' ? osSelectedRegionLabel() : 'Selected region')}. Selected species/opportunity is shown first.</span></div>${osSeasonCards(primary, 'primary')}${v62LEHNotice()}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
+      return `<div class="os-region-summary"><b>WMU ${osEscape(currentWmu)}</b><span>${osEscape(typeof osSelectedRegionLabel === 'function' ? osSelectedRegionLabel() : 'Selected region')}. Current season references</span></div>${osSeasonCards(primary, 'primary')}${v62LEHNotice()}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
     };
     window.osWMUPanel = osWMUPanel;
   }
@@ -4748,7 +4775,7 @@ Object.assign(window, {
   }
   function activeWMUSet() {
     try {
-      const rows = (typeof osPanelRows === 'function') ? osPanelRows() : [];
+      const rows = osSelectedRegionsRows().filter(r=>!osSelectedOpportunity||osRowsSameOpportunity(r,osSelectedOpportunity));
       const ids = (typeof osWMUsForRows === 'function') ? osWMUsForRows(rows) : [];
       return new Set(ids.map(id => (typeof osNormalizeWMU === 'function' ? osNormalizeWMU(id) : String(id))));
     } catch(e) { return new Set(); }
@@ -4818,6 +4845,8 @@ Object.assign(window, {
     const map = (typeof osMapInstance !== 'undefined' && osMapInstance) || window.osMapInstance;
     if (!map || !map.getLayer(OS_WMU_FILL)) return null;
     const p = point;
+    const fill = map.queryRenderedFeatures(p, {layers:[OS_WMU_FILL]});
+    if (fill.length) return fill[0];
     const box = [[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]];
     const layers = [OS_WMU_LINE, OS_WMU_FILL].filter(id => map.getLayer(id));
     const hits = map.queryRenderedFeatures(box, { layers });
@@ -4866,6 +4895,18 @@ Object.assign(window, {
       if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
     });
     map.on('click', e => {
+      if(osHasSelectedRegions()){
+        const hit=map.queryRenderedFeatures(e.point,{layers:[OS_WMU_FILL]})[0]?.properties;
+        const mu=hit?.wmu_id||hit?.WMUNIT_NUM;
+        const region=mu?osWMURegion(mu):map.queryRenderedFeatures(e.point,{layers:[OS_REGION_FILL]})[0]?.properties?.region_id;
+        if(!osSelectedRegionKeys().includes(String(region))){
+          osHideHoverLabel?.();
+          if(window.HSMapResearch?.returnGOSProvince)window.HSMapResearch.returnGOSProvince();
+          else osBackToProvince();
+          return;
+        }
+      }
+
       const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
       if (wmuMode) {
         const wf = wmuFeatureNearPoint(e.point);
@@ -4905,7 +4946,7 @@ Object.assign(window, {
       const all = osSortRows(BC_OS_DATA.filter(r => osRowHasAnyWMUInSelectedRegions(r) && osRowPassesGlobalFilters(r, true) && osRowAppliesToWMU(r, wmu)));
       const primary = rows && rows.length ? rows : all.filter(r => !currentSpecies() || r.species === currentSpecies());
       const other = all.filter(r => !primary.includes(r));
-      return `<div class="os-region-summary"><b>WMU ${osEscape(wmu)}</b><span>${osEscape(typeof osSelectedRegionLabel === 'function' ? osSelectedRegionLabel() : 'Selected region')}. Selected species/opportunity is shown first.</span></div>${osSeasonCards(primary, 'primary')}${lehNotice()}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
+      return `<div class="os-region-summary"><b>WMU ${osEscape(wmu)}</b><span>${osEscape(typeof osSelectedRegionLabel === 'function' ? osSelectedRegionLabel() : 'Selected region')}. Current season references</span></div>${osSeasonCards(primary, 'primary')}${lehNotice()}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
     };
     window.osWMUPanel = osWMUPanel;
   }
@@ -5082,7 +5123,7 @@ Object.assign(window, {
       const other = all.filter(r => !primary.includes(r));
       const regLabel = (typeof osSelectedRegionLabel === 'function') ? osSelectedRegionLabel() : 'Selected region';
       const note = currSpecies() && wmu ? `<div class="os-leh-note os-leh-note-compact os-leh-note-inline"><strong>LEH / closed-area context</strong><span>Maroon/red overlay shows LEH zones that intersect this WMU when available. Check the synopsis for unit-specific hunting closed-area maps.</span></div>` : '';
-      return `<div class="os-region-summary"><b>WMU ${esc(wmu)}</b><span>${esc(regLabel)}. Selected species/opportunity is shown first.</span></div>${osSeasonCards(primary, 'primary')}${note}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
+      return `<div class="os-region-summary"><b>WMU ${esc(wmu)}</b><span>${esc(regLabel)}. Current season references</span></div>${osSeasonCards(primary, 'primary')}${note}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
     };
     try { osWMUPanel = window.osWMUPanel; } catch(e) {}
   }
@@ -5298,6 +5339,7 @@ Object.assign(window, {
   }
   window.osBuildShareURL = function(){
     const url = new URL(window.location.href);
+    url.pathname = '/bc-gos/';
     url.search = '';
     url.hash = 'bcgos?' + viewParams().toString();
     return url.toString();
@@ -5684,7 +5726,7 @@ Object.assign(window, {
     if (!sp() || !wmu()) return '';
     const isOn = !!window.osLEHZonesManualVisible;
     const msg = isOn ? (lastCount ? `${lastCount} LEH zone${lastCount === 1 ? '' : 's'} shown.` : 'No mapped LEH zones intersect this WMU.') : 'LEH zones are hidden.';
-    return `<div class="os-leh-note os-leh-note-compact os-leh-note-inline os-leh-manual-note"><div><strong>LEH / closed-area context</strong><span>${esc(msg)} Check the synopsis for unit-specific hunting closed-area maps.</span></div><div class="os-leh-actions"><button type="button" class="os-view-leh-btn${isOn ? ' active' : ''}" onclick="osToggleManualLEHZones()">${isOn ? 'Hide LEH Zones' : 'View LEH Zones'}</button>${regionLink()}</div></div>`;
+    return `<details class="os-leh-note os-leh-note-compact os-leh-note-inline os-leh-manual-note"><summary>LEH zones &amp; closed-area context</summary><div><span>${esc(msg)} Check the synopsis for unit-specific hunting closed-area maps.</span></div><div class="os-leh-actions"><button type="button" class="os-view-leh-btn${isOn ? ' active' : ''}" onclick="osToggleManualLEHZones()">${isOn ? 'Hide LEH Zones' : 'View LEH Zones'}</button>${regionLink()}</div></details>`;
   }
   if (typeof osSeasonCards === 'function') {
     const buildPanel = function(rows){
@@ -5694,7 +5736,7 @@ Object.assign(window, {
       const primary = rows && rows.length ? rows : all.filter(r => !sp() || r.species === sp());
       const other = all.filter(r => !primary.includes(r));
       const regLabel = (typeof osSelectedRegionLabel === 'function') ? osSelectedRegionLabel() : 'Selected region';
-      return `<div class="os-region-summary"><b>WMU ${esc(selected)}</b><span>${esc(regLabel)}. Selected species/opportunity is shown first.</span></div>${osSeasonCards(primary, 'primary')}${noteHtml()}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
+      return `<div class="os-region-summary"><b>WMU ${esc(selected)}</b><span>${esc(regLabel)}. Current season references</span></div>${osSeasonCards(primary, 'primary')}${noteHtml()}${other.length ? osCollapsibleBlock('Other species in this WMU', `${other.length} additional rows`, osSeasonCards(other, 'other'), false) : ''}`;
     };
     window.osWMUPanel = buildPanel;
     try { osWMUPanel = buildPanel; } catch(e) {}
@@ -5706,6 +5748,10 @@ Object.assign(window, {
       const m = map();
       if (!m || !OS_MAP_STYLES || !OS_MAP_STYLES[type]) return;
       osMapStyle = type;
+      try{
+        const key='huntsmart_world_map_v1';
+        localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)||'{}'),basemap:type}));
+      }catch{}
       try { osSyncTileButtons(); } catch(e) {}
       const camera = { center:m.getCenter(), zoom:m.getZoom(), bearing:m.getBearing(), pitch:m.getPitch() };
       const keep3d = !!(typeof osTerrain3D !== 'undefined' && osTerrain3D);
@@ -7857,6 +7903,20 @@ Object.assign(window, {
     const methodBadge = method ? `<span class="os-badge os-special-method">${esc(method)}</span>` : '';
     const bag = cleanBagLabel(row && row.bag_limit);
     const bagBadge = bag && bag !== '—' ? `<span class="os-badge muted">Bag: ${esc(bag)}</span>` : '';
+    if(typeof osSelectedWMU!=='undefined'&&osSelectedWMU&&row?.source_edition==='2026-2028'){
+      const band=window.HSMapResearch?.gosSeasonBands([row],osSelectedWMU,row.species)?.[0];
+      const kind=band?.kind||'methodcheck';
+      const names={bow:'Bow Only',any:'Any Weapon',general:'General · Verify Method',methodcheck:'Verify Method',youth:'Youth Only',youthbow:'Youth Bow Only',shotgun:'Shotgun'};
+      const label=names[kind]||method||'Verify Method';
+      const knownBag=bag&&bag!=='—'&&!/refer|see|synopsis|verify/i.test(bag);
+      const url=String(row.source_synopsis||'');
+      const source=/^https:\/\/www2\.gov\.bc\.ca\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener">Official regional synopsis${row.source_page?' · p. '+esc(row.source_page):''}</a>`:'';
+      return `<div class="os-season-row hs-gos-season-compact">
+        <div class="hs-gos-season-top"><strong>${esc(cleanClassLabel(row.class))}</strong>${knownBag?`<small>Bag ${esc(bag)}</small>`:''}</div>
+        <div class="hs-gos-season-bottom"><strong>${esc(seasonText(row))}</strong><span class="hs-gos-method hs-gos-method-${kind}">${esc(label)}</span></div>
+        <details class="hs-gos-season-source"><summary>Season details</summary><div>Applicable WMUs: ${esc(row.management_units||'—')}</div><div>Bag limit: ${esc(bag||'See synopsis')}</div><p>${esc(row.notes||'Verify all current restrictions and closures.')}</p>${source}</details>
+      </div>`;
+    }
     const notes = row && row.notes ? `<div class="os-warning mini">${esc(row.notes)}</div>` : '';
     return `<div class="os-season-row">
       <div class="os-season-main"><div class="os-season-class">${esc(cleanClassLabel(row && row.class))}</div><div class="os-season-date">${esc(seasonText(row))}</div><div class="os-season-mus">${esc(row && row.management_units || '')}</div>${notes}</div>
@@ -7955,10 +8015,11 @@ Object.assign(window, {
     'Columbian Ground Squirrel','Coyote','Opossum, Skunk','Raccoon','Raccoon, Skunk','Skunk','Skunk, Raccoon','Snowshoe Hare'
   ]);
   function isBird(sp){
-    return /\b(duck|goose|geese|grouse|ptarmigan|pheasant|quail|partridge|snipe|coot|brant|pigeon|dove|turkey|raven)\b/i.test(sp);
+    return /\b(ducks?|goose|geese|grouse|ptarmigan|pheasants?|quail|partridges?|snipe|coots?|brant|pigeons?|doves?|turkeys?|ravens?)\b/i.test(sp);
   }
   function categoryOf(sp){
     sp = cleanSpecies(sp);
+    if(window.HSMapResearch?.gosSpeciesCategory)return ({'Big Game':'big','Small Game':'small','Birds':'bird'})[window.HSMapResearch.gosSpeciesCategory(sp)];
     if (BIG_GAME.has(sp)) return 'big';
     if (SMALL_GAME.has(sp)) return 'small';
     if (isBird(sp)) return 'bird';
@@ -8407,7 +8468,7 @@ Object.assign(window, {
       <select class="gos-modal-select" onchange="gosSetMonth(this.value)">${monthOpts}</select>
       <div class="gos-modal-lbl">Hunting method</div>
       <select class="gos-modal-select" style="margin-bottom:8px" onchange="gosSetMethod(this.value)">${methOpts}</select>
-      <div class="gos-modal-note">Matching WMUs highlighted in gold on the map.</div>`;
+      <div class="gos-modal-note">Matching WMUs are shaded by region.</div>`;
   }
 
   window.gosSetMonth = function (val) {
@@ -8601,7 +8662,7 @@ Object.assign(window, {
     var tb=document.querySelector('#bcOpenSeasonsPage .os-topbar');
     if(tb)tb.style.cssText='';
     var cs=$('osMapControlStack');if(cs)cs.style.cssText='';
-    ['osFilterPanel','osLayersPanel','osSearchWrap'].forEach(function(id){var el=$(id);if(el&&el.style.cssText.indexOf('important')>=0)el.style.cssText='display:none';});
+    ['osFilterPanel','osLayersPanel','osSearchWrap'].forEach(function(id){var el=$(id);if(el&&el.style.cssText.indexOf('important')>=0)el.style.cssText=id==='osSearchWrap'?'':'display:none';});
   }
   function boot(){
     if(!mob())return;
@@ -8658,11 +8719,11 @@ Object.assign(window, {
   };
   window.gosCloseModal=function(){var s=$('gosScrim');if(s){s.classList.remove('hs-open');s.style.cssText='display:none!important';}['gosRbSearch','gosRbFilters','gosRbLayers'].forEach(function(id){var b=$(id);if(b)b.classList.remove('hs-active');});};
   function _glh(){
-    var tile=(typeof _osCurrentTile!=='undefined'&&_osCurrentTile)||'streets';
+    var tile=osMapStyle||'streets';
     var i3=!!(window.osTerrain3D||(typeof osTerrain3D!=='undefined'&&osTerrain3D));
     function B(l,c,on,f){return '<button type="button" class="hs-sc '+c+(on?' gos-on':'')+'" onclick="'+f+'">'+l+'</button>';}
     return '<div class="hs-mh"><span class="hs-mt">Map layers</span><button type="button" class="hs-mx" onclick="gosCloseModal()">&#10005;</button></div>'
-      +'<div class="hs-ml">Map type</div><div class="hs-seg3">'+B('Streets','hs-mt-btn',tile==='streets',"gosSetTile('streets')")+B('Satellite','hs-mt-btn',tile==='satellite',"gosSetTile('satellite')")+B('Topo','hs-mt-btn',tile==='topo',"gosSetTile('topo')")+'</div>'
+      +'<div class="hs-ml">Map type</div><div class="hs-seg3">'+B('Dark','hs-mt-btn',tile==='streets',"gosSetTile('streets')")+B('Satellite','hs-mt-btn',tile==='satellite',"gosSetTile('satellite')")+B('Topo','hs-mt-btn',tile==='topo',"gosSetTile('topo')")+'</div>'
       +'<div class="hs-ml">Mode</div><div class="hs-seg2">'+B('2D','hs-mode',!i3,"gosSet3D(false)")+B('3D','hs-mode',!!i3,"gosSet3D(true)")+'</div>'
       +'<div class="hs-ml">GOS overlay opacity</div><div class="hs-slider-row"><input type="range" min="0" max="100" value="75" oninput="var v=document.getElementById(\'gosOpV\');if(v)v.textContent=Math.round(this.value)+\'%\'"><span class="hs-sv" id="gosOpV">75%</span></div>'
       +'<div class="hs-ml">Historical wildfires</div>'
@@ -8679,7 +8740,7 @@ Object.assign(window, {
     return '<div class="hs-mh"><span class="hs-mt">Filters</span><button type="button" class="hs-mx" onclick="gosCloseModal()">&#10005;</button></div>'
       +'<div class="hs-ml">Month</div><select class="hs-msel" onchange="gosSetMonth(this.value)">'+monO+'</select>'
       +'<div class="hs-ml">Hunting method</div><select class="hs-msel" style="margin-bottom:8px" onchange="gosSetMethod(this.value)">'+metO+'</select>'
-      +'<div class="hs-mnote hs-mnote-amber">Matching WMUs highlighted in gold on the map.</div>';
+      +'<div class="hs-mnote hs-mnote-amber">Matching WMUs are shaded by region.</div>';
   }
   window.gosSetMonth=function(v){try{if(typeof osOnMonth==='function')osOnMonth(v);}catch(e){}var s=$('osMonthSel');if(s)s.value=v;};
   window.gosSetMethod=function(v){try{if(typeof osOnMethod==='function')osOnMethod(v);}catch(e){}var s=$('osMethodSel');if(s)s.value=v;};

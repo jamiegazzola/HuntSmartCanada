@@ -54,15 +54,23 @@
     width: 100% !important;
     max-width: 100% !important;
   }
-  #mapPage.hs-premium-map .fullmap-topbar {
+  body #mapPage.hs-premium-map .fullmap-topbar {
     left: 252px !important;
     right: auto !important;
-    width: auto !important;
-    max-width: 310px !important;
+    width: max-content !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
-  #mapPage.hs-premium-map .fullmap-toolbar-main {
-    width: auto !important;
-    max-width: 310px !important;
+  body #mapPage.hs-premium-map .fullmap-topbar .fullmap-toolbar-main {
+    width: max-content !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+  body #mapPage.hs-premium-map .fullmap-toolbar-main > .hs-map-research-open {
+    flex: 0 0 auto !important;
   }
   #mapPage.hs-premium-map .fullmap-basemap-buttons,
   #mapPage.hs-premium-map .fullmap-toolbar-main > *:has(input[type="range"]),
@@ -400,13 +408,19 @@
     width: 195px !important;
     max-width: 195px !important;
   }
-  #mapPage.hs-premium-map .fullmap-topbar { left: 217px !important; }
+  body #mapPage.hs-premium-map .fullmap-topbar { left: 217px !important; }
   #mapPage.hs-premium-map #hsWorldSettingsPanel { left: 217px !important; }
   #mapPage.hs-premium-map #fullMapSpeciesSelect {
     width: 122px !important;
     min-width: 122px !important;
     max-width: 122px !important;
   }
+}
+
+@media (min-width: 769px) and (max-width: 920px) {
+  /* No overlap with the right-hand province/mode controls on small tablets. */
+  body #mapPage.hs-premium-map .fullmap-topbar { left: 14px !important; top: 64px !important; }
+  body #mapPage.hs-premium-map #hsWorldSettingsPanel { left: 14px !important; top: 162px !important; }
 }
 
 @media (max-width: 768px) {
@@ -742,7 +756,7 @@
     const [successValue, successBasis] = (success?.textContent || '').split(' success · ');
     const value = successSort ? (successBasis ? successValue : '') : odds?.textContent.trim();
     const basis = successSort ? successBasis : firstCard.querySelector('.fm-card-basis')?.textContent.trim();
-    const label = successSort ? 'Highest hunter success' : 'Best draw odds';
+    const label = successSort ? 'Highest hunter success' : firstCard.classList.contains('hs-bc-state-revised')?'Historical draw odds':'Best draw odds';
     const labelText = basis ? `${label} · ${basis}` : label;
     const speciesText = species ? species.textContent.trim() : 'Top opportunity';
     const valueText = value || '—';

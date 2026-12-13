@@ -535,14 +535,14 @@
   }
 
   function oddsValue(row) {
-    const number = parseFloat(row && row['%']);
+    const number = row?.actual_results_match ? row.actual_draw_results?.[String(row.actual_draw_source_year)]?.first_choice_success_pct : null;
     if (!Number.isFinite(number)) return '—';
     if (number > 0 && number < 0.1) return `${number.toFixed(2)}%`;
     return `${number < 10 ? number.toFixed(1) : Math.round(number)}%`;
   }
 
   function renderLEHInspector(rows, zoneCount, zoneLoading=false) {
-    const unique = rows.slice().sort((a,b)=>(parseFloat(b['%'])||0)-(parseFloat(a['%'])||0)).slice(0,5);
+    const unique = rows.slice().sort((a,b)=>(b.actual_draw_results?.[String(b.actual_draw_source_year)]?.first_choice_success_pct??-1)-(a.actual_draw_results?.[String(a.actual_draw_source_year)]?.first_choice_success_pct??-1)).slice(0,5);
     const zoneNote = zoneLoading
       ? 'Draw results are ready. Loading mapped LEH zone overlay in the background…'
       : zoneCount

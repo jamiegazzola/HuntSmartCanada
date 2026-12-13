@@ -47,7 +47,7 @@ function bestOddsForMU(muDraws, species) {
     draws = draws.filter(d => species.has(d.Species));
   }
   if (!draws.length) return null;
-  return Math.max(...draws.map(d => d['%'] || 0));
+  return bcBestObservedOdds(draws);
 }
 
 function muFillColor(pct) {
@@ -118,7 +118,7 @@ function renderWMULayer(geojson) {
       const regionNum = parseInt(feature.properties.MU || '0');
       const draws = regionLookup[regionNum] || [];
       const filtered = mapSelSpecies.size > 0 ? draws.filter(d => mapSelSpecies.has(d.Species)) : draws;
-      const pct = filtered.length ? Math.max(...filtered.map(d => d['%'] || 0)) : null;
+      const pct = bcBestObservedOdds(filtered);
       const fill = muFillColor(pct);
       return {
         fillColor: fill,
@@ -142,7 +142,7 @@ function renderWMULayer(geojson) {
           });
           const draws = regionLookup[regionNum] || [];
           const filtered = mapSelSpecies.size > 0 ? draws.filter(d => mapSelSpecies.has(d.Species)) : draws;
-          const best = filtered.length ? Math.max(...filtered.map(d => d['%'] || 0)) : null;
+          const best = bcBestObservedOdds(filtered);
           const bestStr = best !== null ? fmt(best) + ' best odds' : 'No draws';
           layer.bindTooltip(
             '<strong style="font-size:13px">Region ' + regionNum + ' — ' + regionName + '</strong><br>' +
@@ -157,7 +157,7 @@ function renderWMULayer(geojson) {
             const rn = parseInt(l.feature.properties.MU || '0');
             const draws = regionLookup[rn] || [];
             const filtered = mapSelSpecies.size > 0 ? draws.filter(d => mapSelSpecies.has(d.Species)) : draws;
-            const pct = filtered.length ? Math.max(...filtered.map(d => d['%'] || 0)) : null;
+            const pct = bcBestObservedOdds(filtered);
             const fill = muFillColor(pct);
             l.setStyle({ fillColor: fill, fillOpacity: 0.85, color: '#2e2e2e', weight: 1, opacity: 0.7 });
           });
@@ -212,9 +212,9 @@ function selectMUOnMap(regionNum, regionName) {
     document.getElementById('mapSelDraws').innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:8px 0">No draws for this MU' + (mapSelSpecies.size>0?' with selected species':'') + '.</div>';
     viewBtn.style.display = 'none';
   } else {
-    draws.sort((a,b) => (b['%']||0) - (a['%']||0));
+    draws.sort((a,b) => (getBCDrawOdds(b).pct??-1) - (getBCDrawOdds(a).pct??-1));
     document.getElementById('mapSelDraws').innerHTML = draws.slice(0,8).map(r => {
-      const cls = oddsClass(r['%']);
+      const presentation=bcHuntPresentation(r), cls=getBCDrawOdds(r).pct===null?'':oddsClass(getBCDrawOdds(r).pct);
       const fr = computeHarvestAvg(r.yearly_fill_rates);
       const frStr = fr !== null ? `<span class="fill-badge ${fr>=50?'fill-high':fr>=25?'fill-mid':'fill-low'}" style="font-size:10px;padding:2px 6px">${fr}% success</span>` : '';
       const safeCode = (r.Code||'').replace(/'/g,"\\'");
@@ -223,10 +223,11 @@ function selectMUOnMap(regionNum, regionName) {
         <div style="flex:1;min-width:0">
           <div class="map-draw-species">${r.Species} — ${r.Class}</div>
           <div class="map-draw-season">${r.Season}</div>
-          ${frStr}
+          ${frStr||presentation.missingHarvest}
+          ${bcHuntStatusNote(r)}
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0">
-          <div class="map-draw-odds ${cls}">${fmt(r['%'])}</div>
+          <div class="map-draw-odds ${cls}">${presentation.title}</div><small>${presentation.sub}</small>
           <button onclick="openDrawDetailByKey('${safeCode}','${safeMU}')" style="font-size:9px;padding:2px 6px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:4px;color:var(--accent);cursor:pointer;white-space:nowrap">Details →</button>
         </div>
       </div>`;
@@ -238,8 +239,9 @@ function selectMUOnMap(regionNum, regionName) {
 
 function viewMapMUDraws() {
   if (!mapCurrentMU) return;
+  selFpZoneCodes.clear();
   selMUs.clear();
-  selMUs.add(parseInt(mapCurrentMU));
+  const region=window.HSMapResearch.regionForMU(mapCurrentMU)||String(mapCurrentMU);  if(region==='7'){selMUs.add('7A');selMUs.add('7B');}else selMUs.add(region);
   if (mapSelSpecies.size > 0) { selSpecies = new Set(mapSelSpecies); }
   showPage('draws');
   buildSpeciesChips();
@@ -265,7 +267,7 @@ function toggleMapSpecies(s) {
       const regionNum = parseInt(layer.feature.properties.MU || '0');
       const draws = regionLookup[regionNum] || [];
       const filtered = mapSelSpecies.size > 0 ? draws.filter(d => mapSelSpecies.has(d.Species)) : draws;
-      const pct = filtered.length ? Math.max(...filtered.map(d => d['%'] || 0)) : null;
+      const pct = bcBestObservedOdds(filtered);
       const fill = muFillColor(pct);
       layer.setStyle({ fillColor: fill, fillOpacity: 0.85, color: '#2e2e2e', weight: 1, opacity: 0.7 });
     });

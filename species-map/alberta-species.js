@@ -11,6 +11,7 @@ window.HUNTSMART_ALBERTA_SPECIES = [
   { key:'moose', label:'Moose (source review)', type:'pending', sourceUrl:'https://abmi.ca/abmi-home/data-resources/mapping-portal' },
   { key:'mule_deer', label:'Mule Deer (source review)', type:'pending', sourceUrl:'https://www.alberta.ca/aerial-wildlife-survey-reports' },
   { key:'white_tailed_deer', label:'White-tailed Deer (source review)', type:'pending', sourceUrl:'https://www.alberta.ca/aerial-wildlife-survey-reports' },
+  { key:'bighorn_sheep', label:'Bighorn Sheep', type:'pending', sourceUrl:'https://www.alberta.ca/bighorn-sheep-management' },
   { key:'goat_sheep_areas', label:'Mountain Goat & Sheep Areas (personal)', type:'personal_government_file',
     governmentFile:'MountainGoatAndSheepAreas.zip', sourceUrl:'https://extranet.gov.ab.ca/srd/geodiscover/srd_pub/LAT/FWDSensitivity/MountainGoatAndSheepAreas.zip', displayName:'Mountain goat and sheep sensitivity areas' },
   { key:'grizzly_bear', label:'Grizzly Bear Zones (personal)', type:'personal_government_file',

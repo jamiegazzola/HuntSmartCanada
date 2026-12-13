@@ -6,6 +6,15 @@ const path = require('node:path');
 const speciesDataPath = path.join('netlify', 'functions', 'species-data.mjs');
 let speciesData = fs.readFileSync(speciesDataPath, 'utf8');
 
+// Local research has already made the public aggregate endpoint explicit.
+// Re-running the production pipeline must not strip or rewrite newer tests.
+if (!speciesData.includes('authorizeSpeciesMap') && !speciesData.includes('SPECIES_MAP_PASSWORD_HASH')) {
+  const verify = fs.readFileSync(path.join('scripts','verify-private-species.mjs'),'utf8');
+  if (verify.includes('authorizeSpeciesMap') || verify.includes("test-only-private-map-secret")) throw new Error('Public endpoint has stale private verification tests');
+  console.log('Species data endpoint already public; no patch needed.');
+  process.exit(0);
+}
+
 const authImport = "import { authorizeSpeciesMap, speciesMapUnauthorized } from '../lib/species-private.mjs'\n";
 if (!speciesData.includes(authImport)) throw new Error('Species data auth import patch target is missing');
 speciesData = speciesData.replace(authImport, '');

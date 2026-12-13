@@ -1,0 +1,64 @@
+body.hs-unified-inspector-ready #hs-wmu-card,body.hs-unified-inspector-ready #hs-trophy-map-card{display:none!important}
+#hs-unified-wmu{width:clamp(304px,24vw,354px);box-sizing:border-box;padding:13px 14px;max-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--hs-legend-height,0px) - var(--hs-legend-gap,0px));overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#hs-unified-wmu[hidden]{display:none!important}
+#hs-unified-wmu .hs-wmu-heading{margin:0}
+#hs-unified-title{font-size:16px;font-weight:650}
+.hs-u-subhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:6px;font-size:12px;color:#e1eae1}
+#hs-unified-region{font-size:11px;color:#b2c2b5;text-align:right}
+#hs-unified-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:9px 0}
+#hs-unified-tabs button,.hs-u-periods button{border:0;background:#28352d;color:#e5ede6;border-radius:7px;min-height:31px;font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+#hs-unified-tabs button[aria-pressed=true],.hs-u-periods button[aria-pressed=true]{background:#527b56;color:white}
+#hs-unified-tabs button:disabled{opacity:.4;cursor:default}
+#hs-unified-content{display:grid;gap:8px}
+.hs-u-periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.hs-u-periods button,.hs-u-periods .hs-u-select{font-size:11px;min-height:29px;height:29px;padding:0 3px}
+.hs-u-context{color:#b9c9bd;font-size:11px;line-height:1.35}
+.hs-u-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hs-u-stat{min-width:0;text-align:left;border:1px solid transparent;background:#233027;border-radius:8px;color:#f1f5ee;padding:9px 10px;font:inherit}
+button.hs-u-stat{cursor:pointer}
+.hs-u-stat[aria-pressed=true]{background:#294333;border-color:#78997c}
+.hs-u-stat strong,.hs-u-trophy-summary>strong{display:block;font-size:21px;font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums}
+.hs-u-stat span,.hs-u-trophy-summary>span{display:block;margin-top:4px;font-size:11px;color:#b9c9bd;line-height:1.3}
+.hs-u-line{display:flex;justify-content:space-between;gap:6px;color:#bdcbbf;font-size:12px;align-items:baseline}
+.hs-u-line strong{color:#f0f4ef;font-variant-numeric:tabular-nums}
+.hs-u-chart{border-top:1px solid #39473b;padding-top:6px}
+.hs-u-chart-title{display:block;color:#dce9de;font-size:11px;font-weight:600}
+.hs-u-chart svg{display:block;width:100%;height:auto;max-height:106px}
+.hs-u-select{width:100%;min-width:0;background:#26352b;color:#e8f0e8;border:1px solid #435747;border-radius:8px;height:32px;padding:0 9px;font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.hs-u-trophy-summary{background:#233027;padding:9px;border-radius:8px}
+.hs-u-trophy-summary>span{margin:0 0 5px}
+.hs-u-trophy-summary>.hs-u-grid{border-top:1px solid #405043;margin-top:7px;padding-top:5px}
+.hs-u-trophy-summary .hs-u-stat{padding:4px}
+.hs-u-trophy-summary .hs-u-stat strong{font-size:18px}
+.hs-u-split{height:14px;display:flex;overflow:hidden;border-radius:5px}
+.hs-u-leh{background:#c2ad73}.hs-u-gos{background:#639b73}
+.hs-u-inspections{display:grid;font-size:11px;color:#d2e0d5;gap:4px}
+.hs-u-inspection-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;text-align:right;padding:4px 0;border-bottom:1px solid #344237}
+.hs-u-inspection-row span:first-child{text-align:left}
+#hs-unified-wmu .hs-u-source{margin:0;padding-top:5px}
+#hs-unified-wmu .hs-u-source a{display:block;margin-top:5px}
+@media(max-height:650px) and (min-width:769px){#hs-unified-wmu{padding:9px 11px}#hs-unified-content{gap:5px}.hs-u-stat{padding:6px 8px}.hs-u-chart svg{max-height:78px}}
+@media(max-width:768px){body.hs-species-has-tabs #hs-unified-wmu{top:auto;left:9px;right:9px;width:auto;bottom:calc(var(--hs-species-tab-height,62px) + 24px + var(--hs-legend-height,0px) + var(--hs-legend-gap,0px))!important;max-height:calc(100dvh - var(--hs-species-tab-height,62px) - 210px - var(--hs-legend-height,0px) - var(--hs-legend-gap,0px))!important;padding:9px 12px}#hs-unified-content{gap:5px}.hs-u-stat{padding:5px 8px}.hs-u-stat strong{font-size:19px}.hs-u-chart svg{max-height:72px}#hs-unified-tabs{margin:6px 0}}
+
+/* Small screens or expanded methodology may need scrolling; never conceal the affordance. */
+#hs-unified-wmu::-webkit-scrollbar{display:block;width:5px;height:5px}
+#hs-unified-wmu::-webkit-scrollbar-thumb{background:#617467;border-radius:5px}
+
+.hs-u-leh-views{display:grid;gap:3px}
+.hs-u-leh-views button{min-width:0;border:0;border-radius:6px;background:#26342b;color:#dce8dd;padding:6px 2px;font:600 10px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.hs-u-leh-views button[aria-pressed=true]{background:#527b56;color:#fff}
+.hs-u-zone-layout{display:grid;grid-template-columns:minmax(90px,.85fr) minmax(0,1.15fr);gap:6px;align-items:center}
+.hs-u-donut{width:100%;max-height:146px;display:block}
+.hs-u-zone-legend{display:grid;gap:2px;max-height:178px;overflow:auto}
+.hs-u-zone-row{display:grid;grid-template-columns:8px 1fr auto auto;gap:4px;align-items:center;text-align:left;border:0;background:transparent;color:#e4eee5;padding:4px 3px;border-radius:5px;font:inherit;font-size:10px;cursor:pointer}
+.hs-u-zone-row[aria-pressed=true]{background:#304638}
+.hs-u-zone-row i{width:8px;height:8px;border-radius:2px}
+.hs-u-zone-share{color:#b8c8ba;font-variant-numeric:tabular-nums}
+
+/* Dark scrollbars for every scrollable map control and inspector descendant. */
+.hs-map-toolbar,.hs-map-toolbar *, .hs-wmu-card,.hs-wmu-card *{scrollbar-width:thin;scrollbar-color:#42564a #18221c;color-scheme:dark}
+body .hs-map-toolbar::-webkit-scrollbar,body .hs-map-toolbar *::-webkit-scrollbar,body .hs-wmu-card::-webkit-scrollbar,body .hs-wmu-card *::-webkit-scrollbar{display:block;width:5px;height:5px}
+body .hs-map-toolbar::-webkit-scrollbar-track,body .hs-map-toolbar *::-webkit-scrollbar-track,body .hs-wmu-card::-webkit-scrollbar-track,body .hs-wmu-card *::-webkit-scrollbar-track{background:#18221c;border-radius:5px}
+body .hs-map-toolbar::-webkit-scrollbar-thumb,body .hs-map-toolbar *::-webkit-scrollbar-thumb,body .hs-wmu-card::-webkit-scrollbar-thumb,body .hs-wmu-card *::-webkit-scrollbar-thumb{background:#42564a;border-radius:5px}
+body.hs-zone-research-active #hs-metric-legend,body.hs-zone-research-active #hs-trophy-legend{display:none!important}
+.hs-zone-map-label{background:#19251e; border:1px solid #b6c7b7;border-radius:6px;padding:3px 7px;text-shadow:0 1px 2px #000;box-shadow:0 2px 4px #0006}

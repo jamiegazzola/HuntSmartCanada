@@ -11,6 +11,22 @@
     console.error('HuntSmart compact map controls were not found.');
     return;
   }
+  // The four mutually exclusive legends can wrap differently by species and
+  // viewport. Reserve their actual height so the map inspector never covers them.
+  const legends=[...document.querySelectorAll('#hs-metric-legend,#hs-history-legend,#hs-modern-legend,#hs-bear-legend,#hs-grizzly-legend,#hs-trophy-legend')];
+  const syncLegendSpace=()=>{
+    const height=Math.ceil(Math.max(0,...legends.filter(el=>!el.hidden&&getComputedStyle(el).display!=='none').map(el=>el.getBoundingClientRect().height)));
+    document.documentElement.style.setProperty('--hs-legend-height',height+'px');
+    document.documentElement.style.setProperty('--hs-legend-gap',height?'10px':'0px');
+  };
+  if(typeof ResizeObserver!=='undefined'){
+    const observer=new ResizeObserver(syncLegendSpace);
+    legends.forEach(el=>observer.observe(el));
+  }
+  const legendVisibility=new MutationObserver(syncLegendSpace);
+  legends.forEach(el=>legendVisibility.observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true}));
+  window.addEventListener('resize',syncLegendSpace,{passive:true});
+  syncLegendSpace();
   const node=(tag,cls,text)=>{
     const el=document.createElement(tag);
     if(cls)el.className=cls;
@@ -37,18 +53,15 @@
     provinceStatus.textContent='';
   });
   const modes=node('div','hs-toolbar-modes');
-  const provinceWrap=node('div','hs-province-wrap');
-  const provinceToggle=node('button','hs-province-toggle','BC');
-  provinceToggle.type='button';
-  provinceToggle.setAttribute('aria-label','Switch to Alberta');
-  // Single-tap province switch: no dropdown, arrow or extra overlay.
+  // BC-only distribution. Keep a noninteractive geographic label.
   province.hidden=true;
   province.style.display='none';
-  provinceWrap.append(provinceToggle);
+  const provinceLabel=node('span','hs-province-label','BC');
+  provinceLabel.setAttribute('aria-label','British Columbia');
   const backToMaps=node('a','hs-map-back','← Back');
-  backToMaps.href='/?map=interactive';
+  backToMaps.href='/interactive-map/';
   backToMaps.setAttribute('aria-label','Back to HuntSmart app');
-  header.append(backToMaps,species,provinceWrap);
+  header.append(backToMaps,species,provinceLabel);
 
   const settingsWrap=node('div','hs-settings-wrap');
   const settingsToggle=node('button','hs-settings-toggle');
@@ -70,8 +83,10 @@
 
   // Preserve the existing mode buttons and their event listeners.
   era.appendChild(success);
+  const trophy=document.getElementById('hs-trophy-toggle');if(trophy)era.appendChild(trophy);
   modes.append(era,settingsWrap);
   toolbar.append(header,modes,provinceStatus);
+  const trophyTools=document.getElementById('hs-trophy-tools');if(trophyTools)toolbar.append(trophyTools);
   const sheepFilterRow=document.getElementById('hs-sheep-filter-row');
   if(sheepFilterRow)toolbar.append(sheepFilterRow);
   // Keep metric and reporting years together under the map modes; the years
@@ -85,8 +100,9 @@
     successTools.setAttribute('role','group');
     successTools.setAttribute('aria-label','Hunter success map settings');
     const yearStatus=document.getElementById('hs-year-status');
-    const lookup=document.getElementById('hs-wmu-lookup');
-    successTools.append(metricSwitch,yearTrigger,yearStatus,lookup);
+    const yearPresets=yearPanel.querySelector('.hs-year-presets');
+    successTools.append(metricSwitch,yearPresets,yearStatus);
+    yearTrigger.hidden=true;
     metricHead?.remove();
     toolbar.append(successTools,yearPanel);
     yearTrigger.setAttribute('aria-expanded','false');
@@ -98,7 +114,7 @@
       yearTrigger.setAttribute('aria-expanded',String(yearPanel.classList.contains('is-open')));
     });
     document.addEventListener('pointerdown',event=>{
-      if(!yearPanel.contains(event.target)&&!yearTrigger.contains(event.target))closeYears();
+      if(!yearPanel.contains(event.target)&&!successTools.contains(event.target))closeYears();
     });
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape')closeYears();
@@ -111,25 +127,6 @@
     document.getElementById('hs-year-close')?.addEventListener('click',closeYears);
   }
   // Terrain stays an independent floating control, outside the compact toolbar.
-  const current=()=>document.getElementById('province-alberta')?.getAttribute('aria-pressed')==='true'?'AB':'BC';
-  const refreshProvince=()=>{
-    const chosen=current();
-    provinceToggle.textContent=chosen;
-    provinceToggle.setAttribute('aria-label',chosen==='BC'?'Switch to Alberta':'Switch to British Columbia');
-  };
-  refreshProvince();
-  provinceToggle.addEventListener('click',()=>{
-    const next=current()==='BC'?'province-alberta':'province-bc';
-    document.getElementById(next)?.click();
-    settings.hidden=true;settingsToggle.setAttribute('aria-expanded','false');
-  });
-  for(const id of ['province-bc','province-alberta']){
-    document.getElementById(id)?.addEventListener('click',()=>{
-      refreshProvince();
-      refreshSpeciesLabel();
-      provinceStatus.textContent=current()==='AB'?'Switched to Alberta.':'Switched to British Columbia.';
-    });
-  }
   settingsToggle.addEventListener('click',()=>{
     const expanded=settings.hidden;
     settings.hidden=!expanded;

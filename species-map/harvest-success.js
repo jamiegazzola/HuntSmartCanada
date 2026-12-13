@@ -8,7 +8,7 @@
   const OFFICIAL_SOURCE='/species-map/data/verified/bc-official-harvest-wmu-2020-2024.json?v=validated-20261119';
   // Read only the selected government's species category instead of downloading
   // the entire ~916 KB provincial archive whenever Success is opened.
-  const HISTORY_SOURCE=code=>'/species-map/data/verified/harvest-history-'+code.toLowerCase()+'.json?v=validated-20261119';
+  const HISTORY_SOURCE=code=>'/species-map/data/verified/harvest-history-'+code.toLowerCase()+'.json?v=research-20261206';
   const SOURCE_SHA='e433ed8fc5a9af0db38b190ee068cb48495d9a4a201613c86db13d63a3ade45e';
 
   // Explicit WILD compulsory inspections are evidence of kills, not a hunter-success denominator.
@@ -49,6 +49,8 @@
           // Store by licence year: never place modern kills on a historical year.
           add(species+'|*|'+wmu+'|'+year,n);
           add(species+'|'+subtype+'|'+wmu+'|'+year,n);
+          add(species+'|*|'+wmu+'|'+year+'|'+mode,n);
+          add(species+'|'+subtype+'|'+wmu+'|'+year+'|'+mode,n);
           units.add(wmu);
         }
         inspectionCounts=counts;inspectionUnits=units;
@@ -137,19 +139,74 @@
   const EXACT=new Set(['mule_deer','white_tailed_deer','elk','moose',
     'mountain_goat','wild_sheep','caribou','grizzly_bear','black_bear','wood_bison',
     'lynx','bobcat','cougar','wolf']);
-  const classes=[{max:9,color:'#468f58'},{max:19,color:'#a3b950'},
-    {max:29,color:'#dfcb58'},{max:39,color:'#e28d42'},
-    {max:Infinity,color:'#c45145'}];
-  // The general 40%+ bin hides real variation among coastal elk WMUs.
-  // Fixed 20-point bins keep the high-success elk map comparable across years.
-  const elkSuccessClasses=[{max:19,color:'#468f58'},{max:39,color:'#a3b950'},
-    {max:59,color:'#dfcb58'},{max:79,color:'#e28d42'},
-    {max:Infinity,color:'#c45145'}];
+  // Fixed, species-calibrated thresholds. Red always represents higher values.
+  // Use exclusive upper bounds so the map and legend agree at decimal boundaries.
+  const successColors=['#468f58','#a3b950','#dfcb58','#e28d42','#c45145','#932e38','#681b48'];
+  function makeSuccessScale(bounds){
+    return [...bounds,Infinity].map((max,i)=>({
+      max,color:successColors[i],
+      label:i===0?'0–<'+max+'%':Number.isFinite(max)?bounds[i-1]+'–<'+max+'%':bounds[i-1]+'%+'
+    }));
+  }
+  const classes=makeSuccessScale([10,20,30,40]);
+  // Additional warm hues separate the high end of long-tailed numerical metrics.
+  // Keep the original five colours and preserve red as the high-value convention.
+  const volumeColors=['#468f58','#a3b950','#dfcb58','#e28d42','#c45145','#f04456','#b52d66','#791c49','#541533'];
+  const sheepSuccessClasses=makeSuccessScale([5,10,15,25,40,60]);
+  const muleSuccessClasses=makeSuccessScale([10,20,30,40,60]);
+
+  const elkSuccessClasses=makeSuccessScale([20,40,60,80]);
+  const rockySuccessClasses=makeSuccessScale([5,10,15,20,30]);
+  const lowSuccessClasses=makeSuccessScale([5,10,15,25]);
+  function successScale(){
+    if(elkPolicy.isRocky(key()))return rockySuccessClasses;
+    if(elkPolicy.isRoosevelt(key())||key()==='wood_bison')return elkSuccessClasses;
+    if(code()==='SHEE')return sheepSuccessClasses;
+    if(code()==='DEMU')return muleSuccessClasses;
+    if(['CARI','WOLF','COUG'].includes(code()))return lowSuccessClasses;
+    return classes;
+  }
   const INSPECTION_EVIDENCE_COLOR='#879bb2';
   const densityClasses=[{max:1,color:'#468f58'},{max:3,color:'#a3b950'},
     {max:10,color:'#dfcb58'},{max:30,color:'#e28d42'},
     {max:Infinity,color:'#c45145'}];
+  // Fixed rounded breakpoints based on the 2015–2024 geographic distribution.
+  // Absolute totals use independent fixed thresholds; they do not scale with years.
+  const metricLabels={success:'Hunter success %',harvest:'Annual harvest',total:'Total harvest',hunters:'Annual hunters',density:'Hunter density',effort:'Days per harvest'};
+  const metricBounds={
+    MOOS:[[3,9,18,38,75,150,300],[30,90,180,380,750,1500,4000,10000],[40,75,135,250,500,1000],[1,3,5,10,20,40],[30,50,65,100,200,400]],
+    GOAT:[[0.5,1,2,4,8,16],[3,8,20,45,100,200,500],[3,6,10,20,40,80],[0.08,0.15,0.25,0.5,1,2],[17,23,30,40,80,160]],
+    SHEE:[[0.5,1.5,2.5,5.5,12,25],[2,13,26,55,125,250,750],[4,9,27,50,100,200],[0.1,0.25,0.5,1.4,2.5],[40,60,80,110,220,440]],
+    CARI:[[0.5,1,4,8,12],[2,6,23,67,150,350],[4,14,38,50],[0.05,0.24,0.36,0.42,0.8],[40,50,80,200]],
+    ROCKY:[[1,4,10,22,50,100,200],[6,35,100,220,500,1000,2500,6000],[15,55,130,300,600,1200],[0.4,2,5,14,28,50],[45,85,130,185,350]],
+    COAST:[[3,4,8,20,40],[26,40,84,200,400,1000],[5,8,18,28,60],[0.13,0.23,0.4,1.2,2.5],[8,11,14,21]],
+    DEMU:[[3,12,40,125,250,500,1000],[30,120,400,1250,2500,5000,10000,25000],[30,95,230,575,1200,2400],[1,3,11,27,50,80],[22,29,46,90,180,360,720]],
+    DEWT:[[1.5,7,28,80,160,320,640],[11,65,280,770,1500,3000,6000,15000],[20,65,200,440,900,1800],[0.65,2.5,10,21,42,80],[25,40,60,120,240,480]],
+    BEAB:[[3.5,8.5,15,27,55,110],[27,84,150,275,550,1100,2500,5000],[14,33,68,135,270,540],[0.3,1.2,3,6,12],[17,23,32,42,84,168]],
+    WOLF:[[.5,1.5,3,6],[2,8,25,55],[12,21,36,65],[.25,.75,1.6,2.7],[50,85,135,240]],
+    COUG:[[.2,.4,1,2],[1,2,8,18],[3,4.5,7,14],[.1,.22,.36,.7],[30,60,90,130]]
+  };
   let mapMetric='success';
+  const metricIndex={harvest:0,total:1,hunters:2,density:3,effort:4};
+  function mapScale(){
+    if(mapMetric==='success')return successScale();
+    const group=elkPolicy.isRocky(key())?'ROCKY':elkPolicy.isRoosevelt(key())?'COAST':code();
+    const bounds=metricBounds[group]?.[metricIndex[mapMetric]]||[[1,5,15,40],[5,25,100,400],[5,20,50,150],[1,3,10,30],[10,20,40,80]][metricIndex[mapMetric]];
+    return [...bounds,Infinity].map((max,i)=>({max,color:volumeColors[i],label:i===0?'0–<'+max:Number.isFinite(max)?bounds[i-1]+'–<'+max:bounds[i-1]+'+'}));
+  }
+  const mapSummaryCache=new Map();
+  function mapSummary(id){
+    if(!mapSummaryCache.has(id))mapSummaryCache.set(id,summarizeHistory(selectedYears().map(y=>annualRecord(id,y))));
+    return mapSummaryCache.get(id);
+  }
+  function mapValue(id,record){
+    if(excludedForSpecies(id))return null;
+    if(mapMetric==='success')return record?.reliable?record.rate:null;
+    const s=mapSummary(id);
+    if(mapMetric==='total')return s.totalHarvest;
+    if(mapMetric==='density'){const a=areaByWmu.get(id);return Number.isFinite(a)&&a>0&&present(s.hunters)?s.hunters/a*100:null;}
+    return s[mapMetric];
+  }
   // Approximate spherical area of mapped WMU polygons, not accessible hunting land.
   // Use original long/lat polygon edges where available, and do not count holes.
   const EARTH_RADIUS_KM=6371.0088;
@@ -188,15 +245,13 @@
   function updateMetricControls(){
     document.querySelectorAll?.('[data-hs-metric]')?.forEach(button=>
       button.setAttribute('aria-pressed',String(button.dataset.hsMetric===mapMetric)));
+    const picker=document.getElementById('hs-harvest-metric');if(picker)picker.value=mapMetric;
     const legendNode=document.getElementById('hs-metric-legend');
     if(legendNode){
-      const isElk=elkPolicy.isElk(key())||key()==='wood_bison';
-      const labels=mapMetric==='success'?
-        (isElk?['0–19%','20–39%','40–59%','60–79%','80%+']:
-          ['0–9%','10–19%','20–29%','30–39%','40%+']):
-        ['0–1','1–3','3–10','10–30','30+'];
-      const scale=mapMetric==='success'?(isElk?elkSuccessClasses:classes):densityClasses;
-      legendNode.replaceChildren();
+      const scale=mapScale(),labels=scale.map(x=>x.label);
+      const heading=document.createElement('strong');heading.className='hs-harvest-legend-title';
+      heading.textContent=metricLabels[mapMetric]+(mapMetric==='density'?' / 100 km²':'')+' · '+selectedYearLabel();
+      legendNode.replaceChildren();legendNode.append(heading);
       labels.forEach((name,i)=>{
         const span=document.createElement('span');
         const swatch=document.createElement('i');
@@ -208,7 +263,7 @@
       unavailable.className='hs-elk-data-note';
       const grey=document.createElement('i');
       grey.style.backgroundColor=UNCOMPARABLE_WMU_COLOR;
-      unavailable.append(grey,document.createTextNode('Insufficient or missing estimates'));
+      unavailable.append(grey,document.createTextNode(mapMetric==='success'?'Insufficient or missing estimates':'Missing estimates'));
       legendNode.append(unavailable);
       if(mapMetric==='success'&&documentedWithoutRate()>0){
         const item=document.createElement('span');
@@ -234,7 +289,7 @@
           'Interior WMUs · all elk, not Rocky-only';
         legendNode.append(note);
       }
-      legendNode.setAttribute('aria-label',mapMetric==='success'?'Success rate legend':'Annual estimated hunters per 100 square kilometres legend');
+      legendNode.setAttribute('aria-label',metricLabels[mapMetric]+' legend');
       legendNode.hidden=!enabled||!active();
     }
   }
@@ -244,18 +299,13 @@
   const detail=document.getElementById('hs-harvest-detail');
   const legend=document.getElementById('hs-harvest-legend');
   if(!btn||!control||!period||!detail||!legend) throw Error('Hunter success controls missing');
-  const wmuLookup=document.getElementById('hs-wmu-lookup');
-  const wmuQuery=document.getElementById('hs-wmu-query');
-  const wmuLookupStatus=document.getElementById('hs-wmu-lookup-status');
-  let lookupIds=new Set();
   let context=null,enabled=false,layer=null,info=null,renderSerial=0,yearsLoading=false;
-  let openedFromLookup=false;
   let boundaries=null,pendingBoundaries=null,official=null,pendingOfficial=null;
   let sheepAge=null,pendingAge=null,selectedSpecies=null;
   let history=null;
   const historyByCode=new Map(),pendingHistoryByCode=new Map();
   let sampleCache=new Map(),cachedYears=null,cachedYearsKey=null;
-  const resetStats=()=>{sampleCache.clear();cachedYears=null;cachedYearsKey=null;};
+  const resetStats=()=>{sampleCache.clear();mapSummaryCache.clear();cachedYears=null;cachedYearsKey=null;};
   let selectedWmu=null,pendingUnitRestore=null;
   function restoreUnitAfterModeSwitch(){
     if(!pendingUnitRestore)return;
@@ -264,78 +314,139 @@
     if(excludedForSpecies(id))return;
     selectedWmu=id;
     renderWmuCard(id);
-    chartYear=null;
-    drawTrend();
     refreshStyle();
   }
 
-  let chartRange='all',chartYear=null;
-  function chartRows(id){
-    if(excludedForSpecies(id))return [];
-    const archive=modeArchive()[id]||{};
-    const available=availableYears(),last=available.at(-1)||2024;
-    const start=chartRange==='all'?-Infinity:last-(chartRange==='5'?4:9);
-    // Only reported observations, missing years stay gaps.
-    return available.filter(year=>year>=start).map(year=>{
-      const values=yearlyEstimate(id,year);
-      const ok=Array.isArray(values)&&Number.isFinite(values[0])&&values[0]>0&&Number.isFinite(values[1])&&values[1]>=0&&values[1]<=values[0];
-      return {year,hunters:ok?values[0]:null,harvest:ok?values[1]:null,rate:ok?100*values[1]/values[0]:null};
-    });
+  let chartRange='10',chartYear=null,chartMetric='rate';
+  const present=v=>Number.isFinite(v)&&v>=0;
+  const metricNames={rate:'Hunter success %',harvest:'Harvest',hunters:'Hunters',effort:'Hunter days / harvest',density:'Hunters / 100 km²'};
+  const format=(v,d=0)=>present(v)?v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+  const rateText=v=>present(v)?format(v,1)+'%':'—';
+  const total=(rows,field)=>rows.reduce((n,r)=>n+r[field],0);
+  function annualRecord(id,year){
+    const v=yearlyEstimate(id,year);
+    const hunters=present(v?.[0])?v[0]:null,harvest=present(v?.[1])?v[1]:null;
+    // LEH archives have a different tuple contract: no assumption about days.
+    const days=huntMode()==='combined'&&present(v?.[2])?v[2]:null;
+    const comparable=hunters!==null&&hunters>0&&harvest!==null&&harvest<=hunters;
+    const area=areaByWmu.get(id);
+    return {year,hunters,harvest,days,comparable,density:hunters!==null&&Number.isFinite(area)&&area>0?hunters/area*100:null,
+      rate:comparable?100*harvest/hunters:null,
+      effort:days!==null&&harvest>0?days/harvest:null};
   }
+  function unitHistory(id){
+    if(excludedForSpecies(id))return [];
+    const years=new Set(Object.keys(modeArchive()[id]||{}).filter(y=>/^\d{4}$/.test(y)).map(Number));
+    if(huntMode()==='combined'&&rows()?.[id]?.y)years.add(2024);
+    return [...years].sort((a,b)=>a-b).map(y=>annualRecord(id,y))
+      .filter(r=>r.hunters!==null||r.harvest!==null||r.days!==null);
+  }
+  function chartRows(history){
+    if(!history.length)return [];
+    const latest=history.at(-1).year;
+    const start=chartRange==='all'?history[0].year:latest-(chartRange==='5'?4:9);
+    const byYear=new Map(history.map(r=>[r.year,r]));
+    return Array.from({length:latest-start+1},(_,i)=>byYear.get(start+i)||{year:start+i,hunters:null,harvest:null,days:null,rate:null,effort:null,comparable:false});
+  }
+  function summarizeHistory(data){
+    const harvest=data.filter(r=>r.harvest!==null);
+    const hunters=data.filter(r=>r.hunters!==null);
+    const days=data.filter(r=>r.days!==null);
+    const rate=data.filter(r=>r.comparable);
+    const effort=data.filter(r=>r.days!==null&&r.harvest!==null);
+    const h=total(rate,'hunters'),k=total(rate,'harvest'),ek=total(effort,'harvest');
+    return {
+      rate:h>0?100*k/h:null,
+      rateHunters:h,
+      harvest:harvest.length?total(harvest,'harvest')/harvest.length:null,
+      hunters:hunters.length?total(hunters,'hunters')/hunters.length:null,
+      effort:ek>0?total(effort,'days')/ek:null,
+      totalHarvest:harvest.length?total(harvest,'harvest'):null,
+      totalDays:days.length?total(days,'days'):null,
+      coverage:[rate.length,harvest.length,hunters.length,effort.length],
+      reported:data.filter(r=>r.hunters!==null||r.harvest!==null||r.days!==null).length
+    };
+  }
+  function writeCard(id,value){const node=document.getElementById(id);if(node)node.textContent=value;}
   function drawTrend(){
     const root=document.getElementById('hs-trend-chart'),readout=document.getElementById('hs-trend-readout');
     if(!root||!readout||!selectedWmu)return;
+    const history=unitHistory(selectedWmu),data=chartRows(history),s=summarizeHistory(data);
+    const year=chartYear??history.at(-1)?.year;
+    const annual=year?annualRecord(selectedWmu,year):{};
+    const chooser=document.getElementById('hs-wmu-year');
+    if(chooser){
+      const years=[...new Set([...history.map(r=>r.year),...(year?[year]:[])])].sort((a,b)=>b-a);
+      const options=years.map(y=>'<option value="'+y+'">'+y+(history.some(r=>r.year===y)?'':' · unavailable')+'</option>').join('');
+      if(chooser.dataset.years!==options){chooser.innerHTML=options;chooser.dataset.years=options;}
+      chooser.value=year?String(year):'';chooser.disabled=!years.length;
+    }
+    writeCard('hs-wmu-rate',rateText(annual.rate));
+    writeCard('hs-wmu-harvest',format(annual.harvest));
+    writeCard('hs-wmu-hunters',format(annual.hunters));
+    writeCard('hs-wmu-effort',format(annual.effort,1));
+    const annualNotes=[];
+    if(!year)annualNotes.push('No reported annual figures.');
+    else if(!history.some(r=>r.year===year))annualNotes.push('No report for the selected year.');
+    else{
+      if(annual.rate!==null&&annual.hunters<10)annualNotes.push('Small sample — '+format(annual.hunters)+' estimated hunter'+(annual.hunters===1?'':'s')+'.');
+      if(annual.rate===null)annualNotes.push(annual.hunters===0?'Success unavailable: zero reported hunters.':annual.harvest>annual.hunters&&annual.hunters!==null?'Success unavailable: harvest exceeds hunters.':'Success unavailable: missing hunter or harvest estimate.');
+      if(annual.harvest===0)annualNotes.push('Zero harvest; days / harvest is undefined.');
+    }
+    writeCard('hs-wmu-annual-note',annualNotes.join(' '));
     document.querySelectorAll('[data-trend-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trendRange===chartRange)));
-    const data=chartRows(selectedWmu),valid=data.filter(v=>v.rate!==null);
-    if(!valid.length){root.textContent='No comparable yearly figures for this unit.';readout.textContent='';return;}
-    const selected=valid.find(v=>v.year===chartYear)||valid.at(-1);
-    chartYear=selected.year;
-    const W=300,H=160,L=30,R=37,T=12,B=25;
-    const x=y=>L+(y-data[0].year)/Math.max(1,data.at(-1).year-data[0].year)*(W-L-R);
-    const rmax=Math.max(20,Math.ceil(Math.max(...valid.map(v=>v.rate))/10)*10);
-    const hmax=Math.max(10,Math.ceil(Math.max(...valid.map(v=>v.hunters))/10)*10);
-    const yr=v=>T+(H-T-B)*(1-v/rmax),yh=v=>T+(H-T-B)*(1-v/hmax);
+    document.querySelectorAll('[data-trend-metric]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trendMetric===chartMetric)));
+    writeCard('hs-wmu-hist-rate',rateText(s.rate));
+    writeCard('hs-wmu-hist-harvest',format(s.harvest,1));
+    writeCard('hs-wmu-hist-hunters',format(s.hunters));
+    writeCard('hs-wmu-hist-effort',format(s.effort,1));
+    writeCard('hs-wmu-total-harvest',format(s.totalHarvest));
+    writeCard('hs-wmu-total-days',format(s.totalDays));
+    const historyNotes=[];
+    if(s.rate!==null){
+      if(s.rateHunters<(data.length>1?50:10))historyNotes.push('Small success sample — '+format(s.rateHunters)+' estimated hunter participations');
+      if(s.coverage[0]<data.length)historyNotes.push('Success uses '+s.coverage[0]+' of '+data.length+' years');
+    }else if(data.length)historyNotes.push('No comparable success records');
+    writeCard('hs-wmu-coverage',data.length?data[0].year+'–'+data.at(-1).year+' · '+s.reported+' of '+data.length+' years reported'+(historyNotes.length?' · '+historyNotes.join(' · '):''):'No historical reports');
+    writeCard('hs-trend-key',metricNames[chartMetric]+' by year');
+    const coverageIndex={rate:0,harvest:1,hunters:2,effort:3,density:2}[chartMetric];
+    const coverage=s.coverage[coverageIndex];
+    const valid=data.filter(r=>present(r[chartMetric]));
+    if(!valid.length){root.textContent='No comparable yearly figures for this statistic.';readout.textContent='';return;}
+    const W=300,H=142,L=36,R=12,T=12,B=24;
+    const x=y=>L+(data.length===1?.5:(y-data[0].year)/Math.max(1,data.at(-1).year-data[0].year))*(W-L-R);
+    const max=Math.max(1,...valid.map(r=>r[chartMetric]));
+    const step=10**Math.floor(Math.log10(max));
+    const ymax=Math.max(chartMetric==='rate'?10:1,Math.ceil(max/step)*step);
+    const y=v=>T+(H-T-B)*(1-v/ymax);
     const ns='http://www.w3.org/2000/svg';
     const el=(tag,props={},text)=>{const n=document.createElementNS(ns,tag);Object.entries(props).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n;};
-    const svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Annual resident hunter success and participation for WMU '+selectedWmu});
+    const svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':metricNames[chartMetric]+' for WMU '+selectedWmu});
     for(let i=0;i<=4;i++){
-      const y=T+(H-T-B)*i/4;
-      svg.append(el('line',{x1:L,x2:W-R,y1:y,y2:y,class:'hs-trend-grid'}));
-      svg.append(el('text',{x:L-5,y:y+3,'text-anchor':'end',class:'hs-trend-axis'},Math.round(rmax*(1-i/4))+'%'));
-      svg.append(el('text',{x:W-R+5,y:y+3,class:'hs-trend-axis'},String(Math.round(hmax*(1-i/4)))));
+      const yy=T+(H-T-B)*i/4;
+      svg.append(el('line',{x1:L,x2:W-R,y1:yy,y2:yy,class:'hs-trend-grid'}));
+      svg.append(el('text',{x:L-5,y:yy+3,'text-anchor':'end',class:'hs-trend-axis'},Number((ymax*(1-i/4)).toFixed(1))+(chartMetric==='rate'?'%':'')));
     }
     const labels=[data[0].year,Math.round((data[0].year+data.at(-1).year)/2),data.at(-1).year];
-    [...new Set(labels)].forEach(y=>svg.append(el('text',{x:x(y),y:H-5,'text-anchor':'middle',class:'hs-trend-axis'},String(y))));
-    for(const [field,mapper,cls] of [['hunters',yh,'hs-trend-hunters-line'],['rate',yr,'hs-trend-success-line']]){
-      let d='',lastSeen=false;
-      for(const v of data){
-        if(v[field]===null){lastSeen=false;continue;}
-        d+=(lastSeen?' L':' M')+x(v.year).toFixed(1)+' '+mapper(v[field]).toFixed(1);
-        lastSeen=true;
-      }
-      svg.append(el('path',{d,fill:'none',class:cls}));
-    }
-    const inspect=year=>{chartYear=year;drawTrend();};
-    valid.forEach(v=>{
-      const dot=el('circle',{cx:x(v.year),cy:yr(v.rate),r:v.year===selected.year?4:3,tabindex:0,role:'button',class:'hs-trend-point','aria-label':v.year+': '+v.rate.toFixed(1)+'% success, '+v.hunters+' estimated hunters'});
-      dot.addEventListener('click',()=>inspect(v.year));
-      dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(v.year);}});
+    [...new Set(labels)].forEach(yr=>svg.append(el('text',{x:x(yr),y:H-5,'text-anchor':'middle',class:'hs-trend-axis'},String(yr))));
+    let path='',last=false;
+    for(const r of data){const v=r[chartMetric];if(!present(v)){last=false;continue;}path+=(last?' L':' M')+x(r.year).toFixed(1)+' '+y(v).toFixed(1);last=true;}
+    svg.append(el('path',{d:path,fill:'none',class:'hs-trend-success-line'}));
+    const inspect=yr=>{chartYear=yr;drawTrend();};
+    for(const r of valid){
+      const dot=el('circle',{cx:x(r.year),cy:y(r[chartMetric]),r:r.year===year?4:valid.length>15?2.4:3,tabindex:0,role:'button',class:'hs-trend-point','aria-label':r.year+': '+format(r[chartMetric],chartMetric==='rate'||chartMetric==='effort'||chartMetric==='density'?1:0)+(chartMetric==='rate'?'%':'')+(chartMetric==='rate'&&r.hunters<10?' · Small sample: '+format(r.hunters)+' estimated hunters':'')});
+      dot.addEventListener('click',()=>inspect(r.year));
+      dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(r.year);}});
       svg.append(dot);
-    });
-    svg.append(el('line',{x1:x(selected.year),x2:x(selected.year),y1:T,y2:H-B,class:'hs-trend-cursor'}));
+    }
+    if(year>=data[0].year&&year<=data.at(-1).year)svg.append(el('line',{x1:x(year),x2:x(year),y1:T,y2:H-B,class:'hs-trend-cursor'}));
     root.replaceChildren(svg);
-    const chooser=document.createElement('select');
-    chooser.setAttribute('aria-label','Inspect season');
-    valid.forEach(v=>{const option=document.createElement('option');option.value=String(v.year);option.textContent=String(v.year);option.selected=v.year===selected.year;chooser.append(option);});
-    chooser.addEventListener('change',()=>inspect(Number(chooser.value)));
-    const text=document.createElement('span');
-    text.textContent=selected.rate.toFixed(1)+'% · '+Math.round(selected.hunters).toLocaleString()+' est. hunters · '+Math.round(selected.harvest).toLocaleString()+' est. harvested';
-    readout.replaceChildren(chooser,text);
+    readout.textContent=coverage+' of '+data.length+' years have matching '+(chartMetric==='rate'?'hunter / harvest':chartMetric==='effort'?'days / harvest':chartMetric)+' records.';
   }
 
   const storage=()=>{try{return window.localStorage}catch(_){return null}};
   const storedPeriod=storage()?.getItem('hs-success-period')||'ten';
-  period.value=['current','average','ten','all','custom'].includes(storedPeriod)?storedPeriod:'ten';
+  period.value=['current','average','ten','all','custom'].includes(storedPeriod)||/^\d{4}$/.test(storedPeriod)?storedPeriod:'ten';
   let customStart=Number(storage()?.getItem('hs-success-start'))||2015;
   let customEnd=Number(storage()?.getItem('hs-success-end'))||2024;
 
@@ -364,11 +475,11 @@
     for(const [id,unit] of Object.entries(archive)){
       if(excludedForSpecies(id))continue;
       for(const [year,v] of Object.entries(unit)){
-        if(/^\d{4}$/.test(year)&&Array.isArray(v)&&Number.isFinite(v[0])&&v[0]>0&&Number.isFinite(v[1])&&v[1]>=0)
+        if(/^\d{4}$/.test(year)&&Array.isArray(v)&&v.slice(0,huntMode()==='combined'?3:2).some(present))
           found.add(Number(year));
       }
     }
-    if(huntMode()==='combined'&&Object.entries(rows()||{}).some(([id,r])=>!excludedForSpecies(id)&&Array.isArray(r.y)&&r.y[0]>0&&r.y[1]>=0))found.add(2024);
+    if(huntMode()==='combined'&&Object.entries(rows()||{}).some(([id,r])=>!excludedForSpecies(id)&&Array.isArray(r.y)&&r.y.slice(0,3).some(present)))found.add(2024);
     yearsMemo=[...found].sort((a,b)=>a-b);
     yearsMemoCode=scopeKey;yearsMemoHistory=cacheToken;yearsMemoOfficial=official;
     return yearsMemo;
@@ -392,7 +503,7 @@
   function selectedYearLabel(){
     const yrs=selectedYears();
     if(!yrs.length)return 'No available years';
-    return yrs.length===1?String(yrs[0]):yrs[0]+'–'+yrs[yrs.length-1]+' pooled';
+    return yrs.length===1?String(yrs[0]):yrs[0]+'–'+yrs[yrs.length-1];
   }
   function selectedRow(id){
     if(excludedForSpecies(id))return null;
@@ -448,7 +559,7 @@
       const status=document.getElementById('hs-year-status');
       chip.textContent=yearsLoading?'Loading years…':label==='No available years'?'Years unavailable':label;
       chip.disabled=yearsLoading||!years.length;
-      chip.hidden=!enabled||!active();
+      chip.hidden=true;
       if(status)status.textContent=chip.hidden?'':yearsLoading?'Loading reporting years…':
         years.length?'Reporting years: '+label:'Reporting years unavailable.';
     }
@@ -464,6 +575,14 @@
       customEnd=Math.max(customStart,Math.min(max,customEnd));
       start.value=String(customStart);end.value=String(customEnd);
     }
+    const inline=document.getElementById('hs-harvest-inline-year');
+    if(inline){
+      const options='<option value="">Years</option>'+[...years].reverse().map(y=>'<option value="'+y+'">'+y+'</option>').join('')+'<option value="custom">Custom range</option>';
+      if(inline.dataset.years!==options){inline.innerHTML=options;inline.dataset.years=options;}
+      inline.value=historicalYear()?period.value:period.value==='custom'?'custom':'';
+      inline.disabled=yearsLoading||!years.length;inline.classList.toggle('is-selected',Boolean(inline.value));
+      const latest=document.querySelector('[data-hs-period="current"]');if(latest)latest.textContent=String(years.at(-1)||'Latest');
+    }
     const customControls=document.getElementById('hs-year-custom-controls');
     if(customControls)customControls.hidden=period.value!=='custom';
     for(const preset of ['current','average','ten','all','custom']){
@@ -473,21 +592,16 @@
   }
   const setDetail=text=>{detail.textContent=text;};
   function updateButton(){
-    btn.textContent=key()==='wood_bison'?'Success unavailable':'Success';
+    btn.textContent=key()==='wood_bison'?'Harvest unavailable':'Harvest';
     btn.title=key()==='wood_bison'?'Historical bison hunt areas cross WMUs; verified WMU success is unavailable.':'';
     btn.setAttribute('aria-pressed',String(enabled));
-    btn.setAttribute('aria-label',enabled?'Show species distribution':'Show hunter success by WMU');
+    btn.setAttribute('aria-label',enabled?'Harvest data by WMU selected':'Show harvest data by WMU');
   }
   function removeLayer(){
     ++renderSerial;
     yearsLoading=false;
     selectedWmu=null;
-    openedFromLookup=false;
-    if(wmuLookup){
-      wmuLookup.hidden=true;
-      wmuQuery.value='';
-      wmuLookupStatus.textContent='';
-    }
+    window.HUNTSMART_WMU_INSPECTOR?.clear('harvest');
     const card=document.getElementById('hs-wmu-card');
     if(card)card.hidden=true;
     const floatingLegend=document.getElementById('hs-metric-legend');
@@ -501,14 +615,15 @@
     const opacity=Math.max(0,Math.min(1,context.getOpacity()));
     layer.setStyle(feature=>{
       const id=String(feature.getProperty('wmu_id')||feature.getProperty('WMUNIT_NUM')||'');
+      if(window.HUNTSMART_WMU_INSPECTOR?.zoneFocusActive())return {fillColor:'#26342b',fillOpacity:.08*opacity,strokeColor:id===selectedWmu?'#e5e7da':'#a9aeae',strokeOpacity:(id===selectedWmu?.65:.20)*opacity,strokeWeight:id===selectedWmu?1.5:.65,zIndex:25,clickable:true};
+
       const excluded=excludedForSpecies(id);
       const record=excluded?null:unitStats(id);
-      const value=mapMetric==='success'?record?.rate:densityFor(id,record);
+      const value=excluded?null:mapValue(id,record);
       const documented=mapMetric==='success'&&recordedKills(id)>0;
-      const ok=!!record?.reliable&&Number.isFinite(value);
-      const classScale=mapMetric==='success'?
-        ((elkPolicy.isElk(key())||key()==='wood_bison')?elkSuccessClasses:classes):densityClasses;
-      const colour=classScale.find(x=>value<=x.max)?.color||'#c45145';
+      const ok=Number.isFinite(value);
+      const classScale=mapScale();
+      const colour=classScale.find(x=>value<x.max)?.color||classScale.at(-1).color;
       return {fillColor:ok?colour:documented?INSPECTION_EVIDENCE_COLOR:UNCOMPARABLE_WMU_COLOR,
         fillOpacity:(excluded?0:ok?0.76:documented?0.38:record?0.17:0.07)*opacity,
         strokeColor:id===selectedWmu?'#fff':ok?'#e5e7da':documented?'#c3d4e3':'#a9aeae',
@@ -533,36 +648,14 @@
       found.map(([name,v])=>name.slice(id.length+1)+' mean '+v[1]+
       ' years (n='+v[0]+')').join('; ')+'. Incomplete sample, not herd age.';
   }
-  function openWmu(id, fromLookup=false){
+  function openWmu(id){
     if(!id||excludedForSpecies(id))return;
     selectedWmu=id;
-    openedFromLookup=fromLookup;
-    if(wmuQuery){
-      wmuQuery.value=id;
-      wmuLookupStatus.textContent='';
-    }
     refreshStyle();
     renderWmuCard(id);
-    chartYear=null;
-    drawTrend();
-    if(fromLookup)document.getElementById('hs-wmu-title')?.focus();
   }
   function displayPopup(event){
     openWmu(String(event.feature.getProperty('wmu_id')||event.feature.getProperty('WMUNIT_NUM')||''));
-  }
-  function populateWmuLookup(collection){
-    if(!wmuLookup)return;
-    const ids=collection.features
-      .map(feature=>String(feature.properties.wmu_id||feature.properties.WMUNIT_NUM))
-      .filter(id=>!excludedForSpecies(id))
-      .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    lookupIds=new Set(ids);
-    document.getElementById('hs-wmu-options').replaceChildren(...ids.map(id=>{
-      const option=document.createElement('option');
-      option.value=id;
-      return option;
-    }));
-    wmuLookup.hidden=false;
   }
   function renderWmuCard(id){
     const s=unitStats(id);
@@ -570,15 +663,12 @@
     if(!card)return;
     const write=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value;};
     write('hs-wmu-title','WMU '+id);
-    write('hs-wmu-rate',s?.reliable?s.rate.toFixed(1)+'%':'—');
-    write('hs-wmu-harvest',s?Math.round(s.kills).toLocaleString():'—');
-    write('hs-wmu-hunters',s?Math.round(s.hunters).toLocaleString():'—');
     const density=densityFor(id,s);
-    write('hs-wmu-density',density===null?'—':density.toFixed(density<10?1:0));
+    const v=mapValue(id,s);
+    write('hs-wmu-map-metric',metricLabels[mapMetric]+': '+(mapMetric==='success'?rateText(v):format(v,mapMetric==='total'?0:1)));
     const requestedYears=selectedYears().length;
     const coverage=requestedYears>1?' · '+(s?.years||0)+' of '+requestedYears+' years reported':'';
-    write('hs-wmu-meta',label()+' · '+selectedYearLabel()+
-      (mapMetric==='density'?' · Hunter density':' · Hunter success')+coverage);
+    write('hs-wmu-meta',label()+' · '+(huntMode()==='leh'?'LEH survey estimates':'BC resident survey estimates · LEH + GOS')+' · Map: '+selectedYearLabel()+coverage);
     const inspected=recordedKills(id);
     const recordedNode=document.getElementById('hs-wmu-recorded');
     const inspectionSource=document.getElementById('hs-wmu-inspection-source');
@@ -600,11 +690,8 @@
     if(note)note.textContent=huntMode()==='leh'?
       'BC LEH survey estimates only. GOS and combined rates are unavailable. Only single-WMU hunts are mapped; sums across hunt codes represent hunter participations, not unique hunters.':
       'Combined resident estimates (LEH and GOS); original survey response counts are not supplied. Annual ratios may be volatile in low-volume units; not subspecies-specific.';
-    const huntersLabel=document.getElementById('hs-wmu-hunters-label');
-    if(huntersLabel)huntersLabel.textContent=huntMode()==='leh'?'LEH hunter participations':
-      requestedYears>1?'Est. hunter participations':'Est. hunters';
-    if(!s?.reliable)caveats.push(s?'Low estimated hunter volume or non-comparable harvest/hunter ratio. This is a presentation rule, not a statistical confidence interval.':'No comparable resident estimate for this period.');
-    if(!s?.reliable&&s?.kills>0)caveats.push('Estimated harvest is reported here even though this sample cannot support a comparable success rate. This does not mean zero harvest.');
+    if(!s?.reliable)caveats.push(s?'Map shading is muted for low estimated hunter volume or a non-comparable harvest/hunter ratio. Valid sidebar ratios remain visible with sample notes. This is a presentation rule, not a statistical confidence interval.':'No comparable resident estimate for the map period.');
+    if(!s?.reliable&&s?.kills>0)caveats.push('Muted map shading does not mean zero harvest.');
     if(elkPolicy.isElk(key()))caveats.push('BC provincial ELK harvest statistics combine Roosevelt and Rocky Mountain elk; the success rate is not subspecies-specific.');
     else if(!EXACT.has(key()))caveats.push('BC category: '+(NAMES[code()]||'unavailable')+'; not subspecies-specific.');
     if(elkPolicy.isRocky(key()))caveats.push('Regions 1 and 2 are excluded from the Rocky Mountain elk view. Interior all-elk figures are not confirmed Rocky Mountain elk success.');
@@ -612,12 +699,14 @@
     caveats.push(huntMode()==='leh'?
       'LEH estimates are by hunt code, aggregated only where each record refers to one WMU and has complete survey estimates. Hunter participation may count a person more than once across hunt codes.':
       'Combined resident harvest; not GOS-only, LEH draw, legal-ram or trophy odds.');
-    caveats.push('Hunter density uses mean annual estimated hunters divided by approximate mapped WMU area; this is a relative pressure proxy, not actual hunter locations or accessible hunting area.');
+    caveats.push('Historical success pools comparable hunter/harvest pairs; averages use available reports for each field. Effort pools days and harvest only where both are reported, including days from zero-harvest years. Missing values are not zero. Map period is independent of the sidebar history controls. Hunter density for the map period: '+(density===null?'unavailable':density.toFixed(1)+' annual hunters / 100 km²')+'. Density is a relative pressure proxy, not actual hunter locations or accessible hunting area.');
     if(selectedYears().some(y=>y<2024))caveats.push('Historical years use current WMU shapes. Boundaries, regulations and reporting methods may differ.');
     const age=ageSummary(id);
     if(age)caveats.push(age);
     write('hs-wmu-caveats',caveats.join(' '));
     card.hidden=false;
+    drawTrend();
+    window.HUNTSMART_WMU_INSPECTOR?.open('harvest',id,key(),'bc');
   }
   async function loadOfficial(){
     if(official)return;
@@ -692,6 +781,11 @@
   }
   function summary(){
     const type=code(),n=reliableCount(),date=selectedYearLabel();
+    if(mapMetric!=='success'){
+      const ids=new Set([...Object.keys(modeArchive()),...Object.keys(rows()||{})]);
+      const count=[...ids].filter(id=>Number.isFinite(mapValue(id,unitStats(id)))).length;
+      return count+' WMUs with reported '+metricLabels[mapMetric].toLowerCase()+' · '+date+' · '+(huntMode()==='leh'?'LEH only':'Resident survey estimates, LEH + GOS')+'. Missing estimates are not zero.';
+    }
     const caution=selectedYears().some(y=>y<2024)?
       ' Historical data shown on current WMU boundaries; regulations and reporting methods may have changed.':'';
     if(!type)return 'No comparable BC Government WMU hunter-success category for '+label()+'.';
@@ -739,7 +833,7 @@
       updateMetricControls();
       if(isSheep())void loadAge();
       if(generation!==renderSerial||!enabled||!active())return;
-      if(!reliableCount()&&!documentedWithoutRate()&&!hasEstimatedHarvest()){
+      if(!Object.keys(modeArchive()).length&&!reliableCount()&&!documentedWithoutRate()&&!hasEstimatedHarvest()){
         legend.hidden=true;setDetail(summary());
         restoreUnitAfterModeSwitch();
         return;
@@ -749,7 +843,6 @@
       layer=new google.maps.Data({map:context.getMap()});
       layer.addGeoJson(collection);
       layer.addListener('click',displayPopup);
-      populateWmuLookup(collection);
       refreshStyle();
       legend.hidden=false;updateMetricControls();setDetail(summary());
       restoreUnitAfterModeSwitch();
@@ -804,50 +897,45 @@
     return context.onModeChange();
   });
   function changePeriod(){
-    selectedWmu=null;removeLayer();resetStats();
-    storage()?.setItem('hs-success-period',period.value);
-    if(enabled)void draw();
-    else syncYearControls();
+    resetStats();storage()?.setItem('hs-success-period',period.value);
+    syncYearControls();
+    if(enabled&&layer){updateMetricControls();refreshStyle();setDetail(summary());if(selectedWmu)renderWmuCard(selectedWmu);}
+    else if(enabled)void draw();
   }
   period.addEventListener('change',changePeriod);
-  document.querySelectorAll?.('[data-hs-metric]')?.forEach(button=>button.addEventListener('click',()=>{
-    if(button.dataset.hsMetric===mapMetric)return;
-    mapMetric=button.dataset.hsMetric==='density'?'density':'success';
-    updateMetricControls();
-    refreshStyle();
+  function changeMetric(value){
+    if(!Object.hasOwn(metricLabels,value)||value===mapMetric)return;
+    mapMetric=value;
+    chartMetric={success:'rate',harvest:'harvest',total:'harvest',hunters:'hunters',density:'density',effort:'effort'}[value];
+    updateMetricControls();refreshStyle();setDetail(summary());
     if(selectedWmu)renderWmuCard(selectedWmu);
-  }));
+  }
+  document.querySelectorAll?.('[data-hs-metric]')?.forEach(button=>button.addEventListener('click',()=>changeMetric(button.dataset.hsMetric)));
+  document.getElementById('hs-harvest-metric')?.addEventListener('change',event=>changeMetric(event.target.value));
   document.querySelectorAll('[data-trend-range]').forEach(button=>button.addEventListener('click',()=>{
-    chartRange=button.dataset.trendRange;chartYear=null;drawTrend();
+    chartRange=button.dataset.trendRange;drawTrend();
   }));
+  document.querySelectorAll('[data-trend-metric]').forEach(button=>button.addEventListener('click',()=>{
+    chartMetric=button.dataset.trendMetric;drawTrend();
+  }));
+  document.getElementById('hs-wmu-year')?.addEventListener('change',event=>{chartYear=Number(event.target.value)||null;drawTrend();});
   document.getElementById('hs-year-trigger')?.addEventListener('click',()=>{
     control.classList.toggle('is-open');
   });
   document.getElementById('hs-year-close')?.addEventListener('click',()=>control.classList.remove('is-open'));
-  wmuLookup?.addEventListener('submit',event=>{
-    event.preventDefault();
-    const id=wmuQuery.value.trim().replace(/^WMU\s*/i,'').replace(/\s*[-–]\s*/,'-').replace(/-0+(?=\d)/,'-');
-    if(!lookupIds.has(id)){
-      wmuLookupStatus.textContent='No matching WMU for this map.';
-      return;
-    }
-    openWmu(id,true);
-  });
-  wmuQuery?.addEventListener('input',()=>{wmuLookupStatus.textContent='';});
   document.getElementById('hs-wmu-close')?.addEventListener('click',()=>{
-    selectedWmu=null;const card=document.getElementById('hs-wmu-card');
+    selectedWmu=null;window.HUNTSMART_WMU_INSPECTOR?.clear('harvest');const card=document.getElementById('hs-wmu-card');
     if(card)card.hidden=true;
-    if(wmuLookup){
-      wmuQuery.value='';
-      wmuLookupStatus.textContent='';
-      if(openedFromLookup)wmuQuery.focus();
-    }
-    openedFromLookup=false;
     refreshStyle();
+  });
+  document.getElementById('hs-harvest-inline-year')?.addEventListener('change',event=>{
+    const v=event.target.value;
+    if(v==='custom'){period.value='custom';control.classList.toggle('is-open',true);changePeriod();}
+    else if(availableYears().includes(Number(v))){period.value=Number(v)===availableYears().at(-1)?'current':v;changePeriod();control.classList.toggle('is-open',false);}
   });
   document.querySelectorAll?.('[data-hs-period]').forEach(button=>button.addEventListener('click',()=>{
     period.value=button.dataset.hsPeriod;
-    changePeriod();
+    control.classList.toggle('is-open',false);changePeriod();
   }));
   function changeCustom(){
     const from=document.getElementById('hs-year-from'),to=document.getElementById('hs-year-to');
@@ -860,6 +948,61 @@
   document.getElementById('hs-year-from')?.addEventListener('change',changeCustom);
   document.getElementById('hs-year-to')?.addEventListener('change',changeCustom);
   document.getElementById('layer-opacity')?.addEventListener('input',refreshStyle);
+  // Shared read-only inspector uses the exact survey records already backing
+  // the map, including explicit zeros and missing observations.
+  window.HUNTSMART_HARVEST_RESEARCH={
+    getMap:()=>context?.getMap(),
+    refreshMapStyle:refreshStyle,
+    async get(id,expectedKey){
+      if(context?.getProvince()!=='bc'||key()!==expectedKey||!code()||excludedForSpecies(id)||key()==='wood_bison')return null;
+      const c=code();
+      await Promise.all([loadOfficial(),loadHistory(c),fetchBoundaries()]);
+      if(context?.getProvince()!=='bc'||key()!==expectedKey||code()!==c)return null;
+      const ys=selectedYears(),records=ys.map(y=>annualRecord(id,y)),s=summarizeHistory(records),rec=unitStats(id);
+      // Report the exact heatmap success ratio when comparable, including the
+      // official published five-year estimate; small valid samples stay visible.
+      const rate=rec&&rec.kills<=rec.hunters?rec.rate:s.rate;
+      const density=mapValueForDensity(id,s);
+      return {period:period.value,years:ys,available:availableYears(),label:label(),metric:mapMetric,
+        values:{success:rate,harvest:s.harvest,total:s.totalHarvest,hunters:s.hunters,density,effort:s.effort},
+        coverage:s.coverage,reported:s.reported,totalDays:s.totalDays,records,
+        caveat:elkPolicy.isElk(key())?'Regional all-elk survey, not subspecies-specific.':EXACT.has(key())?'Combined resident LEH + GOS survey estimates.':'Parent-species resident survey estimates.',
+        small:rec&&!rec.reliable&&rate!==null};
+    },
+    async residentHistory(id,expectedKey){
+      if(context?.getProvince()!=='bc'||key()!==expectedKey||!code()||excludedForSpecies(id))return [];
+      const c=code();await Promise.all([loadOfficial(),loadHistory(c)]);
+      if(key()!==expectedKey||context?.getProvince()!=='bc')return [];
+      return unitHistory(id);
+    },
+    async lehHistory(id,expectedKey){
+      if(context?.getProvince()!=='bc'||key()!==expectedKey||!code()||excludedForSpecies(id))return [];
+      const c=code();
+      await loadLeh();
+      if(key()!==expectedKey||context?.getProvince()!=='bc')return [];
+      return Object.entries(lehData?.species?.[c]?.[id]||{}).map(([year,[hunters,kills]])=>({year:Number(year),hunters,kills})).sort((a,b)=>a.year-b.year);
+    },
+    async inspections(id,expectedKey){
+      if(context?.getProvince()!=='bc'||key()!==expectedKey||!code()||excludedForSpecies(id)||UNRESOLVED_SUBTYPES.has(key()))return null;
+      await loadInspections();
+      if(key()!==expectedKey||context?.getProvince()!=='bc')return null;
+      const types=INSPECTION_SUBTYPES[key()]||['*'];
+      return [...INSPECTION_YEARS].sort().map(year=>{
+        const modes={};
+        for(const mode of ['leh','gos']){
+          let n=0;for(const type of types)n+=inspectionCounts.get(code()+'|'+type+'|'+id+'|'+year+'|'+mode)||0;
+          modes[mode]=n;
+        }
+        return {year,...modes};
+      }).filter(r=>r.leh+r.gos>0);
+    },
+    setPeriod(v){period.value=v;changePeriod();},
+    setMetric(v){changeMetric(v);},
+    metric:()=>mapMetric
+  };
+  function mapValueForDensity(id,s){
+    const area=areaByWmu.get(id);return Number.isFinite(area)&&area>0&&present(s.hunters)?s.hunters/area*100:null;
+  }
   window.HUNTSMART_BC_HARVEST_CODES=CODE_BY_KEY;
   window.HUNTSMART_HARVEST_DATA_COVERAGE='Official BC WMU 1976–2024 (species history loads on demand)';
   window.HUNTSMART_SHEEP_OFFICIAL_DATA={harvest:OFFICIAL_SOURCE,ages:SHEEP_AGES};
@@ -872,7 +1015,7 @@
           let features=0;
           if(layer?.forEach)layer.forEach(()=>{features++;});
           return {enabled:enabled&&active(),features,ready:features===225,
-            message:detail.textContent,year:period.value,species:key()};
+            message:detail.textContent,year:period.value,species:key(),metric:mapMetric};
         }
       };
       window.HUNTSMART_HARVEST_RENDER_STATE=()=>instance.getRenderState();

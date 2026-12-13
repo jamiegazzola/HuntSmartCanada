@@ -1,0 +1,27 @@
+#hs-trophy-tools{display:grid;gap:6px;margin-top:8px}
+#hs-trophy-tools[hidden],#hs-trophy-sheep[hidden]{display:none!important}
+#hs-trophy-tools select{width:100%;height:35px;background:#28352d;color:#eef4ee;border:1px solid #455749;border-radius:8px;padding:5px 9px;font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#hs-trophy-periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#hs-trophy-tools button{border:0;border-radius:7px;min-height:31px;color:#e2ebe3;background:#28352d;font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+#hs-trophy-tools button[aria-pressed=true]{background:#527b56;color:#fff}
+#hs-trophy-tools #hs-trophy-year-select{min-width:0;height:31px;padding:0 4px;border:0;border-radius:7px;background:#28352d;color:#e2ebe3;font-size:11px;text-align:center;cursor:pointer}
+#hs-trophy-tools #hs-trophy-year-select.is-selected{background:#527b56;color:#fff}
+#hs-trophy-status{font-size:10px;color:#b8cab9;line-height:1.3}
+body.hs-trophy-mode .hs-map-toolbar .era-control>button:not(#hs-trophy-toggle){background:transparent;color:#c7d0c8}
+body.hs-trophy-mode #hs-trophy-toggle{background:#527b56;color:#fff}
+body.hs-trophy-mode .layer-note,body.hs-trophy-mode #hs-year-trigger,body.hs-trophy-mode .hs-success-tools{display:none!important}
+#hs-trophy-legend{display:flex;flex-wrap:wrap;gap:4px 7px;background:rgba(20,27,22,.94);border-radius:9px;padding:9px 11px;margin:0;font-size:10px;color:#e5eee4}
+#hs-trophy-legend[hidden]{display:none!important}
+#hs-trophy-legend strong{flex-basis:100%;font-size:11px}
+#hs-trophy-legend span:last-child{flex-basis:100%}
+#hs-trophy-map-card{scrollbar-width:none}
+#hs-trophy-map-card::-webkit-scrollbar{display:none}
+.hs-trophy-card-stats{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;background:#233027;padding:10px;border-radius:8px;margin-top:10px}
+.hs-trophy-card-stats strong{display:block;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;color:#f0f5ee}
+.hs-trophy-card-stats span{display:block;color:#b8cab9;font-size:11px;margin-top:3px}
+#hs-trophy-coverage,#hs-trophy-note{font-size:11px;color:#b9c9ba;line-height:1.4;margin:8px 0}
+#hs-trophy-chart svg{width:100%;height:auto;display:block;max-height:112px}
+@media(max-width:768px){#hs-trophy-map-card{padding:9px 12px}#hs-trophy-chart svg{max-height:90px}#hs-trophy-note{margin:4px 0}}
+
+#hs-trophy-legend .hs-trophy-sample-key{display:flex;flex-wrap:wrap;gap:4px 8px;flex-basis:100%;align-items:center;color:#bac9bb}
+#hs-trophy-legend .hs-trophy-sample-key span:last-child{flex-basis:auto}

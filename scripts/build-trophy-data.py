@@ -50,7 +50,7 @@ def boundaries():
         geo, _ = json.JSONDecoder().raw_decode(path.read_text().split(" = ", 1)[1])
         units["AB"].update(str(f["properties"]["WMUNIT_NUM"]) for f in geo["features"])
     zones = {}
-    for filename in ("leh_zones.json", "leh_sheep_zones.json"):
+    for filename in ("source-data/bc-harvest/historical-leh-reporting-registry.json", "leh_sheep_zones.json"):
         data = json.loads((ROOT / filename).read_text())
         for key, feature in data.get("zones", data).items():
             zone = key.split("_", 1)[-1]
@@ -72,10 +72,13 @@ class Group:
         self.first = self.last = None
         self.values = defaultdict(lambda: defaultdict(list))
         self.observations = []
+        self.inferred = Counter()
 
-    def add(self, record):
+    def add(self, record, inferred=False):
         year = record["year"]
         self.years[year] += 1
+        if inferred:
+            self.inferred[(year, record.get("sex", "unknown"))] += 1
         self.observations.append([year, record.get("date"), record.get("sex", "unknown"), record.get("wmu"), record.get("region"), record["metrics"]])
         if record.get("date"):
             stamp = date.fromisoformat(record["date"])
@@ -101,7 +104,8 @@ class Group:
             metrics.append(item)
         return dict(registrations=sum(self.years.values()), years=sorted(self.years.items()),
                     months=sorted(self.months.items()), dateRange=[str(self.first),str(self.last)] if self.first else None,
-                    metrics=sorted(metrics,key=lambda m:m["label"]))
+                    metrics=sorted(metrics,key=lambda m:m["label"]),
+                    **({"inferredByYearSex": [[y,sex,n] for (y,sex),n in sorted(self.inferred.items())]} if self.inferred else {}))
 
 
 def build(args):
@@ -117,7 +121,7 @@ def build(args):
         for row in reader(source_file(province,path)):
             record_count += 1
             name, unit, zone = row["species"], row["wmu"], row.get("zone")
-            named_series = [name]
+            named_series = [name, *row.get("inferred_taxa", [])]
             if row.get("subspecies"):
                 named_series.append(row["subspecies"])
             # Each source record contributes once to the inclusive parent series;
@@ -127,21 +131,22 @@ def build(args):
             if province=="BC" and name in ("Mountain Sheep","Bighorn Sheep","Thinhorn Sheep"):
                 named_series.append("All Mountain Sheep")
             for label in dict.fromkeys(named_series):
-                groups[label,"all",""].add(row)
+                inferred = (name == "Elk" and label == row.get("subspecies")) or label in row.get("inferred_taxa", [])
+                groups[label,"all",""].add(row,inferred)
                 catalog[label]
                 if province == "BC" and row.get("region"):
                     region = row["region"]
                     for reg in {region, region[0]}:
-                        groups[label,"r"+reg,""].add(row)
+                        groups[label,"r"+reg,""].add(row,inferred)
                         region_list[label].add(reg)
                 if unit not in units[province]:
                     continue
-                groups[label,unit,""].add(row)
+                groups[label,unit,""].add(row,inferred)
                 catalog[label].add(unit)
                 category = {"Bighorn Sheep":"MOUNTAIN SHEEP","Thinhorn Sheep":"MOUNTAIN SHEEP",
                             "Roosevelt Elk":"ELK","Rocky Mountain Elk":"ELK"}.get(name,name.upper())
                 if zone and category in zones.get((unit,zone),set()):
-                    groups[label,unit,zone].add(row)
+                    groups[label,unit,zone].add(row,inferred)
         if not groups:
             raise ValueError(f"No {province} registrations")
         zone_list = defaultdict(list)

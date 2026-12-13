@@ -1,0 +1,194 @@
+--- site/species-map/app.js
++++ site/species-map/app.js
+@@ -108,12 +108,17 @@
+ 
+ 
+   let map = null;
++  let wmuHover=null;
+   const harvestSuccess = window.HUNTSMART_HARVEST_SUCCESS.attach({
+     getMap: () => map,
+     getProvince: () => province,
+     getSpecies: () => select.value,
+     getOpacity: () => layerOpacity,
+     onModeChange: () => renderSelected()
++  });
++  const trophyMap = window.HUNTSMART_TROPHY_MAP.attach({
++    getMap:()=>map,getProvince:()=>province,getSpecies:()=>select.value,getOpacity:()=>layerOpacity,
++    onModeChange:()=>renderSelected(),exitHarvest:()=>harvestSuccess.exitSuccess(true)
+   });
+   let activeOverlay = null;
+   let winterOverlay = null;
+@@ -154,9 +159,11 @@
+   }
+   function changeEra(mode) {
+     if (province === 'ab') return;
++    const wasTrophy=trophyMap.isEnabled();
++    if(wasTrophy)trophyMap.exit(true);
+     const wasSuccess=harvestSuccess.isEnabled();
+     if(wasSuccess)harvestSuccess.exitSuccess(true);
+-    if(mode === viewMode){ if(wasSuccess)return renderSelected(); return; }
++    if(mode === viewMode){ if(wasSuccess||wasTrophy)return renderSelected(); return; }
+     showEvidence = false;
+     viewMode = mode;
+     localStorage.setItem('bc-species-map-era', mode);
+@@ -744,6 +751,17 @@
+   const herdSource = 'https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/wildlife-wildlife-habitat/caribou/bc_caribou_herds_population_estimates.pdf';
+   const islandSource = 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/bc-timber-sales/ems-sfm-certification/business-area/strait-of-georgia/tsg_elk_mgmt_policy_pacific_tsa_former_tfl44-june_2011.pdf';
+   const epuSource = 'https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/SBOT_Roosevelt_Elk_Population_Abundance_2013_to_2023/FeatureServer/4';
++  // The legend describes the exact rendered data, never a generic range scale.
++  function showModernLegend(title, entries, description, sources) {
++    const legend=document.getElementById('hs-modern-legend');
++    const heading=document.createElement('strong');heading.textContent=title;
++    const items=document.createElement('div');items.className='hs-modern-legend-items';
++    for(const [color,label] of entries){const entry=document.createElement('span'),swatch=document.createElement('i');swatch.style.backgroundColor=color;entry.append(swatch,document.createTextNode(label));items.append(entry);}
++    const note=document.createElement('div');note.className='hs-modern-legend-note';note.textContent=description;
++    const links=document.createElement('div');links.className='hs-modern-legend-links';
++    for(const [label,url] of sources){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}
++    legend.replaceChildren(heading,items,note,links);legend.hidden=false;
++  }
+   function closeDistributionArea(){
+     if(distributionSelection)distributionSelection.layer.revertStyle(distributionSelection.feature);
+     distributionSelection=null;
+@@ -755,6 +773,7 @@
+     for(const meta of distributionLayers.values())meta.listener.remove();
+     distributionLayers.clear();
+     document.getElementById('hs-history-legend').hidden=true;
++    document.getElementById('hs-modern-legend').hidden=true;
+     document.body.classList.remove('bc-historical-vectors','bc-interactive-distribution');
+   }
+   // Government legend thresholds: source specifies one animal per N square kilometres.
+@@ -836,6 +855,7 @@
+ 
+   async function renderSelected() {
+     const version = ++renderVersion;
++    wmuHover?.clear();terrainWmuHover?.clear();
+     const item = (province === 'ab' ? albertaByKey : speciesByKey)[select.value];
+     if (!item || !map) return;
+     const eraControl = document.querySelector('.era-control');
+@@ -895,12 +915,20 @@
+     window.HUNTSMART_BC_EVIDENCE.clear();
+     document.body.classList.toggle('bc-official-evidence-on', province === 'bc' && item.type === 'bc_official_evidence');
+     // Hunter success and species distribution must never render together.
+-    if (harvestSuccess.isEnabled() && terrainEnabled) void toggleTerrain3D();
+-    terrainToggle.disabled = harvestSuccess.isEnabled();
++    const trophyActive=trophyMap.sync();
++    if(trophyActive)harvestSuccess.exitSuccess(true);
++    if ((harvestSuccess.isEnabled() || trophyActive) && terrainEnabled) void toggleTerrain3D();
++    terrainToggle.disabled = harvestSuccess.isEnabled() || trophyActive;
+     harvestSuccess.sync();
+     syncSheepFilter();
+     clearError();
+     document.body.classList.toggle('hunter-success-only', harvestSuccess.isEnabled());
++    if(trophyActive){
++      personalAlberta.hide();evidenceToggle.hidden=true;
++      document.getElementById('hs-sheep-filter-row').hidden=true;
++      document.getElementById('layer-note').hidden=true;
++      setLoading(false);return;
++    }
+     if (harvestSuccess.isEnabled()) {
+       personalAlberta.hide();
+       setLoading(false);
+@@ -1123,6 +1151,11 @@
+         attachDistributionLayer(activeData,'roosevelt-history');
+         attachDistributionLayer(islandData,'roosevelt-island');
+         attachDistributionLayer(rooseveltMainlandData,'roosevelt-recent');
++        showModernLegend('Roosevelt elk · elk/km²',[
++          ['#7fb77a','Rare / <0.004'],['#3f9646','0.004–<0.10'],['#f4d03f','0.10–<0.40'],['#d73027','≥0.40']
++        ],'Historical Island (2011) and mainland (1990) + 2013–23 mainland estimates. Not current local density.',[
++          ['BC Island map (2011)',islandSource],['1990 archive',archiveSource],['2013–23 estimates',epuSource]
++        ]);
+       } else if (item.key === 'caribou' && viewMode === 'modern') {
+         // BC_CARIBOU_POPULATION_2023: official BC herd boundaries combined with
+         // the province's latest published herd-level population estimates.
+@@ -1250,11 +1283,18 @@
+           return { fillColor:color, fillOpacity:0.52, strokeColor:color, strokeOpacity:0.92, strokeWeight:1.15, clickable:true };
+         });
+         attachDistributionLayer(activeData,'caribou');
++        const per100=n=>Number((100*n).toPrecision(3)).toLocaleString('en-CA',{maximumFractionDigits:5});
++        const [lo,mid,hi]=cuts.map(per100);
++        showModernLegend('Caribou · estimated / 100 km²',[
++          ['#3f9646','≤'+lo],['#f4d03f','>'+lo+'–'+mid],['#f48b27','>'+mid+'–'+hi],['#d73027','>'+hi],['#8a949f','Unavailable / zero']
++        ],'Herd-range density quartiles (rounded). BC 2023 report; survey years vary. Not local density.',[
++          ['BC population estimates',herdSource],['BC herd boundaries','https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_wildlife_inventory/MapServer/10']
++        ]);
+         document.getElementById('layer-note').hidden = false;
+         document.getElementById('layer-source').hidden = false;
+         document.getElementById('layer-source').href = 'https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/wildlife-wildlife-habitat/caribou/bc_caribou_herds_population_estimates.pdf';
+         document.getElementById('layer-attribution').hidden = true;
+-        document.getElementById('layer-note-text').textContent = 'Modern: official BC caribou herd boundaries combined with the province’s latest published herd population estimates. Colour ranks estimated management-range density (population ÷ mapped herd area) by quartile: green lower, yellow moderate, orange high, red highest. IPM estimates are used where available; otherwise survey, minimum-known-alive or expert estimates. Grey means no defensible current estimate. This is average herd-range density, not animal locations; combined, minimum-count and transboundary values are approximate.';
++        document.getElementById('layer-note-text').textContent = 'Modern: official BC caribou herd boundaries combined with the province’s 2023 herd population report. Colour ranks estimated management-range density (population ÷ mapped herd area) by quartile: green lower, yellow moderate, orange high, red highest. IPM estimates are used where available; otherwise survey, minimum-known-alive or expert estimates. Grey means no defensible current estimate. This is average herd-range density, not animal locations; combined, minimum-count and transboundary values are approximate.';
+       } else if (window.HUNTSMART_ELK_POLICY.isRocky(item.key)) {
+         // ROCKY_MOUNTAIN_ELK_ONLY: render the precise historical March 2005
+         // image from the user's KMZ, masked against BC Region 1/2 polygons.
+@@ -1763,6 +1803,7 @@
+   const TERRAIN_FALLBACK_URL = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg';
+   const TERRAIN_FALLBACK_CREDIT = 'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0';
+   let terrain3dMap = null;
++  let terrainWmuHover=null;
+   let terrain3dPromise = null;
+   let terrainSyncSerial = 0;
+   let terrainLayerEntries = [];
+@@ -1819,6 +1860,10 @@
+         renderWorldCopies:false
+       });
+       terrain3dMap = next;
++      terrainWmuHover=window.HSWMUHover?.attachGL(next,lib.Marker,async e=>{
++        const p=province,idx=await window.HSWMUHover.load(p,()=>harvestSuccess.fetchBoundaries());
++        return p===province?idx.at(e.lngLat.lng,e.lngLat.lat):null;
++      },{blocked:()=>!terrainEnabled});
+       next.on('error', (event) => {
+         if (terrainEnabled && event?.error?.message) console.warn('Terrain tile warning:',event.error.message);
+       });
+@@ -1921,6 +1966,7 @@
+   async function toggleTerrain3D() {
+     if (!map || terrainToggle.disabled) return;
+     if (terrainEnabled) {
++      terrainWmuHover?.clear();
+       ++terrainSyncSerial;
+       terrainEnabled=false;
+       const current=terrain3dMap;
+@@ -1936,6 +1982,7 @@
+       terrainToggle.setAttribute('aria-pressed','false');
+       return;
+     }
++    wmuHover?.clear();
+     terrainToggle.disabled=true;
+     terrainToggle.textContent='…';
+     // Give the WebGL canvas a real viewport before its first style load.
+@@ -1962,7 +2009,7 @@
+       terrainToggle.textContent='3D';
+       terrainToggle.setAttribute('aria-pressed','false');
+       showError('3D terrain unavailable. Original 2D map is unchanged.');
+-    } finally {terrainToggle.disabled=harvestSuccess.isEnabled();}
++    } finally {terrainToggle.disabled=harvestSuccess.isEnabled()||trophyMap.isEnabled();}
+   }
+ 
+   window.initSpeciesMap = () => {
+@@ -1972,6 +2019,9 @@
+         center: savedView?.center || (province === 'ab' ? { lat: 54.5, lng: -114.8 } : { lat: 54.4, lng: -125.7 }),
+         zoom: savedView?.zoom || 5,
+         mapTypeId: google.maps.MapTypeId.HYBRID,
++        disableDefaultUI: true,
++        cameraControl: false,
++        rotateControl: false,
+         renderingType: google.maps.RenderingType.VECTOR,
+         tilt: 0,
+         tiltInteractionEnabled: true,
+@@ -1983,13 +2033,13 @@
+         gestureHandling: 'greedy',
+         clickableIcons: false,
+         backgroundColor: '#101512',
+-        restriction: {
+-          latLngBounds: { north: 62.5, south: 45.5, east: -109.5, west: -143.5 },
+-          strictBounds: false,
+-        },
++        // Free panning lets users move edge WMUs clear of the research panel.
+       });
+ 
+       installDropPinCoordinateCopy();
++
++      wmuHover=window.HSWMUHover?.attachGoogle(map,()=>province,()=>harvestSuccess.fetchBoundaries(),{blocked:()=>terrainEnabled});
++      wmuHover?.warm();
+ 
+       if (!savedView) {
+         const initialBounds = province === 'ab' ? ALBERTA_BOUNDS : BOUNDS;

@@ -54,10 +54,13 @@ async function main() {
   const oddsSource = draws.slice(draws.indexOf('const BC_ACTUAL_ODDS_YEAR'),draws.indexOf('function bcOddsForChart'));
   const drawCtx = vm.createContext({});
   vm.runInContext(oddsSource,drawCtx);
-  const history = { '%':2, yearly_draw_odds:{ 2023:6, 2025:4, 2026:9 } };
-  assert.equal(drawCtx.getBCDrawOdds({ ...history, actual_results_match:true }).pct, 4);
-  assert.equal(drawCtx.getBCDrawOdds(history).basis, 'Synopsis odds');
-  assert.equal(drawCtx.getBCDrawOdds(history).pct, 2);
+  const history = { '%':2, yearly_draw_odds:{2023:6,2025:4,2026:9},actual_draw_source_year:2025,actual_draw_results:{2025:{first_choice_success_pct:4,issued:12}} };
+  assert.equal(drawCtx.getBCDrawOdds({...history,actual_results_match:true}).pct,4);
+  assert.equal(drawCtx.getBCDrawOdds(history).basis,'No actual odds');
+  assert.equal(drawCtx.getBCDrawOdds(history).pct,null);
+  assert.equal(drawCtx.bcMatchesMinOdds(history,1),false);
+  assert.equal(drawCtx.bcMatchesMinOdds(history,0),true);
+  assert.equal(drawCtx.bcActualIssued({...history,actual_results_match:true}),12);
 
   const html = fs.readFileSync('site/index.html','utf8');
   assert.doesNotMatch(html, /(?:href|src)="[^"]*(?:\/map-tiles\/[^" ]+\/manifest\.json|bc-region-geojson\.js)/);
@@ -65,7 +68,9 @@ async function main() {
   assert.equal(manifest.bc.featureCount,225);assert.equal(manifest.ab.featureCount,198);
   assert.ok(zlib.gzipSync(JSON.stringify(manifest)).length<350000);
   const redirects=fs.readFileSync('site/_redirects','utf8');
-  assert.match(redirects,/^\/map-tiles\/\*\s+\/map-asset-not-found\.txt\s+404\s*\n\/\*\s+\/index\.html\s+200$/m);
+  const tileRule = redirects.search(/^\/map-tiles\/\*\s+\/map-asset-not-found\.txt\s+404$/m);
+  const fallbackRule = redirects.search(/^\/\*\s+\/index\.html\s+200$/m);
+  assert(tileRule >= 0 && fallbackRule > tileRule, 'Missing sparse-tile 404 before SPA fallback');
   assert.ok(fs.statSync('site/map-asset-not-found.txt').size>0);
   // Validate every deployed data URL resolves to identical records, not a subset.
   const deployed=fs.readFileSync('site/data.js','utf8');
@@ -73,6 +78,20 @@ async function main() {
     const original=url[1].replace(/\.[a-f0-9]{16}\.json$/,'.json');
     assert.deepEqual(JSON.parse(fs.readFileSync('site/app-data/'+url[1])),JSON.parse(fs.readFileSync(original)));
   }
+  // Concurrent prewarm and GOS navigation must never inject region geometry twice.
+  const vector = fs.readFileSync('map-vector-runtime.js','utf8');
+  const regionSource = vector.slice(vector.indexOf('  let gosRegionsPending'),vector.indexOf('  function wrapFullMap()'));
+  let regionRequests=0, finishRegion;
+  const regionCtx=vm.createContext({TILE_VERSION:'test',console,loadScript(url){
+    assert.equal(url,'/bc-region-geojson.js?v=test');
+    regionRequests++;
+    return new Promise(resolve=>{finishRegion=resolve;});
+  }});
+  vm.runInContext(regionSource,regionCtx);
+  const firstRegion=regionCtx.prepareGOSRegions(),secondRegion=regionCtx.prepareGOSRegions();
+  assert.equal(firstRegion,secondRegion);assert.equal(regionRequests,1);
+  regionCtx.BC_REGION_GEOJSON={features:[]};finishRegion();await firstRegion;
+  await regionCtx.prepareGOSRegions();assert.equal(regionRequests,1);
   console.log('PASS: map startup, retries, reported odds and data preservation');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

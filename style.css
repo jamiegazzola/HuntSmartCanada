@@ -518,7 +518,8 @@ nav {
   grid-template-columns: 256px 1fr;
   min-height: calc(100vh - 56px);
   align-items: start;
-  overflow: hidden;
+  /* Clip without creating a scroll container: sticky offsets belong to the viewport. */
+  overflow: clip;
 }
 
 .sidebar {
@@ -615,7 +616,7 @@ input[type=range]::-webkit-slider-thumb {
 .reset-btn:hover { border-color: var(--border-light); color: var(--text); }
 
 /* MAIN CONTENT */
-.draws-main { padding: 28px 28px 64px; min-width: 0; overflow: hidden; }
+.draws-main { padding: 28px 28px 64px; min-width: 0; overflow: clip; }
 
 .draws-topbar {
   display: flex; align-items: flex-start; justify-content: space-between;
@@ -4937,7 +4938,7 @@ nav {
 }
 .os-wmu-chip-row button:hover { background: rgba(240,180,41,.15); border-color: rgba(240,180,41,.68); }
 .os-map-legend i.selected,
-.os-map-legend i.matching { border: 2px solid #f0b429; background: rgba(240,180,41,.08); }
+.os-map-legend i.matching { border: 1px solid #dce6e1; background: rgba(184,212,195,.08); }
 .os-map-status {
   max-width: 330px;
   background: rgba(12,13,14,.90);
@@ -5519,7 +5520,7 @@ nav {
 #bcOpenSeasonsPage .os-map-legend i.region { border: 0; background: linear-gradient(90deg,#4a8f5a,#9bc46a,#c06828,#7a8fd4,#5ab8c4); }
 #bcOpenSeasonsPage .os-map-legend i.wmu { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.02); }
 #bcOpenSeasonsPage .os-map-legend i.selected,
-#bcOpenSeasonsPage .os-map-legend i.matching { border: 2px solid #f0b429; background: rgba(240,180,41,.12); }
+#bcOpenSeasonsPage .os-map-legend i.matching { border: 1px solid #dce6e1; background: rgba(184,212,195,.12); }
 
 /* Collapsed map tools */
 #bcOpenSeasonsPage .os-map-controls.full-style,
@@ -7514,8 +7515,8 @@ nav {
 #bcOpenSeasonsPage .os-map-legend span { font-size:11px !important; }
 #bcOpenSeasonsPage .os-map-legend i.selected,
 #bcOpenSeasonsPage .os-map-legend i.matching {
-  border:2px solid #f0b429 !important;
-  background:rgba(240,180,41,.12) !important;
+  border:1px solid #dce6e1 !important;
+  background:rgba(184,212,195,.12) !important;
   width:16px !important;
   height:9px !important;
 }
@@ -11018,3 +11019,97 @@ body.hs-filter-map-modal-open { overflow: hidden !important; }
 .hs-leh-map-controls .leh-map-btn{flex:1;min-height:40px}
 .hs-ab-map-tools button[hidden]{display:none!important}
 @media(max-width:768px){.hs-hunt-card-map .mapboxgl-ctrl-group button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
+/* BC only: map-first hunting-area filter landing. */
+#filterPage .filter-page-content{max-width:1180px!important;width:100%;gap:12px;overflow:visible;min-height:0;padding:14px 0 12px;justify-content:flex-start}
+#filterPage .fp-map-first{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;overflow:visible!important;flex:1 0 auto;min-height:0;background:rgba(17,24,18,.94);border:1px solid #354438;border-radius:12px!important;max-height:none}
+#filterPage .fp-species-ribbon{padding:12px 16px;border-bottom:1px solid #344438;flex:0 0 auto}
+#filterPage .fp-species-ribbon .fp-section-label{margin-bottom:3px}
+#filterPage #fpSpeciesChips{justify-content:center;gap:6px}
+#filterPage #fpSpeciesChips .fp-chip{padding:7px 11px;white-space:nowrap}
+#filterPage .fp-map-layout{display:grid;grid-template-columns:minmax(260px,35%) minmax(0,65%);min-height:390px;flex:1 0 auto}
+#filterPage .fp-filter-column{padding:18px;display:flex;flex-direction:column;gap:24px;min-width:0;border-right:1px solid #344438}
+#filterPage .fp-area-hint{color:#a5b5a5;font-size:11px;line-height:1.5}
+#filterPage #fpBcMapChips,#filterPage #fpBcZoneChips{display:flex;flex-wrap:wrap;gap:5px}
+#filterPage .fp-map-link{font:600 11px 'DM Sans',sans-serif;color:#9fcca3;background:transparent;border:0;cursor:pointer;padding:4px 0;letter-spacing:0;text-transform:none}
+#filterPage .fp-map-instructions{padding-top:12px;border-top:1px solid #344438}
+#filterPage #fpBcMapFilterWrap,#filterPage #fpBcMapPanel{min-width:0;position:relative;min-height:390px;height:100%}
+#filterPage #fpBcLeafletMap{height:100%;min-height:390px;position:absolute;inset:0;overflow:hidden!important;border-radius:0 0 11px 0;background:#192921;z-index:1}
+#filterPage .fp-map-toolbar{position:absolute;top:12px;left:50px;z-index:500;display:flex;gap:6px;align-items:center;pointer-events:none}
+#filterPage .fp-map-toolbar>*{background:#17251bea;border:1px solid #506853;color:#e5eee4;border-radius:6px;padding:8px 10px;font-size:11px;font-weight:600;pointer-events:auto}
+#filterPage #fpBcMapBtn{cursor:pointer;width:auto;min-height:0!important;padding:8px 10px!important;font-size:11px!important}
+#filterPage #fpBcMapBtn[hidden],#filterPage #fpBcZoneOptions[hidden]{display:none!important}
+#filterPage .fp-map-hint{position:absolute;bottom:20px;left:12px;z-index:500;pointer-events:none;background:#17251bed;color:#d9e5d7;border:1px solid #516754;border-radius:6px;padding:7px 10px;font-size:11px}
+#filterPage .fp-map-loading{position:absolute;inset:0;display:grid;place-items:center;color:#cbdccc;background:#192921;border:0;font-size:13px}
+.fp-centered-map-label.leaflet-tooltip{background:transparent;border:0;box-shadow:none;color:#fff;font:700 13px 'DM Sans',sans-serif;text-shadow:0 1px 4px #000,0 0 4px #000;white-space:nowrap}.fp-centered-map-label.leaflet-tooltip:before{display:none}
+#filterPage .fp-map-footer{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;background:#17231be8;border:1px solid #344438;border-radius:10px;padding:10px 16px;flex:0 0 auto}
+#filterPage .fp-map-footer .fp-match-display{display:flex!important;align-items:flex-start;text-align:left;padding:0}
+#filterPage .fp-map-footer .fp-match-num{font-size:32px;line-height:1.05}
+#filterPage .fp-map-footer .fp-cta{width:auto;min-width:220px;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:8px}
+#filterPage .fp-skip{margin-top:-3px}
+@media(min-width:768px){#filterPage .fp-map-layout{min-height:clamp(390px,calc(100dvh - 340px),650px)}#filterPage .filter-page-wrap{padding:0 20px;overflow:auto}}
+@media(max-width:767px){#filterPage .filter-page-content{gap:7px!important;padding:8px 10px 10px!important}#filterPage .fp-map-first{flex:0 0 auto}#filterPage .fp-species-ribbon{padding:7px 8px}#filterPage #fpSpeciesChips{gap:4px!important;justify-content:flex-start}#filterPage #fpSpeciesChips .fp-chip{min-height:29px!important;font-size:10px!important;padding:4px 7px!important}#filterPage .fp-map-layout{display:flex;flex-direction:column;min-height:0}#filterPage .fp-filter-column{padding:9px;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;border-right:0}#filterPage .fp-area-section,#filterPage .fp-map-instructions{grid-column:1/-1}#filterPage .fp-map-instructions{padding:0;border:0}#filterPage .fp-map-instructions>.fp-section-label,#filterPage .fp-map-instructions>.fp-area-hint{display:none}#filterPage .fp-filter-column .fp-odds-wrap{display:flex;gap:3px}#filterPage .fp-ticks{font-size:8px!important}#filterPage .fp-section-label{font-size:9px;letter-spacing:.8px}#filterPage .fp-slider{height:18px}#filterPage #fpBcMapFilterWrap,#filterPage #fpBcMapPanel,#filterPage #fpBcLeafletMap{height:clamp(235px,34dvh,320px);min-height:235px}#filterPage #fpBcLeafletMap{border-radius:0 0 10px 10px}#filterPage .fp-map-footer{padding:7px 10px;gap:8px}#filterPage .fp-map-footer .fp-match-num{font-size:23px}#filterPage .fp-map-footer .fp-match-label{font-size:10px}#filterPage .fp-map-footer .fp-cta{min-width:0;font-size:13px!important;min-height:42px!important;padding:8px 12px!important}#filterPage .fp-map-hint{font-size:10px}#filterPage #fpBcLeafletMap.hs-filter-map-fullscreen{position:fixed!important;height:100dvh!important;min-height:0!important}}
+
+#fpBcLeafletMap .fp-map-toolbar{position:absolute;top:12px;left:50px;z-index:500;display:flex;gap:6px;align-items:center;pointer-events:none}#fpBcLeafletMap .fp-map-toolbar>*{background:#17251bea;border:1px solid #506853;color:#e5eee4;border-radius:6px;padding:8px 10px;font-size:11px;font-weight:600;pointer-events:auto}#fpBcLeafletMap #fpBcMapBtn[hidden]{display:none!important}#fpBcLeafletMap .fp-map-hint{position:absolute;bottom:20px;left:12px;z-index:500;pointer-events:none;background:#17251bed;color:#d9e5d7;border:1px solid #516754;border-radius:6px;padding:7px 10px;font-size:11px}#fpBcLeafletMap.hs-filter-map-fullscreen{z-index:2147483000!important;height:auto!important;min-height:0!important;width:auto!important}#fpResultZoneFilter[hidden]{display:none!important}
+
+/* Override global mobile full-width controls inside this two-part footer. */
+#filterPage .fp-map-footer .fp-match-display{width:auto!important;max-width:none!important;flex:1 1 0;min-width:0;margin:0!important}#filterPage .fp-map-footer .fp-cta{width:auto!important;max-width:65%!important;flex:0 1 auto;margin:0!important;white-space:nowrap}
+@media(max-width:767px){#filterPage .fp-map-footer .fp-cta{min-width:0!important;max-width:65%!important}#filterPage .fp-map-footer .fp-match-label{font-size:10px;white-space:normal}#filterPage .fp-filter-column{gap:6px 10px}#filterPage .fp-map-layout .fp-area-hint{font-size:10px}#filterPage .fp-odds-wrap .fp-slider{margin-top:0}}
+.fp-region-map-label{background:none!important;border:0!important;color:#f4f7f2;font:700 12px 'DM Sans',sans-serif;text-align:center;text-shadow:0 1px 3px #000,0 0 4px #000;pointer-events:none!important;white-space:nowrap}.fp-region-map-label small{display:block;font-size:10px;font-weight:600}@media(max-width:767px){.fp-region-map-label small{display:none}}
+
+#fpBcAllRegion[hidden]{display:none!important}#fpBcAllRegion:disabled{opacity:.55;cursor:default}#fpBcLeafletMap:focus:not(:focus-visible),#fpBcLeafletMap .leaflet-interactive:focus:not(:focus-visible){outline:none}#filterPage .fp-cta:disabled{opacity:.5;cursor:not-allowed;transform:none}@media(max-width:767px){#fpBcLeafletMap .fp-map-toolbar{gap:3px;left:44px;max-width:calc(100% - 120px);flex-wrap:wrap}#fpBcLeafletMap .fp-map-toolbar>*{padding:5px 7px;font-size:10px}}
+
+
+/* BC hunt lifecycle states — no change to Alberta or statistical filters. */
+.card.hs-bc-state-new {border-color:#46584b;}
+.hs-bc-hunt-card.hs-bc-state-new .odds-pct,
+#drawsPage #cardsGrid .hs-bc-state-new .odds-pct,
+#drawDetailPage .hs-pd-bc .hs-bc-detail-status.hs-bc-state-new b,
+.fm-card-odds.hs-bc-state-new {color:#83c495 !important;}
+.hs-bc-hunt-card.hs-bc-state-revised .odds-pct,
+#drawsPage #cardsGrid .hs-bc-state-revised .odds-pct,
+#drawDetailPage .hs-pd-bc .hs-bc-detail-status.hs-bc-state-revised b,
+.fm-card-odds.hs-bc-state-revised {color:#c6bc9e !important;}
+.hs-bc-hunt-card.hs-bc-state-unreported .odds-pct,
+#drawsPage #cardsGrid .hs-bc-state-unreported .odds-pct,
+#drawDetailPage .hs-pd-bc .hs-bc-detail-status.hs-bc-state-unreported b,
+.fm-card-odds.hs-bc-state-unreported {color:#adb9b0 !important;}
+.hs-bc-hunt-card:not(.hs-bc-state-established) .odds-pct,
+#drawsPage #cardsGrid .hs-bc-hunt-card:not(.hs-bc-state-established) .odds-pct {font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.3;letter-spacing:.02em;font-weight:750;}
+#drawsPage #cardsGrid .hs-bc-hunt-card:not(.hs-bc-state-established) .odds-ratio {white-space:normal;line-height:1.35;}
+#drawsPage #cardsGrid>.card.hs-bc-state-new {border-color:#46584b;}
+.hs-bc-status-note {display:flex;align-items:flex-start;gap:7px;padding:9px 10px;margin-top:11px;background:#28372d;border-radius:6px;color:#b4c9b9;font-size:11px;line-height:1.45;}
+.hs-bc-status-note>span {color:#83c495;flex-shrink:0;}
+.hs-bc-state-revised .hs-bc-status-note,.hs-bc-state-unreported .hs-bc-status-note {background:#242a27;color:#b5beb8;}
+#drawDetailPage .hs-pd-bc .hs-bc-detail-status:not(.hs-bc-state-established) b {font-family:'DM Sans',sans-serif;font-size:clamp(14px,2vw,20px);line-height:1.25;letter-spacing:.015em;}
+.fm-card-odds.hs-bc-state-new,.fm-card-odds.hs-bc-state-revised,.fm-card-odds.hs-bc-state-unreported {font-size:11px;line-height:1.25;font-weight:700;}
+@media(max-width:640px){#drawsPage #cardsGrid .hs-bc-hunt-card:not(.hs-bc-state-established) .odds-pct{font-size:12px;}#drawsPage #cardsGrid .hs-bc-hunt-card:not(.hs-bc-state-established) .odds-ratio{font-size:9px;max-width:100px;}}
+
+/* Mobile usability pass: preserve the desktop map-first layout. */
+.hs-ab-profile-skip-top{display:none}
+@media(max-width:767px){
+ #filterPage .filter-page-wrap{overflow-y:auto!important;overscroll-behavior:contain}
+ #filterPage .filter-page-content{min-height:100%;height:auto!important;padding-bottom:12px!important}
+ #filterPage .fp-species-ribbon{padding:9px 8px}
+ #filterPage #fpSpeciesChips .fp-chip{min-height:44px!important;font-size:12px!important;padding:6px 8px!important;display:inline-flex;align-items:center;justify-content:center}
+ #filterPage .fp-section-label{font-size:11px!important;letter-spacing:.5px}
+ #filterPage .fp-area-hint,#filterPage .fp-map-hint{font-size:12px!important}
+ #filterPage .fp-ticks{font-size:10px!important}
+ #filterPage .fp-slider{height:32px!important}
+ #filterPage #fpBcMapFilterWrap,#filterPage #fpBcMapPanel,#filterPage #fpBcLeafletMap{height:clamp(300px,40dvh,365px);min-height:300px}
+ #filterPage #fpBcLeafletMap.hs-filter-map-fullscreen{height:100dvh!important;min-height:0!important}
+ #filterPage .fp-map-footer .fp-cta{min-height:48px!important;font-size:14px!important}
+ #filterPage .fp-map-footer .fp-match-label{font-size:11px}
+ #filterPage .fp-map-toolbar button{min-height:44px!important}
+ #filterPage .fp-map-link{min-height:44px;display:inline-flex;align-items:center}
+ #abProfilePage .hs-ab-profile-skip-top{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--accent-bright);font:600 14px 'DM Sans',sans-serif;margin:0 0 16px}
+ #abProfilePage .hs-ab-priority-group>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+ #abProfilePage .hs-ab-priority-group>summary::after{content:'+';font-size:18px}
+ #abProfilePage .hs-ab-priority-group[open]>summary::after{content:'−'}
+ #abProfilePage .hs-ab-priority-group input[type=number]{min-height:44px;font-size:16px!important}
+ #abFilterPage .fp-chips .fp-chip,#abFilterPage .fp-cta{min-height:44px}
+ #abFilterPage .fp-section input[type=number]{min-height:44px;font-size:16px}
+}
+@media(min-width:768px){
+ #abProfilePage .hs-ab-priority-group>summary{display:block;list-style:none;margin-bottom:10px}
+ #abProfilePage .hs-ab-priority-group>summary::-webkit-details-marker{display:none}
+}

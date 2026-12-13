@@ -198,11 +198,17 @@
     }
   }
 
+  // Prewarm and map initialization can overlap across SPA route changes.
+  // Share one request and resolve the asset from the application root.
+  let gosRegionsPending = null;
   function prepareGOSRegions() {
     if (typeof BC_REGION_GEOJSON !== 'undefined') return Promise.resolve();
-    return loadScript(`./bc-region-geojson.js?v=${TILE_VERSION}`).catch(error => {
-      console.warn('[HuntSmart General Open Seasons] Using WMU boundaries for regions', error);
-    });
+    if (gosRegionsPending) return gosRegionsPending;
+    gosRegionsPending = loadScript(`/bc-region-geojson.js?v=${TILE_VERSION}`)
+      .catch(error => {
+        console.warn('[HuntSmart General Open Seasons] Using WMU boundaries for regions', error);
+      }).finally(() => { gosRegionsPending = null; });
+    return gosRegionsPending;
   }
 
   function wrapFullMap() {
@@ -268,7 +274,7 @@
       }
     } catch (_) {}
     if (state.fullBCPromise) return state.fullBCPromise;
-    state.fullBCPromise = loadScript(`./bc-wmu-geojson.js?v=${TILE_VERSION}`)
+    state.fullBCPromise = loadScript(`/bc-wmu-geojson.js?v=${TILE_VERSION}`)
       .then(() => {
         if (typeof BC_WMU_GEOJSON === 'undefined' || !BC_WMU_GEOJSON?.features) throw new Error('BC full geometry did not initialize');
         setBCGeometry(BC_WMU_GEOJSON);
@@ -288,8 +294,8 @@
     } catch (_) {}
     if (state.fullABPromise) return state.fullABPromise;
     state.fullABPromise = (async () => {
-      await Promise.all([1,2,3].map(part => loadScript(`./ab-wmu-geojson-${part}.js?v=${TILE_VERSION}`)));
-      await loadScript(`./ab-wmu-geojson.js?v=${TILE_VERSION}`);
+      await Promise.all([1,2,3].map(part => loadScript(`/ab-wmu-geojson-${part}.js?v=${TILE_VERSION}`)));
+      await loadScript(`/ab-wmu-geojson.js?v=${TILE_VERSION}`);
       if (typeof AB_WMU_GEOJSON === 'undefined' || !AB_WMU_GEOJSON?.features) throw new Error('Alberta full geometry did not initialize');
       window.__HS_FULL_AB_WMU_GEOMETRY__ = true;
       return true;
@@ -415,6 +421,7 @@
       version:VERSION,
       tileVersion:TILE_VERSION,
       loadManifest,
+      prepareGOSRegions,
       ensureBCFullGeometry,
       ensureABFullGeometry,
       snapshot() {

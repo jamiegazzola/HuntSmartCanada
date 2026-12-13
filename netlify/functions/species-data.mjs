@@ -1,4 +1,3 @@
-import { authorizeSpeciesMap, speciesMapUnauthorized } from '../lib/species-private.mjs'
 import shp from 'shpjs'
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
@@ -40,14 +39,38 @@ const ROOSEVELT_ABUNDANCE = 'https://services6.arcgis.com/ubm4tcTYICKBpist/arcgi
 // The archive includes contradictory rows (for example HSV=M with NOT PRESENT).
 // Only return rows whose explicit density description agrees with its class.
 export function filterHistoricalRoosevelt(collection) {
-  const expected = { L: '1 ELK PER 10-250 SQ KM', M: '1 ELK PER 2.5-10 SQ KM', H: 'OVER 1 ELK PER 2.5 SQ KM' }
+  const expected = {
+    L: '1 ELK PER 10-250 SQ KM',
+    M: '1 ELK PER 2.5-10 SQ KM',
+    H: 'OVER 1 ELK PER 2.5 SQ KM',
+  }
   if (collection?.type !== 'FeatureCollection' || !Array.isArray(collection.features)) throw new Error('Invalid historical archive')
-  const features = collection.features.filter(feature => {
+  const features = collection.features.flatMap(feature => {
     const p = feature?.properties || {}
-    return expected[p.HSV] && String(p.Density_Co || '').trim().toUpperCase() === expected[p.HSV] && ['Polygon', 'MultiPolygon'].includes(feature.geometry?.type)
-  }).map(feature => ({ type:'Feature', geometry:feature.geometry, properties:{ historical_class:feature.properties.HSV } }))
-  if (!features.length) throw new Error('Historical archive contains no unambiguous range polygons')
-  return { type:'FeatureCollection', features, year:1990 }
+    const densityClass = String(p.HSV || '').trim().toUpperCase()
+    if (!['Polygon', 'MultiPolygon'].includes(feature.geometry?.type)) return []
+    if (densityClass === 'R') {
+      return [{
+        type:'Feature',
+        geometry:feature.geometry,
+        properties:{ historical_class:'R', density_class:'R', source_year:1990, source:'BC Wildlife Species Distribution Mapping — Roosevelt Elk' },
+      }]
+    }
+    if (!expected[densityClass] || String(p.Density_Co || '').trim().toUpperCase() !== expected[densityClass]) return []
+    return [{
+      type:'Feature',
+      geometry:feature.geometry,
+      properties:{ historical_class:densityClass, density_class:densityClass, source_year:1990, source:'BC Wildlife Species Distribution Mapping — Roosevelt Elk' },
+    }]
+  })
+  if (!features.length) throw new Error('Historical archive contains no unambiguous Roosevelt range polygons')
+  return {
+    type:'FeatureCollection',
+    features,
+    year:1990,
+    density_scale:'absolute_elk_per_km2',
+    density_thresholds:{ rare_below:0.004, low_min:0.004, moderate_min:0.1, high_min:0.4 },
+  }
 }
 
 export function filterHistoricalCaribou(collection) {
@@ -234,14 +257,17 @@ export function matchRecentRoosevelt(epu, rows) {
     }]
   })
   if (!features.length) throw new Error('No unambiguous recent population-unit matches')
-  const densities = features.map(feature => feature.properties.density_per_km2).sort((a, b) => a - b)
-  const q = p => densities[Math.min(densities.length - 1, Math.floor((densities.length - 1) * p))]
-  const cuts = [q(0.25), q(0.5), q(0.75)]
   for (const feature of features) {
     const density = feature.properties.density_per_km2
-    feature.properties.heat_class = density > cuts[2] ? 4 : density > cuts[1] ? 3 : density > cuts[0] ? 2 : 1
+    feature.properties.density_class = density < 0.004 ? 'R' : density < 0.1 ? 'L' : density < 0.4 ? 'M' : 'H'
   }
-  return { type:'FeatureCollection', features, density_field:'density_per_km2', density_scale:'relative_quartile', density_cuts:cuts }
+  return {
+    type:'FeatureCollection',
+    features,
+    density_field:'density_per_km2',
+    density_scale:'absolute_elk_per_km2',
+    density_thresholds:{ rare_below:0.004, low_min:0.004, moderate_min:0.1, high_min:0.4 },
+  }
 }
 
 async function fetchRecentRoosevelt() {
@@ -265,9 +291,6 @@ function privateJson(data, request) {
 }
 
 export default async (req) => {
-  const hash = Netlify.env.get('SPECIES_MAP_PASSWORD_HASH')
-  if (!hash) return new Response('The private map is not configured.', { status: 503, headers: { 'cache-control': 'no-store' } })
-  if (!(await authorizeSpeciesMap(req, hash))) return speciesMapUnauthorized()
   const url = new URL(req.url)
   const kind = url.searchParams.get('kind')
 

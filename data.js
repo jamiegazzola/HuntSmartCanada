@@ -36,10 +36,17 @@ let AB_ANTELOPE_HISTORY = null; // { wmu: { year: pct, ... } }
 let AB_WTDEER_HISTORY = null; // { wmu: { year: pct, ... } }
 let AB_BISON_HISTORY = null; // [ { season, pct }, ... ] — province-level, no WMU breakdown
 
-async function loadAppData() {
-  const response = await fetch(DATA_URL);
-  if (!response.ok) throw new Error(`Failed to load draw data: ${response.status}`);
-  DATA = await response.json();
+let bcDrawDataPending = null;
+function loadAppData() {
+  if (DATA.length) return Promise.resolve(DATA);
+  if (bcDrawDataPending) return bcDrawDataPending;
+  bcDrawDataPending = fetch(DATA_URL)
+    .then(response => {
+      if (!response.ok) throw new Error(`Failed to load draw data: ${response.status}`);
+      return response.json();
+    }).then(rows => { DATA = rows; return DATA; })
+    .finally(() => { bcDrawDataPending = null; });
+  return bcDrawDataPending;
 }
 
 let abDataPromise = null;
@@ -162,7 +169,8 @@ async function loadWriteups() {
 function getWriteup(r) {
   if (!WRITEUPS) return null;
   const key = `${r.Species}_${r.MU}_${r.Code}`;
-  return WRITEUPS[key] || null;
+  // Drive estimates come from the selected home city. Keep non-distance access notes.
+  return WRITEUPS[key]?.replace(/\s*Approximate Lower Mainland drive:\s*[\d,]+ km \([\d.]+ hrs?\)\./gi,'') || null;
 }
 
 async function loadABTerrain() {
@@ -185,16 +193,37 @@ function getABTerrain(species, wmu) {
 async function startApp() {
   try {
     loadAbProfile();
+    const requestedPage = window.HSAppRoutes.resolve();
+    const researchLink = window.location.hash.startsWith('#bcleh?');
+    const requestedHuntingMap = requestedPage === 'map';
+    const requestedGosMap = requestedPage === 'bcOpenSeasons';
+    if(requestedGosMap) void window.__HS_WMU_VECTOR_TILES__?.prepareGOSRegions().catch(()=>{});
+    if (researchLink || requestedHuntingMap || requestedGosMap) {
+      // The map only needs the compact WMU index and draw records. Fetch in
+      // parallel and leave the expensive hidden draw-card page unmounted.
+      void window.__HS_WMU_VECTOR_TILES__?.loadManifest().catch(()=>{});
+    }
+    if(researchLink){
+      const unit = new URLSearchParams(window.location.hash.slice(7)).get('wmu');
+      if(/^[1-8]-\d{1,2}$/.test(unit||'') && typeof _lehGetZones==='function')void _lehGetZones([unit]).catch(()=>{});
+    }
+    // GOS uses its independent regulation inventory, not the large BC LEH draw file.
+    // Start its map while draw data downloads; retain the existing ready event for
+    // all features that actually depend on DATA.
+    if (requestedGosMap) {
+      window.__HS_GOS_EARLY_START__ = true;
+      window.HSAppRoutes.restore();
+    }
     await loadAppData();
-    buildSpeciesChips();
-    buildMUList();
-    buildClassChips();
-    applyFilters();
+    if(!researchLink && !requestedHuntingMap && !requestedGosMap){
+      buildSpeciesChips();
+      buildMUList();
+      buildClassChips();
+      applyFilters();
+    }
     // On a return from Species Distribution, start directly in the hunting map.
     // Routing must happen AFTER draw data is ready: an unconditional Home reset
     // here previously overrode the destination selected during page loading.
-    const initialRoute = new URLSearchParams(window.location.search);
-    const requestedHuntingMap = initialRoute.get('map') === 'interactive' || initialRoute.get('hsTab') === 'maps';
     const userAlreadyNavigated = [
       'filterPage', 'drawsPage', 'savedPage', 'mapPage', 'abProfilePage',
       'abFilterPage', 'abDrawsPage', 'drawDetailPage', 'bcOpenSeasonsPage'
@@ -203,15 +232,18 @@ async function startApp() {
       return el && el.style.display === 'block';
     });
     // Also preserve taps on Draws, Maps, or Saved made before data finishes.
-    if (!userAlreadyNavigated) showPage(requestedHuntingMap ? 'map' : 'home');
+    if (!requestedGosMap && !userAlreadyNavigated && !researchLink) window.HSAppRoutes.restore();
+    window.__HS_GOS_EARLY_START__ = false;
     updateSavedBadge();
     window.__HUNTSMART_MAIN_APP_READY__ = true;
     window.dispatchEvent(new Event('huntsmart:main-app-ready'));
     // Demand-load Alberta records on its existing navigation paths. Only the
     // small descriptions are warmed after startup; no 11 MB province prefetch.
     const warmDescriptions = () => { void loadWriteups().catch(() => {}); };
-    if ('requestIdleCallback' in window) requestIdleCallback(warmDescriptions, { timeout:5000 });
-    else setTimeout(warmDescriptions, 3000);
+    if (!researchLink && !requestedHuntingMap && !requestedGosMap) {
+      if ('requestIdleCallback' in window) requestIdleCallback(warmDescriptions, { timeout:5000 });
+      else setTimeout(warmDescriptions, 3000);
+    }
   } catch (error) {
     console.error(error);
     document.body.innerHTML = '<div style="padding:24px;font-family:DM Sans, sans-serif;color:#f0f2f4;background:#111214;min-height:100vh">Failed to load app data.</div>';

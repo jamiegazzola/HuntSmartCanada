@@ -118,3 +118,231 @@ details.hs-resident-history>:is([data-hs-resident-body],[data-hs-extra-body],[da
 .hs-legal-reference [data-legal-body] .hs-research-meta { display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 0;border-bottom:1px solid var(--border); }
 .hs-legal-reference [data-legal-body] .hs-research-meta strong { color:var(--text-primary); }
 .hs-research-segments button:disabled { opacity:.45;cursor:default; }
+
+/* Chart-first public harvest dashboard. Scoped to the public history renderer. */
+.hs-adaptive-history {display:flex;flex-direction:column;gap:12px;min-width:0}
+.hs-adaptive-history .hs-history-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hs-adaptive-history .hs-history-heading h4 {font-size:15px;margin:0 0 4px;color:var(--text-primary);font-weight:700}
+.hs-adaptive-history .hs-history-heading .hs-research-meta {margin:0}
+.hs-adaptive-history .hs-history-residency {margin:0;flex:0 1 auto}
+.hs-adaptive-history .hs-history-hero {min-width:0;border:1px solid var(--border);border-radius:9px;padding:12px;background:var(--bg-primary)}
+.hs-adaptive-history .hs-history-metrics {margin:0 0 12px}
+.hs-adaptive-history .hs-history-controls {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hs-adaptive-history .hs-history-headline {display:flex;flex-direction:column;gap:3px;color:var(--text-secondary);font-size:12px}
+.hs-adaptive-history .hs-history-headline strong {font-size:30px;line-height:1.15}
+.hs-adaptive-history .hs-history-ranges {margin:0;flex:0 1 auto}
+.hs-adaptive-history .hs-history-ranges[hidden] {display:none}
+.hs-adaptive-history .hs-history-ranges button {min-height:34px;padding:7px 10px}
+.hs-adaptive-history .hs-history-plot {min-width:0;width:100%;margin:8px 0}
+.hs-adaptive-history .hs-history-plot .hs-research-chart {width:100%;height:auto;max-height:none;max-width:100%;aspect-ratio:360/138}
+.hs-adaptive-history .hs-history-coverage {margin:0;font-size:11px}
+.hs-adaptive-history .hs-history-subheading {font-size:13px;margin:0 0 8px;color:var(--text-primary);font-weight:650}
+.hs-adaptive-history .hs-research-resident-tiles {gap:8px;margin:0;grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr))}
+.hs-adaptive-history .hs-history-overview-tiles {grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr))}
+.hs-adaptive-history .hs-history-period-tiles {grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+.hs-adaptive-history .hs-research-tile {padding:10px;min-width:0;overflow-wrap:anywhere}
+.hs-adaptive-history .hs-research-tile strong {font-size:clamp(20px,2vw,26px)}
+.hs-adaptive-history .hs-research-tile small {font-size:10px}
+.hs-adaptive-history .hs-history-empty {padding:16px 0;color:var(--text-secondary);font-size:12px;line-height:1.5}
+.hs-adaptive-history .hs-history-disclosure {border-top:1px solid var(--border);padding-top:8px;margin:0}
+.hs-adaptive-history .hs-history-table-scroll {max-height:300px;overflow:auto;scrollbar-color:#465b4c transparent}
+.hs-adaptive-history .hs-research-exact-table {border-collapse:collapse}
+.hs-adaptive-history .hs-research-exact-table :is(td,th) {padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.hs-adaptive-history .hs-research-exact-table :is(td,th):last-child {text-align:right}
+@media(max-width:640px){
+ .hs-adaptive-history .hs-history-hero {padding:9px}
+ .hs-adaptive-history .hs-history-heading .hs-history-residency {width:100%}
+ .hs-adaptive-history .hs-history-ranges button {min-height:44px}
+ .hs-adaptive-history .hs-history-period-tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hs-adaptive-history .hs-history-overview-tiles {grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr))}
+}
+
+/* Compact trophy and chart-first timing layouts. */
+.hs-trophy .hs-compact-trophy,.hs-trophy .hs-timing-hero {background:var(--bg-primary);border:1px solid var(--border);border-radius:9px;padding:12px;min-width:0}
+.hs-trophy .hs-compact-trophy {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:center}
+.hs-trophy .hs-compact-trophy-chart {min-width:0;display:flex;flex-direction:column;gap:6px}
+.hs-trophy .hs-compact-trophy-chart .hs-research-chart {max-height:180px;width:100%}
+.hs-trophy .hs-compact-trophy-stats {display:grid;gap:6px;min-width:0}
+.hs-trophy .hs-compact-trophy-stats .hs-research-tile,.hs-trophy .hs-timing-stats .hs-research-tile {background:var(--research-soft);border-radius:7px;padding:9px 11px;min-width:0}
+.hs-trophy .hs-compact-trophy-stats strong,.hs-trophy .hs-timing-stats strong {color:var(--research-green);font-size:clamp(18px,2.2vw,24px);overflow-wrap:anywhere}
+.hs-trophy .hs-timing-head {display:flex;justify-content:space-between;align-items:end;gap:8px;margin:10px 0}
+.hs-trophy .hs-timing-head .hs-research-big,.hs-trophy .hs-timing-peak-share {color:#cfb57a}
+.hs-trophy .hs-timing-peak-share {font-size:22px;white-space:nowrap}
+.hs-trophy .hs-timing-chart {display:block;width:100%;height:auto;color:var(--text-secondary);max-width:100%}
+.hs-trophy .hs-timing-stats {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:540px){.hs-trophy .hs-compact-trophy {grid-template-columns:1fr;gap:10px}.hs-trophy .hs-compact-trophy-stats {grid-template-columns:repeat(3,minmax(0,1fr))}.hs-trophy .hs-compact-trophy-stats .hs-research-tile,.hs-trophy .hs-timing-stats .hs-research-tile {padding:8px}.hs-trophy .hs-timing-head .hs-research-big {font-size:24px}}
+
+.hs-trophy .hs-trophy-smart-range{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.hs-trophy .hs-trophy-range-controls{display:flex;flex-wrap:wrap;gap:4px}
+.hs-trophy .hs-trophy-range-controls button{min-height:34px;margin:0;font-size:11px;padding:6px 9px}
+.hs-trophy .hs-trophy-range-controls button[aria-pressed="true"]{background:var(--research-soft);border-color:var(--research-green)}
+@media(max-width:540px){.hs-trophy .hs-trophy-range-controls button{min-height:44px}}
+
+/* Trophy rankings share the existing draw filters and dark-green card system. */
+#drawsPage #sortTrophyBtn[hidden],#drawsPage .hs-trophy-sort-controls[hidden],#drawsPage .hs-trophy-sort-controls select[hidden]{display:none!important}
+#drawsPage .sort-controls{flex-wrap:wrap}
+#drawsPage .sort-controls .sort-btn{white-space:nowrap}
+#drawsPage .hs-trophy-sort-controls{border:1px solid #3b4d41;background:#1c2821;border-radius:8px;padding:10px 12px;margin:0 0 13px;min-width:0}
+#drawsPage .hs-trophy-sort-fields{display:flex;gap:8px;flex-wrap:wrap}
+#drawsPage .hs-trophy-sort-fields select{flex:1 1 190px;min-width:0;max-width:100%;border:1px solid #465c4c;border-radius:6px;background:#202d25;color:#dce9df;padding:8px 10px;font:inherit;font-size:12px}
+#drawsPage #bcTrophyCoverage{font-size:11px;line-height:1.5;color:#9eb4a4;margin:7px 0 0}
+#drawsPage .hs-trophy-rank-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:10px 0;border-bottom:1px solid #3a4b40;color:#a4bbaa}
+#drawsPage .hs-trophy-rank-row>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#drawsPage .hs-trophy-rank-row span,#drawsPage .hs-trophy-rank-row small{font-size:11px}
+#drawsPage .hs-trophy-rank-row strong{font-size:19px;color:#d6bc80;font-variant-numeric:tabular-nums}
+#drawsPage .hs-trophy-rank-unavailable{font-size:11px;color:#9aa99e}
+@media(max-width:540px){#drawsPage .sort-controls .sort-label{display:none}#drawsPage .sort-controls .sort-btn{padding:7px 6px;font-size:11px;min-width:0;flex:1 1 auto}#drawsPage .hs-trophy-sort-fields select{min-height:44px}}
+
+/* Age eligibility is a restriction, not a draw-quality indicator. */
+:is(.hs-youth-only,.hs-archery-only){display:inline-block;max-width:100%;width:max-content;font-size:11px;font-weight:650;line-height:1.3;padding:2px 6px;border:1px solid #806c43;border-radius:4px;background:#352c1d;color:#e5c78d;margin:4px 0 2px;vertical-align:middle}
+#fullMapResultsDrawer :is(.hs-youth-only,.hs-archery-only){font-size:10px;padding:1px 5px;margin:3px 0 1px}
+
+.hs-restriction-labels{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-width:0}
+.hs-restriction-labels :is(.hs-youth-only,.hs-archery-only){white-space:normal;overflow-wrap:anywhere}
+
+.hs-archery-extra{background:#273c2d!important;color:#a6d4ad!important;border-color:#4c7655!important}
+.hs-bow-season-dates{margin:6px 0;padding:6px 9px;border-left:2px solid #80ae89;background:rgba(97,148,108,.08);font-size:12px;color:#a9cfb2;line-height:1.5}
+.hs-bow-season-dates small{display:block;font-size:10px;color:var(--text-muted,#9aab9e)}
+.hs-bow-season-caution{font-size:10px;line-height:1.4;color:var(--text-muted,#9aab9e);margin:4px 0}
+.hs-map-bow-dates{color:#a6d4ad!important}
+
+.hs-season-ribbon-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:3px 0 8px;color:var(--text-secondary);font-size:11px;line-height:1.4}
+.hs-season-ribbon-entry{display:flex;align-items:center;gap:6px;min-width:0}
+.hs-season-ribbon-entry>span:first-child{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+
+.hs-trophy .hs-timing-head-right{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;gap:3px}
+.hs-trophy .hs-timing-count{font-size:11px;line-height:1.2;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.hs-trophy .hs-timing-hit{cursor:pointer;outline:none;touch-action:pan-y}
+.hs-trophy .hs-timing-hit:focus-visible{stroke:currentColor;stroke-width:1;stroke-dasharray:3 2}
+.hs-trophy .hs-timing-head{min-height:62px}
+.hs-trophy .hs-timing-head .hs-research-date{overflow-wrap:anywhere}
+
+.hs-trophy [aria-label="Timing area"]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(84px,100%),1fr));gap:4px}
+.hs-trophy [aria-label="Timing area"] button{min-height:48px;white-space:normal;font-size:13px;padding:5px 2px}
+.hs-trophy [aria-label="Timing area"] small{display:block;font-size:11px;margin-top:3px;font-weight:500}
+.hs-trophy [aria-label="Timing area"] button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #89bc99}
+.hs-trophy .hs-timing-scope{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:13px;margin:7px 0 3px}
+.hs-trophy .hs-timing-scope button{font-size:12px;min-height:34px;color:var(--text-primary);padding:3px 7px}
+
+/* Research in the map drawer and expanded top layer. */
+body:has(dialog.hs-research-viewer[open]){overflow:hidden!important}
+body :is(.hs-trophy,.hs-resident-history,.hs-pair,.hs-research-ranking,.hs-pd-panel,.cmp-section,.hs-bc-history-card) button.hs-expand,
+body dialog.hs-research-viewer .hs-viewer-header button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;width:fit-content;
+  margin:5px 0 7px auto;padding:5px 11px;background:#20342a;color:#d3f4dd;
+  line-height:1.2;font-family:inherit;font-size:13px;font-weight:600;border:1px solid #486b55;border-radius:8px;cursor:pointer
+}
+body button.hs-expand:hover,body dialog.hs-research-viewer .hs-viewer-header button:hover{background:#32543e}
+body dialog.hs-research-viewer{
+  position:fixed;inset:0;box-sizing:border-box;margin:auto;width:min(1150px,94vw);max-width:none;
+  height:min(740px,92dvh);max-height:none;overflow:hidden;padding:0;border-radius:16px;
+  background:#141c18;color:#f2f6f3;border:1px solid #405047;box-shadow:0 25px 90px #0009;
+  font-size:15px;line-height:1.45;overscroll-behavior:contain;color-scheme:dark
+}
+body dialog.hs-research-viewer[open]{display:flex;flex-direction:column}
+dialog.hs-research-viewer::backdrop{background:rgba(3,9,6,.76)}
+body dialog.hs-research-viewer .hs-viewer-header{position:static;display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#19251e;border-bottom:1px solid #38483e;font-size:17px}
+body dialog.hs-research-viewer .hs-viewer-header button{flex:none;margin:0;min-height:42px}
+.hs-viewer-content{overflow:auto;flex:1;min-height:0;padding:16px 22px;overscroll-behavior:contain;scrollbar-color:#53665b transparent}
+body dialog.hs-research-viewer .hs-viewer-content>details>summary,body dialog.hs-research-viewer button.hs-expand{display:none!important}
+body dialog.hs-research-viewer .hs-viewer-content>:first-child{width:100%!important;box-sizing:border-box;max-width:none!important;max-height:none!important;margin:0!important;background:transparent!important;padding:0!important;border:0!important}
+body dialog.hs-research-viewer :is(button,select,summary){min-height:40px!important;font-size:14px!important}
+body dialog.hs-research-viewer :is(.hs-research-chart,.hs-research-age-chart,.hs-timing-chart,.hs-history-plot,.hs-map-research-rank-list,.hs-pd-chart,.chart-toggle-wrap svg,.hs-history-table-scroll){max-height:none!important;height:auto!important}
+body dialog.hs-research-viewer :is(.trophy-caption,.hs-timing-count,small,.hs-research-meta,td,th){font-size:14px!important;line-height:1.45}
+body dialog.hs-research-viewer .hs-viewer-content>:first-child:not(.hs-trophy){max-width:990px!important;margin-inline:auto!important}
+body dialog.hs-research-viewer .hs-timing-head{align-items:center;margin:12px 0}
+body dialog.hs-research-viewer .hs-timing-head strong{font-size:clamp(19px,3vw,30px)!important}
+body dialog.hs-research-viewer .hs-timing-hero{background:#101713;padding:14px}
+body dialog.hs-research-viewer .hs-compact-trophy{display:block}
+body dialog.hs-research-viewer .hs-compact-trophy-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+body dialog.hs-research-viewer .hs-map-research-rank-list{overflow:visible}
+.hs-chart-scroll{min-width:0;max-width:100%;overflow-x:auto;scrollbar-color:#62796a transparent}
+.hs-chart-scroll .hs-timing-chart{touch-action:pan-x pan-y}
+.hs-chart-scroll .hs-timing-hit{touch-action:pan-x pan-y}
+:is(#hsLehHistory,#gosPrototype,.hs-map-research) .hs-timing-head .hs-research-big{font-size:21px;line-height:1.14}
+:is(#hsLehHistory,#gosPrototype,.hs-map-research) .hs-timing-head .hs-timing-peak-share{font-size:18px}
+:is(#hsLehHistory,#gosPrototype,.hs-map-research) .hs-timing-stats strong{font-size:17px}
+@media(max-width:760px){
+  body dialog.hs-research-viewer{width:100vw;height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+  body dialog.hs-research-viewer .hs-viewer-header{padding:7px 12px;font-size:15px}
+  body dialog.hs-research-viewer .hs-viewer-content{padding:10px 12px calc(18px + env(safe-area-inset-bottom))}
+  body dialog.hs-research-viewer .hs-timing-hero{padding:9px}
+  body dialog.hs-research-viewer .hs-chart-scroll svg.hs-timing-chart{min-width:var(--timing-width);max-width:none!important}
+  body dialog.hs-research-viewer .hs-chart-scroll[data-dense]:before{display:block;content:"Swipe across the chart to explore dates";font-size:12px;color:#b8cabe}
+
+  body dialog.hs-research-viewer :is(.hs-history-plot,.hs-compact-trophy-chart,.hs-pd-chart,.chart-toggle-wrap,.cmp-section,.hs-bc-history-card){overflow-x:auto}
+  body dialog.hs-research-viewer :is(.hs-history-plot,.hs-compact-trophy-chart,.chart-toggle-wrap,.cmp-section,.hs-bc-history-card) svg{min-width:540px;max-width:none!important}
+  body button.hs-expand{min-height:44px!important}
+}
+
+body dialog.hs-research-viewer .hs-viewer-content .hs-timing-chart{max-height:none!important}
+@media(max-width:760px){
+  body dialog.hs-research-viewer .hs-chart-scroll:not([data-dense]) svg.hs-timing-chart{min-width:100%;width:100%}
+  body dialog.hs-research-viewer .hs-chart-scroll[data-dense] svg.hs-timing-chart{min-width:var(--timing-width)!important}
+}
+
+body dialog.hs-research-viewer .hs-history-table-scroll{overflow-x:auto}
+body dialog.hs-research-viewer .hs-research-exact-table{min-width:min(450px,100%)}
+body dialog.hs-research-viewer .hs-viewer-content>details{overflow:visible!important}
+body dialog.hs-research-viewer .hs-research-more{overflow-x:auto}
+/* BC research dashboard */
+.hs-prior-note{grid-column:1/-1;color:#d4c9aa;font-size:12px;line-height:1.4;padding:7px 0}
+#mapPage #fullMapResultsDrawer .hs-bc-state-revised .fm-comparison-success .fm-mobile-row-success{font-size:12px!important;line-height:1.25}
+.hs-view-layout,.hs-view-options,.hs-view-plot{min-width:0}
+.hs-view-layout{display:flex;flex-direction:column}
+.hs-view-options{display:contents}
+.hs-view-options>.hs-research-more{order:5}
+.hs-view-layout .hs-compact-trophy{display:block}
+.hs-view-layout .hs-compact-trophy-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.hs-view-layout .hs-compact-trophy-stats .hs-research-tile{min-width:0;padding:8px}
+.hs-view-layout .hs-compact-trophy-stats .hs-research-tile strong{font-size:17px;line-height:1.2}
+.hs-view-layout .hs-compact-trophy .hs-research-big{font-size:28px;line-height:1.15}
+.hs-view-layout .hs-compact-trophy-chart .hs-research-hero-main{flex:auto}
+.hs-year-value{display:none}
+.hs-view-layout circle[role=button]{cursor:pointer;stroke:transparent;stroke-width:8;pointer-events:all}
+.hs-view-layout circle.hs-active-point{fill:#f5cc7a;r:2.8px}
+body .hs-expand svg{width:16px!important;min-width:16px!important;height:16px!important;flex:none}
+body dialog.hs-research-viewer .hs-viewer-header button{border:none;background:transparent;color:#d2e5d9}
+body dialog.hs-research-viewer .hs-viewer-header button:focus:not(:focus-visible){outline:none}
+body dialog.hs-research-viewer .hs-viewer-header{padding:6px 18px}
+body dialog.hs-research-viewer .hs-viewer-content{padding:16px;scroll-padding:16px}
+body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot{min-width:0}
+body dialog.hs-research-viewer .hs-viewer-content .hs-year-value{display:block;color:#bfe1cb;font-size:14px;font-weight:600;text-align:center}
+body dialog.hs-research-viewer .hs-viewer-content .hs-compact-trophy-chart .hs-research-chart{max-height:clamp(190px,32dvh,310px)!important;margin:6px auto}
+body dialog.hs-research-viewer .hs-viewer-content .hs-compact-trophy-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body dialog.hs-research-viewer .hs-view-plot .hs-timing-stats{margin:10px 0}
+body dialog.hs-research-viewer .hs-view-plot .hs-timing-hero{padding:10px 14px}
+body dialog.hs-research-viewer .hs-view-plot .hs-timing-head{margin:8px 0;min-height:0}
+body dialog.hs-research-viewer .hs-view-plot .hs-research-tile strong{font-size:20px!important;line-height:1.2}
+body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .hs-research-inline-controls{display:flex!important;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .hs-research-inline-controls>.hs-research-segments{flex:0 1 215px;margin:0}
+body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .hs-research-inline-controls button{min-height:34px!important}
+body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .trophy-caption{font-size:12px!important;margin:5px 0}
+@media(min-width:861px){
+ body dialog.hs-research-viewer .hs-view-layout:has(>.hs-view-plot){display:grid;grid-template-columns:clamp(245px,23vw,290px) minmax(0,1fr);gap:18px;align-items:start}
+ body dialog.hs-research-viewer .hs-view-options{display:flex;flex-direction:column;gap:10px;background:#1b2620;border:1px solid #34473d;padding:14px;border-radius:11px}
+ body dialog.hs-research-viewer .hs-view-options>.hs-research-meta{display:grid;gap:4px}
+ body dialog.hs-research-viewer .hs-view-options>.hs-research-meta span:first-child{color:#f2f6f3;font-weight:650;font-size:16px}
+ body dialog.hs-research-viewer .hs-view-options>*{margin:0!important}
+ body dialog.hs-research-viewer .hs-view-options>.hs-trophy-smart-range{display:grid;gap:7px;justify-content:stretch}
+ body dialog.hs-research-viewer .hs-view-options .hs-trophy-range-controls{display:flex;flex-wrap:wrap}
+ body dialog.hs-research-viewer .hs-view-options .hs-trophy-range-controls button{flex:auto;min-width:0!important;padding:4px 6px!important;font-size:12px!important}
+ body dialog.hs-research-viewer .hs-view-options .hs-research-segments button{font-size:13px!important;padding:5px!important}
+ body dialog.hs-research-viewer .hs-view-options .hs-research-more{border-top:1px solid #34463d}
+ body dialog.hs-research-viewer .hs-view-options .hs-timing-scope{font-size:14px}
+ body dialog.hs-research-viewer .hs-view-plot .hs-timing-hero .hs-chart-scroll svg.hs-timing-chart{max-height:clamp(180px,33dvh,310px)!important}
+ body dialog.hs-research-viewer .hs-view-plot .hs-compact-trophy-chart .hs-research-big{font-size:32px}
+ body dialog.hs-research-viewer .hs-view-plot .hs-compact-trophy-chart .hs-research-hero-main{gap:4px}
+ body dialog.hs-research-viewer .hs-view-plot .hs-compact-trophy-stats .hs-research-tile{padding:11px}
+}
+@media(max-width:860px){
+ body dialog.hs-research-viewer .hs-viewer-header{font-size:14px;padding:6px 10px}
+ body dialog.hs-research-viewer .hs-viewer-content{padding:10px 10px calc(18px + env(safe-area-inset-bottom))}
+ body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .hs-research-inline-controls{gap:5px}
+ body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .hs-research-inline-controls>.hs-research-segments{flex:1 1 135px}
+ body dialog.hs-research-viewer .hs-viewer-content .hs-view-plot .hs-research-inline-controls button{padding:3px!important;font-size:12px!important;min-height:39px!important}
+ body dialog.hs-research-viewer .hs-view-plot .hs-compact-trophy-stats .hs-research-tile strong{font-size:16px!important}
+ body dialog.hs-research-viewer .hs-view-plot .hs-compact-trophy-stats small{font-size:11px!important}
+ body dialog.hs-research-viewer .hs-view-plot .hs-compact-trophy-chart .hs-research-chart{min-width:0!important}
+ body dialog.hs-research-viewer .hs-view-plot .hs-timing-hero{padding:8px}
+}

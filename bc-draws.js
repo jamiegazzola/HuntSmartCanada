@@ -1,10 +1,11 @@
 const ODDS_STEPS = [0,1,2,5,10,20,50,75];
-const MU_NAMES = {1:"Vancouver Island",2:"Lower Mainland",3:"Thompson",4:"Kootenay",5:"Cariboo",6:"Skeena",7:"Omineca / Peace",8:"Okanagan"};
+const MU_NAMES = {1:"Vancouver Island",2:"Lower Mainland",3:"Thompson",4:"Kootenay",5:"Cariboo",6:"Skeena","7A":"Omineca","7B":"Peace",8:"Okanagan"};
 
 // ── MAIN STATE ──
 let selSpecies = new Set();
 let selClass = new Set();
 let selMUs = new Set();
+let selFpZoneCodes = new Set();
 let selMUsFull = new Set(); // full BC WMU IDs like '4-01' for map filter
 
 // ── BC MAP STATE ──
@@ -26,7 +27,7 @@ let selSeasonTo = '';
 // Explicit flags in the published draw data; a restriction may apply to
 // only a portion of a hunt. The official synopsis remains authoritative.
 const BC_SPECIAL_TAGS = [
-  {label:'Archery restriction',matches:r=>/\bARCHERY ONLY\b/i.test(r.Notes||'')},
+  {label:'Archery restriction',matches:r=>!!bcArcheryRestriction(r)},
   {label:'Age restricted',matches:r=>/\b(?:AGE RESTRICTED|UNDER 18 ONLY)\b/i.test(r.Notes||'')},
   {label:'Private-land only',matches:r=>/\bPRIVATE LAND ONLY\b/i.test(r.Notes||'')},
   {label:'New hunt',matches:r=>r.is_new===true}
@@ -53,7 +54,7 @@ function bcSeasonIntervals(season, startYear) {
 }
 function bcMatchesSeasonDate(record,from,to,startYear) {
   if(!from&&!to)return true;
-  return bcSeasonIntervals(record.Season,startYear).some(([start,end])=>(!from||end>=from)&&(!to||start<=to));
+  return bcSeasonOptions(record).flatMap(season=>bcSeasonIntervals(season,startYear)).some(([start,end])=>(!from||end>=from)&&(!to||start<=to));
 }
 function bcSeasonYear() {
   return Number((document.getElementById('seasonDateFrom')?.min||'2026-08-01').slice(0,4));
@@ -114,27 +115,107 @@ let selAreas = new Set(); // applied from filter page fpSelBap
 // BC Data Catalogue draw report is finalized through fall 2025.
 const BC_ACTUAL_ODDS_YEAR = 2025;
 
-function getBCDrawOdds(r) {
-  if (r.actual_results_match) {
-    let year = 0;
-    let pct = null;
-    for (const [key, value] of Object.entries(r.yearly_draw_odds || {})) {
-      const reportYear = Number(key);
-      const reportPct = parseFloat(value);
-      if (reportYear > year && reportYear <= BC_ACTUAL_ODDS_YEAR && Number.isFinite(reportPct)) {
-        year = reportYear;
-        pct = reportPct;
-      }
-    }
-    if (year) return { pct, year, basis: `${year} draw odds` };
-  }
-  const pct = parseFloat(r['%']);
-  return { pct: Number.isFinite(pct) ? pct : null, basis: 'Synopsis odds' };
+function getBCActualResult(r) {
+  const year=Number(r?.actual_draw_source_year);
+  const result=r?.actual_draw_results?.[String(year)];
+  return r?.actual_results_match && Number.isInteger(year) && year<=BC_ACTUAL_ODDS_YEAR && result ? {...result,year} : null;
 }
-
+function getBCDrawOdds(r) {
+  const actual=getBCActualResult(r),pct=actual?.first_choice_success_pct;
+  if(typeof pct==='number' && Number.isFinite(pct) && pct>=0 && pct<=100)
+    return {pct,year:actual.year,basis:actual.year+(r.actual_results_match_reason==='season_changed_same_area_class'?' prior season':' actual odds'),seasonChanged:r.actual_results_match_reason==='season_changed_same_area_class'};
+  return {pct:null,year:actual?.year??null,basis:actual?.first_choice_applicants===0?actual.year+' no applicants':r?.is_new?'New hunt':'No actual odds',seasonChanged:false};
+}
+function bcFormatDrawOdds(p) {return typeof p==='number'&&Number.isFinite(p)?(p>0&&p<.1?p.toFixed(2):p.toFixed(1))+'%':'—';}
+function bcMatchesMinOdds(r,min) {const p=getBCDrawOdds(r).pct;return min<=0||(p!==null&&p>=min);}
+function bcBestObservedOdds(rows){const values=rows.map(r=>getBCDrawOdds(r).pct).filter(v=>v!==null);return values.length?Math.max(...values):null;}
+// Presentation only: never feed status strings or tentative quotas into odds calculations.
+function bcHuntPresentation(r) {
+  const odds=getBCDrawOdds(r),actual=getBCActualResult(r);
+  const state=r.is_new?'new':(r.prior_changed_class_result||odds.seasonChanged)?'revised':odds.pct===null?'unreported':'established';
+  const ref=r.prior_changed_class_result;
+  const prior=ref?.first_choice_success_pct;
+  const valid=ref&&Number.isInteger(ref.year)&&ref.year<=BC_ACTUAL_ODDS_YEAR&&ref.first_choice_applicants>0&&Number.isFinite(prior)&&prior>=0&&prior<=100;
+  let title=bcFormatDrawOdds(odds.pct),sub=odds.basis,note='';
+  if(state==='new'){
+    title='NEW HUNT';sub='2026–27 season';note='New hunt. No prior results are available.';
+  }else if(ref){
+    title=valid?bcFormatDrawOdds(prior)+'*':'—';
+    sub=valid?ref.year+' prior class':ref.first_choice_applicants===0?'No first-choice applicants':'No matching data';
+    const clean=v=>String(v??'').replace(/[<>&"']/g,'');
+    note=(valid?'* ':'')+'Animal class changed from '+clean(ref.licence_description)+' ('+ref.year+' #'+clean(ref.source_code)+') to '+clean(r.Class)+'. '+(valid?'The prior rate is for context only and is excluded from rankings and filters.':'No prior first-choice rate is available.');
+  }else if(odds.seasonChanged){
+    sub=odds.year+' prior dates';note='Season dates changed. The rate is from the previous season.';
+  }else if(odds.pct===null){
+    sub=actual?.first_choice_applicants===0?'No first-choice applicants':'No matching data';
+    note=actual?.first_choice_applicants===0?(r.actual_results_match_reason==='season_changed_same_area_class'?'Dates changed. The previous draw had no first-choice applicants.':'No first-choice applicants in the latest draw.'):'No matching historical draw result.';
+  }
+  return {state,title,sub,note,priorClass:!!valid,missingHarvest:state==='new'?'Not yet recorded':'No matching data',quotaLabel:actual?bcActualTagsLabel(r):'Tentative tags',quota:actual?bcActualIssued(r):r.Tags,quotaBasis:actual?'Actual authorizations':'2026 tentative allocation'};
+}
+// Reviewed 2026–27 Schedule I starred items; see docs/bc-youth-eligibility-audit.json.
+const BC_YOUTH_HUNTS = {"2151":["Rocky Mountain Elk","Grasmere Y","4-02","C","Aug 15-Aug 31","Antlerless"],"2152":["Rocky Mountain Elk","Creston Y","4-06*","B","Aug 15-Aug 31","Antlerless"],"2153":["Rocky Mountain Elk","Fort Steele Y","4-22**","E","Aug 15-Aug 31","Antlerless"],"7048":["Mule Deer","Cariboo Y","5-01","","Oct 1-Nov 30","Antlerless"],"7049":["Mule Deer","Cariboo Y","5-02","","Oct 1-Nov 30","Antlerless"],"7050":["Mule Deer","Cariboo Y","5-03","","Oct 1-Nov 30","Antlerless"],"7051":["Mule Deer","Cariboo Y","5-13","","Oct 1-Nov 30","Antlerless"],"7052":["Mule Deer","Cariboo Y","5-14","","Oct 1-Nov 30","Antlerless"],"2205":["Rocky Mountain Elk","Prince George Y","7-07*","","Oct 15-Nov 14","Antlerless"],"2206":["Rocky Mountain Elk","Prince George Y","7-12**","","Oct 15-Nov 14","Antlerless"],"2217":["Rocky Mountain Elk","Peace River Y","7-20","A*","Dec 1-Feb 28","Either Sex"],"7074":["Mule Deer","Okanagan Y","8-01","","Oct 20-Oct 31","Antlerless"],"7075":["Mule Deer","Okanagan Y","8-02","","Oct 20-Oct 31","Antlerless"],"7076":["Mule Deer","Okanagan Y","8-03","","Oct 20-Oct 31","Antlerless"],"7077":["Mule Deer","Okanagan Y","8-04","","Oct 20-Oct 31","Antlerless"],"7078":["Mule Deer","Okanagan Y","8-05","A","Oct 20-Oct 31","Antlerless"],"7079":["Mule Deer","Okanagan Y","8-05","B","Oct 20-Oct 31","Antlerless"],"7080":["Mule Deer","Okanagan Y","8-06","","Oct 20-Oct 31","Antlerless"],"7081":["Mule Deer","Okanagan Y","8-07","","Oct 20-Oct 31","Antlerless"],"7082":["Mule Deer","Okanagan Y","8-08","","Oct 20-Oct 31","Antlerless"],"7083":["Mule Deer","Okanagan Y","8-09","","Oct 20-Oct 31","Antlerless"],"7084":["Mule Deer","Okanagan Y","8-10","","Oct 20-Oct 31","Antlerless"],"7085":["Mule Deer","Okanagan Y","8-11","","Oct 20-Oct 31","Antlerless"],"7086":["Mule Deer","Okanagan Y","8-12","","Oct 20-Oct 31","Antlerless"],"7087":["Mule Deer","Okanagan Y","8-14","","Oct 20-Oct 31","Antlerless"],"7088":["Mule Deer","Okanagan Y","8-15","","Oct 20-Oct 31","Antlerless"],"7089":["Mule Deer","Okanagan Y","8-22","","Oct 20-Oct 31","Antlerless"],"7090":["Mule Deer","Okanagan Y","8-23","","Oct 20-Oct 31","Antlerless"],"7091":["Mule Deer","Okanagan Y","8-24","","Oct 20-Oct 31","Antlerless"],"7092":["Mule Deer","Okanagan Y","8-25","","Oct 20-Oct 31","Antlerless"]};
+function bcIsYouthOnly(r) {
+  const expected=BC_YOUTH_HUNTS[String(r?.Code??'').padStart(4,'0')];
+  return !!expected&&[r.Species,r.Area,r.MU,r.Zone||'',r.Season,r.Class].every((v,i)=>v===expected[i]);
+}
+function bcYouthLabel(r) {return bcIsYouthOnly(r)?'<span class="hs-youth-only" title="Youth-only LEH: 18th birthday must fall on or after August 1 of the hunt year.">Youth Only</span>':'';}
+// Reviewed 2026–27 season scope; docs/bc-archery-eligibility-audit.json.
+const BC_ARCHERY_HUNTS = {"2001":["full","Roosevelt Elk","Vancouver Island","1-04","A***","Sept 1-Oct 10","Antlerless","","Synopsis lists archery-only; section 21 refers to either-sex elk. Check authorization and official rules."],"2002":["full","Roosevelt Elk","Vancouver Island","1-04","A***","Sept 1-Oct 10","Either sex","",""],"2003":["full","Roosevelt Elk","Vancouver Island","1-04","A***","Oct 15-Nov 10","Either sex","",""],"2004":["full","Roosevelt Elk","Vancouver Island","1-04","A***","Nov 15-Dec 10","Either sex","",""],"2005":["full","Roosevelt Elk","Vancouver Island","1-04","A***","Dec 15-Jan 10","Either sex","",""],"2006":["full","Roosevelt Elk","Vancouver Island","1-05","D***","Oct 10-Dec 15","Either sex","",""],"2007":["full","Roosevelt Elk","Vancouver Island","1-06","A***","Sept 10-Sept 30","Either sex","",""],"2008":["full","Roosevelt Elk","Vancouver Island","1-06","A***","Oct 10-Dec 24","Either sex","",""],"2009":["full","Roosevelt Elk","Vancouver Island","1-06","B***","Sept 10-Dec 15","Either sex","",""],"2010":["full","Roosevelt Elk","Vancouver Island","1-12","C","Sept 10-Dec 15","Either sex","",""],"2012":["check","Roosevelt Elk","Vancouver Island","1-04","B***","Dec 1-Dec 15","Antlerless","",""],"2013":["check","Roosevelt Elk","Vancouver Island","1-04","C***","Dec 1-Dec 15","Antlerless","",""],"2014":["check","Roosevelt Elk","Vancouver Island","1-05","C***","Dec 1-Dec 15","Antlerless","",""],"2031":["check","Roosevelt Elk","Vancouver Island","1-04","B***","Oct 10-Nov 20","Bull","",""],"2032":["check","Roosevelt Elk","Vancouver Island","1-04","C***","Oct 10-Nov 20","Bull","",""],"2033":["check","Roosevelt Elk","Vancouver Island","1-05","A***","Oct 10-Nov 29","Bull","",""],"2034":["check","Roosevelt Elk","Vancouver Island","1-05","B***","Oct 10-Nov 29","Bull","",""],"2035":["check","Roosevelt Elk","Vancouver Island","1-05","C***","Oct 10-Nov 20","Bull","",""],"2036":["check","Roosevelt Elk","Vancouver Island","1-06","D***","Oct 10-Nov 20","Bull","",""],"2062":["partial","Roosevelt Elk","Sechelt","2-05*","A***","Oct 1-Oct 9","Bull","",""],"2064":["full","Roosevelt Elk","Sechelt","2-05","C***","Oct 1-Oct 31","Bull","",""],"2065":["full","Roosevelt Elk","Sechelt","2-05","C***","Nov 1-Nov 30","Bull","",""],"2078":["full","Roosevelt Elk","Rainy-Grey","2-05","J***","Oct 1-Oct 31","Bull","",""],"2079":["full","Roosevelt Elk","Rainy-Grey","2-05","J***","Nov 1-Nov 30","Bull","",""],"2093":["full","Roosevelt Elk","Powell River","2-12","B***","Oct 1-Oct 31","Bull","",""],"2094":["full","Roosevelt Elk","Powell River","2-12","B***","Nov 1-Nov 30","Bull","",""],"2113":["check","Roosevelt Elk","Sechelt","2-05","C***","Oct 15-Nov 15","Antlerless","",""],"2114":["check","Roosevelt Elk","Sechelt","2-05","C***","Nov 16-Dec 15","Antlerless","",""],"2121":["check","Roosevelt Elk","Rainy-Grey","2-05","J***","Oct 1-Oct 31","Antlerless","",""],"2122":["check","Roosevelt Elk","Rainy-Grey","2-05","J***","Nov 1-Nov 30","Antlerless","",""],"2143":["full","Rocky Mountain Elk","Grasmere","4-02","C","Sept 1-Sept 9","Antlerless","",""],"2144":["full","Rocky Mountain Elk","Cranbrook","4-03*","I","Sept 1-Sept 9","Antlerless","",""],"2145":["full","Rocky Mountain Elk","Creston","4-06**","B","Sept 1-Sept 9","Antlerless","",""],"2146":["full","Rocky Mountain Elk","Fort Steele","4-22***","E","Sept 1-Sept 9","Antlerless","",""],"2151":["check","Rocky Mountain Elk","Grasmere Y","4-02","C","Aug 15-Aug 31","Antlerless","",""],"2152":["check","Rocky Mountain Elk","Creston Y","4-06*","B","Aug 15-Aug 31","Antlerless","",""],"2153":["check","Rocky Mountain Elk","Fort Steele Y","4-22**","E","Aug 15-Aug 31","Antlerless","",""],"2160":["full","Rocky Mountain Elk","Skeena","6-04","A*","Dec 1-Dec 15","Bull","",""],"2161":["full","Rocky Mountain Elk","Skeena","6-04","A*","Dec 16-Dec 31","Bull","",""],"2162":["full","Rocky Mountain Elk","Skeena","6-08","A*","Dec 1-Dec 15","Bull","",""],"2163":["full","Rocky Mountain Elk","Skeena","6-08","A*","Dec 16-Dec 31","Bull","",""],"2164":["full","Rocky Mountain Elk","Skeena","6-09","A*","Dec 1-Dec 15","Bull","",""],"2165":["full","Rocky Mountain Elk","Skeena","6-09","A*","Dec 16-Dec 31","Bull","",""],"2166":["full","Rocky Mountain Elk","Skeena","6-04","A*","Dec 1-Dec 15","Antlerless","",""],"2167":["full","Rocky Mountain Elk","Skeena","6-04","A*","Dec 16-Dec 31","Antlerless","",""],"2168":["full","Rocky Mountain Elk","Skeena","6-08","A*","Dec 1-Dec 15","Antlerless","",""],"2169":["full","Rocky Mountain Elk","Skeena","6-08","A*","Dec 16-Dec 31","Antlerless","",""],"2170":["full","Rocky Mountain Elk","Skeena","6-09","A*","Dec 1-Dec 15","Antlerless","",""],"2171":["full","Rocky Mountain Elk","Skeena","6-09","A*","Dec 16-Dec 31","Antlerless","",""],"4219":["full","Moose","Smithers","6-01","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4220":["full","Moose","Smithers","6-02","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4221":["full","Moose","Smithers","6-04","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4222":["full","Moose","Smithers","6-04***","","Sept 1-Sept 9 & Nov 16-Nov 20","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4223":["full","Moose","Smithers","6-05","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4224":["full","Moose","Smithers","6-06","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4225":["full","Moose","Smithers","6-07","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4226":["full","Moose","Smithers","6-08","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4227":["full","Moose","Smithers","6-08**","","Sept 1-Sept 9 & Nov 16-Nov 20","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4228":["full","Moose","Smithers","6-09","","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4229":["full","Moose","Smithers","6-10*","A","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4230":["full","Moose","Smithers","6-10+","B","Sept 1-Sept 9 & Nov 16-Nov 20","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4231":["full","Moose","Smithers","6-15","A","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4232":["full","Moose","Smithers","6-30","A","Sept 1-Sept 9 & Nov 16-Nov 20","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"4233":["full","Moose","Smithers","6-30","A","Oct 1-Oct 19","Bull","","Schedule item numbering in s.27.3 differs from current Schedule I. Synopsis and named hunt dates support archery-only; verify authorization."],"2063":["partial","Roosevelt Elk","Sechelt","2-05*","A***","Oct 10-Nov 20","Bull","",""],"2092":["partial","Roosevelt Elk","Powell River","2-12**","A***","Oct 10-Nov 20","Bull","",""],"4089":["early","Moose","Kootenay","4-01","A","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4090":["early","Moose","Kootenay","4-01","B","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4091":["early","Moose","Kootenay","4-02","A","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4092":["early","Moose","Kootenay","4-02","B","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4093":["early","Moose","Kootenay","4-03","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4094":["early","Moose","Kootenay","4-04","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4095":["early","Moose","Kootenay","4-05","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4096":["early","Moose","Kootenay","4-06","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4097":["early","Moose","Kootenay","4-07","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4098":["early","Moose","Kootenay","4-08","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4099":["early","Moose","Kootenay","4-09","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4100":["early","Moose","Kootenay","4-14","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4101":["early","Moose","Kootenay","4-15","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4102":["early","Moose","Kootenay","4-16","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4103":["early","Moose","Kootenay","4-17","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4104":["early","Moose","Kootenay","4-18","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4105":["early","Moose","Kootenay","4-19","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4106":["early","Moose","Kootenay","4-20","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4107":["early","Moose","Kootenay","4-21","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4108":["early","Moose","Kootenay","4-22","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4109":["early","Moose","Kootenay","4-23","A","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4110":["early","Moose","Kootenay","4-23","B","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4111":["early","Moose","Kootenay","4-24","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4112":["early","Moose","Kootenay","4-25","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4113":["early","Moose","Kootenay","4-26","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4114":["early","Moose","Kootenay","4-27","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4115":["early","Moose","Kootenay","4-28","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4116":["early","Moose","Kootenay","4-29","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4117":["early","Moose","Kootenay","4-30","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4118":["early","Moose","Kootenay","4-31","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4119":["early","Moose","Kootenay","4-32","A","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4120":["early","Moose","Kootenay","4-32","B","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4121":["early","Moose","Kootenay","4-33","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4122":["early","Moose","Kootenay","4-34","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4123":["early","Moose","Kootenay","4-35","","Oct 15-Nov 15","Bull*","Sept 1-Oct 14",""],"4124":["early","Moose","Kootenay","4-36","","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4125":["early","Moose","Kootenay","4-37","","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4126":["early","Moose","Kootenay","4-38","D","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4127":["early","Moose","Kootenay","4-38","E","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4128":["early","Moose","Kootenay","4-38","F","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4129":["early","Moose","Kootenay","4-39","D","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4130":["early","Moose","Kootenay","4-39","E","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4131":["early","Moose","Kootenay","4-39","F","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4132":["early","Moose","Kootenay","4-40","","Sept 20-Nov 15","Bull**","Sept 1-Sept 19",""],"4345":["early","Moose","Prince George","7-02","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4346":["early","Moose","Prince George","7-03","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4347":["early","Moose","Prince George","7-04","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4348":["early","Moose","Prince George","7-05","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4349":["early","Moose","Prince George","7-06","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4350":["early","Moose","Prince George","7-07","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4351":["early","Moose","Prince George","7-08","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4352":["early","Moose","Prince George","7-09","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4353":["early","Moose","Prince George","7-10","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4354":["early","Moose","Prince George","7-11","","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4355":["early","Moose","Prince George","7-12","A","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4356":["early","Moose","Prince George","7-12","B","Sept 10-Nov 5","Bull*","Sept 1-Sept 9",""],"4357":["early","Moose","Prince George","7-13","A","Sept 10-Oct 5","Bull*","Sept 1-Sept 9",""],"4359":["early","Moose","Prince George","7-13","B","Sept 10-Oct 5","Bull*","Sept 1-Sept 9",""],"4361":["early","Moose","Prince George","7-14","","Sept 10-Oct 5","Bull*","Sept 1-Sept 9",""],"4363":["early","Moose","Prince George","7-15","","Sept 10-Oct 5","Bull*","Sept 1-Sept 9",""],"5021":["early","Mountain Goat","Kootenay","4-01","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5022":["early","Mountain Goat","Kootenay","4-01","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5023":["early","Mountain Goat","Kootenay","4-01","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5024":["early","Mountain Goat","Kootenay","4-01","D","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5025":["early","Mountain Goat","Kootenay","4-01","E","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5026":["early","Mountain Goat","Kootenay","4-01","F","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5027":["early","Mountain Goat","Kootenay","4-02","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5028":["early","Mountain Goat","Kootenay","4-06","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5029":["early","Mountain Goat","Kootenay","4-16","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5030":["early","Mountain Goat","Kootenay","4-16","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5031":["early","Mountain Goat","Kootenay","4-16","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5032":["early","Mountain Goat","Kootenay","4-17","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5033":["early","Mountain Goat","Kootenay","4-17","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5034":["early","Mountain Goat","Kootenay","4-18","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5035":["early","Mountain Goat","Kootenay","4-19","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5036":["early","Mountain Goat","Kootenay","4-19","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5037":["early","Mountain Goat","Kootenay","4-20","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5038":["early","Mountain Goat","Kootenay","4-20","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5039":["early","Mountain Goat","Kootenay","4-20","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5040":["early","Mountain Goat","Kootenay","4-20","D","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5041":["early","Mountain Goat","Kootenay","4-21","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5042":["early","Mountain Goat","Kootenay","4-21","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5043":["early","Mountain Goat","Kootenay","4-22","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5044":["early","Mountain Goat","Kootenay","4-22","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5045":["early","Mountain Goat","Kootenay","4-22","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5046":["early","Mountain Goat","Kootenay","4-22","D","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5047":["early","Mountain Goat","Kootenay","4-22","E","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5048":["early","Mountain Goat","Kootenay","4-22","F","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5049":["early","Mountain Goat","Kootenay","4-22","G","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5050":["early","Mountain Goat","Kootenay","4-23","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5051":["early","Mountain Goat","Kootenay","4-23","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5052":["early","Mountain Goat","Kootenay","4-23","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5053":["early","Mountain Goat","Kootenay","4-23","E","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5054":["early","Mountain Goat","Kootenay","4-23","F","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5055":["early","Mountain Goat","Kootenay","4-23","G","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5056":["early","Mountain Goat","Kootenay","4-23","J","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5058":["early","Mountain Goat","Kootenay","4-24","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5059":["early","Mountain Goat","Kootenay","4-24","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5060":["early","Mountain Goat","Kootenay","4-24","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5061":["early","Mountain Goat","Kootenay","4-24","D","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5062":["early","Mountain Goat","Kootenay","4-24","E","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5063":["early","Mountain Goat","Kootenay","4-24","F","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5064":["early","Mountain Goat","Kootenay","4-25","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5065":["early","Mountain Goat","Kootenay","4-25","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5066":["early","Mountain Goat","Kootenay","4-25","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5067":["early","Mountain Goat","Kootenay","4-25","D","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5068":["early","Mountain Goat","Kootenay","4-25","E","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5069":["early","Mountain Goat","Kootenay","4-26","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5070":["early","Mountain Goat","Kootenay","4-26","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5071":["early","Mountain Goat","Kootenay","4-26","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5072":["early","Mountain Goat","Kootenay","4-26","D","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5073":["early","Mountain Goat","Kootenay","4-27","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5074":["early","Mountain Goat","Kootenay","4-27","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5075":["early","Mountain Goat","Kootenay","4-27","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5076":["early","Mountain Goat","Kootenay","4-31","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5077":["early","Mountain Goat","Kootenay","4-31","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5078":["early","Mountain Goat","Kootenay","4-32","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5079":["early","Mountain Goat","Kootenay","4-33","","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5080":["early","Mountain Goat","Kootenay","4-34","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5081":["early","Mountain Goat","Kootenay","4-34","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5082":["early","Mountain Goat","Kootenay","4-34","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5083":["early","Mountain Goat","Kootenay","4-35","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5084":["early","Mountain Goat","Kootenay","4-35","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5085":["early","Mountain Goat","Kootenay","4-36","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5086":["early","Mountain Goat","Kootenay","4-36","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5087":["early","Mountain Goat","Kootenay","4-37","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5088":["early","Mountain Goat","Kootenay","4-38","A","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5089":["early","Mountain Goat","Kootenay","4-38","B","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"5090":["early","Mountain Goat","Kootenay","4-38","C","Sept 10-Nov 30","Adult","Sept 1-Sept 9",""],"9001":["bowshot","Turkey","Kootenay","4-02","","Dec 1-Dec 31","Any turkey","",""],"9002":["bowshot","Turkey","Kootenay","4-03","","Dec 1-Dec 31","Any turkey","",""],"9003":["bowshot","Turkey","Kootenay","4-04","","Dec 1-Dec 31","Any turkey","",""],"9004":["bowshot","Turkey","Kootenay","4-05","","Dec 1-Dec 31","Any turkey","",""],"9005":["bowshot","Turkey","Kootenay","4-06","","Dec 1-Dec 31","Any turkey","",""],"9006":["bowshot","Turkey","Kootenay","4-07","","Dec 1-Dec 31","Any turkey","",""],"9007":["bowshot","Turkey","Kootenay","4-08","","Dec 1-Dec 31","Any turkey","",""],"9008":["bowshot","Turkey","Kootenay","4-09","","Dec 1-Dec 31","Any turkey","",""],"9009":["bowshot","Turkey","Kootenay","4-14","","Dec 1-Dec 31","Any turkey","",""],"9010":["bowshot","Turkey","Kootenay","4-15","","Dec 1-Dec 31","Any turkey","",""],"9011":["bowshot","Turkey","Kootenay","4-16","","Dec 1-Dec 31","Any turkey","",""],"9012":["bowshot","Turkey","Kootenay","4-17","","Dec 1-Dec 31","Any turkey","",""],"9013":["bowshot","Turkey","Kootenay","4-18","","Dec 1-Dec 31","Any turkey","",""],"9014":["bowshot","Turkey","Kootenay","4-19","","Dec 1-Dec 31","Any turkey","",""],"9015":["bowshot","Turkey","Kootenay","4-20","","Dec 1-Dec 31","Any turkey","",""],"9016":["bowshot","Turkey","Kootenay","4-21","","Dec 1-Dec 31","Any turkey","",""],"9017":["bowshot","Turkey","Kootenay","4-22","","Dec 1-Dec 31","Any turkey","",""],"9018":["bowshot","Turkey","Kootenay","4-23","","Dec 1-Dec 31","Any turkey","",""],"9019":["bowshot","Turkey","Kootenay","4-24","","Dec 1-Dec 31","Any turkey","",""],"9020":["bowshot","Turkey","Kootenay","4-25","","Dec 1-Dec 31","Any turkey","",""],"9021":["bowshot","Turkey","Kootenay","4-26","","Dec 1-Dec 31","Any turkey","",""],"9022":["bowshot","Turkey","Kootenay","4-27","","Dec 1-Dec 31","Any turkey","",""],"9023":["bowshot","Turkey","Kootenay","4-34","","Dec 1-Dec 31","Any turkey","",""],"9024":["bowshot","Turkey","Kootenay","4-35","","Dec 1-Dec 31","Any turkey","",""]};
+function bcArcheryRecord(r) {
+  const expected=BC_ARCHERY_HUNTS[String(r?.Code??'').padStart(4,'0')];
+  return expected&&[r.Species,r.Area,r.MU,r.Zone||'',r.Season,r.Class].every((v,i)=>v===expected[i+1])?expected:null;
+}
+function bcArcheryRestriction(r) {return bcArcheryRecord(r)?.[0]||'';}
+function bcAdditionalBowSeason(r) {return bcArcheryRecord(r)?.[7]||'';}
+function bcSeasonOptions(r) {return [r.Season,bcAdditionalBowSeason(r)].filter(Boolean);}
+function bcSeasonDisplay(r) {
+  const extra=bcAdditionalBowSeason(r);
+  return extra?'Bow: '+extra.replace(/-/g,'–')+' · Any Weapon: '+r.Season.replace(/-/g,'–'):r.Season||'—';
+}
+// Season bands carry the current hunt identity, not the historical reporting scope.
+function bcHarvestSeasonBands(r) {
+  const restriction=bcArcheryRestriction(r),extra=bcAdditionalBowSeason(r);
+  const method=restriction==='full'?'bow':restriction==='partial'?'partial':restriction==='check'?'check':restriction==='bowshot'?'bowshot':'any';
+  const ranges=(season,kind)=>bcSeasonIntervals(season,2026).map(([start,end])=>({start,end,kind}));
+  return [...(extra?ranges(extra,'bow'):[]),...ranges(r.Season,method)];
+}
+function bcArcheryLabel(r) {
+  const kind=bcArcheryRestriction(r);
+  const labels={full:'Bow Only',partial:'Partial Bow Only',check:'Check Archery Rules',early:'Additional Bow Season',bowshot:'Bow or Shot Only'};
+  const notes={full:'Listed as archery-only in the 2026–27 synopsis; check current rules.',partial:'Only portions of the area are archery-restricted. Check regulations.',check:'Archery restriction scope requires confirmation.',early:'Additional archery-only dates with this LEH authorization. Not a GOS privilege.',bowshot:'Bow or shot only under section 26.1.'};
+  if(!labels[kind])return '';
+  const note=bcArcheryRecord(r)?.[8]||notes[kind];
+  return '<span class="hs-archery-only'+(kind==='early'?' hs-archery-extra':'')+'" title="'+note.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+labels[kind]+'</span>';
+}
+function bcBowSeasonNote(r) {
+  const extra=bcAdditionalBowSeason(r),note=bcArcheryRecord(r)?.[8];
+  return extra?'<div class="hs-bow-season-dates"><strong>Archery</strong> '+extra.replace(/-/g,'–')+'<small>Included with this LEH authorization; verify current rules.</small></div>':note?'<p class="hs-bow-season-caution">'+note+'</p>':'';
+}
+function bcRestrictionLabels(r) {
+  const labels=bcYouthLabel(r)+bcArcheryLabel(r);
+  return labels?'<div class="hs-restriction-labels">'+labels+'</div>':'';
+}
+function bcHuntStatusNote(r) {const p=bcHuntPresentation(r);return p.note?'<div class="hs-bc-status-note"><span aria-hidden="true">ⓘ</span> '+p.note+'</div>':'';}
+function bcActualIssued(r){return getBCActualResult(r)?.issued??null;}
+function bcActualTagsLabel(r){const a=getBCActualResult(r);return a?a.year+' issued':'Actual issued';}
+function bcActualResultFields(r){
+  const a=getBCActualResult(r),ref=r?.prior_changed_class_result;
+  const fields=[['2026 tentative quota',r.Tags??'—']];
+  if(a){fields.unshift([a.year+' issued authorizations',a.issued??'—'],[a.year+' available authorizations',a.available??'—'],[a.year+' first-choice applicants',a.first_choice_applicants??'—'],[a.year+' first-choice winners',a.first_choice_winners??'—'],[a.year+' authorized animals',a.authorized_animals??'—']);}
+  if(ref){fields.push([ref.year+' prior class (changed)',ref.licence_description],[ref.year+' prior-class issued',ref.issued??'—'],[ref.year+' prior-class first-choice success',bcFormatDrawOdds(ref.first_choice_success_pct)]);}
+  return fields;
+}
+function bcActualResultNote(r) {
+  if(r?.is_new)return 'New 2026–27 hunting opportunity. Draw and harvest statistics are not yet available; quota is tentative.';
+  if(getBCActualResult(r)?.first_choice_applicants===0)return 'No first-choice applicants in the latest reported draw. Its first-choice success rate is undefined; issued authorizations may include second-choice winners.';
+  if(r?.prior_changed_class_result)return 'Previous animal class differs. Prior-class results are context only and excluded from draw odds, rankings and filters.';
+  if(r?.actual_results_match_reason==='season_changed_same_area_class')return 'Season dates changed since the latest actual results; historical rates are not a forecast for the current season.';
+  if(!getBCActualResult(r))return 'No reliable actual draw result matched. Tentative quota is not a count of issued authorizations.';
+  return 'Observed first-choice success = (first-pass + second-pass winners) / first-choice applicants. Reduced-odds rules and shared hunts can affect individual chances. Tentative quota is separate.';
+}
 function bcOddsForChart(r) {
-  const ydo = r.yearly_draw_odds || {};
-  return Object.fromEntries(Object.entries(ydo).filter(([y]) => parseInt(y) <= BC_ACTUAL_ODDS_YEAR));
+  if(!getBCActualResult(r))return {};
+  return Object.fromEntries(Object.entries(r.actual_draw_results||{}).filter(([y,x])=>+y<=BC_ACTUAL_ODDS_YEAR&&typeof x.first_choice_success_pct==='number'&&Number.isFinite(x.first_choice_success_pct)).map(([y,x])=>[y,x.first_choice_success_pct]));
 }
 
 // ── CHART VIEW STATE (10yr vs all-time toggle) ──
@@ -199,7 +280,69 @@ function toggleStar(i) {
 
 
 // ── PAGE NAV ──
+
+// The main tabs share one application shell and in-memory state. Paths identify
+// major destinations, not transient detail views or individual filter settings.
+window.HSAppRoutes = (() => {
+  const paths = Object.freeze({home:'/',filter:'/bc-leh/',draws:'/bc-leh/',abProfile:'/alberta-draws/',abFilter:'/alberta-draws/',abDraws:'/alberta-draws/',map:'/interactive-map/',bcOpenSeasons:'/bc-gos/',saved:'/saved/'});
+  const pages = Object.freeze({'/':'home','/bc-leh/':'filter','/alberta-draws/':'alberta','/interactive-map/':'map','/bc-gos/':'bcOpenSeasons','/saved/':'saved'});
+  const legacy = {home:'home',draws:'filter',seasons:'bcOpenSeasons',maps:'map',saved:'saved'};
+  let restoring = false;
+  function resolve() {
+    const url = new URL(location.href);
+    if(url.hash.startsWith('#bcleh?'))return 'map';
+    if(/^#bcgos\?/i.test(url.hash))return 'bcOpenSeasons';
+    if(url.searchParams.get('map')==='interactive')return 'map';
+    const tab=url.searchParams.get('hsTab');
+    if(Object.hasOwn(legacy,tab))return legacy[tab];
+    const path=url.pathname.replace(/\/+$/,'')+'/';
+    return Object.hasOwn(pages,path)?pages[path]:'home';
+  }
+  function sync(page) {
+    if(!Object.hasOwn(paths,page))return;
+    const url=new URL(location.href),target=paths[page];
+    const oldRoute=resolve();
+    const legacyRoute=url.searchParams.get('map')==='interactive'||Object.hasOwn(legacy,url.searchParams.get('hsTab'));
+    const matchingHash=(page==='map'&&url.hash.startsWith('#bcleh?'))||(page==='bcOpenSeasons'&&/^#bcgos\?/i.test(url.hash));
+    const legacyHash=matchingHash&&url.pathname!==target;
+    const canonicalize=restoring||legacyHash||(legacyRoute&&(oldRoute===page||(oldRoute==='alberta'&&target===paths.abProfile)))||url.pathname.replace(/\/+$/,'')+'/'===target;
+    const changed=url.pathname!==target;
+    url.pathname=target;
+    if(legacyRoute){url.searchParams.delete('map');url.searchParams.delete('hsTab');}
+    if(changed&&!canonicalize)url.search='';
+    if(changed&&!matchingHash)url.hash='';
+    if(url.href!==location.href){
+      const state={...(history.state||{}),hsAppPage:page};
+      if(canonicalize)history.replaceState(state,'',url.href);
+      else history.pushState(state,'',url.href);
+    }
+    document.documentElement.classList.remove('hs-map-route-pending');
+  }
+  function restore(){
+    restoring=true;
+    try{
+      const page=resolve();
+      if(page==='map'&&location.hash.startsWith('#bcleh?')&&window.HSMapResearch?.restoreLEH())return;
+      if(page==='bcOpenSeasons'&&/^#bcgos\?/i.test(location.hash)&&window.osApplySharedGOSView?.())return;
+      // The Alberta profile is still required for personalized draw odds.
+      showPage(page==='alberta'?(abProfile?'abFilter':'abProfile'):page);
+    }finally{restoring=false;}
+  }
+  window.addEventListener('popstate',()=>{if(window.__HUNTSMART_MAIN_APP_READY__)restore();});
+  return {resolve,sync,restore,paths};
+})();
+
+let pendingBCPageSerial = 0;
 function showPage(page) {
+  const navigationSerial = ++pendingBCPageSerial;
+  if (window.__HS_GOS_EARLY_START__ && !DATA.length &&
+      ['filter','draws','saved','map','drawDetail'].includes(page)) {
+    loadAppData().then(() => {
+      if (navigationSerial === pendingBCPageSerial) window.showPage(page);
+    }).catch(error => console.error('[HuntSmart draw navigation]',error));
+    return;
+  }
+  window.HSAppRoutes.sync(page);
   const pages = ['homePage','filterPage','drawsPage','savedPage','mapPage',
                  'abProfilePage','abFilterPage','abDrawsPage','drawDetailPage',
                  'bcOpenSeasonsPage'];
@@ -245,7 +388,7 @@ function showPage(page) {
   // Close hamburger menu
   closeNavMenu();
 
-  if (page==='filter') { fpBuildChips(); fpBuildClassChips(); fpBuildMU(); fpBuildBapChips(); fpUpdateCta(); }
+  if (page==='filter') { fpBuildChips(); fpBuildClassChips(); fpBuildMU(); fpBuildBapChips(); fpUpdateCta(); fpBcOpenMap(); }
   if (page==='draws') { buildMUList(); buildSpeciesChips(); buildClassChips(); loadWriteups().then(()=>applyFilters()); applyFilters(); _trackBCSearch('filter_bc'); }
   if (page==='saved') renderSavedPage();
   if (page==='map') { fullMapInit(); setTimeout(() => checkMobile(), 50); _trackBCSearch('map_main'); }
@@ -276,6 +419,7 @@ function goToAlberta() {
 
 
 function filterBySpecies(s) {
+  selFpZoneCodes.clear();
   selSpecies.clear();
   selSpecies.add(s);
   showPage('draws');
@@ -443,11 +587,11 @@ function toggleChartView(chartId, mode, btn) {
     // Try BC filtered draws first
     if (typeof filtered !== 'undefined') {
       const idx = parseInt(cardIndex);
-      if (!isNaN(idx) && filtered[idx]) yearlyData = filtered[idx].yearly_draw_odds;
+      if (!isNaN(idx) && filtered[idx]) yearlyData = bcOddsForChart(filtered[idx]);
     }
     // Try detail page data
     if (!yearlyData && typeof _drawDetailData !== 'undefined' && _drawDetailData) {
-      yearlyData = _drawDetailData.type === 'BC' ? _drawDetailData.data.yearly_draw_odds
+      yearlyData = _drawDetailData.type === 'BC' ? bcOddsForChart(_drawDetailData.data)
                  : _drawDetailData.type === 'AB' ? _drawDetailData.data.yearlyOddsObj : null;
     }
     if (!yearlyData) return;
@@ -532,7 +676,7 @@ function computeABHarvestAvgCached(species, wmu) {
 function buildOddsLineChart(yearlyOdds, cardIndex, weightedAvg, chartTitle, viewMode) {
   if (!yearlyOdds || Object.keys(yearlyOdds).length === 0) return '';
   const allSorted = Object.entries(yearlyOdds).sort((a,b) => +a[0] - +b[0])
-    .filter(e => isFinite(parseFloat(e[1])) && parseFloat(e[1]) > 0 && parseFloat(e[1]) <= 100);
+    .filter(e => isFinite(parseFloat(e[1])) && parseFloat(e[1]) >= 0 && parseFloat(e[1]) <= 100);
   const hasExtra = allSorted.length > 10;
   const chartId = 'olc_' + String(cardIndex).replace(/[^a-zA-Z0-9]/g, '_');
   const activeMode = viewMode || _chartViewState.get(chartId) || 'ten';
@@ -670,11 +814,28 @@ function buildSpeciesChips() {
   document.getElementById('clearSpecies').classList.toggle('visible', selSpecies.size>0);
 }
 
+function bcDrawRegion(row) {
+  return window.HSMapResearch.regionForMU(row.MU);
+}
+
+function openHuntMap() {
+  const results = document.getElementById('drawsPage');
+  if (!results?.getClientRects().length) return showPage('map');
+  const units = [...selMUsFull].filter(mu=>!selMUs.size || selMUs.has(window.HSMapResearch.regionForMU(mu)));
+  const region = selMUs.size===1 ? [...selMUs][0] : '';
+  const species = selSpecies.size===1 ? [...selSpecies][0] : '';
+  if (!units.length && selMUs.size>1) {
+    for (const row of DATA) if (selMUs.has(bcDrawRegion(row))) units.push(bcNormalizeMU(row.MU));
+  }
+  const params = new URLSearchParams({region, species, wmu:[...new Set(units)].join(',')});
+  window.HSMapResearch.openLEH(params);
+}
+
 function buildMUList() {
   const relevant = selSpecies.size===0 ? DATA : DATA.filter(r=>selSpecies.has(r.Species));
-  const nums = [...new Set(relevant.map(r=>r.MU_General))].sort((a,b)=>a-b);
+  const nums = [...new Set(relevant.map(bcDrawRegion))].sort();
   document.getElementById('muList').innerHTML = nums.map(n =>
-    `<div class="mu-item${selMUs.has(n)?' active':''}" onclick="toggleMU(${n})">
+    `<div class="mu-item${selMUs.has(n)?' active':''}" onclick="toggleMU('${n}')">
       <span class="mu-num">${n}</span>
       <span class="mu-name">${MU_NAMES[n]||''}</span>
     </div>`
@@ -716,7 +877,7 @@ function toggleClass(c) {
 
 function clearFilter(type) {
   if (type==='species') { selSpecies.clear(); buildSpeciesChips(); buildMUList(); }
-  if (type==='mu') { selMUs.clear(); selMUsFull.clear(); bcUpdateMapChips(); bcUpdateMapStyles(); buildMUList(); }
+  if (type==='mu') { selFpZoneCodes.clear(); selMUs.clear(); selMUsFull.clear(); bcUpdateMapChips(); bcUpdateMapStyles(); buildMUList(); }
   if (type==='class') { selClass.clear(); buildClassChips(); }
   if (type==='special') { selSpecialTags.clear(); buildSpecialTagChips(); }
   if (type==='seasonDate') { selSeasonFrom=''; selSeasonTo=''; syncSeasonDateControls(); }
@@ -733,6 +894,7 @@ function setSort(mode) {
 }
 
 function resetAll() {
+  selFpZoneCodes.clear();
   selSpecialTags.clear(); selSeasonFrom=''; selSeasonTo=''; syncSeasonDateControls();
   selSpecies.clear(); selMUs.clear(); selMUsFull.clear(); selMinOdds=0; selMinHarvest=0; selClass.clear();
     document.getElementById('oddsSlider').value=0;
@@ -745,13 +907,14 @@ function applyFilters() {
   const q = (document.getElementById('search') ? document.getElementById('search').value : '').toLowerCase();
   const seasonYear=bcSeasonYear();
   filtered = DATA.filter(r => {
+    if (selFpZoneCodes.size && !selFpZoneCodes.has(String(r.Code).padStart(4,'0'))) return false;
     if (selSpecialTags.size && !BC_SPECIAL_TAGS.some(tag=>selSpecialTags.has(tag.label)&&tag.matches(r))) return false;
     if (!bcMatchesSeasonDate(r,selSeasonFrom,selSeasonTo,seasonYear)) return false;
     if (selSpecies.size>0 && !selSpecies.has(r.Species)) return false;
-    if (selMUs.size>0 && !selMUs.has(r.MU_General)) return false;
-    if (selMUsFull.size>0 && !selMUsFull.has(bcNormalizeMU(r.MU))) return false;
+    if (selMUs.size>0 && !selMUs.has(bcDrawRegion(r))) return false;
+    if (!selFpZoneCodes.size && selMUsFull.size>0 && !selMUsFull.has(bcNormalizeMU(r.MU))) return false;
     if (selAreas.size>0 && !selAreas.has(r.Area)) return false;
-    if ((r['%']||0) < selMinOdds) return false;
+    if (!bcMatchesMinOdds(r,selMinOdds)) return false;
     if (selMinHarvest > 0) {
       const hr = computeHarvestAvg(r.yearly_fill_rates);
       if (hr === null || hr < selMinHarvest) return false;
@@ -773,8 +936,11 @@ function applyFilters() {
     return true;
   });
 
+  sortMode=window.HSTrophySort?.sync(selSpecies,sortMode,filtered)??sortMode;
   // Season sort: Aug=earliest; pre-Aug months wrap to end
-  if (sortMode==='odds') {
+  if (sortMode==='trophy' && window.HSTrophySort) {
+    window.HSTrophySort.sort(filtered);
+  } else if (sortMode==='odds') {
     const odds = new Map(filtered.map(row => [row, getBCDrawOdds(row).pct ?? -1]));
     filtered.sort((a,b)=>odds.get(b)-odds.get(a));
   } else if (sortMode==='success') {
@@ -804,6 +970,7 @@ function applyFilters() {
   else if (selSpecies.size>1) title=[...selSpecies].join(', ');
   document.getElementById('resultsTitle').textContent=title;
   document.getElementById('countDisplay').textContent=filtered.length.toLocaleString();
+  const zoneFilter=document.getElementById('fpResultZoneFilter');if(zoneFilter){zoneFilter.hidden=!selFpZoneCodes.size;zoneFilter.textContent='LEH zone filter ×';}
 
   renderCards();
 }
@@ -844,7 +1011,7 @@ function toggleCard(i) {
         else if (s.includes('BISON'))                                  speciesType = 'BISON';
         else if (s.includes('TURKEY'))                                 speciesType = 'TURKEY';
         else if (s.includes('SHEEP') || s.includes('THINHORN') || s.includes('BIGHORN')) speciesType = 'MOUNTAIN SHEEP';
-        bcCardMapInit(mapContainerId, r.MU, r.Zone || '', speciesType);
+        bcCardMapInit(mapContainerId, r.MU, r.Zone || '', speciesType, r.Code);
       } else if (mapEl && mapEl._lehInited) {
         bcCardMapInvalidate(mapContainerId);
       }
@@ -864,7 +1031,7 @@ function toggleSavedCard(key) {
     if (mapEl && typeof bcCardMapInit==='function') {
       if (!mapEl._lehInited) {
         mapEl._lehInited=true;
-        bcCardMapInit(mapEl.id,mapEl.dataset.mu,mapEl.dataset.zone,mapEl.dataset.speciesType);
+        bcCardMapInit(mapEl.id,mapEl.dataset.mu,mapEl.dataset.zone,mapEl.dataset.speciesType,mapEl.dataset.huntCode);
       } else if (typeof bcCardMapInvalidate==='function') bcCardMapInvalidate(mapEl.id);
     }
   }
@@ -873,8 +1040,7 @@ function toggleSavedCard(key) {
 // Builds expand HTML for a BC draw — used by both draw cards and saved cards
 function buildBCExpandHTML(r, idPrefix) {
   const previewLocked=window.HSResearchPreview?.locked('BC',r)||false;
-  const drawOdds = getBCDrawOdds(r);
-  const pct = fmt(drawOdds.pct);
+  const displayOdds=bcHuntPresentation(r),pct=displayOdds.title;
   const fr  = computeHarvestAvg(r.yearly_fill_rates);
   const frFmt = fr !== null ? fr + '%' : null;
   const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
@@ -882,21 +1048,22 @@ function buildBCExpandHTML(r, idPrefix) {
   const chartData = bcOddsForChart(r);
   const allEntries = Object.entries(chartData);
   const last10 = allEntries.sort((a,b)=>+a[0]-+b[0])
-    .filter(e=>isFinite(parseFloat(e[1])) && parseFloat(e[1]) > 0 && parseFloat(e[1]) <= 100);
+    .filter(e=>isFinite(parseFloat(e[1])) && parseFloat(e[1]) >= 0 && parseFloat(e[1]) <= 100);
   const nYrs = Math.min(last10.length, 10);
-  const oddsChartHTML = last10.length < 2
-    ? '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)"><div class="chart-label">Draw odds % by year — no data available</div></div>'
-    : (() => {
-        const wavg10 = Math.min(100, +(last10.slice(-10).reduce((s,e)=>s+parseFloat(e[1]),0)/nYrs).toFixed(1));
-        return '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">' +
-          buildOddsLineChart(Object.fromEntries(last10), idPrefix, wavg10, 'Draw odds % by year' + (nYrs < 10 ? ' (' + nYrs + ' yrs)' : '')) +
-          '</div>';
-      })();
-
-  const harvestChartHTML = !previewLocked && fr!=null && Object.keys(r.yearly_fill_rates||{}).length>1
-    ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-        ${buildGreenBarChart(Object.fromEntries(Object.entries(r.yearly_fill_rates||{}).map(([y,v])=>[y,parseFloat(v)*100])), 'bc'+idPrefix, 'Harvest success % by year · AVG ' + (fr !== null ? fr + '%' : '—'))}
-      </div>` : '';
+  // Explicit chart identity and layout: short odds histories return a bare SVG,
+  // so inferring chart type from a toggle wrapper or sibling order is unsafe.
+  const chartPanel=(kind,title,body)=>`<section class="hs-v4-chart-card hs-bc-history-card" data-bc-chart="${kind}"><h3 class="hs-v4-chart-title">${title}</h3>${body}</section>`;
+  const oneYear=(year,value)=>`<div class="hs-v4-single-year"><strong>${bcFormatDrawOdds(value)}</strong><span>${year}</span><small>Only one recorded year. No historical trend can be inferred.</small></div>`;
+  const oddsChartHTML=chartPanel('odds','Draw odds by year',last10.length===0
+    ? '<div class="chart-label">No verified historical draw results.</div>'
+    : last10.length===1 ? oneYear(last10[0][0],Number(last10[0][1]))
+    : buildOddsLineChart(Object.fromEntries(last10),idPrefix,+(last10.slice(-10).reduce((sum,e)=>sum+Number(e[1]),0)/nYrs).toFixed(1),'Draw odds % by year'));
+  const harvestEntries=Object.entries(r.yearly_fill_rates||{}).filter(([year,value])=>value!==null&&value!==''&&Number.isFinite(Number(value))&&Number(value)>=0&&Number(value)<=1).sort((a,b)=>+a[0]-+b[0]);
+  const harvestChartHTML=previewLocked?'':chartPanel('harvest','Harvest success by year',harvestEntries.length===0
+    ? '<div class="chart-label">No matching harvest data.</div>'
+    : harvestEntries.length===1 ? oneYear(harvestEntries[0][0],Number(harvestEntries[0][1])*100)
+    : buildGreenBarChart(Object.fromEntries(harvestEntries.map(([y,v])=>[y,Number(v)*100])),'bc'+idPrefix,'Harvest success % by year'));
+  const historyHTML=`<div class="hs-bc-history-grid">${oddsChartHTML}${harvestChartHTML}</div>`;
 
   // Field information and restrictions are immediately visible, with all
   // existing source text preserved; never infer missing access conditions.
@@ -939,7 +1106,7 @@ function buildBCExpandHTML(r, idPrefix) {
           <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.4);color:#f0b429;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px">${zoneLabel}</span>${hasZoneModifier ? '<span style="font-size:9px;color:var(--text-muted,#666)">Partial area — see regs</span>' : ''}
         </div>
       </div>
-      <div id="${mapContainerId}" class="hs-bc-zone-map" data-mu="${escapeField(r.MU)}" data-zone="${escapeField(r.Zone)}" data-species-type="${escapeField(mapSpeciesType)}" style="height:280px;width:100%;border-radius:8px;overflow:hidden;background:#1a1a1a"></div>
+      <div id="${mapContainerId}" class="hs-bc-zone-map" data-mu="${escapeField(r.MU)}" data-zone="${escapeField(r.Zone)}" data-species-type="${escapeField(mapSpeciesType)}" data-hunt-code="${escapeField(r.Code)}" style="height:280px;width:100%;border-radius:8px;overflow:hidden;background:#1a1a1a"></div>
         <div class="hs-leh-map-controls" style="display:flex;gap:5px;align-items:center;margin-top:8px">
           <button id="${mapContainerId}_btn_satellite" class="leh-map-btn active" onclick="event.stopPropagation();bcCardMapSetLayer('${mapContainerId}','satellite')">Satellite</button>
           <button id="${mapContainerId}_btn_topo" class="leh-map-btn" onclick="event.stopPropagation();bcCardMapSetLayer('${mapContainerId}','topo')">Topo</button>
@@ -954,17 +1121,18 @@ function buildBCExpandHTML(r, idPrefix) {
       <div class="ei"><div class="ei-label">Full MU</div><div class="ei-val">${r.MU}</div></div>
       <div class="ei"><div class="ei-label">Draw Code</div><div class="ei-val">${r.Code}</div></div>
       <div class="ei"><div class="ei-label">Zone</div><div class="ei-val">${r.Zone||'—'}</div></div>
-      <div class="ei"><div class="ei-label">Season</div><div class="ei-val">${r.Season}</div></div>
-      <div class="ei"><div class="ei-label">${drawOdds.basis}</div><div class="ei-val">${pct}</div></div>
-      <div class="ei"><div class="ei-label">Tags Available</div><div class="ei-val">${r.Tags}</div></div>
+      <div class="ei"><div class="ei-label">Season</div><div class="ei-val">${bcSeasonDisplay(r)}</div></div>
+      <div class="ei"><div class="ei-label">${displayOdds.sub}</div><div class="ei-val">${pct}</div></div>
+      ${bcActualResultFields(r).map(([label,value])=>`<div class="ei"><div class="ei-label">${escapeField(label)}</div><div class="ei-val">${escapeField(String(value))}</div></div>`).join('')}<div class="ei ei-note">${bcActualResultNote(r)}</div>
       ${!previewLocked&&r.fill_rate_alltime!=null?`<div class="ei"><div class="ei-label">Harvest Success (all-time)</div><div class="ei-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:10px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></div></div>`:''}
     </div>
-    ${oddsChartHTML}${harvestChartHTML}${window.HSTrophyData?.bcMarkup(r)||window.HSPublicHarvest?.bcMarkup(r)||''}`;
+    ${historyHTML}${window.HSTrophyData?.bcMarkup(r)||window.HSPublicHarvest?.bcMarkup(r)||''}`;
 }
 
 function renderCards() {
   const grid=document.getElementById('cardsGrid');
   if (!filtered.length) {
+    grid.dataset.renderToken=String((Number(grid.dataset.renderToken)||0)+1);
     grid.innerHTML=`<div class="empty"><div class="empty-title">No draws found</div><p>Try adjusting your filters.</p></div>`;
     return;
   }
@@ -973,38 +1141,43 @@ function renderCards() {
 
   function buildBCCard(r,i) {
     const drawOdds = getBCDrawOdds(r);
-    const pct = fmt(drawOdds.pct);
-    const cls = oddsClass(drawOdds.pct);
+    const presentation = bcHuntPresentation(r);
+    const pct = presentation.title;
+    const cls = drawOdds.pct===null?'':oddsClass(drawOdds.pct);
     const fr = computeHarvestAvg(r.yearly_fill_rates);
     const frFmt = fr !== null ? fr + '%' : null;
     const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
 
     const expandHTML = buildBCExpandHTML(r, i);
 
-    return `<div class="card ${cls}" style="position:relative">
+    return `<div class="card hs-bc-hunt-card hs-bc-state-${presentation.state} ${cls}" style="position:relative">
       <button class="star-btn ${isStarred(r) ? 'starred' : ''}" onclick="event.stopPropagation();toggleStar(${i})" title="Save draw">\u2605</button>
       <div class="card-header">
         <div>
           <div class="card-species">${r.Species}</div>
           <div class="card-class">${r.Class}${r.Zone?' &nbsp;·&nbsp; Zone '+r.Zone:''}</div>
-          ${window.HSResearchPreview?.badge("BC",r,fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)??(fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)}
+          ${bcRestrictionLabels(r)}
+          ${window.HSResearchPreview?.badge("BC",r,fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">${presentation.missingHarvest}</span></span>`)??(fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">${presentation.missingHarvest}</span></span>`)}
         </div>
         <div class="odds-badge">
           <div class="odds-pct">${pct}</div>
-          <div class="odds-ratio">${drawOdds.basis}</div>
+          <div class="odds-ratio">${presentation.sub}</div>
         </div>
       </div>
       <div class="card-info">
         <div class="ci"><div class="ci-label">Area</div><div class="ci-val hl">${r.Area}</div></div>
-        <div class="ci"><div class="ci-label">Region</div><div class="ci-val">${r.MU_General} — ${r.MU_Name}</div></div>
+        <div class="ci"><div class="ci-label">Region</div><div class="ci-val">${bcDrawRegion(r)} — ${MU_NAMES[bcDrawRegion(r)]}</div></div>
         <div class="ci"><div class="ci-label">MU</div><div class="ci-val">${r.MU}</div></div>
-        <div class="ci"><div class="ci-label">Tags</div><div class="ci-val">${r.Tags}</div></div>
+        <div class="ci"><div class="ci-label">${presentation.quotaLabel}</div><div class="ci-val">${presentation.quota??'—'}</div></div>
         ${(function(){ var pill=typeof renderDriveTimePill==='function'?renderDriveTimePill('BC',r.MU):''; return pill?'<div class="ci ci-drive">'+pill+'</div>':''; })()}
       </div>
+      ${sortMode==='trophy'?window.HSTrophySort?.card(r)||'':''}
+      ${bcHuntStatusNote(r)}
+      ${bcBowSeasonNote(r)}
       <div class="card-footer">
         <div class="cf-item">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          ${r.Season}
+          ${bcAdditionalBowSeason(r)?'Any Weapon: ':''}${r.Season}
         </div>
         ${typeof renderDriveTimePill === 'function' ? renderDriveTimePill('BC', r.MU) : ''}
       </div>
@@ -1015,6 +1188,7 @@ function renderCards() {
 
   // Chunked render — paint first 30 cards immediately
   const CHUNK = 30;
+  grid.dataset.renderToken=String((Number(grid.dataset.renderToken)||0)+1);
   grid.innerHTML = show.slice(0, CHUNK).map((r,i) => buildBCCard(r,i)).join('');
   if (filtered.length>300) {
     grid.innerHTML+=`<div class="overflow-note">Showing 300 of ${filtered.length.toLocaleString()} — refine filters for more specific results</div>`;
@@ -1022,8 +1196,7 @@ function renderCards() {
 
   if (show.length > CHUNK) {
     let offset = CHUNK;
-    const renderToken = Date.now();
-    grid.dataset.renderToken = renderToken;
+    const renderToken = grid.dataset.renderToken;
     const overflowNote = grid.lastElementChild && grid.lastElementChild.classList.contains('overflow-note') ? grid.lastElementChild : null;
     function renderNextBCChunk() {
       // Abort if a newer render has started

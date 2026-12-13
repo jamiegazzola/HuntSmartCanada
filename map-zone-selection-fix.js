@@ -176,7 +176,7 @@
       badge.id = 'hsSelectedLEHZoneBadge';
       badge.className = 'hs-selected-leh-zone';
       const sortRow = header.querySelector('.fullmap-results-sort-row');
-      if (sortRow) header.insertBefore(badge, sortRow);
+      if (sortRow && sortRow.parentNode===header) header.insertBefore(badge, sortRow);
       else header.appendChild(badge);
     }
 

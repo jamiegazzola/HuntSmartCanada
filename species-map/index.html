@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-title" content="BC Species Map">
   <meta name="robots" content="noindex,noarchive">
   <!-- huntsmart-link-preview:start -->
-  <meta name="description" content="Explore big-game species distribution in British Columbia and Alberta through interactive HuntSmart mapping layers.">
+  <meta name="description" content="Explore big-game species distribution in British Columbia through interactive HuntSmart mapping layers.">
   <link rel="canonical" href="https://huntsmartcanada.ca/species-map/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HuntSmart Canada">
   <meta property="og:locale" content="en_CA">
   <meta property="og:title" content="Big Game Species Map | HuntSmart Canada">
-  <meta property="og:description" content="Explore interactive big-game species distribution maps for British Columbia and Alberta.">
+  <meta property="og:description" content="Explore interactive big-game species distribution maps for British Columbia.">
   <meta property="og:url" content="https://huntsmartcanada.ca/species-map/">
   <meta property="og:image" content="https://huntsmartcanada.ca/images/filter-bg.jpg">
   <meta property="og:image:secure_url" content="https://huntsmartcanada.ca/images/filter-bg.jpg">
@@ -23,20 +23,31 @@
   <meta property="og:image:alt" content="HuntSmart big-game species map landscape">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Big Game Species Map | HuntSmart Canada">
-  <meta name="twitter:description" content="Interactive wildlife distribution maps for BC and Alberta.">
+  <meta name="twitter:description" content="Interactive wildlife distribution maps for BC.">
   <meta name="twitter:image" content="https://huntsmartcanada.ca/images/filter-bg.jpg">
   <!-- huntsmart-link-preview:end -->
-  <title>HuntSmart Species Map · BC / Alberta</title>
+  <title>HuntSmart Species Map · BC</title>
   <link rel="manifest" href="/species-map/manifest.webmanifest?v=20261104b">
   <link rel="icon" type="image/svg+xml" href="/species-map/stone-sheep-icon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/species-map/stone-sheep-icon.png?v=20261104b">
   <link rel="preconnect" href="https://maps.googleapis.com">
   <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="app.css?v=personal-gis-20261112a">
-  <link rel="stylesheet" href="hs-app-nav.css?v=20261120-ux1">
+  <link rel="stylesheet" href="app.css?v=20261208-wmu-hover">
+  <link rel="stylesheet" href="hs-app-nav.css?v=20261206-right-legend">
 </head>
-<body>
-  <main id="map" aria-label="BC and Alberta big game species distribution map"></main>
+<body class="hs-species-has-tabs">
+<!-- huntsmart-species-navigation:start -->
+<nav id="hsSpeciesTabbar" class="hs-species-tabbar" aria-label="Primary navigation">
+  <a class="hs-species-tab" data-tab="home" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a>
+  <a class="hs-species-tab" data-tab="draws" href="/bc-leh/" aria-label="Draws"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19V2"/></svg><span>Draws</span></a>
+  <a class="hs-species-tab" data-tab="seasons" href="/bc-gos/" aria-label="Seasons"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m8 15 2 2 5-5"/></svg><span>Seasons</span></a>
+  <a class="hs-species-tab active" data-tab="maps" href="/interactive-map/" aria-label="Open hunting map" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></svg><span>Maps</span></a>
+  <a class="hs-species-tab" data-tab="saved" href="/saved/" aria-label="Saved"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span>Saved</span></a>
+</nav>
+<span id="hsMapActiveLabel" aria-current="page">Distribution</span>
+<a id="hsHuntingMapLink" class="hs-map-crosslink" href="/interactive-map/" aria-label="Switch to hunting map">Hunting</a>
+<!-- huntsmart-species-navigation:end -->
+  <main id="map" aria-label="BC big game species distribution map"></main>
   <div class="species-control">
     <label class="sr-only" for="species">Species</label>
     <select id="species" aria-label="Species"></select>
@@ -55,9 +66,9 @@
       <input id="layer-opacity" type="range" min="0" max="100" step="5" value="85" aria-label="Layer opacity">
       <output id="opacity-value" for="layer-opacity">85%</output>
     </div>
-    <div class="province-control" role="group" aria-label="Province">
+    <div class="province-control" role="group" aria-label="Province" hidden style="display:none">
       <button id="province-bc" type="button" aria-pressed="true" title="British Columbia">BC</button>
-      <button id="province-alberta" type="button" aria-pressed="false" aria-label="Alberta" title="Alberta">AB</button>
+      <button id="province-alberta" type="button" disabled hidden aria-pressed="false" aria-label="Alberta" title="Alberta">AB</button>
     </div>
     <button id="terrain-toggle" class="terrain-toggle" type="button" aria-pressed="false" title="Tilt the map where 3D imagery is available">3D</button>
   </div>
@@ -78,7 +89,8 @@
   <script src="alberta-species.js?v=20261112-1"></script>
   <script src="vendor/shp.min.js?v=6.2.0"></script>
   <script src="alberta-local.js?v=20261112a"></script>
-  <script src="app.js?v=personal-gis-20261112a"></script>
-  <script src="hs-app-nav.js?v=20261120-ux1"></script>
+  <script src="/wmu-hover.js?v=20261208-1"></script>
+  <script src="app.js?v=20261213-bc-only"></script>
+  <script src="hs-app-nav.js?v=20261206-static-nav"></script>
 </body>
 </html>

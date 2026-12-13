@@ -61,12 +61,12 @@ function periodSummary(periods,metadata){
   })
 }
 export function summarize(rows,metadata){
-  const years=new Map(),months=new Map(),weeks=new Map(),measured=new Map(),dates=[]
+  const years=new Map(),months=new Map(),weeks=new Map(),measured=new Map(),dates=[],datedYears=new Map()
   for(const row of rows){
     const [year,date,sex,wmu,region,metrics]=row
     bump(years,year)
     if(date){
-      dates.push(date);append(months,Number(date.slice(5,7)),row);append(weeks,weekIndex(date),row)
+      dates.push(date);bump(datedYears,year);append(months,Number(date.slice(5,7)),row);append(weeks,weekIndex(date),row)
     }
     const age=metrics.ageYears??metrics.age
     for(const [key,value] of Object.entries(metrics)){
@@ -75,7 +75,7 @@ export function summarize(rows,metadata){
   }
   dates.sort()
   return {registrations:rows.length,years:sorted(years),months:sorted(months).map(([k,v])=>[k,v.length]),
-    weeks:sorted(weeks).map(([k,v])=>[k,v.length]),dated:dates.length,dateRange:dates.length?[dates[0],dates.at(-1)]:null,
+    weeks:sorted(weeks).map(([k,v])=>[k,v.length]),dated:dates.length,datedYears:sorted(datedYears),dateRange:dates.length?[dates[0],dates.at(-1)]:null,
     metrics:[...measured].map(([k,e])=>summarizeMetric(k,e,metadata)).sort((a,b)=>a.label.localeCompare(b.label)),
     timing:{monthly:periodSummary(months,metadata),weekly:periodSummary(weeks,metadata)}}
 }

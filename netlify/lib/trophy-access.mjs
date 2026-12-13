@@ -61,6 +61,25 @@ export function handler({load}) {
       if(!opts)return reply(400,{error:'Invalid time or sex filter'})
       const rows = filtered(observations,opts)
       const report = summarize(rows,metadata)
+      // Aggregated month/day counts only. Dates use the same leap calendar as weekIndex.
+      // Keep exact date filtering when a hunt falls back to regional or provincial data.
+      if(province==='BC'){
+        const calendar=Array(366).fill(0)
+        const mask=input.seasonMask,seasonYears=new Map()
+        if(mask!==undefined&&(typeof mask!=='string'||!/^[01]{366}$/.test(mask)))return reply(400,{error:'Invalid timing dates'})
+        for(const [year,date] of rows)if(date){
+          const index=(Date.parse('2000-'+date.slice(5)+'T00:00:00Z')-Date.UTC(2000,0,1))/86400000
+          if(Number.isInteger(index)&&index>=0&&index<366){
+            calendar[index]++
+            if(mask?.[index]==='1')seasonYears.set(year,(seasonYears.get(year)||0)+1)
+          }
+        }
+        report.timing.calendar=calendar
+        if(mask)report.timing.seasonYears=[...seasonYears].sort((a,b)=>a[0]-b[0])
+      }
+      const inferredRegistrations=(group.inferredByYearSex||[]).reduce((total,[y,sex,n])=>total+((opts.sex==='all'||opts.sex===sex)&&(opts.from===null||y>=opts.from)&&(opts.to===null||y<=opts.to)?n:0),0)
+      if(province==='BC'&&/sheep/i.test(species)&&inferredRegistrations) source.scope += ' Includes geographically inferred sheep classifications from audited WMUs and official range evidence. Individual subspecies identity is not confirmed; mixed or unlocated records remain in the unclassified source series.';
+      if(species==='Roosevelt Elk') source.scope += ' Historical unspecified elk in Vancouver Island and six reviewed Lower Mainland Roosevelt hunt WMUs are included as geographically inferred, not genetically confirmed, Roosevelt elk. Explicit source subspecies labels are retained.'
       const comparisons = []
       if(wmu!=='all'){
         if(province==='BC'&&!wmu.startsWith('r')){
@@ -75,7 +94,7 @@ export function handler({load}) {
         comparisons.push({label:province==='BC'?'All BC':'All Alberta',metrics:benchmark(filtered(provincial,opts),metadata)})
       }
       source.scope += ' Dates marked 1900 are omitted from timing. Harvest timing is recorded harvest distribution, not effort-adjusted success. Tip spread is displayed in inches assuming the source values are millimetres (unit not explicitly documented); maxima are unverified source observations. Historical elk without an explicit subspecies in Regions 3–8 may be geographically inferred as Rocky Mountain elk.'
-      return reply(200,{province,species,wmu,zone:zone || null,source,filters:opts,latest,comparisons,...report})
+      return reply(200,{province,species,wmu,zone:zone || null,source,filters:opts,latest,comparisons,...report,inferredRegistrations})
     } catch (error) { console.error('[trophy-data] summary failed:',error?.message||String(error)); return reply(503, {error:'Trophy Data temporarily unavailable'}) }
   }
 }

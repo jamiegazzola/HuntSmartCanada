@@ -19,7 +19,9 @@
   const SPECIES = window.HUNTSMART_SPECIES;
   const AB_SPECIES = window.HUNTSMART_ALBERTA_SPECIES || [];
   const albertaByKey = Object.fromEntries(AB_SPECIES.map(item => [item.key, item]));
-  let province = localStorage.getItem('huntsmart-species-province') === 'ab' ? 'ab' : 'bc';
+  // Species distribution is BC-only; ignore stale Alberta preferences.
+  let province = 'bc';
+  localStorage.setItem('huntsmart-species-province', 'bc');
   if (!Array.isArray(SPECIES) || !SPECIES.length) throw new Error('Species catalogue is unavailable.');
 
   // The source's legacy ECOTYPE field groups Southern Mountain DU7/DU8 as
@@ -111,6 +113,7 @@
 
 
   let map = null;
+  let wmuHover=null;
   let activeOverlay = null;
   let winterOverlay = null;
   let seasonalOverlays = [];
@@ -175,7 +178,7 @@
     abProvinceButton.setAttribute('aria-pressed', String(province === 'ab'));
   }
   function changeProvince(next) {
-    if (next === province) return;
+    if (next !== 'bc' || next === province) return;
     province = next;
     localStorage.setItem('huntsmart-species-province', province);
     if (renderAbort) renderAbort.abort();
@@ -519,6 +522,7 @@
 
   async function renderSelected() {
     const version = ++renderVersion;
+    wmuHover?.clear();
     const item = (province === 'ab' ? albertaByKey : speciesByKey)[select.value];
     if (!item || !map) return;
 
@@ -926,11 +930,11 @@
         gestureHandling: 'greedy',
         clickableIcons: false,
         backgroundColor: '#101512',
-        restriction: {
-          latLngBounds: { north: 62.5, south: 45.5, east: -109.5, west: -143.5 },
-          strictBounds: false,
-        },
+        // Free panning lets users move edge WMUs clear of the research panel.
       });
+
+      wmuHover=window.HSWMUHover?.attachGoogle(map,()=>province,null,{blocked:()=>terrainEnabled});
+      wmuHover?.warm();
 
       if (!savedView) {
         const initialBounds = province === 'ab' ? ALBERTA_BOUNDS : BOUNDS;

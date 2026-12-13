@@ -52,14 +52,7 @@ function refreshSavedBCDrawsFromData() {
   if (changed) localStorage.setItem('huntodds_saved', JSON.stringify(savedDraws));
 }
 
-function _bcDisplayOddsValue(r) {
-  if (typeof getBCDrawOdds === 'function') return getBCDrawOdds(r).pct;
-  const pct = parseFloat(r?.['%']);
-  if (isFinite(pct)) return pct;
-  const ydo = r?.yearly_draw_odds || {};
-  const yrs = Object.keys(ydo).map(Number).filter(Number.isFinite).sort((a,b)=>b-a);
-  return yrs.length ? parseFloat(ydo[yrs[0]]) : null;
-}
+function _bcDisplayOddsValue(r) {return typeof getBCDrawOdds==='function'?getBCDrawOdds(r).pct:null;}
 
 function _bcDisplayHarvestValue(r) {
   if (typeof computeHarvestAvg === 'function') return computeHarvestAvg(r?.yearly_fill_rates);
@@ -313,40 +306,43 @@ function _buildBCSavedCard(r) {
   r = _bcFreshDrawForSaved(r);
   const oddsVal = _bcDisplayOddsValue(r);
   const hasOdds = oddsVal !== null && isFinite(oddsVal);
-  const cls    = hasOdds ? oddsClass(oddsVal) : 'new-draw-card', pct = hasOdds ? fmt(oddsVal) : 'No data';
+  const presentation=bcHuntPresentation(r);
+  const cls=hasOdds?oddsClass(oddsVal):'',pct=presentation.title;
   const fr     = _bcDisplayHarvestValue(r);
   const frFmt  = fr !== null ? fr + '%' : null;
   const frCls  = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
   const isSel  = compareSelected.has(r._key);
   return `
-    <div class="card ${cls}${isSel ? ' compare-selected' : ''}" style="position:relative" data-savekey="${r._key}">
+    <div class="card hs-bc-hunt-card hs-bc-state-${presentation.state} ${cls}${isSel ? ' compare-selected' : ''}" style="position:relative" data-savekey="${r._key}">
       <button class="star-btn starred" onclick="removeSaved('${r._key}')" title="Unsave">★</button>
       <div class="card-header">
         <div>
           <div class="card-species">${r.Species}</div>
           <div class="card-class">${r.Class}${r.Zone ? ' &nbsp;·&nbsp; Zone ' + r.Zone : ''}</div>
+          ${bcRestrictionLabels(r)}
           ${typeof renderBCSpecialBadges === 'function' ? renderBCSpecialBadges(r) : ''}
           ${window.HSResearchPreview?.badge("BC",r,frFmt
             ? `<span class="fill-badge ${frCls}"><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)??(frFmt
+            : `<span class="fill-badge fill-none"><span class="fill-sub">${presentation.missingHarvest}</span></span>`)??(frFmt
             ? `<span class="fill-badge ${frCls}"><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`
-            : `<span class="fill-badge fill-none"><span class="fill-sub">No Harvest Data</span></span>`)}
+            : `<span class="fill-badge fill-none"><span class="fill-sub">${presentation.missingHarvest}</span></span>`)}
         </div>
         <div class="odds-badge">
           <div class="odds-pct">${pct}</div>
-          <div class="odds-ratio">${hasOdds ? (typeof BC_ACTUAL_ODDS_YEAR !== 'undefined' ? BC_ACTUAL_ODDS_YEAR : '') : 'No data yet'}</div>
+          <div class="odds-ratio">${presentation.sub}</div>
         </div>
       </div>
       <div class="card-info">
         <div class="ci"><div class="ci-label">Area</div><div class="ci-val hl">${r.Area}</div></div>
         <div class="ci"><div class="ci-label">Region</div><div class="ci-val">${r.MU_General} — ${r.MU_Name}</div></div>
         <div class="ci"><div class="ci-label">MU</div><div class="ci-val">${r.MU}</div></div>
-        <div class="ci"><div class="ci-label">Tags</div><div class="ci-val">${r.Tags}</div></div>
+        <div class="ci"><div class="ci-label">${presentation.quotaLabel}</div><div class="ci-val">${presentation.quota??'—'}</div></div>
       </div>
+      ${bcHuntStatusNote(r)}
       <div class="card-footer">
         <div class="cf-item">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          ${r.Season}
+          ${bcSeasonDisplay(r)}
         </div>
         <div class="cf-item">
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 8l1.5-4h5L10 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.5" cy="9" r="1" fill="currentColor"/><circle cx="8.5" cy="9" r="1" fill="currentColor"/><path d="M1 8h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
@@ -387,7 +383,8 @@ function _bcCompareSpeciesType(r) {
 }
 function _bcCompareZoneMapHTML(r, idx) {
   const safeKey = String(r?._key || r?.Code || idx).replace(/[^a-zA-Z0-9_-]/g, '_');
-  const mapId = 'lehMap_cmp_' + idx + '_' + safeKey + '_' + padHuntCode(r.Code);
+  const code = typeof padHuntCode === 'function' ? padHuntCode(r.Code) : String(r.Code ?? '').trim().padStart(4,'0');
+  const mapId = 'lehMap_cmp_' + idx + '_' + safeKey + '_' + code.replace(/[^a-zA-Z0-9_-]/g,'_');
   const zoneLabel = r.Zone ? 'Zone ' + r.Zone + ' · MU ' + r.MU : 'MU ' + r.MU;
   return `<div class="cmp-section cmp-zone-map-section">
     <div class="cmp-section-label">ZONE MAP</div>
@@ -416,10 +413,10 @@ function buildComparePanel() {
   const n = draws.length;
 
   function buildOddsSparkline(r, color) {
-    const entries = Object.entries(r.yearly_draw_odds || {})
+    const entries = Object.entries(bcOddsForChart(r))
       .sort((a,b) => +a[0] - +b[0]).slice(-10)
-      .filter(e => isFinite(parseFloat(e[1])) && parseFloat(e[1]) > 0);
-    if (entries.length < 2) return '<div style="font-size:11px;color:var(--text-muted);padding:16px 0;text-align:center">No historical data</div>';
+      .filter(e => isFinite(parseFloat(e[1])) && parseFloat(e[1]) >= 0);
+    if (entries.length < 2) return '<div style="font-size:11px;color:var(--text-muted);padding:16px 0;text-align:center">'+(entries.length?'Only one reported year':r.is_new?'Not yet recorded':'No matching data')+'</div>';
     const W = 220, H = 64, PL = 4, PR = 4, PT = 6, PB = 18;
     const vals = entries.map(e => parseFloat(e[1]));
     const maxV = Math.max(...vals, 0.1);
@@ -450,7 +447,7 @@ function buildComparePanel() {
     const entries = Object.entries(r.yearly_fill_rates || {})
       .sort((a,b) => +a[0] - +b[0]).slice(-8)
       .filter(e => parseFloat(e[1]) >= 0);
-    if (entries.length < 2) return '<div style="font-size:11px;color:var(--text-muted);padding:16px 0;text-align:center">No historical data</div>';
+    if (entries.length < 2) return '<div style="font-size:11px;color:var(--text-muted);padding:16px 0;text-align:center">'+(entries.length?'Only one reported year':r.is_new?'Not yet recorded':'No matching data')+'</div>';
     const W = 220, H = 64, PB = 18, PT = 6;
     const barW = Math.min(22, (W - 8) / entries.length - 3);
     const totalW = entries.length * (barW + 3) - 3;
@@ -475,7 +472,7 @@ function buildComparePanel() {
 
   const maxOdds    = Math.max(...draws.map(d => _bcDisplayOddsValue(d) || 0), 0.01);
   const maxFill    = Math.max(...draws.map(d => _bcDisplayHarvestValue(d) || 0), 0.01);
-  const maxTags    = Math.max(...draws.map(d => parseInt(d.Tags) || 0), 1);
+  const maxTags    = Math.max(...draws.map(d => bcActualIssued(d)??0), 1);
   const maxDriveKm = Math.max(...draws.map(d => {
     const m = (d.Drive||'').match(/(\d[\d,]*)\s*km/);
     return m ? parseInt(m[1].replace(',','')) : 0;
@@ -483,13 +480,13 @@ function buildComparePanel() {
 
   const cols = draws.map((r, i) => {
     const color = COLORS[i % COLORS.length];
-    const oddsVal = _bcDisplayOddsValue(r) || 0;
+    const oddsVal = _bcDisplayOddsValue(r),displayOdds=bcHuntPresentation(r);
     const fillVal = _bcDisplayHarvestValue(r);
     const fillAllTime = r.fill_rate_alltime;
     const driveKm = (() => { const m = (r.Drive||'').match(/(\d[\d,]*)\s*km/); return m ? parseInt(m[1].replace(',','')) : 0; })();
     const driveHrs = (r.Drive||'').match(/\(([^)]+)\)/)?.[1] || '';
-    const tags = parseInt(r.Tags) || 0;
-    const oddsColor = oddsVal >= 5 ? '#4caf82' : oddsVal >= 1 ? '#e6a817' : '#e05c5c';
+    const tags = bcActualIssued(r);
+    const oddsColor = oddsVal==null?'var(--text-secondary)':oddsVal >= 5 ? '#4caf82' : oddsVal >= 1 ? '#e6a817' : '#e05c5c';
     const fillColor = fillVal >= 50 ? '#4caf82' : fillVal >= 25 ? '#e6a817' : fillVal != null ? '#e05c5c' : 'var(--text-muted)';
     return `<div class="cmp-col" style="--col-color:${color}">
       <div class="cmp-col-header" style="border-top:3px solid ${color}">
@@ -503,14 +500,14 @@ function buildComparePanel() {
         <div class="cmp-section-label">KEY STATS</div>
         <div class="cmp-stat">
           <div class="cmp-stat-label">Draw Odds</div>
-          <div class="cmp-stat-val" style="color:${oddsColor}">${fmt(oddsVal)}</div>
-          <div class="cmp-stat-sub">${r.Odds || '—'}</div>
-          ${statBar(oddsVal, maxOdds, oddsColor)}
+          <div class="cmp-stat-val" style="color:${oddsColor}">${displayOdds.title}</div>
+          <div class="cmp-stat-sub">${displayOdds.sub}</div>${bcHuntStatusNote(r)}
+          ${oddsVal==null?'':statBar(oddsVal, maxOdds, oddsColor)}
         </div>
         <div class="cmp-stat">
-          <div class="cmp-stat-label">3-Yr Success Rate</div>
-          <div class="cmp-stat-val" style="color:${fillColor}">${fillVal != null ? fillVal + '%' : '—'}</div>
-          ${fillVal != null ? statBar(fillVal, maxFill, fillColor) : ''}
+          <div class="cmp-stat-label">Harvest success</div>
+          <div class="cmp-stat-val" style="color:${fillColor}">${fillVal != null ? fillVal + '%' : displayOdds.missingHarvest}</div>
+          ${fillVal != null ? '<div class="cmp-stat-sub">Latest '+computeHarvestSummary(r.yearly_fill_rates).years+' reported year(s)</div>'+statBar(fillVal, maxFill, fillColor) : ''}
         </div>
         ${fillAllTime != null ? `<div class="cmp-stat">
           <div class="cmp-stat-label">All-Time Success Rate</div>
@@ -518,14 +515,14 @@ function buildComparePanel() {
           <div class="cmp-stat-sub">${r.fill_rate_years || '?'} yrs data</div>
         </div>` : ''}
         <div class="cmp-stat">
-          <div class="cmp-stat-label">Tags Available</div>
-          <div class="cmp-stat-val">${tags || '—'}</div>
-          ${statBar(tags, maxTags, color)}
+          <div class="cmp-stat-label">${bcActualTagsLabel(r)}</div>
+          <div class="cmp-stat-val">${tags??'—'}</div>
+          ${tags==null?'':statBar(tags,maxTags,color)}
         </div>
       </div>
       <div class="cmp-section">
         <div class="cmp-section-label">HUNT DETAILS</div>
-        <div class="cmp-detail-row"><span class="cmp-dl">Season</span><span class="cmp-dv">${r.Season || '—'}</span></div>
+        <div class="cmp-detail-row"><span class="cmp-dl">Season</span><span class="cmp-dv">${bcSeasonDisplay(r)}</span></div>
         <div class="cmp-detail-row"><span class="cmp-dl">Draw Code</span><span class="cmp-dv">${r.Code || '—'}</span></div>
         <div class="cmp-detail-row"><span class="cmp-dl">Drive</span><span class="cmp-dv">${driveKm > 0 ? driveKm.toLocaleString() + ' km' : '—'}${driveHrs ? ' ('+driveHrs+')' : ''}</span></div>
         ${statBar(driveKm, maxDriveKm, color)}

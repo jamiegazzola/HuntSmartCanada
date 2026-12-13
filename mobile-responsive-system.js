@@ -149,7 +149,7 @@
 
   function syncOverlayLock() {
     if (!document.body || !mobileMq.matches) {
-      if (document.body) document.body.classList.remove('hs-mobile-modal-open');
+      if (document.body?.classList.contains('hs-mobile-modal-open')) document.body.classList.remove('hs-mobile-modal-open');
       return;
     }
     var auth = document.querySelector('.auth-modal-overlay');

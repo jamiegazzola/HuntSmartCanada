@@ -121,15 +121,16 @@ function renderDrawDetailPage() {
       const val = (n > 0 && n.toFixed(1) === '0.0') ? n.toFixed(2) : (n >= 10 ? Math.round(n) : n.toFixed(1));
       return val + '%';
     };
-    const pct = isNewDraw ? 'NEW' : ddFmtOdds(drawOdds.pct);
-    const cls = isNewDraw ? 'new' : oddsClass(drawOdds.pct);
+    const presentation=bcHuntPresentation(r);
+    const pct = presentation.title;
+    const cls = isNewDraw || drawOdds.pct===null ? 'new' : oddsClass(drawOdds.pct);
     const fr = computeHarvestAvg(r.yearly_fill_rates);
-    const frFmt = fr !== null ? fr + '%' : '—';
+    const frFmt = fr !== null ? fr + '%' : presentation.missingHarvest;
     const frCls = fr !== null ? (fr >= 50 ? 'fill-high' : fr >= 25 ? 'fill-mid' : 'fill-low') : 'fill-none';
 
     // Odds chart uses years covered by the draw report.
     const chartData = bcOddsForChart(r);
-    const allOddsEntries = Object.entries(chartData).sort((a,b)=>+a[0]-+b[0]).filter(e=>isFinite(parseFloat(e[1]))&&parseFloat(e[1])>0&&parseFloat(e[1])<=100);
+    const allOddsEntries = Object.entries(chartData).sort((a,b)=>+a[0]-+b[0]).filter(e=>isFinite(parseFloat(e[1]))&&parseFloat(e[1])>=0&&parseFloat(e[1])<=100);
     const nYrs = Math.min(allOddsEntries.length, 10);
     const wavg10 = nYrs >= 2 ? Math.min(100,+(allOddsEntries.slice(-10).reduce((s,e)=>s+parseFloat(e[1]),0)/nYrs).toFixed(1)) : null;
     const oddsChartHtml = allOddsEntries.length >= 2 ? buildOddsLineChart(Object.fromEntries(allOddsEntries),'dd0',wavg10) : '';
@@ -142,11 +143,12 @@ function renderDrawDetailPage() {
         <div class="dd-hero-left">
           <div class="dd-species">${r.Species}</div>
           <div class="dd-class">${r.Class}${r.Zone?' · Zone '+r.Zone:''}</div>
+          ${bcRestrictionLabels(r)}${bcBowSeasonNote(r)}
           <div class="dd-area">${r.Area} · MU ${r.MU} · ${r.MU_General} — ${r.MU_Name}</div>
         </div>
         <div class="dd-hero-right">
           <div class="dd-odds-big ${cls}">${pct}</div>
-          <div class="dd-odds-sub">${isNewDraw ? 'Draw odds' : drawOdds.basis}</div>
+          <div class="dd-odds-sub">${presentation.sub}</div>
         </div>
       </div>
       ${window.HSResearchPreview?.panel(type,r)||""}
@@ -155,8 +157,8 @@ function renderDrawDetailPage() {
           <div class="dd-card-title">Hunt Details</div>
           <div class="dd-rows">
             <div class="dd-row"><span class="dd-lbl">Draw Code</span><span class="dd-val">${r.Code}</span></div>
-            <div class="dd-row"><span class="dd-lbl">Season</span><span class="dd-val">${r.Season||'—'}</span></div>
-            <div class="dd-row"><span class="dd-lbl">Tags Available</span><span class="dd-val">${r.Tags}</span></div>
+            <div class="dd-row"><span class="dd-lbl">Season</span><span class="dd-val">${bcSeasonDisplay(r)}</span></div>
+            <div class="dd-row"><span class="dd-lbl">${bcActualTagsLabel(r)}</span><span class="dd-val">${bcActualIssued(r)??'—'}</span></div><div class="dd-row"><span class="dd-lbl">2026 tentative quota</span><span class="dd-val">${r.Tags??'—'}</span></div>
             <div class="dd-row"><span class="dd-lbl">Zone</span><span class="dd-val">${r.Zone||'—'}</span></div>
             <div class="dd-row"><span class="dd-lbl">Drive Time</span><span class="dd-val">${window.renderDriveTimePill ? (function(){ var dt=typeof getBCDriveTime==='function'?getBCDriveTime(r.MU):null; if(!dt) return r.Drive||'—'; var cid=typeof getHomeCity==='function'?getHomeCity():null; var city=cid&&typeof CITIES!=='undefined'?CITIES.find(function(c){return c.id===cid;}):null; return '~'+dt.formatted+' from '+(city?city.name:cid)+' ('+dt.km.toLocaleString()+' km est.)'; })() : (r.Drive||'—')}</span></div>
             ${r.Notes?`<div class="dd-row dd-note">📝 ${r.Notes}</div>`:''}
@@ -165,8 +167,8 @@ function renderDrawDetailPage() {
         <div class="dd-card">
           <div class="dd-card-title">Success Data</div>
           <div class="dd-rows">
-            <div class="dd-row"><span class="dd-lbl">${isNewDraw ? 'Draw odds' : drawOdds.basis}</span><span class="dd-val">${pct}</span></div>
-            ${r.Synopsis_Odds ? `<div class="dd-row"><span class="dd-lbl">Synopsis ratio</span><span class="dd-val">${r.Synopsis_Odds}</span></div>` : ''}
+            <div class="dd-row"><span class="dd-lbl">${presentation.sub}</span><span class="dd-val">${pct}</span></div>
+            <div class="dd-row dd-note">${bcActualResultNote(r)}</div>
             ${!previewLocked&&r.fill_rate_alltime!=null?`<div class="dd-row"><span class="dd-lbl">Harvest Success (all-time)</span><span class="dd-val">${fmtFill(r.fill_rate_alltime)} <span style="font-size:11px;color:${(r.fill_rate_years||0)>=10?'#4ade80':(r.fill_rate_years||0)>=4?'#facc15':'#f87171'}">(${r.fill_rate_years} yrs)</span></span></div>`:''}
           </div>
         </div>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="/">
 <meta name="google-site-verification" content="Pg7M-CY7DiobxNHERjBKFo6tXBKDHmSr4rJ5fsnsKf0" />
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -9,7 +10,7 @@
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
-  if (params.get('map') === 'interactive' || params.get('hsTab') === 'maps') {
+  if (/^\/(?:bc-leh|alberta-draws|interactive-map|bc-gos|saved)\/?$/.test(location.pathname) || params.get('map') === 'interactive' || (params.has('hsTab') && params.get('hsTab') !== 'account') || /^#(?:bcleh|bcgos)\?/.test(location.hash)) {
     document.documentElement.classList.add('hs-map-route-pending');
   }
 })();
@@ -43,8 +44,8 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
 <link rel="preload" as="image" href="./images/hero-bg.jpg" fetchpriority="high"/>
-<link href="./style.css?v=20261201huntcontrols" rel="stylesheet"/>
-<link href="./homepage-polish.css?v=20261201abharvest3" rel="stylesheet"/>
+<link href="./style.css?v=20261213-mobileqa" rel="stylesheet"/>
+<link href="./homepage-polish.css?v=20261209-history-layout" rel="stylesheet"/>
 <link href="./auth-styles.css?v=20260611e" rel="stylesheet"/>
 <link href="./stripe-styles.css?v=20260611e" rel="stylesheet"/>
 <!-- Meta Pixel Code -->
@@ -548,12 +549,12 @@ summary.hs-green-detail-toggle:focus-visible,
 </a>
 <div class="nav-center">
 <div class="nav-links">
-<a class="nav-link active" id="navHome" onclick="showPage('home')">Home</a>
-<a class="nav-link" id="navBC" onclick="showPage('filter')">BC</a>
-<a class="nav-link" id="navBCOS" onclick="showPage('bcOpenSeasons')">BC GOS</a>
-<a class="nav-link" id="navAlberta" onclick="goToAlberta()">Alberta</a>
-<a class="nav-link" id="navMap" onclick="showPage('map')">Map</a>
-<a class="nav-link" id="navSaved" onclick="showPage('saved')">Saved <span class="saved-count-badge" id="savedBadge" style="display:none">0</span></a>
+<a class="nav-link active" id="navHome" href="/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('home')">Home</a>
+<a class="nav-link" id="navBC" href="/bc-leh/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('filter')">BC</a>
+<a class="nav-link" id="navBCOS" href="/bc-gos/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('bcOpenSeasons')">BC GOS</a>
+<a class="nav-link" id="navAlberta" href="/alberta-draws/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();goToAlberta()">Alberta</a>
+<a class="nav-link" id="navMap" href="/interactive-map/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openHuntMap()">Map</a>
+<a class="nav-link" id="navSaved" href="/saved/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('saved')">Saved <span class="saved-count-badge" id="savedBadge" style="display:none">0</span></a>
 </div>
 </div>
 <button id="authNavBtn">Sign In</button>
@@ -563,12 +564,12 @@ summary.hs-green-detail-toggle:focus-visible,
 </nav>
 <!-- Mobile nav dropdown -->
 <div class="nav-mobile-menu" id="navMobileMenu">
-<a class="nav-link" id="mNavHome" onclick="showPage('home');closeNavMenu()">Home</a>
-<a class="nav-link" id="mNavBC" onclick="showPage('filter');closeNavMenu()">BC Draws</a>
-<a class="nav-link" id="mNavBCOS" onclick="showPage('bcOpenSeasons');closeNavMenu()">BC GOS</a>
-<a class="nav-link" id="mNavAlberta" onclick="goToAlberta();closeNavMenu()">Alberta Draws</a>
-<a class="nav-link" id="mNavMap" onclick="showPage('map');closeNavMenu()">Map</a>
-<a class="nav-link" id="mNavSaved" onclick="showPage('saved');closeNavMenu()">Saved <span class="saved-count-badge" id="savedBadgeMobile" style="display:none">0</span></a>
+<a class="nav-link" id="mNavHome" href="/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('home');closeNavMenu()">Home</a>
+<a class="nav-link" id="mNavBC" href="/bc-leh/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('filter');closeNavMenu()">BC Draws</a>
+<a class="nav-link" id="mNavBCOS" href="/bc-gos/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('bcOpenSeasons');closeNavMenu()">BC GOS</a>
+<a class="nav-link" id="mNavAlberta" href="/alberta-draws/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();goToAlberta();closeNavMenu()">Alberta Draws</a>
+<a class="nav-link" id="mNavMap" href="/interactive-map/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openHuntMap();closeNavMenu()">Map</a>
+<a class="nav-link" id="mNavSaved" href="/saved/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPage('saved');closeNavMenu()">Saved <span class="saved-count-badge" id="savedBadgeMobile" style="display:none">0</span></a>
 <button class="auth-signout-btn" id="mNavSignOut" style="display:none" onclick="import('./auth.js').then(m=>m.logOut());closeNavMenu()">Sign Out</button>
 </div>
 
@@ -587,7 +588,7 @@ summary.hs-green-detail-toggle:focus-visible,
 <div class="province-card-flag">🏔</div>
 <div class="province-card-info">
 <div class="province-card-name">British Columbia</div>
-<div class="province-card-stats">1,138 draws · 10 species · 25+ yrs data</div>
+<div class="province-card-stats">__BC_COUNT__ draws · __BC_SPECIES__ species · 25+ yrs data</div>
 </div>
 <div class="province-card-cta">Explore →</div>
 </button>
@@ -595,7 +596,7 @@ summary.hs-green-detail-toggle:focus-visible,
 <div class="province-card-flag">🌾</div>
 <div class="province-card-info">
 <div class="province-card-name">Alberta</div>
-<div class="province-card-stats"><span id="abHomeDrawCount">1,236</span> draws · 8 species · 3 yrs data</div>
+<div class="province-card-stats"><span id="abHomeDrawCount">728</span> current draw groups · 9 species</div>
 </div>
 <div class="province-card-cta">Explore →</div>
 </button>
@@ -711,13 +712,13 @@ summary.hs-green-detail-toggle:focus-visible,
 <div class="home-stats-strip">
   <div class="home-stats-inner">
     <div class="home-stat">
-      <div class="home-stat-num">1,138</div>
+      <div class="home-stat-num">__BC_COUNT__</div>
       <div class="home-stat-label">BC draw codes</div>
     </div>
     <div class="home-stat-divider"></div>
     <div class="home-stat">
-      <div class="home-stat-num">1,236</div>
-      <div class="home-stat-label">Alberta draws</div>
+      <div class="home-stat-num">728</div>
+      <div class="home-stat-label">Alberta draw groups</div>
     </div>
     <div class="home-stat-divider"></div>
     <div class="home-stat">
@@ -726,12 +727,12 @@ summary.hs-green-detail-toggle:focus-visible,
     </div>
     <div class="home-stat-divider"></div>
     <div class="home-stat">
-      <div class="home-stat-num">10</div>
+      <div class="home-stat-num">__BC_SPECIES__</div>
       <div class="home-stat-label">BC species tracked</div>
     </div>
     <div class="home-stat-divider"></div>
     <div class="home-stat">
-      <div class="home-stat-num">8</div>
+      <div class="home-stat-num">9</div>
       <div class="home-stat-label">AB species tracked</div>
     </div>
   </div>
@@ -1042,7 +1043,6 @@ summary.hs-green-detail-toggle:focus-visible,
             <span class="hs-zp-sub" id="gosZonePillSub"></span>
           </div>
           <div class="hs-rail" id="gosRail">
-            <button type="button" class="hs-rb" data-research-open="gos"><span class="hs-rb-i">▤</span><span class="hs-rb-l">Research</span></button>
             <button type="button" class="hs-rb" id="gosRbSearch" onclick="gosOpenModal('search')"><span class="hs-rb-i">&#8981;</span><span class="hs-rb-l">Search</span></button>
             <button type="button" class="hs-rb" id="gosRbFilters" onclick="gosOpenModal('filters')"><span class="hs-rb-i">&#9638;</span><span class="hs-rb-l">Filters</span></button>
             <button type="button" class="hs-rb" id="gosRbLayers" onclick="gosOpenModal('layers')"><span class="hs-rb-i">&#9635;</span><span class="hs-rb-l">Layers</span></button>
@@ -1059,7 +1059,6 @@ summary.hs-green-detail-toggle:focus-visible,
             <div class="hs-modal" id="gosModal" onclick="event.stopPropagation()"></div>
           </div>
         </div>
-        <button type="button" class="hs-map-research-launch" data-research-open="gos" aria-label="Open hunting research panel">Research</button>
         <div class="os-map-control-stack" id="osMapControlStack" aria-label="BC GOS map controls">
           <button type="button" onclick="osZoomIn()" aria-label="Zoom in">+</button>
           <button type="button" onclick="osZoomOut()" aria-label="Zoom out">−</button>
@@ -1090,6 +1089,7 @@ summary.hs-green-detail-toggle:focus-visible,
         </div>
         <div id="hsGosResearch" data-hs-app-mount></div>
         <div id="osResultsPanel" class="os-results-panel"></div>
+        <div id="hsGosHistory" class="hs-context-history" hidden></div>
       </aside>
     </div>
   </div>
@@ -1113,7 +1113,6 @@ summary.hs-green-detail-toggle:focus-visible,
       </div>
 
       <div class="fullmap-toolbar-main fullmap-toolbar-main-v4">
-        <button type="button" class="fullmap-tile-btn hs-map-research-open" data-research-open="leh">Research</button>
         <select id="fullMapSpeciesSelect" class="fullmap-control-select" onchange="fullMapSetSpecies(this.value)" title="Highlight WMUs with draws for this species">
           <option value="">All species</option>
         </select>
@@ -1207,7 +1206,7 @@ summary.hs-green-detail-toggle:focus-visible,
           <div class="hs-rail" id="hsRail">
             <button type="button" class="hs-rb" id="hsRbLayers" onclick="hsOpenModal('layers')"><span class="hs-rb-i">&#9635;</span><span class="hs-rb-l">Layers</span></button>
             <button type="button" class="hs-rb" id="hsRbSearch" onclick="hsOpenModal('search')"><span class="hs-rb-i">&#8981;</span><span class="hs-rb-l">Search</span></button>
-            <button type="button" class="hs-rb" id="hsRbCards" onclick="hsCardsToggle()"><span class="hs-rb-i">&#9636;</span><span class="hs-rb-l">Research</span></button>
+            <button type="button" class="hs-rb" id="hsRbCards" hidden style="display:none!important" onclick="hsCardsToggle()"><span class="hs-rb-i">&#9636;</span><span class="hs-rb-l">Cards</span></button>
             <button type="button" class="hs-rb" id="hsRbLEH" onclick="hsOpenModal('leh')"><span class="hs-rb-i"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l-6 3v13l6-3l6 3l6-3V4l-6 3l-6-3"/><path d="M9 4v13M15 7v13"/></svg></span><span class="hs-rb-l">LEH</span></button>
           </div>
           <div class="hs-br-cluster" id="hsBrCluster">
@@ -1236,13 +1235,8 @@ summary.hs-green-detail-toggle:focus-visible,
           <div class="fullmap-results-title-row">
             <div class="fullmap-results-title-wrap">
               <span class="fullmap-results-title" id="fullMapResultsTitle">Draws for selected regions</span>
+              <span id="hsLehRegionLabel" class="hs-leh-region-label" hidden></span>
               <span class="fullmap-results-count" id="fullMapResultsCount">0 draws</span>
-              <label id="fullMapLEHSpeciesWrap" class="fullmap-leh-species-wrap" style="display:none">
-                <span>LEH zones</span>
-                <select id="fullMapLEHSpecies" onchange="fullMapSetLEHSpecies(this.value)">
-                  <option value="">Choose species</option>
-                </select>
-              </label>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
               <button type="button" class="fullmap-expand-results fullmap-goto-btn" aria-controls="fullMapResultsGrid">Show draws</button>
@@ -1252,6 +1246,16 @@ summary.hs-green-detail-toggle:focus-visible,
               <button class="fullmap-close-results" onclick="fullMapCloseResults()" aria-label="Close draw results">✕</button>
             </div>
           </div>
+          <div id="hsLehContextModes" class="hs-map-research-modes" hidden>
+            <button type="button" data-research-mode="leh" aria-pressed="true">LEH</button>
+            <button type="button" data-research-mode="gos" aria-pressed="false">GOS</button>
+          </div>
+              <label id="fullMapLEHSpeciesWrap" class="fullmap-leh-species-wrap" hidden style="display:none">
+                <span>LEH zones</span>
+                <select id="fullMapLEHSpecies" onchange="fullMapSetLEHSpecies(this.value)">
+                  <option value="">Choose species</option>
+                </select>
+              </label>
           <div class="fullmap-results-sort-row">
             <span style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">Sort:</span>
             <button class="fullmap-sort-btn active" id="fmSortOdds" onclick="fullMapSetSort('odds',this)">Best Odds</button>
@@ -1259,7 +1263,9 @@ summary.hs-green-detail-toggle:focus-visible,
           </div>
         </div>
         <div id="hsLehResearch" data-hs-app-mount></div>
+        <div id="hsLehOpportunityHeading" class="hs-leh-opportunity-heading" hidden><div><strong>Hunting opportunities</strong><span id="hsLehOpportunityCount"></span></div></div>
         <div class="fullmap-results-grid" id="fullMapResultsGrid"></div>
+        <div id="hsLehHistory" class="hs-context-history" hidden></div>
       </div>
 
     </div><!-- /fullmap-body -->
@@ -1333,23 +1339,8 @@ summary.hs-green-detail-toggle:focus-visible,
 <div class="fp-eyebrow">BC Limited Entry Hunting</div>
 <h2 class="fp-title">Find your hunt</h2>
 </div>
-<div class="fp-card">
-<!-- Filter by Map -->
-<div class="fp-section" style="text-align:center;padding-bottom:4px">
-<div id="fpBcMapFilterWrap">
-  <button id="fpBcMapBtn" onclick="fpBcToggleMap()" style="padding:10px 20px;background:rgba(74,222,128,.1);border:1.5px solid rgba(74,222,128,.3);border-radius:10px;color:#4ade80;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-    Filter by Map
-  </button>
-  <div id="fpBcMapPanel" style="display:none;margin-top:10px;text-align:left">
-    <div id="fpBcLeafletMap" style="height:280px;border-radius:10px;overflow:hidden;border:1.5px solid var(--border);position:relative"></div>
-    <div id="fpBcMapChips" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-height:18px">
-      <span style="font-size:11px;color:var(--text-muted)">Click WMUs to filter</span>
-    </div>
-  </div>
-</div>
-</div>
-<!-- Species -->
+<div class="fp-card fp-map-first">
+<div class="fp-species-ribbon"><!-- Species -->
 <div class="fp-section">
 <div class="fp-section-label">
             Species
@@ -1357,6 +1348,11 @@ summary.hs-green-detail-toggle:focus-visible,
 </div>
 <div class="fp-chips" id="fpSpeciesChips"></div>
 </div>
+</div>
+<div class="fp-map-layout">
+<div class="fp-filter-column">
+<div class="fp-section fp-area-section"><div class="fp-section-label">Hunting areas <button class="fp-map-link" type="button" onclick="fpReset()">Clear all</button></div>
+<div id="fpBcMapChips" aria-live="polite"></div><div class="fp-area-hint" id="fpBcAreaHint">Select a region on the map, then narrow down to individual WMUs.</div></div>
 <!-- Minimum Odds -->
 <div class="fp-section">
 <div class="fp-section-label">Minimum Draw Odds</div>
@@ -1387,10 +1383,15 @@ summary.hs-green-detail-toggle:focus-visible,
 </div>
 </div>
 </div>
+
+<div class="fp-section fp-map-instructions"><div class="fp-section-label">Map selection</div><div class="fp-area-hint">Select multiple regions or WMUs. Grey areas have no matching draws.</div><div id="fpBcZoneOptions" hidden><button type="button" class="fp-map-link" id="fpBcZoneBtn" onclick="fpBcToggleZones()">Show LEH zones</button><div id="fpBcZoneChips"></div></div></div>
 </div>
+<div id="fpBcMapFilterWrap"><div id="fpBcMapPanel"><div id="fpBcLeafletMap" aria-label="BC hunting area map"><div class="fp-map-loading">Loading hunting areas…</div></div><div class="fp-map-toolbar"><button type="button" id="fpBcMapBtn" onclick="fpBcBackToProvince()" hidden>← Province</button><span id="fpBcMapScope">British Columbia</span><button type="button" id="fpBcAllRegion" onclick="fpBcSelectWholeRegion()" hidden>All region</button></div><div id="fpBcMapHint" class="fp-map-hint">Click a WMU to open its region</div></div></div>
+</div></div>
+<div class="fp-map-footer">
 <!-- Live match counter -->
 <div class="fp-match-display">
-<div class="fp-match-num" id="fpMatchNum">1,138</div>
+<div class="fp-match-num" id="fpMatchNum">__BC_COUNT__</div>
 <div class="fp-match-label">draws match your filters</div>
 </div>
 <!-- CTA -->
@@ -1398,6 +1399,7 @@ summary.hs-green-detail-toggle:focus-visible,
 <span id="fpCtaLabel">Show Results</span><span id="fpMobileCtaLabel" hidden>Show Results</span>
 <svg fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>
 </button>
+</div>
 <button class="fp-skip" onclick="fpReset(); applyFiltersAndGoToDraws()">Skip filters — show everything</button>
 </div>
 </div>
@@ -1486,14 +1488,19 @@ summary.hs-green-detail-toggle:focus-visible,
 <div class="draws-topbar">
 <div class="draws-title-block">
 <div class="draws-title" id="resultsTitle">All Draws</div>
-<div class="draws-sub"><strong id="countDisplay">0</strong> draws matching your filters</div>
+<div class="draws-sub"><strong id="countDisplay">0</strong> draws matching your filters</div><button type="button" id="fpResultZoneFilter" class="fp-chip active" hidden onclick="selFpZoneCodes.clear();applyFilters()"></button>
 </div>
 <div class="sort-controls">
 <span class="sort-label">Sort:</span>
 <button class="sort-btn active" id="sortOddsBtn" onclick="setSort('odds')">Best Odds</button>
 <button class="sort-btn" id="sortSuccessBtn" onclick="setSort('success')">Success Rate</button>
+<button class="sort-btn" id="sortTrophyBtn" type="button" hidden onclick="setSort('trophy')">Trophy Potential</button>
 
 </div>
+</div>
+<div id="bcTrophySortControls" class="hs-trophy-sort-controls" hidden>
+<div class="hs-trophy-sort-fields"><select id="bcTrophyMeasure" aria-label="Trophy measurement" onchange="HSTrophySort.setMetric(this.value)"></select><select id="bcTrophyStatistic" aria-label="Trophy ranking method" onchange="HSTrophySort.setMethod(this.value)"></select></div>
+<p id="bcTrophyCoverage" aria-live="polite"></p>
 </div>
 <div class="legend">
 <div class="legend-item"><div class="ldot ldot-g"></div> Good Odds (≥ 5%)</div>
@@ -1511,19 +1518,20 @@ summary.hs-green-detail-toggle:focus-visible,
 <script type="module" src="./stripe.js?v=20261130sandbox1"></script>
 <script type="module" src="./hunting-partners.js?v=20260611e"></script>
 <script src="./config.js?v=20260611e"></script>
-<script defer src="./data.js?v=20261201terrain2"></script>
+<script defer src="./data.js?v=20261213-gos-startup5"></script>
 <script defer src="./cities.js?v=20260611e"></script>
 <script defer src="./drive-times.js?v=20260611e"></script>
 <script defer src="./drive-time.js?v=20260611e"></script>
-<script defer src="./bc-draws.js?v=20261202research2"></script>
-<link rel="stylesheet" href="./trophy-data.css?v=4">
-<script defer src="./trophy-data.js?v=4"></script>
-<script defer src="./bc-detail.js?v=20261202research"></script>
-<script defer src="./bc-filters.js?v=20261124mapresize"></script>
-<script defer src="./bc-saved-compare.js?v=20261201abharvest3"></script>
-<script defer src="./ab-draws.js?v=20260611e"></script>
-<script defer src="./ab-cards.js?v=20260611e"></script>
-<script defer src="./ab-filters.js?v=20261201abharvest3"></script>
+<script defer src="./trophy-sort.js?v=2"></script>
+<script defer src="./bc-draws.js?v=20261213-gos-startup5"></script>
+<link rel="stylesheet" href="./trophy-data.css?v=20261213-review2">
+<script defer src="./trophy-data.js?v=20261213-gos-startup5"></script>
+<script defer src="./bc-detail.js?v=20261213-review2"></script>
+<script defer src="./bc-filters.js?v=20261213-mobileqa"></script>
+<script defer src="./bc-saved-compare.js?v=20261213-review2"></script>
+<script defer src="./ab-draws.js?v=20261213-review2"></script>
+<script defer src="./ab-cards.js?v=20261213-mobileqa"></script>
+<script defer src="./ab-filters.js?v=20261213-mobileqa"></script>
 <script defer src="./ui.js?v=20260611e"></script>
 <script defer src="./ab-wmu-geojson-1.js?v=20260611e"></script>
 <script defer src="./ab-wmu-geojson-2.js?v=20260611e"></script>
@@ -1531,12 +1539,13 @@ summary.hs-green-detail-toggle:focus-visible,
 <script defer src="./ab-wmu-geojson.js?v=20260611e"></script>
 <script defer src="./bc-wmu-geojson.js?v=20260611e"></script>
 <script defer src="./bc-region-geojson.js?v=20260611e"></script>
-<script defer src="./bc-open-seasons.js?v=20260611e"></script>
-<script defer src="./maps.js?v=20260611e"></script>
-<link rel="stylesheet" href="./bc-map-research.css?v=1">
-<script defer src="./bc-map-research.js?v=1"></script>
+<script defer src="./bc-open-seasons.js?v=20261213-gos-startup5"></script>
+<script defer src="/wmu-hover.js?v=20261208-1"></script>
+<script defer src="./maps.js?v=20261213-toolbar"></script>
+<link rel="stylesheet" href="./bc-map-research.css?v=20261213-research">
+<script defer src="./bc-map-research.js?v=20261213-areas"></script>
 <script defer src="./card-map-3d-fullscreen-fix.js?v=20261126draws"></script>
-<script defer src="./homepage-polish.js?v=20261126draws"></script>
+<script defer src="./homepage-polish.js?v=20261213-mobileqa"></script>
 
 <script>
 /* HuntSmart green control polish for dynamic card controls. */
@@ -1606,5 +1615,7 @@ summary.hs-green-detail-toggle:focus-visible,
 })();
 </script>
 
+<link rel="stylesheet" href="./bc-gos-research.css?v=20261213-mobileqa">
+<script defer src="./bc-gos-research.js?v=20261213-gos-startup5"></script>
 </body>
 </html>

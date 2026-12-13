@@ -1,0 +1,172 @@
+  <section id="hs-harvest-panel" class="hs-harvest-panel" hidden aria-label="BC species hunter success by management unit">
+    <div class="hs-harvest-head">
+      <button id="hs-harvest-toggle" type="button" aria-pressed="false" aria-label="Show species hunter success by WMU">Show Hunter Success</button>
+      <select id="hs-harvest-period" aria-label="Hunter success reporting period" hidden>
+        <option value="ten">10-year pooled</option>
+        <option value="all">All available years</option>
+        <option value="custom">Custom range</option>
+        <option value="current">2024</option>
+        <option value="average">5-year avg</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+        <option value="2017">2017</option>
+        <option value="2016">2016</option>
+        <option value="2015">2015</option>
+        <option value="2014">2014</option>
+        <option value="2013">2013</option>
+        <option value="2012">2012</option>
+        <option value="2011">2011</option>
+        <option value="2010">2010</option>
+        <option value="2009">2009</option>
+        <option value="2008">2008</option>
+        <option value="2007">2007</option>
+        <option value="2006">2006</option>
+        <option value="2005">2005</option>
+        <option value="2004">2004</option>
+        <option value="2003">2003</option>
+        <option value="2002">2002</option>
+        <option value="2001">2001</option>
+        <option value="2000">2000</option>
+        <option value="1999">1999</option>
+        <option value="1998">1998</option>
+        <option value="1997">1997</option>
+        <option value="1996">1996</option>
+        <option value="1995">1995</option>
+        <option value="1994">1994</option>
+        <option value="1993">1993</option>
+        <option value="1992">1992</option>
+        <option value="1991">1991</option>
+        <option value="1990">1990</option>
+        <option value="1989">1989</option>
+        <option value="1988">1988</option>
+        <option value="1987">1987</option>
+        <option value="1986">1986</option>
+        <option value="1985">1985</option>
+        <option value="1984">1984</option>
+        <option value="1983">1983</option>
+        <option value="1982">1982</option>
+        <option value="1981">1981</option>
+        <option value="1980">1980</option>
+        <option value="1979">1979</option>
+        <option value="1978">1978</option>
+        <option value="1977">1977</option>
+        <option value="1976">1976</option>
+      </select>
+    </div>
+    <div id="hs-harvest-legend" hidden>
+      <span class="hs-legend-swatch" style="background:#468f58"></span><span>0–9%</span>
+      <span class="hs-legend-swatch" style="background:#a3b950"></span><span>10–19%</span>
+      <span class="hs-legend-swatch" style="background:#dfcb58"></span><span>20–29%</span>
+      <span class="hs-legend-swatch" style="background:#e28d42"></span><span>30–39%</span>
+      <span class="hs-legend-swatch" style="background:#c45145"></span><span>40%+</span>
+    </div>
+    <div id="hs-harvest-detail" role="status" aria-live="polite"></div>
+    <div class="hs-harvest-disclaimer">Official BC Government harvest by WMU, 1976–2024 where available. Historical years use current WMU shapes; boundaries and reporting methods may differ. Not GOS-only; subspecies use parent-species records. Small samples muted. <a href="https://catalogue.data.gov.bc.ca/dataset/big-game-harvest-statistics-1976-to-2024" target="_blank" rel="noopener">BC Government dataset</a>.</div>
+    <div class="hs-metric-head">Map metric</div>
+    <div class="hs-metric-switch" role="group" aria-label="Map shading metric">
+      <select id="hs-harvest-metric" aria-label="Harvest map metric"><option value="success">Hunter success %</option><option value="harvest">Annual harvest</option><option value="total">Total harvest</option><option value="hunters">Annual hunters</option><option value="density">Hunter density</option><option value="effort">Days per harvest</option></select>
+    </div>
+    <div class="hs-year-header">
+      <span>Reporting years</span>
+      <button id="hs-year-close" class="hs-year-close" type="button" aria-label="Close year selector">×</button>
+    </div>
+    <div class="hs-year-presets" role="group" aria-label="Reporting range">
+      <button type="button" data-hs-period="current">Latest</button>
+      <button type="button" data-hs-period="average">5Y</button>
+      <button type="button" data-hs-period="ten" aria-pressed="true">10Y</button>
+      <button type="button" data-hs-period="all">All</button>
+      <select id="hs-harvest-inline-year" aria-label="Choose reporting year"><option value="">Years</option></select>
+    </div>
+    <div id="hs-year-custom-controls" class="hs-custom-controls" hidden>
+    <div class="hs-year-custom-label">Custom year range</div>
+    <div class="hs-year-custom">
+      <label class="sr-only" for="hs-year-from">Start year</label>
+      <select id="hs-year-from" aria-label="Start year"><option value="2015">2015</option></select>
+      <span aria-hidden="true">–</span>
+      <label class="sr-only" for="hs-year-to">End year</label>
+      <select id="hs-year-to" aria-label="End year"><option value="2024">2024</option></select>
+    </div>
+    </div>
+  </section>
+  <button id="hs-year-trigger" class="hs-year-trigger" type="button" hidden aria-controls="hs-harvest-panel" aria-label="Choose hunter success reporting years">Years</button>
+  <span id="hs-year-status" class="sr-only" role="status"></span>
+  <div id="hs-metric-legend" class="hs-metric-legend" hidden aria-label="Map metric legend"></div>
+  <section id="hs-wmu-card" class="hs-wmu-card" aria-label="Selected wildlife management unit" hidden>
+    <div class="hs-wmu-heading">
+      <div><h2 id="hs-wmu-title" class="hs-wmu-title" tabindex="-1">WMU</h2><div id="hs-wmu-meta" class="hs-wmu-meta"></div><div id="hs-wmu-map-metric" class="hs-wmu-map-metric"></div></div>
+      <button type="button" id="hs-wmu-close" class="hs-wmu-close" aria-label="Close management unit details">×</button>
+    </div>
+    <section class="hs-wmu-annual" aria-label="Annual results">
+      <div class="hs-wmu-section-head"><strong>Annual results</strong><select id="hs-wmu-year" aria-label="Annual reporting year"></select></div>
+      <div class="hs-wmu-stats hs-wmu-annual-grid">
+        <div><strong id="hs-wmu-rate">—</strong><span>Success</span></div>
+        <div><strong id="hs-wmu-harvest">—</strong><span>Harvest</span></div>
+        <div><strong id="hs-wmu-hunters">—</strong><span>Hunters</span></div>
+        <div><strong id="hs-wmu-effort">—</strong><span>Days / harvest</span></div>
+      </div>
+      <div id="hs-wmu-annual-note" class="hs-wmu-context"></div>
+    </section>
+    <section class="hs-trend" aria-label="Historical performance">
+      <div class="hs-trend-header"><strong>Historical performance</strong><div class="hs-trend-ranges" role="group" aria-label="Historical date range"><button type="button" data-trend-range="5">5Y</button><button type="button" data-trend-range="10" aria-pressed="true">10Y</button><button type="button" data-trend-range="all">All</button></div></div>
+      <div id="hs-wmu-coverage" class="hs-wmu-context"></div>
+      <div class="hs-wmu-history-grid" role="group" aria-label="Chart statistic">
+        <button type="button" data-trend-metric="rate" aria-pressed="true"><strong id="hs-wmu-hist-rate">—</strong><span>Success</span></button>
+        <button type="button" data-trend-metric="harvest" aria-pressed="false"><strong id="hs-wmu-hist-harvest">—</strong><span>Harvest / year</span></button>
+        <button type="button" data-trend-metric="hunters" aria-pressed="false"><strong id="hs-wmu-hist-hunters">—</strong><span>Hunters / year</span></button>
+        <button type="button" data-trend-metric="effort" aria-pressed="false"><strong id="hs-wmu-hist-effort">—</strong><span>Days / harvest</span></button>
+      </div>
+      <div id="hs-trend-key" class="hs-trend-key"></div>
+      <div id="hs-trend-chart" class="hs-trend-chart"></div>
+      <div id="hs-trend-readout" class="hs-trend-readout" aria-live="polite"></div>
+      <div class="hs-wmu-total"><span>Total harvest</span><strong id="hs-wmu-total-harvest">—</strong></div>
+      <div class="hs-wmu-total"><span>Total hunter days</span><strong id="hs-wmu-total-days">—</strong></div>
+      <div id="hs-wmu-recorded" class="hs-wmu-recorded" hidden></div>
+      <div id="hs-trend-note" class="hs-trend-note"></div>
+    </section>
+    <details><summary>Source &amp; methodology</summary>
+      <p id="hs-wmu-caveats" class="hs-wmu-caveats"></p>
+      <a id="hs-wmu-source" href="https://catalogue.data.gov.bc.ca/dataset/big-game-harvest-statistics-1976-to-2024" target="_blank" rel="noopener noreferrer">Government of BC harvest statistics</a>
+      <a id="hs-wmu-inspection-source" href="https://catalogue.data.gov.bc.ca/dataset/compulsory-inspection-data-1900-to-2023-24" target="_blank" rel="noopener noreferrer" hidden>Compulsory inspection source</a>
+    </details>
+  </section>
+  <div id="hs-bear-legend" class="hs-bear-legend" hidden><strong>BC 1988 · historical abundance</strong><span><i style="background:#3f9646"></i>Low</span><span><i style="background:#f4d03f"></i>Moderate</span><span><i style="background:#d73027"></i>High</span></div>
+  <div id="hs-grizzly-legend" class="hs-bear-legend" hidden><strong>BC 2018 · bears per 1,000 km²</strong><span><i style="background:#3f9646"></i>≤5</span><span><i style="background:#f4d03f"></i>5–15</span><span><i style="background:#f48b27"></i>15–30</span><span><i style="background:#d73027"></i>&gt;30</span><div class="hs-modern-legend-note">Population-subunit averages, not local density.</div><div class="hs-modern-legend-links"><a href="https://catalogue.data.gov.bc.ca/dataset/grizzly-bear-population-estimates" target="_blank" rel="noopener noreferrer">BC population estimates (2018)</a></div></div>
+  <section id="hs-grizzly-card" class="hs-wmu-card hs-grizzly-card" aria-label="Grizzly bear population subunit statistics" hidden>
+    <div class="hs-wmu-heading"><div><h2 id="hs-grizzly-title" class="hs-wmu-title">Grizzly bear</h2><div id="hs-grizzly-meta" class="hs-wmu-meta"></div></div><button type="button" id="hs-grizzly-close" class="hs-wmu-close" aria-label="Close grizzly statistics">×</button></div>
+    <div class="hs-wmu-stats"><div><strong id="hs-grizzly-density"></strong><span>Est. bears / 1,000 km²</span></div><div><strong id="hs-grizzly-class"></strong><span>Density class</span></div></div>
+    <p class="hs-grizzly-explanation">2018 estimated average for this population subunit, not an exact count or current local density.</p>
+    <a href="https://catalogue.data.gov.bc.ca/dataset/grizzly-bear-population-estimates" target="_blank" rel="noopener noreferrer">Government of BC source</a>
+  </section>
+  <div id="hs-sheep-filter-row" class="hs-sheep-filter-row" hidden><label for="hs-sheep-filter">Subspecies</label><select id="hs-sheep-filter" aria-label="Sheep distribution subspecies"><option value="all">All wild sheep</option><option value="California bighorn">California bighorn</option><option value="Rocky Mountain bighorn">Rocky Mountain bighorn</option><option value="Stone’s sheep">Stone’s sheep</option><option value="Dall’s sheep">Dall’s sheep</option></select></div>
+  <div id="hs-modern-legend" class="hs-bear-legend hs-modern-legend" hidden aria-label="Modern distribution legend"></div>
+  <div id="hs-history-legend" class="hs-bear-legend" hidden><strong>BC historical · 2005 compilation</strong><span><i style="background:#3f9646"></i>Few</span><span><i style="background:#f4d03f"></i>Moderate</span><span><i style="background:#d73027"></i>Plentiful</span></div>
+  <section id="hs-distribution-card" class="hs-wmu-card hs-distribution-card" aria-label="Wildlife distribution area statistics" hidden>
+    <div class="hs-wmu-heading"><div><h2 id="hs-distribution-title" class="hs-wmu-title"></h2><div id="hs-distribution-meta" class="hs-wmu-meta"></div></div><button type="button" id="hs-distribution-close" class="hs-wmu-close" aria-label="Close distribution statistics">×</button></div>
+    <div id="hs-distribution-stats" class="hs-wmu-stats"></div>
+    <p id="hs-distribution-explanation" class="hs-grizzly-explanation"></p>
+    <a id="hs-distribution-source" target="_blank" rel="noopener noreferrer">Government of BC source</a>
+  </section>
+  <section id="hs-trophy-tools" hidden aria-label="Trophy map controls">
+    <select id="hs-trophy-sheep" aria-label="Sheep type" hidden><option value="wild_sheep">All wild sheep</option><option value="stone_sheep">Stone sheep</option><option value="bighorn_sheep">Bighorn sheep</option><option value="thinhorn_sheep">Thinhorn sheep</option><option value="california_bighorn_boundary">California bighorn</option><option value="rocky_bighorn_kootenay">Rocky Mountain bighorn</option></select>
+    <select id="hs-trophy-metric" aria-label="Trophy map metric"></select>
+    <div id="hs-trophy-periods" role="group" aria-label="Measurement period"><button type="button" data-range="latest">Latest</button><button type="button" data-range="5">5Y</button><button type="button" data-range="10">10Y</button><button type="button" data-range="all" aria-pressed="true">All</button><select id="hs-trophy-year-select" aria-label="Choose individual measurement year"><option value="">Years</option></select></div>
+    <div id="hs-trophy-status" role="status"></div>
+  </section>
+  <div id="hs-trophy-legend" class="hs-metric-legend" hidden aria-label="Trophy map legend"></div>
+  <section id="hs-trophy-map-card" class="hs-wmu-card" aria-label="Trophy measurements" hidden>
+    <div class="hs-wmu-heading"><div><h2 class="hs-wmu-title" id="hs-trophy-title">WMU</h2><div class="hs-wmu-meta" id="hs-trophy-meta"></div></div><button type="button" class="hs-wmu-close" id="hs-trophy-close" aria-label="Close trophy details">×</button></div>
+    <div class="hs-trophy-card-stats"><div><strong id="hs-trophy-value">—</strong><span id="hs-trophy-label"></span></div><div><strong id="hs-trophy-n">0</strong><span>Measurements</span></div></div>
+    <div id="hs-trophy-coverage"></div><div id="hs-trophy-chart"></div><p id="hs-trophy-note"></p>
+    <a id="hs-trophy-source" target="_blank" rel="noopener noreferrer">Inspection source &amp; methodology</a>
+  </section>
+  <button id="hs-trophy-toggle" type="button" aria-pressed="false" hidden>Trophy</button>
+  <section id="hs-unified-wmu" class="hs-wmu-card" aria-label="WMU research" hidden>
+    <div class="hs-wmu-heading"><h2 id="hs-unified-title" class="hs-wmu-title">WMU</h2><button id="hs-unified-close" class="hs-wmu-close" type="button" aria-label="Close research panel">×</button></div>
+    <div class="hs-u-subhead"><span id="hs-unified-species"></span><span id="hs-unified-region"></span></div>
+    <div id="hs-unified-tabs" role="group" aria-label="WMU research category"></div>
+    <div id="hs-unified-content"></div>
+  </section>
