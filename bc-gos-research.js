@@ -221,9 +221,9 @@ function selectWMU(mu){
  const r=A.regionForMU(mu);if(!r)return;
  osSelectedRegions.clear();osSelectedRegions.add(r);osSyncSelectedRegionVar();osSelectedWMU=null;lastKey='';
  // Use the actual GOS map's WMU selection and camera behavior.
- nativeSelect(mu);refresh();fitWMU(mu);
+ nativeSelect(mu);refresh();osSetPanelOpen(true,true);fitWMU(mu);
 }
-A.renderGOS=function(){render();if(root&&!root.dataset.mapBound){root.dataset.mapBound="1";connectUnitLayer()}};
+A.renderGOS=function(){render()};
 const nativeSelect=osSelectWMU;
 osSelectWMU=function(mu){
  const out=nativeSelect(mu);
@@ -351,31 +351,8 @@ window.addEventListener('click',event=>{
   event.preventDefault();event.stopImmediatePropagation();switchResearch(mode);
  }
 },true);
-// The shared handler can consume a click without updating the selection.
 // Geography matching is separate from whole-WMU legal season rows.
 window.HSGOSMatchingReferenceUnits=(regs=[])=>referenceUnits({...state(),regs,wmu:''});
-function connectUnitLayer(attempt=0){
- const map=osMapInstance;
- if(!map?.getLayer('os-wmu-fill')){
-  if(attempt<150)setTimeout(()=>connectUnitLayer(attempt+1),200);
-  return;
- }
- if(map.__pvConnected)return;
- map.__pvConnected=true;
-
- map.on('click',event=>{
-  if(!osWMUInteractionActive()||!map.getLayer('os-wmu-fill'))return;
-  const hit=map.queryRenderedFeatures(event.point,{layers:['os-wmu-fill']})[0]?.properties;
-  const mu=clean(hit?.wmu_id||hit?.WMUNIT_NUM);
-  if(!mu||!osSelectedRegionKeys().includes(A.regionForMU(mu)))return;
-  const s=state();
-  if(!s.sp||s.wmu===mu)return;
-  const match=BC_OS_DATA.some(r=>r.species===s.sp&&units(r).includes(mu)&&
-   !window.osGOSRowQualityIssue?.(r)&&(!s.cls||r.class===s.cls)&&(!s.opp||osOpportunityKey(r)===s.opp)&&
-   (!osSelMonth||osRowInMonth(r,osSelMonth))&&(!osSelMethod||osMethodMatches(r,osSelMethod)));
-  if(match||referenceUnits({...s,wmu:''}).includes(mu))selectWMU(mu);
- });
-}
 function boot(){
  if(location.hash.startsWith('#bcleh?')){
   const p=new URLSearchParams(location.hash.slice(7)),sp=p.get('origin');
@@ -399,7 +376,6 @@ function boot(){
    osSelectedOpportunity=BC_OS_DATA.some(r=>r.species===sp&&osOpportunityKey(r)===p.get('opportunity'))?p.get('opportunity'):'';
   }
   refresh();
-  if(root&&!root.dataset.mapBound){root.dataset.mapBound="1";connectUnitLayer()}
   fitWMU(osSelectedWMU);
   if(!osSelectedWMU&&osSelectedRegionKeys().length){
    const key=osSelectedRegionKeys().join();
