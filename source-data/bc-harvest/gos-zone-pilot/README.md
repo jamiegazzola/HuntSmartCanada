@@ -37,3 +37,15 @@ Run `bash scripts/refresh-gos-coverage.sh --refresh` to download current provinc
 Each collection uses a different counting unit. Season links are partial references paired with units. The review queue groups unresolved pairs by source. The WMU collection counts distinct species and unit combinations from schedule rows alone. Regional IDs include caption and cross-reference matches. Legal text uses a keyword scan that can miss tables, images, indirect cross-references and rules spanning paragraphs. Neither count proves complete geographic coverage.
 
 The latest nonempty record diff is in ~/Library/Caches/HuntSmart/gos-sources/last-census-changes.json. A changed PDF hash requires edition review even if extracted captions look the same. The census never changes the season extract or authorizes new map geometry.
+
+## Expanded local coverage
+
+The nine original examples remain the baseline regression fixtures. The local refresh embeds expanded.json only in the local bundle. The review dashboard counts 37 reference and WMU pairs from the partial rows. Of these, 27 link to research previews, nine refer to WMUs named separately from the restricted clause, and one has only its regional source. These counts do not include all provincial closures or certify any boundary.
+
+To regenerate, populate the cached regional PDFs using the census and run scripts/expand-gos.py from the repository root with scripts on PYTHONPATH and the same GIS dependencies used above. Then run bash scripts/refresh-gos-coverage.sh and node scripts/refresh-local-gos.cjs. Test scripts/browser-gos-expanded.mjs and scripts/browser-gos-sources.mjs with Node. The local bundle checks regional hashes against the census. Review title, path and reference changes before updating any hash.
+
+- H21 uses the published southern fill. The registration was calibrated against the WMU perimeter and the remainder outside LEH A. The fit overlaps A by approximately 32 square kilometres. Keep this in review.
+- H22 and H23 use separate published fills for western and eastern 7-43. A point in Schedule 7 Part 2 section 2(10) falls approximately 8 km outside the provincial unit. Never silently correct the coordinate or treat the drawings as a survey.
+- H12 supplies approximate agricultural exclusions for 7-21 and 7-46, and the shared 7-20 deer estimate. Check eligibility separately for youth and class-specific rows.
+- F2 failed the 6-9 unit fit. Keep the source link until correct geography is available. No LEH substitution.
+- The regional source list joins explicit MU mentions in diagram captions. It includes materials for other species and cannot establish access, current closures or any open season.

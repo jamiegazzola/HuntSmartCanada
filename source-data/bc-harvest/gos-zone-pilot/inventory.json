@@ -51,7 +51,9 @@
       "species": "Elk",
       "refs": [
         "25",
-        "28"
+        "28",
+        "20",
+        "21"
       ],
       "status": "diagram-estimate",
       "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7a-omineca.pdf",
@@ -107,7 +109,8 @@
       ],
       "species": "Mule Deer (Black-tailed)",
       "refs": [
-        "14"
+        "14",
+        "15"
       ],
       "status": "digitized-source",
       "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/cranbrook_deer_hunt_detailed_map.pdf",
@@ -138,6 +141,72 @@
       ],
       "status": "diagram-estimate",
       "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf",
+      "verified": false
+    },
+    {
+      "id": "H21",
+      "units": [
+        "7-42"
+      ],
+      "species": "Elk",
+      "refs": [
+        "26"
+      ],
+      "status": "diagram-estimate",
+      "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=6",
+      "verified": false
+    },
+    {
+      "id": "H22",
+      "units": [
+        "7-43"
+      ],
+      "species": "Elk",
+      "refs": [
+        "24"
+      ],
+      "status": "diagram-estimate",
+      "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=6",
+      "verified": false
+    },
+    {
+      "id": "H23",
+      "units": [
+        "7-43"
+      ],
+      "species": "Elk",
+      "refs": [
+        "25",
+        "28"
+      ],
+      "status": "diagram-estimate",
+      "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=6",
+      "verified": false
+    },
+    {
+      "id": "outside-7-21",
+      "units": [
+        "7-21"
+      ],
+      "species": "Elk",
+      "refs": [
+        "24"
+      ],
+      "status": "diagram-estimate",
+      "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=5",
+      "verified": false
+    },
+    {
+      "id": "outside-7-46",
+      "units": [
+        "7-46"
+      ],
+      "species": "Elk",
+      "refs": [
+        "24"
+      ],
+      "status": "diagram-estimate",
+      "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=5",
       "verified": false
     }
   ],
@@ -15812,8 +15881,8 @@
       "region": "4",
       "item": "7.1",
       "source": "Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "deer-4-3",
+      "status": "digitized-source"
     },
     {
       "kind": "partial",
@@ -15828,8 +15897,8 @@
       "region": "4",
       "item": "7.1",
       "source": "Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "deer-4-3",
+      "status": "digitized-source"
     },
     {
       "kind": "partial",
@@ -15844,8 +15913,8 @@
       "region": "4",
       "item": "7.1",
       "source": "Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "deer-4-3",
+      "status": "digitized-source"
     },
     {
       "kind": "partial",
@@ -15860,8 +15929,8 @@
       "region": "4",
       "item": "7.1",
       "source": "Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "deer-4-3",
+      "status": "digitized-source"
     },
     {
       "kind": "partial",
@@ -15893,7 +15962,8 @@
       "item": "17",
       "source": "6-3, Zone A of 6-9, as shown on map '2012 Mountain Goat GOS Zone A of 6-09', 6-11, 6-14 to 6-16**",
       "boundary": null,
-      "status": "review-required"
+      "status": "review-required",
+      "sourceMap": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-6-skeena.pdf#page=4"
     },
     {
       "kind": "source-review",
@@ -16708,8 +16778,8 @@
       "region": "7",
       "item": "12",
       "source": "7-2 to 7-18, 7-23 to 7-30, 7-32 to 7-34, 7-37 to 7-41, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "elk-7-20",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -16724,8 +16794,8 @@
       "region": "7",
       "item": "12.1",
       "source": "7-2 to 7-5, 7-7 to 7-10, 7-12, 7-13, 7-15, 7-17, 7-32 to 7-34, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "elk-7-20",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -16789,7 +16859,7 @@
       "item": "22",
       "source": "7-49, 7-50 and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42**",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -16805,7 +16875,7 @@
       "item": "22",
       "source": "7-49, 7-50 and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42**",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -16837,7 +16907,7 @@
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -16868,8 +16938,8 @@
       "region": "7",
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "outside-7-21",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -16885,7 +16955,7 @@
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -16901,7 +16971,7 @@
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -16917,7 +16987,7 @@
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -16932,8 +17002,8 @@
       "region": "7",
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "H22",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -16948,8 +17018,8 @@
       "region": "7",
       "item": "23",
       "source": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "outside-7-46",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -16980,8 +17050,8 @@
       "region": "7",
       "item": "24",
       "source": "7-35, 7-44, 7-45, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', Zone B of 7-43 as described in section 2 (10) of Part 2",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "H23",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -16996,8 +17066,8 @@
       "region": "7",
       "item": "25",
       "source": "7-37, 7-41, 7-57, Zone B of 7-42 as shown on map '2010 Elk GOS Zone B of 7-42'",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "H21",
+      "status": "diagram-estimate"
     },
     {
       "kind": "partial",
@@ -17013,7 +17083,7 @@
       "item": "26",
       "source": "7-48, 7-49, 7-50** and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -17029,7 +17099,7 @@
       "item": "26",
       "source": "7-48, 7-49, 7-50** and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -17045,7 +17115,7 @@
       "item": "26",
       "source": "7-48, 7-49, 7-50** and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42",
       "boundary": null,
-      "status": "review-required"
+      "status": "unit-context"
     },
     {
       "kind": "partial",
@@ -17092,8 +17162,8 @@
       "region": "7",
       "item": "27.11",
       "source": "7-44, 7-45, 7-49, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', 7-35, Zone B of 7-43 as described in section 2 (10) of Part 2",
-      "boundary": null,
-      "status": "review-required"
+      "boundary": "H23",
+      "status": "diagram-estimate"
     },
     {
       "kind": "method-review",

@@ -33,7 +33,7 @@ el('reset').onclick=()=>{q.value='';selectGroup(group.value)};group.onchange=()=
 fetch('./census.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
  rows=data.rows;el('sub').textContent='BC '+data.edition+' · Regulation consolidated to '+data.consolidation+'. Select a collection, then expand a record to review its source.';
  const groups=[...new Set(rows.map(r=>r.group))];for(const g of groups)group.add(new Option(g+' ('+rows.filter(r=>r.group===g).length+')',g));
- for(const [g,label,filter] of [['Schedule 9','Legal map titles'],['Synopsis maps','Regional map IDs'],['Season links','Links to review','Review'],['Geometry','Preview geometries']]){
+ for(const [g,label,filter] of [['Schedule 9','Legal map titles'],['Synopsis maps','Regional map IDs'],['Season links','Missing geometry','Review'],['Geometry','Preview geometries']]){
  const btn=node('button','',el('metrics'));node('b',rows.filter(r=>r.group===g&&(!filter||r.status===filter)).length,btn);btn.append(label);btn.onclick=()=>{q.value='';selectGroup(g);if(filter){status.value=filter;render(0)}}}
  selectGroup('Schedule 9')
 }).catch(()=>el('count').textContent='Inventory unavailable. Run the local census again.');

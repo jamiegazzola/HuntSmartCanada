@@ -47,32 +47,19 @@ for e in partial:
   letter=re.search(r'Zone ([A-Z]) of (?:M\.U\. )?'+re.escape(u)+r'\b',e['source'])[1]
   k='E_'+u+letter
   if e['species']=='Elk' and k in zones:candidate=' · LEH candidate '+k
- status='Preview link' if e['boundary'] else 'Review'
- add('Season links',e['ref']+'@'+u,e['species']+' · '+u+' · '+e['cls'],status,e['season']+' · '+e['method']+' · '+e['source']+candidate+' · '+(e['boundary'] or 'Check clause scope'),lawURL,e['region'],u,e['species'])
-# Group unresolved associations by the exact source requiring review.
-# These rules are edition-specific and never grant a geometry association.
-tasks=collections.defaultdict(list)
+ status='Preview link' if e['boundary'] else 'WMU context' if e['status']=='unit-context' else 'Review'
+ add('Season links',e['ref']+'@'+u,e['species']+' · '+u+' · '+e['cls'],status,e['season']+' · '+e['method']+' · '+e['source']+candidate+' · '+(e['boundary'] or ('Unit named separately in mixed clause' if status=='WMU context' else 'F2 failed registration. Inspect the PDF.')),e.get('sourceMap',lawURL),e['region'],u,e['species'])
+extra=read(root/'expanded.json')
 for e in partial:
- if e['boundary']:continue
- ref,u=e['ref'],e['units'][0]
- scope={
- '15':('Cranbrook shared deer map','Check reuse across deer species and four WMUs','Cranbrook'),
- '17':('Goat 6-9 Zone A','Obtain scheduled map','2012 Mountain Goat'),
- '20':('Peace agricultural boundary','Check deer and elk applicability across units','2010 Elk GOS Zone A of 7-20'),
- '21':('Peace agricultural boundary','Check deer and elk applicability across units','2010 Elk GOS Zone A of 7-20'),
- '26':('Elk 7-42 Zone B','Obtain separate scheduled Zone B map','2010 Elk GOS Zone B')
- }.get(ref)
- if ref in ('24','25','28') and u=='7-43':
-  scope=('Elk 7-43 Zones A and B','Review the written division in Part 2 section 2 (10)','section 2 (10)')
- if ref=='24' and u in ('7-21','7-46'):
-  scope=('Peace agricultural boundary','Check deer and elk applicability across units','outside Zone A')
- if (ref,u) in {(r,x) for r,units in [('23',['7-49','7-50']),('24',['7-19','7-22','7-31','7-36']),('27',['7-48','7-49','7-50'])] for x in units}:
-  scope=('Mixed schedule clauses','Check whole-unit mentions before assigning any partial geometry','Zone A')
- if not scope or scope[2] not in e['source']:scope=('Unclassified '+ref+' '+u,'Review source manually','')
- tasks[scope[:2]].append(e)
-for (title,action),items in sorted(tasks.items(),key=lambda a:-len(a[1])):
- units=', '.join(sorted(set(e['units'][0] for e in items)))
- add('Review queue',title,title+' · '+str(len(items))+(' link' if len(items)==1 else ' links'),'Scope check' if title=='Mixed schedule clauses' else 'Source check',action+' · '+', '.join(e['ref']+'@'+e['units'][0] for e in items)+' · '+' | '.join(dict.fromkeys(e['source'] for e in items)),lawURL,units=units,species=', '.join(sorted(set(e['species'] for e in items))))
+ if e['status']=='review-required':
+  add('Review queue',e['ref']+'@'+e['units'][0],e['species']+' · '+e['units'][0],'Source only',e['source']+' · '+extra['stats']['F2']['reason'] if e.get('sourceMap') else e['source'],e.get('sourceMap',lawURL),e['region'],e['units'][0],e['species'])
+for k,f in extra['features'].items():
+ a=f['properties']
+ add('Review queue',k,a['map']+' · '+a['wmu']+' · '+a['zone'],'Conflict' if k.startswith('H2') else 'Estimate',a['warning'],a['source'],'7B',a['wmu'],'Elk')
+for k,c in report.items():
+ for v in c['variants']:
+  a=v['properties']
+  add('Review queue',k+'@'+a['zone'],a['species']+' · '+a['wmu']+' · '+a['zone'],'Preview',a['status']+' · Check the source edition and independent landmarks before approval.',a['source'],units=a['wmu'],species=a['species'])
 for i,r in enumerate(inv['unresolved']):
  add('Exceptions',str(i),r['reason'],'Review',json.dumps(r['source'],ensure_ascii=False),lawURL,str(r.get('region','')))
 # Separated clauses retain surrounding language for human interpretation.

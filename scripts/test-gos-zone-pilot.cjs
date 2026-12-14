@@ -44,13 +44,28 @@ console.log('PASS missing-boundary fallback and delayed legend protection');
 
 const report=require('../source-data/bc-harvest/gos-zone-pilot/registration.json');
 assert.equal(Object.keys(report.cases).length,9);
-const findPilot=new Function('pilotGeo',src.slice(src.indexOf('function pilotFeature('),src.indexOf('function pilotSelection('))+'return pilotFeature')(geo);
+const findPilot=new Function('pilotGeo','expansion',src.slice(src.indexOf('function expandedBinding('),src.indexOf('function pilotSelection('))+'return pilotFeature')(geo,require('../source-data/bc-harvest/gos-zone-pilot/expanded.json'));
 for(const f of geo.features){
  const p=f.properties,s={wmu:p.wmu,sp:p.species};
  for(const id of p.referenceIds)assert.equal(findPilot(s,{id}),f);
  assert.equal(findPilot(s,{id:'unrelated'}),null);
  if(p.status==='diagram-estimate')assert(p.checkM>0);
 }
-assert.equal(findPilot({wmu:'7-42',sp:'Elk'},{id:'26'}),null);
+assert.equal(findPilot({wmu:'7-42',sp:'Elk'},{id:'26'}).properties.zone,'B');
 assert.equal(findPilot({wmu:'3-32',sp:'Bighorn Mountain Sheep'},{id:'closure'}).properties.closure,true);
 console.log('PASS reference-specific selection and exclusion semantics');
+const inventory=require('../source-data/bc-harvest/gos-zone-pilot/inventory.json');
+const counts={};
+for(const e of inventory.entries.filter(e=>e.kind==='partial')){
+ const feature=findPilot({wmu:e.units[0],sp:e.species},{id:e.ref});
+ assert.equal(!!feature,!!e.boundary,e.ref+' '+e.units[0]);
+ if(feature){
+  assert.equal(feature.properties.wmu,e.units[0]);
+  assert.equal(feature.properties.species,e.species);
+  assert(feature.properties.referenceIds.includes(e.ref));
+ }
+ const kind=feature?'preview':e.status;
+ counts[kind]=(counts[kind]||0)+1;
+}
+assert.deepEqual(counts,{preview:27,'unit-context':9,'review-required':1});
+console.log('PASS all 37 season and unit bindings',counts);

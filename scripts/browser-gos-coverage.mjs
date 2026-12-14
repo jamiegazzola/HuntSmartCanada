@@ -17,7 +17,7 @@ for(const width of [1280,390]){
  assert.equal(await ev("document.querySelectorAll('article').length"),25);
  assert(await ev("document.documentElement.scrollWidth<=innerWidth"));
  assert.equal(await ev("el('next').click();document.querySelectorAll('article').length"),6);
- assert.equal(await ev("el('metrics').children[2].click();document.querySelectorAll('article').length"),22);
+ assert.equal(await ev("el('metrics').children[2].click();document.querySelectorAll('article').length"),1);
  assert.equal(await ev("selectGroup('Synopsis maps');q.value='F29';render(0);document.querySelector('summary').innerText.includes('F29')"),true);
  assert(await ev("document.querySelector('summary').click();document.querySelector('details').open&&document.querySelector('article a').href.includes('skeena')"));
  assert(await ev("el('reset').click();selectGroup('WMU context');q.value='3-17';render(0);document.querySelectorAll('article').length>0&&document.documentElement.scrollWidth<=innerWidth"));

@@ -28,7 +28,18 @@ for(const data of [BC_OS_DATA_RAW,BC_OS_DATA]){
  data.splice(0,data.length,...revised);
 }
 const display=m=>m.replace(/-(\d)$/,'-0$1');
+// Only the local refresh script supplies these diagnostic overlays.
+const extraBoundaries=null;
+const expansion=['localhost','127.0.0.1'].includes(location.hostname)?extraBoundaries:null;
 const appendix=HS_GOS_REFERENCE_ROWS;
+const muleSplit=r=>expansion&&r.species==='Mule Deer (Black-tailed)'&&['2.2','3'].includes(String(r.source_item))&&units(r).includes('7-43');
+function splitReferences(s){
+ if(s.wmu!=='7-43'||s.sp!=='Mule Deer (Black-tailed)')return [];
+ return s.rows.filter(muleSplit).map(row=>{
+  const west=String(row.source_item)==='2.2';
+  return {id:west?'west':'east',species:s.sp,region:'7',units:[s.wmu],kind:'partial',cls:row.class,animal:row.class,method:row.weapon_type,season:row.season_text,item:row.source_item,text:'Schedule 7, Part 2, section 2(9) and (10). '+(west?'Western portion only.':'Eastern portion only.')};
+ });
+}
 const allSpecies=()=>choices([...BC_OS_DATA_RAW.map(r=>r.species),...appendix.map(r=>r.species)]);
 const hasSpecies=sp=>allSpecies().includes(sp);
 const official='https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis';
@@ -82,14 +93,33 @@ function pilotLegend(v){
  });
 }
 const isLocalPilot=()=>['localhost','127.0.0.1'].includes(location.hostname);
+function expandedBinding(s,r){
+ if(!expansion||!r)return null;
+ if(s.sp==='Mule Deer (Black-tailed)'&&s.wmu==='7-43'&&['west','east'].includes(r.id))return r.id==='west'?'H22':'H23';
+ return expansion.links.find(l=>l.ref===r.id&&l.wmu===s.wmu&&l.species===s.sp)?.key;
+}
+function expandedFeature(s,r){
+ const key=expandedBinding(s,r);
+ if(!key||key==='F2')return null;
+ const parent={cranbrook:'14',F:'22',peace:'25'}[key];
+ const f=parent?pilotGeo.features.find(x=>x.properties.referenceIds.includes(parent)&&(key!=='F'||x.properties.wmu==='7-57')):expansion.features[key];
+ if(!f)return null;
+ return {...f,properties:{...f.properties,wmu:s.wmu,species:s.sp,referenceIds:[r.id],binding:key}};
+}
 function pilotFeature(s,r){
- return r?pilotGeo.features.find(f=>f.properties.wmu===s.wmu&&f.properties.species===s.sp&&f.properties.referenceIds.includes(r.id))||null:null;
+ if(!r)return null;
+ return pilotGeo.features.find(f=>f.properties.wmu===s.wmu&&f.properties.species===s.sp&&f.properties.referenceIds.includes(r.id))||expandedFeature(s,r);
 }
 function pilotSelection(s){
  if(!isLocalPilot())return null;
- const c=pilotCases.find(x=>x.wmu===s.wmu&&x.species===s.sp);
+ const refs=matchingReferences(s).filter(r=>r.kind==='partial'&&!expansion?.whole[r.id]?.includes(s.wmu)).concat(splitReferences(s));
+ let c=pilotCases.find(x=>x.wmu===s.wmu&&x.species===s.sp);
+ if(!c&&refs.some(r=>expandedBinding(s,r))){
+  const key=expandedBinding(s,refs[0]);
+  const parent={cranbrook:'4-3',F:'7-57',peace:'7-20'}[key];
+  c={...(parent?pilotCases.find(x=>x.wmu===parent):{}),wmu:s.wmu,species:s.sp,zone:'A'};
+ }
  if(!c)return null;
- const refs=matchingReferences(s).filter(r=>r.kind==='partial');
  if(c.closure){const r={id:'closure'};return {c,refs:[],r,feature:pilotFeature(s,r)}}
  if(!refs.length)return null;
  const r=pilotRef==='overview'?null:refs.find(x=>x.id===pilotRef)||(!s.rows.length&&refs.length===1?refs[0]:null);
@@ -108,16 +138,19 @@ function pilotMarkup(s,reference){
  const active=!!r&&v.r?.id===r.id;
  const estimate=feature?.properties.status==='diagram-estimate';
  const name=pilotZoneName(feature?.properties.zone||(c.wmu==='7-42'&&r?.id==='26'?'B':c.zone));
- const warning=estimate?({
+ const warning=feature?.properties.warning||(estimate?({
   '6-20':'Map F29 shows Dawson across two units. The estimate overlaps LEH Zone B. Its equivalence to Zone D is unconfirmed.',
   '7-20':'Map H12 depicts the regional agricultural area. Its equivalence to the scheduled Zone A is unconfirmed.',
   '2-11':'Youth/senior only. Map B20 follows the 300 m contour. Most land is private and requires permission.',
   '3-32':'Sheep closure. Follow Schedule 3, Part 2, section 2(4) for the written boundary.'
- }[c.wmu]):'';
- const note=estimate?warning+' Check the official boundary before use.':c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'The hunting area has not been mapped in HuntSmart. Use the official area map to check the boundary.';
- const details='<p>'+esc(note)+'</p>'+(r?.text?'<p>'+esc(r.text)+'</p><p>'+esc(r.method||'')+'</p>':'')+'<a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener">Inspect polygon · '+esc(c.previewCaption)+' ↗</a>'+link(c.synopsis,'Regional synopsis')+(feature?' · '+link(feature.properties.source,'Boundary source'):'')+(r?.item?' · '+link(law(r.region),'Regulation'):'');
+ }[c.wmu]):'');
+ const binding=expandedBinding(s,r);
+ const pdf=binding==='F2'?expansion.goatSource:feature?.properties.warning?feature.properties.source:null;
+ const mapLink=pdf?'<a class="pv-pilot-source-map" href="'+esc(pdf)+'" target="_blank" rel="noopener">Open '+esc(feature?.properties.map||'Map F2')+' ↗</a>':null;
+ const note=binding==='F2'?'Map F2 could not be reliably aligned with WMU 6-9. Consult the source map.':estimate?warning+' Check the official boundary before use.':c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'The hunting area has not been mapped in HuntSmart. Use the official area map to check the boundary.';
+ const details='<p>'+esc(note)+'</p>'+(r?.text?'<p>'+esc(r.text)+'</p><p>'+esc(r.method||'')+'</p>':'')+(mapLink||'<a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener">Inspect polygon · '+esc(c.previewCaption)+' ↗</a>'+link(c.synopsis,'Regional synopsis'))+(feature&&!pdf?' · '+link(feature.properties.source,'Boundary source'):'')+(r?.item?' · '+link(law(r.region),'Regulation'):'');
  const animal=(r?.animal||'').replace(/^MOUNTAIN SHEEP\s*/i,'').trim();
- const content='<span class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':estimate?' is-estimate':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closed':estimate?'Diagram estimate':feature?'GOS area preview':'GOS restriction')+'</span></span>'+(r?.season?'<span class="pv-season-date">'+esc(r.season)+'</span>':'')+(estimate?'<span class="pv-zone-unmapped">'+esc((c.wmu==='2-11'?'Youth/senior only · ':'')+feature.properties.map+' · check locations differ by up to '+(Math.ceil(feature.properties.checkM/100)/10).toFixed(1)+' km. Not for navigation.')+'</span>':'')+(animal?'<span class="pv-zone-animal">'+esc(animal)+'</span>':'')+(!feature?'<span class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Hunting boundary not mapped')+'</span>':'');
+ const content='<span class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':estimate?' is-estimate':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closed':estimate?'Diagram estimate':feature?'GOS area preview':'GOS restriction')+'</span></span>'+(r?.season?'<span class="pv-season-date">'+esc(r.season)+'</span>':'')+(estimate?'<span class="pv-zone-unmapped">'+esc(feature.properties.warning?feature.properties.map+' · '+warning+' Not for navigation.':(c.wmu==='2-11'?'Youth/senior only · ':'')+feature.properties.map+' · check locations differ by up to '+(Math.ceil(feature.properties.checkM/100)/10).toFixed(1)+' km. Not for navigation.')+'</span>':'')+(animal?'<span class="pv-zone-animal">'+esc(animal)+'</span>':'')+(!feature?'<span class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Hunting boundary not mapped')+'</span>':'');
  return '<div class="pv-season pv-zone-card'+(active?' is-selected':'')+'" data-gos-pilot>'+(c.closure?'<div class="pv-zone-select">'+content+'</div>':'<button class="pv-zone-select" data-pilot-ref="'+esc(r.id)+'" aria-pressed="'+active+'">'+content+'</button>')+'<details class="pv-zone-source"><summary>Area restrictions &amp; source</summary><div class="pv-ref">'+details+'</div></details></div>';
 }
 // Use the same existing hover label as the WMU/region map. Only an actual rendered GOS polygon can take priority.
@@ -182,7 +215,7 @@ function exceptions(s){
  if(!s.wmu)return '';
  const special=s.wmu==='6-25'&&(!s.sp||s.sp==='Moose')?'<div class="pv-alert"><b>Teslin Lake · Moose exception</b><br>Part of 6-25 requires LEH. Check map F40 and the '+link(official+'/regulation-synopsis-corrections-and-updates','BC update')+' before using the schedule.</div>':'';
  const selectedPilot=pilotSelection(s);
- const refs=matchingReferences(s);
+ const refs=matchingReferences(s).filter(r=>!expansion?.whole[r.id]?.includes(s.wmu)||!s.rows.some(x=>String(x.source_item)===r.item&&x.species===r.species)).map(r=>expansion?.whole[r.id]?.includes(s.wmu)?{...r,kind:'context',text:'Unit listed separately from the zone restriction. Check all applicable restrictions. '+r.text}:r).concat(splitReferences(s));
  const cards=refs.map(r=>r.kind==='partial'&&selectedPilot&&!selectedPilot.c.closure?pilotMarkup(s,r):'<details class="pv-season"><summary><span class="pv-season-title"><strong>'+esc(r.animal)+'</strong><span class="pv-method">'+(r.kind==='partial'?'Area restriction':'Check details')+'</span></span><span class="pv-season-date">'+esc(r.season)+'</span><span class="pv-season-meta">'+(r.kind==='partial'?'View open area &amp; restrictions':'View regulations')+'</span></summary><div class="pv-ref"><p>'+esc(r.text)+'</p><p>'+esc(r.method)+'</p>'+(r.kind==='partial'?'<p>Only the listed area is open. The WMU shading is not the legal hunt boundary.</p>':'')+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></details>').join('');
  return special+(refs.length?(s.rows.length?'<div class="pv-section-title"><strong>Additional seasons</strong><small>'+refs.length+'</small></div>':'')+cards:'');
 }
@@ -211,9 +244,18 @@ function ensureRoot(){
  panel.insertBefore(root,document.getElementById('hsGosResearch'));panel.classList.add('pv-panel');A.sheet(panel,'gos');watchResearch();
  return root;
 }
+function sourceMaps(s){
+ if(!s.wmu||!expansion?.index)return '';
+ const {byUnit,pdfs,maps}=expansion.index;
+ const region=A.regionForMU(s.wmu);
+ const keys=byUnit[s.wmu]||[];
+ if(!pdfs[region])return '';
+ const items=keys.map(k=>'<p>'+link(maps[k].url,maps[k].title)+'</p>').join('');
+ return '<details class="pv-source pv-unit-maps"><summary>Regional maps · '+esc(s.wmu)+(keys.length?' ('+keys.length+')':'')+'</summary><p>Check the regional PDF for closures and exceptions. This list includes other species and may miss restrictions.</p>'+link(pdfs[region],'Full Region '+region+' synopsis')+items+'</details>';
+}
 function sourceMarkup(s){
  const ref=s.rows[0]||BC_OS_DATA_RAW.find(r=>r.source_region===s.region);
- return '<div class="pv-source"><strong>BC 2026–28 · Schedule reference</strong><p>Checked against the Nov 17, 2026 extract. '+(pilotSelection(s)?.feature?.properties.status==='diagram-estimate'?'Dashed outlines are approximate. Check official maps and written restrictions.':pilotSelection(s)?.feature?'Light shading is WMU context; the gold-outlined area is a boundary preview. Confirm legal boundaries and closures.':'Shading identifies WMUs with matching GOS opportunities, not exact open-area boundaries. Check season details and closures.')+'</p>'+(s.region&&ref?regional({...ref,source_page:null})+' · '+link(law(s.region),'Schedule '+s.region[0])+'<br>':link(official,'BC synopsis')+' · ')+link(official+'/regulation-synopsis-corrections-and-updates','In-season updates')+'</div>';
+ return sourceMaps(s)+'<div class="pv-source"><strong>BC 2026–28 · Schedule reference</strong><p>Checked against the Nov 17, 2026 extract. '+(pilotSelection(s)?.feature?.properties.status==='diagram-estimate'?'Dashed outlines are approximate. Check official maps and written restrictions.':pilotSelection(s)?.feature?'Light shading is WMU context; the gold-outlined area is a boundary preview. Confirm legal boundaries and closures.':'Shading identifies WMUs with matching GOS opportunities, not exact open-area boundaries. Check season details and closures.')+'</p>'+(s.region&&ref?regional({...ref,source_page:null})+' · '+link(law(s.region),'Schedule '+s.region[0])+'<br>':link(official,'BC synopsis')+' · ')+link(official+'/regulation-synopsis-corrections-and-updates','In-season updates')+'</div>';
 }
 function seasonCards(s){
  if(!s.rows.length&&!matchingReferences(s).length)return '<div class="pv-empty">No matching reference. Check current official regulations.<br><button data-pv-reset>Clear filters</button></div>';
@@ -225,6 +267,10 @@ function seasonCards(s){
    const list=mus.filter(m=>A.regionForMU(m)===k);
    return list.length?'<div data-unit-group><div class="pv-group">'+k+' · '+regions[k]+'</div><div class="pv-wmu-grid">'+list.map(m=>'<button data-pv-wmu="'+m+'">'+display(m)+'</button>').join('')+'</div></div>':'';
   }).join('');
+ }
+ if(s.wmu==='7-43'&&s.sp==='Mule Deer (Black-tailed)'&&expansion){
+  s={...s,rows:s.rows.filter(r=>!muleSplit(r))};
+  if(!s.rows.length)return '';
  }
  const bands=bandsFor(s.rows,s.wmu,s.sp).sort((a,b)=>a.start.localeCompare(b.start)||a.end.localeCompare(b.end));
  const union=new Set(),seen=new Set();

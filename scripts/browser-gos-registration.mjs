@@ -48,7 +48,6 @@ for(const i of [3,8,7,4,5,6,2,0,1]){const a=cases[i];
  }
  }
  await sleep(650);
- if(id==='26'){await until("!osMapInstance.getSource('hs-local-gos-zone')?._data.features.length");continue}
  await until("osMapInstance.getSource('hs-local-gos-zone')?._data.features[0]?.properties.referenceIds.includes('"+id+"')&&osMapInstance.queryRenderedFeatures({layers:['hs-local-gos-zone']}).length>0");
  const result=await ev("({legend:document.querySelector('.os-map-legend').innerText,color:osMapInstance.getPaintProperty('hs-local-gos-zone','fill-color'),src:document.querySelector('.pv-pilot-source-map').href})");
  assert(result.src.endsWith(a.previewImage.split('/').pop().slice(0,-4))&&result.legend.includes('WMU context'),JSON.stringify(result));
