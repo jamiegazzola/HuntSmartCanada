@@ -4996,6 +4996,7 @@ Object.assign(window, {
   function currWMU(){ return String((typeof osSelectedWMU !== 'undefined' && osSelectedWMU) || '').trim(); }
 
   function cleanupLegend(){
+    if (window.HSGOSUpdatePilotLegend?.()) return;
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
       el.innerHTML = '<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });
@@ -5212,6 +5213,7 @@ Object.assign(window, {
   try { osSetWildfireOpacity = window.osSetWildfireOpacity; } catch(e) {}
 
   function polishLegend(){
+    if (window.HSGOSUpdatePilotLegend?.()) return;
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
       el.innerHTML = '<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });

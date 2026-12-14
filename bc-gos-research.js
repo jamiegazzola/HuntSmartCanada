@@ -70,7 +70,7 @@ function pilotLegend(v){
  const restricted=!!v?.r;
  const kind=restricted?(v.feature?'zone':'unmapped'):'overview';
  document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el=>{
-  if(el.dataset.pilotLegend===kind&&(!restricted||el.querySelector('.hs-gos-context-key')))return;
+  if(el.dataset.pilotLegend===kind&&(restricted?el.querySelector('.hs-gos-context-key'):el.querySelector('i.selected.matching')))return;
   const standard=el.querySelector('.os-synopsis-link')?.outerHTML||'';
   if(!restricted){
    el.innerHTML='<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span>'+standard;
@@ -103,10 +103,10 @@ function pilotMarkup(s,reference){
  const feature=r?pilotGeo.features.find(f=>f.properties.wmu===s.wmu&&f.properties.species===s.sp&&(!f.properties.referenceIds||f.properties.referenceIds.includes(r.id))):null;
  const active=!!r&&v.r?.id===r.id;
  const name=pilotZoneName(feature?.properties.zone||c.zone);
- const note=c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'Geographic registration unavailable; inspect the published polygon. The WMU remains neutral.';
+ const note=c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'The hunting area has not been mapped in HuntSmart. Use the official area map to check the boundary.';
  const details='<p>'+esc(note)+'</p>'+(r?.text?'<p>'+esc(r.text)+'</p><p>'+esc(r.method||'')+'</p>':'')+'<a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener">Inspect polygon · '+esc(c.previewCaption)+' ↗</a>'+link(c.synopsis,'Regional synopsis')+(feature?' · '+link(feature.properties.source,'Boundary source'):'')+(r?.item?' · '+link(law(r.region),'Regulation'):'');
  const animal=(r?.animal||'').replace(/^MOUNTAIN SHEEP\s*/i,'').trim();
- const content='<span class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closure':feature?'GOS area preview':'GOS restriction')+'</span></span>'+(r?.season?'<span class="pv-season-date">'+esc(r.season)+'</span>':'')+(animal?'<span class="pv-zone-animal">'+esc(animal)+'</span>':'')+(!feature?'<span class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Boundary not georeferenced')+'</span>':'');
+ const content='<span class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closure':feature?'GOS area preview':'GOS restriction')+'</span></span>'+(r?.season?'<span class="pv-season-date">'+esc(r.season)+'</span>':'')+(animal?'<span class="pv-zone-animal">'+esc(animal)+'</span>':'')+(!feature?'<span class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Hunting boundary not mapped')+'</span>':'');
  return '<div class="pv-season pv-zone-card'+(active?' is-selected':'')+'" data-gos-pilot>'+(c.closure?'<div class="pv-zone-select">'+content+'</div>':'<button class="pv-zone-select" data-pilot-ref="'+esc(r.id)+'" aria-pressed="'+active+'">'+content+'</button>')+'<details class="pv-zone-source"><summary>Area restrictions &amp; source</summary><div class="pv-ref">'+details+'</div></details></div>';
 }
 // Use the same existing hover label as the WMU/region map. Only an actual rendered GOS polygon can take priority.
@@ -121,6 +121,7 @@ window.HSGOSZoneHover=function(map,event){
  return true;
 };
 window.HSGOSClearZoneHover=map=>setPilotHover(map,false);
+window.HSGOSUpdatePilotLegend=()=>{if(!isLocalPilot())return false;pilotLegend(pilotSelection(state()));return true};
 function syncPilot(){
  pilotSyncQueued=false;
  if(!isLocalPilot())return;
@@ -359,7 +360,7 @@ function selectPilotSeason(ref){
  syncPilot();
  const v=pilotSelection(state());
  if(v?.feature&&window.turf){++fitRequest;frame(turf.bbox(v.feature),11);}
- else if(v?.c)fitWMU(v.c.wmu);
+ else if(v?.c){fitWMU(v.c.wmu);if(v.r){const card=root.querySelector('[data-pilot-ref="'+CSS.escape(ref)+'"]')?.closest('.pv-zone-card');const source=card?.querySelector('.pv-zone-source');if(source)source.open=true;}}
 }
 document.addEventListener('click',e=>{
  const full=e.target.closest('#gosPrototype [data-pilot-full]');
