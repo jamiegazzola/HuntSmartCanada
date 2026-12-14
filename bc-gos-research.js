@@ -71,14 +71,19 @@ function pilotZoneName(zone){
  const z=String(zone||'').trim();
  return /^[A-Z](?:$|\s|\/)/.test(z)?'Zone '+z:z||'Hunting area';
 }
-function pilotMarkup(s){
+function pilotMarkup(s,reference){
  const v=pilotSelection(s);if(!v)return '';
- const {c,r,feature}=v;
+ const {c}=v;
+ if(!reference&&!c.closure)return '';
+ const r=reference||v.r;
+ const feature=r?pilotGeo.features.find(f=>f.properties.wmu===s.wmu&&f.properties.species===s.sp&&(!f.properties.referenceIds||f.properties.referenceIds.includes(r.id))):null;
+ const active=!!r&&v.r?.id===r.id;
  const name=pilotZoneName(feature?.properties.zone||c.zone);
- const note=c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':!r?'Choose a season below to display its boundary.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'Geographic registration unavailable; inspect the published polygon. The WMU remains neutral.';
- const details='<p>'+esc(note)+'</p>'+(r?.text?'<p>'+esc(r.text)+'</p><p>'+esc(r.method||'')+'</p>':'')+'<a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener">Inspect polygon · '+esc(c.previewCaption)+' ↗</a>'+link(c.synopsis,'Regional synopsis')+(feature?' · '+link(feature.properties.source,'Boundary source'):'')+(r?.item?' · '+link(law(r.region),'Regulation'):'')+(r&&!c.closure?'<div><button class="pv-zone-overview" data-pilot-clear>Show WMU overview</button></div>':'');
+ const note=c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'Geographic registration unavailable; inspect the published polygon. The WMU remains neutral.';
+ const details='<p>'+esc(note)+'</p>'+(r?.text?'<p>'+esc(r.text)+'</p><p>'+esc(r.method||'')+'</p>':'')+'<a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener">Inspect polygon · '+esc(c.previewCaption)+' ↗</a>'+link(c.synopsis,'Regional synopsis')+(feature?' · '+link(feature.properties.source,'Boundary source'):'')+(r?.item?' · '+link(law(r.region),'Regulation'):'');
  const animal=(r?.animal||'').replace(/^MOUNTAIN SHEEP\s*/i,'').trim();
- return '<div class="pv-season pv-zone-card" data-gos-pilot><div class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closure':feature?'GOS area':'GOS restriction')+'</span></div>'+(r?.season?'<div class="pv-season-date">'+esc(r.season)+'</div>':'')+(animal?'<div class="pv-zone-animal">'+esc(animal)+'</div>':'')+(!feature?'<div class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Boundary map available')+'</div>':'')+'<details class="pv-zone-source"><summary>Area restrictions &amp; source</summary><div class="pv-ref">'+details+'</div></details></div>';
+ const content='<span class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closure':feature?'GOS area':'GOS restriction')+'</span></span>'+(r?.season?'<span class="pv-season-date">'+esc(r.season)+'</span>':'')+(animal?'<span class="pv-zone-animal">'+esc(animal)+'</span>':'')+(!feature?'<span class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Boundary not georeferenced')+'</span>':'');
+ return '<div class="pv-season pv-zone-card'+(active?' is-selected':'')+'" data-gos-pilot>'+(c.closure?'<div class="pv-zone-select">'+content+'</div>':'<button class="pv-zone-select" data-pilot-ref="'+esc(r.id)+'" aria-pressed="'+active+'">'+content+'</button>')+'<details class="pv-zone-source"><summary>Area restrictions &amp; source</summary><div class="pv-ref">'+details+'</div></details></div>';
 }
 // Use the same existing hover label as the WMU/region map. Only an actual rendered GOS polygon can take priority.
 window.HSGOSZoneHover=function(map,event){
@@ -120,9 +125,9 @@ function exceptions(s){
  if(!s.wmu)return '';
  const special=s.wmu==='6-25'&&(!s.sp||s.sp==='Moose')?'<div class="pv-alert"><b>Teslin Lake · Moose exception</b><br>Part of 6-25 requires LEH. Check map F40 and the '+link(official+'/regulation-synopsis-corrections-and-updates','BC update')+' before using the schedule.</div>':'';
  const selectedPilot=pilotSelection(s);
- const refs=matchingReferences(s).filter(r=>r.id!==selectedPilot?.r?.id);
- const cards=refs.map(r=>'<details class="pv-season"><summary><span class="pv-season-title"><strong>'+esc(r.animal)+'</strong><span class="pv-method">'+(r.kind==='partial'?'Area restriction':'Check details')+'</span></span><span class="pv-season-date">'+esc(r.season)+'</span><span class="pv-season-meta">'+(r.kind==='partial'?'View open area &amp; restrictions':'View regulations')+'</span></summary><div class="pv-ref"><p>'+esc(r.text)+'</p><p>'+esc(r.method)+'</p>'+(r.kind==='partial'?'<p>Only the listed area is open. The WMU shading is not the legal hunt boundary.</p>':'')+(r.kind==='partial'&&isLocalPilot()&&pilotCases.some(c=>c.wmu===s.wmu&&c.species===s.sp)?'<button data-pilot-ref="'+esc(r.id)+'">Show this area on map</button>':'')+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></details>').join('');
- return special+(refs.length?'<div class="pv-section-title"><strong>Additional seasons</strong><small>'+refs.length+'</small></div>'+cards:'');
+ const refs=matchingReferences(s);
+ const cards=refs.map(r=>r.kind==='partial'&&selectedPilot&&!selectedPilot.c.closure?pilotMarkup(s,r):'<details class="pv-season"><summary><span class="pv-season-title"><strong>'+esc(r.animal)+'</strong><span class="pv-method">'+(r.kind==='partial'?'Area restriction':'Check details')+'</span></span><span class="pv-season-date">'+esc(r.season)+'</span><span class="pv-season-meta">'+(r.kind==='partial'?'View open area &amp; restrictions':'View regulations')+'</span></summary><div class="pv-ref"><p>'+esc(r.text)+'</p><p>'+esc(r.method)+'</p>'+(r.kind==='partial'?'<p>Only the listed area is open. The WMU shading is not the legal hunt boundary.</p>':'')+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></details>').join('');
+ return special+(refs.length?(s.rows.length?'<div class="pv-section-title"><strong>Additional seasons</strong><small>'+refs.length+'</small></div>':'')+cards:'');
 }
 const labelDate=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
 const dates=b=>labelDate(b.start)+'–'+labelDate(b.end);
@@ -172,7 +177,7 @@ function seasonCards(s){
   refs.forEach(r=>seen.add(r));
   const [method,tone]=methods[b.kind]||methods.methodcheck;
   const caption=/no closed/i.test(refs[0]?.season_open)?'No closed season':dates(b);
-  return '<details class="pv-season"><summary><span class="pv-season-title"><strong>'+esc(b.cls)+'</strong><span class="pv-method '+tone+'">'+esc(method)+'</span></span><span class="pv-season-date">'+esc(caption)+'</span><span class="pv-season-meta"><span>'+days(b)+' days</span><span>Limits &amp; source</span></span></summary>'+refs.map(r=>'<div class="pv-ref"><b>Listed limit · '+esc(r.bag_limit||'Check synopsis')+'</b><p>'+esc(r.notes)+'</p><p>Source area · '+esc(r.source_units||r.management_units)+'</p>'+regional(r)+(r.source_item?' · '+link(law(s.region),'Item '+r.source_item):'')+'</div>').join('')+(bands.length>1&&refs.length?'<button class="pv-specific" data-schedule="'+esc(osOpportunityKey(refs[0]))+'">View timing for '+esc(caption)+' →</button>':'')+'</details>';
+  return '<details class="pv-season"><summary'+(pilotSelection(s)&&!pilotSelection(s).c.closure?' data-pilot-full="'+esc(JSON.stringify(b))+'"':'')+'><span class="pv-season-title"><strong>'+esc(b.cls)+'</strong><span class="pv-method '+tone+'">'+esc(method)+'</span></span><span class="pv-season-date">'+esc(caption)+'</span><span class="pv-season-meta"><span>'+days(b)+' days</span><span>Limits &amp; source</span></span></summary>'+refs.map(r=>'<div class="pv-ref"><b>Listed limit · '+esc(r.bag_limit||'Check synopsis')+'</b><p>'+esc(r.notes)+'</p><p>Source area · '+esc(r.source_units||r.management_units)+'</p>'+regional(r)+(r.source_item?' · '+link(law(s.region),'Item '+r.source_item):'')+'</div>').join('')+(bands.length>1&&refs.length?'<button class="pv-specific" data-schedule="'+esc(osOpportunityKey(refs[0]))+'">View timing for '+esc(caption)+' →</button>':'')+'</details>';
  }).join('');
  return '<div class="pv-section-title"><strong>'+esc(s.sp)+'</strong><small>'+bands.length+(bands.length===1?' date range':' date ranges')+'</small></div>'+cards+
  (seen.size<s.rows.length?'<p class="pv-alert">Some dates need source review. '+regional(s.rows.find(r=>!seen.has(r)))+'</p>':'')+
@@ -307,10 +312,28 @@ document.addEventListener('input',e=>{if(!e.target.matches('#gosPrototype [data-
  root.querySelectorAll('[data-unit-group]').forEach(g=>g.hidden=!g.querySelector('button:not([hidden])'));
  root.querySelector('[data-no-result]').hidden=!!root.querySelector('[data-pv-wmu]:not([hidden])');
 });
+function selectPilotSeason(ref){
+ const scroll=root.parentElement.scrollTop;
+ const hadFocus=document.activeElement?.closest('[data-pilot-ref]');
+ pilotRef=ref;lastKey='';render();root.parentElement.scrollTop=scroll;
+ if(hadFocus&&ref!=='overview')root.querySelector('[data-pilot-ref="'+CSS.escape(ref)+'"]')?.focus({preventScroll:true});
+ syncPilot();
+ const v=pilotSelection(state());
+ if(v?.feature&&window.turf){++fitRequest;frame(turf.bbox(v.feature),11);}
+ else if(v?.c)fitWMU(v.c.wmu);
+}
 document.addEventListener('click',e=>{
+ const full=e.target.closest('#gosPrototype [data-pilot-full]');
+ if(full&&pilotRef!=='overview'){
+  e.preventDefault();
+  const wasOpen=full.parentElement.open,key=full.dataset.pilotFull;
+  selectPilotSeason('overview');
+  const next=[...root.querySelectorAll('[data-pilot-full]')].find(x=>x.dataset.pilotFull===key);
+  if(next){next.parentElement.open=!wasOpen;next.focus({preventScroll:true})}
+  return;
+ }
  const b=e.target.closest('#gosPrototype button');if(!b)return;
- if(b.dataset.pilotRef){pilotRef=b.dataset.pilotRef;lastKey='';render();queuePilot();return}
- if(b.hasAttribute('data-pilot-clear')){pilotRef='overview';lastKey='';render();queuePilot();return}
+ if(b.dataset.pilotRef){selectPilotSeason(b.dataset.pilotRef);return}
  if(b.dataset.schedule){view='timing';change('season',b.dataset.schedule);return}
  if(b.dataset.pvTab||b.dataset.next){root.classList.remove('editing');view=b.dataset.pvTab||b.dataset.next;tabUI();root.parentElement.scrollTop=0;}
  else if(b.hasAttribute('data-pv-edit')){root.classList.toggle('editing');tabUI();root.parentElement.scrollTop=0}

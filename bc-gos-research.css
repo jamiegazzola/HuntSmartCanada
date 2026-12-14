@@ -300,3 +300,10 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
 #gosPrototype .pv-zone-source .pv-ref{border:0;padding:8px 0 0}
 #gosPrototype .pv-zone-source .pv-pilot-source-map{border:0;border-radius:0;margin:8px 0;display:block;text-decoration:underline}
 #gosPrototype .pv-zone-source .pv-zone-overview{margin-top:10px;border:1px solid #48604e;background:#283a2e;color:#d9e9dc;border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer}
+
+#gosPrototype .pv-zone-card{gap:0;padding:0;overflow:hidden}
+#gosPrototype .pv-zone-select{display:grid;gap:7px;width:100%;text-align:left;padding:12px;background:transparent;border:0;border-radius:8px;color:inherit;font:inherit;cursor:pointer}
+#gosPrototype .pv-zone-select .pv-season-date{display:block}
+#gosPrototype .pv-zone-select:focus-visible{outline:2px solid #a7cfb0;outline-offset:-3px}
+#gosPrototype .pv-zone-card.is-selected{border-color:#78ad87;box-shadow:inset 0 0 0 1px #78ad8740}
+#gosPrototype .pv-zone-source{margin:0 12px 10px}
