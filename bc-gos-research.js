@@ -28,7 +28,9 @@ for(const data of [BC_OS_DATA_RAW,BC_OS_DATA]){
  data.splice(0,data.length,...revised);
 }
 const display=m=>m.replace(/-(\d)$/,'-0$1');
-const appendix=[{"units":["2-11"],"text":"Zone A of 2-11 as shown on map '2010 Mule Deer GOS Zone A of 2-11'**","animal":"MULE (Black-tailed) DEER Antlerless","item":"6.1"},{"units":["3-17"],"text":"Zone C of 3-17 as shown on map '2022 Mountain Sheep GOS Zone C of 3-17'**","animal":"MOUNTAIN SHEEP Mature ram only","item":"13"},{"units":["4-3","4-4","4-5","4-20"],"text":"Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'","animal":"MULE (Black-tailed) DEER Either sex","item":"4.1"},{"units":["4-3","4-4","4-5","4-20"],"text":"Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'","animal":"WHITE-TAILED DEER Either sex","item":"7.1"},{"units":["6-20"],"text":"6-7, 6-17 to 6-19, 6-30, Zone D of 6-20 as shown on map '2010 Mountain Goat GOS Zone D of 6-20, 6-21 to 6-30'**","animal":"Mountain Goat · Any","item":"15"},{"units":["6-9"],"text":"6-3, Zone A of 6-9, as shown on map '2012 Mountain Goat GOS Zone A of 6-09', 6-11, 6-14 to 6-16**","animal":"Mountain Goat · Any","item":"17"},{"units":["7-20"],"text":"7-2 to 7-18, 7-23 to 7-30, 7-32 to 7-34, 7-37 to 7-41, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'","animal":"White-tailed Deer · Antlerless","item":"12"},{"units":["7-20"],"text":"7-2 to 7-5, 7-7 to 7-10, 7-12, 7-13, 7-15, 7-17, 7-32 to 7-34, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**","animal":"White-tailed Deer · Antlerless","item":"12.1"},{"units":["7-42","7-57","7-58"],"text":"Zone E of 7-42 as shown on map '2020 Bison GOS Zone E of 7-42' and Zone F of 7-57, 7-58 as shown on map '2020 Bison GOS Zone F of 7-57, 7-58'","animal":"BISON","item":"13.1"},{"units":["7-49","7-50","7-42"],"text":"7-49, 7-50 and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42**","animal":"ELK Bulls (3 pt.)","item":"22"},{"units":["7-19","7-20","7-21","7-22","7-31","7-36","7-43","7-46"],"text":"7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**","animal":"ELK Bulls (6 pt.)","item":"23"},{"units":["7-20","7-43"],"text":"7-35, 7-44, 7-45, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', Zone B of 7-43 as described in section 2 (10) of Part 2","animal":"Elk · 3 Point Bulls","item":"24"},{"units":["7-42"],"text":"7-37, 7-41, 7-57, Zone B of 7-42 as shown on map '2010 Elk GOS Zone B of 7-42'","animal":"Elk · 6 Point Bulls","item":"25"},{"units":["7-48","7-49","7-50","7-42"],"text":"7-48, 7-49, 7-50** and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42","animal":"ELK Bulls (6 pt.)","item":"26"},{"units":["7-20","7-43"],"text":"7-44, 7-45, 7-49, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', 7-35, Zone B of 7-43 as described in section 2 (10) of Part 2","animal":"Elk · Antlerless","item":"27.11"}];
+const appendix=HS_GOS_REFERENCE_ROWS;
+const allSpecies=()=>choices([...BC_OS_DATA_RAW.map(r=>r.species),...appendix.map(r=>r.species)]);
+const hasSpecies=sp=>allSpecies().includes(sp);
 const official='https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis';
 const law=region=>'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_0'+(Number(region[0])+1);
 const link=(href,label)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>';
@@ -36,13 +38,27 @@ const regional=r=>{if(r.source_region==="6"&&[52,53].includes(r.source_page))r={
 function bandsFor(rows,mu,sp){
  return A.gosSeasonBands(rows.map(r=>({...r,season_open:r.season_open.replace(/^June /,'Jun '),season_close:r.season_close.replace(/^June /,'Jun ')})),mu,sp)
 }
+// References are deliberately separate from whole-unit season bands and statistics.
+function referenceMonth(r){
+ if(!osSelMonth)return true;
+ const m=r.season.match(/^([A-Za-z]+\.? \d{1,2})\s*(?:to|–|-)\s*([A-Za-z]+\.? \d{1,2})$/i);
+ return !m||osRowInMonth({season_open:m[1],season_close:m[2]},osSelMonth);
+}
+function matchingReferences(s, ignoreClass=false){
+ return appendix.filter(r=>(!s.sp||r.species===s.sp)&&(!s.wmu||r.units.includes(s.wmu))&&
+ (!s.regs.length||r.units.some(mu=>s.regs.includes(A.regionForMU(mu))))&&
+ (ignoreClass||!s.cls||r.cls===s.cls||r.cls==='Any')&&
+ (!osSelMethod||r.method===osSelMethod||r.method==='Verify restrictions')&&
+ referenceMonth(r)&&(!s.opp));
+}
+function referenceUnits(s){return choices(matchingReferences(s).flatMap(r=>r.units).filter(m=>!s.regs.length||s.regs.includes(A.regionForMU(m))))}
 function exceptions(s){
  if(!s.wmu)return '';
- if(s.wmu==='6-25'&&(!s.sp||s.sp==='Moose'))return '<div class="pv-alert"><b>Teslin Lake · Moose exception</b><br>Part of 6-25 requires LEH. Check map F40 and the '+link(official+'/regulation-synopsis-corrections-and-updates','BC update')+' before using the schedule.</div>';
- const refs=appendix.filter(r=>r.units.includes(s.wmu));
- return refs.length?'<details class="pv-alert"><summary>Check mapped portions · '+refs.length+'</summary><p>These references require a separate area check. They are excluded from unit-wide dates and counts.</p>'+refs.map(r=>'<p>'+esc(r.animal)+' · '+link(law(s.region),'Item '+r.item)+'<br>'+esc(r.text)+'</p>').join('')+'</details>':'';
+ const special=s.wmu==='6-25'&&(!s.sp||s.sp==='Moose')?'<div class="pv-alert"><b>Teslin Lake · Moose exception</b><br>Part of 6-25 requires LEH. Check map F40 and the '+link(official+'/regulation-synopsis-corrections-and-updates','BC update')+' before using the schedule.</div>':'';
+ const refs=matchingReferences(s);
+ const cards=refs.map(r=>'<article class="pv-season pv-reference"><div class="pv-ref"><b>'+esc(r.animal)+'</b><span class="pv-ref-status">'+(r.kind==='partial'?'Partial / complex area':'Source review required')+'</span><p class="pv-season-date">'+esc(r.season)+'</p><p>'+esc(r.text)+'</p><p>'+esc(r.method)+' · '+(r.kind==='partial'?'Exact legal boundary not verified; dashed WMU outline is context only.':'Confirm dates, method and area in the official reference.')+'</p>'+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></article>').join('');
+ return special+(refs.length?'<div class="pv-section-title"><strong>Restricted / source references</strong><small>'+refs.length+'</small></div>'+cards+(osSelMonth?'<p class="pv-note">Reference dates shown as published; confirm applicability to the selected month.</p>':''):'');
 }
-
 const labelDate=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
 const dates=b=>labelDate(b.start)+'–'+labelDate(b.end);
 const days=b=>Math.round((Date.parse(b.end)-Date.parse(b.start))/86400000)+1;
@@ -70,16 +86,17 @@ function ensureRoot(){
 }
 function sourceMarkup(s){
  const ref=s.rows[0]||BC_OS_DATA_RAW.find(r=>r.source_region===s.region);
- return '<div class="pv-source"><strong>BC 2026–28 · Schedule reference</strong><p>Checked against the Nov 17, 2026 extract. Map shading covers reporting units. Confirm boundaries, footnotes, limits and closures before relying on a date.</p>'+(s.region&&ref?regional({...ref,source_page:null})+' · '+link(law(s.region),'Schedule '+s.region[0])+'<br>':link(official,'BC synopsis')+' · ')+link(official+'/regulation-synopsis-corrections-and-updates','In-season updates')+'</div>';
+ return '<div class="pv-source"><strong>BC 2026–28 · Schedule reference</strong><p>Checked against the Nov 17, 2026 extract. Solid shading covers whole-unit schedule references; dashed gold outlines identify restricted or source-review WMU context, not legal hunt boundaries. Confirm boundaries, footnotes, limits and closures before relying on a date.</p>'+(s.region&&ref?regional({...ref,source_page:null})+' · '+link(law(s.region),'Schedule '+s.region[0])+'<br>':link(official,'BC synopsis')+' · ')+link(official+'/regulation-synopsis-corrections-and-updates','In-season updates')+'</div>';
 }
 function seasonCards(s){
- if(!s.rows.length)return '<div class="pv-empty">No matching whole-unit reference. Partial areas or other rules may apply.<br><button data-pv-reset>Clear filters</button></div>';
- if(!s.sp)return A.groupedGosSpecies(choices(s.rows.map(r=>r.species)).map(sp=>[sp,sp])).map(([g,v])=>'<div class="pv-section-title"><strong>'+g+'</strong><small>'+v.length+' species groups</small></div><div class="pv-choices">'+v.map(([sp])=>'<button class="pv-species-choice" data-pv-species="'+esc(sp)+'">'+esc(sp)+'<span>›</span></button>').join('')+'</div>').join('');
+ if(!s.rows.length&&!matchingReferences(s).length)return '<div class="pv-empty">No matching reference. Check current official regulations.<br><button data-pv-reset>Clear filters</button></div>';
+ if(s.wmu&&!s.rows.length)return '<p class="pv-note">No verified whole-WMU season. See the source references above.</p>';
+ if(!s.sp)return A.groupedGosSpecies(choices([...s.rows.map(r=>r.species),...matchingReferences(s).map(r=>r.species)]).map(sp=>[sp,sp])).map(([g,v])=>'<div class="pv-section-title"><strong>'+g+'</strong><small>'+v.length+' species groups</small></div><div class="pv-choices">'+v.map(([sp])=>'<button class="pv-species-choice" data-pv-species="'+esc(sp)+'">'+esc(sp)+'<span>›</span></button>').join('')+'</div>').join('');
  if(!s.wmu){
-  const mus=choices(s.rows.flatMap(units).filter(m=>!s.regs.length||s.regs.includes(A.regionForMU(m))));
-  return '<div class="pv-section-title"><strong>Matching WMUs</strong><small>'+mus.length+' units</small></div><input type="search" class="pv-search" data-pv-search placeholder="Find a unit, e.g. 3-17" aria-label="Filter matching WMUs"><p hidden class="pv-note" data-no-result>No matching units. Try another number.</p>'+Object.keys(regions).sort().map(k=>{
+  const whole=new Set(s.rows.flatMap(units));const context=new Set(referenceUnits(s));const mus=choices([...whole,...context].filter(m=>!s.regs.length||s.regs.includes(A.regionForMU(m))));
+  return '<div class="pv-section-title"><strong>Matching WMUs</strong><small>'+mus.length+' units</small></div>'+(context.size?'<p class="pv-note">* Restricted or source-review reference. Dashed outline indicates WMU context, not an open hunting boundary.</p>':'')+'<input type="search" class="pv-search" data-pv-search placeholder="Find a unit, e.g. 3-17" aria-label="Filter matching WMUs"><p hidden class="pv-note" data-no-result>No matching units. Try another number.</p>'+Object.keys(regions).sort().map(k=>{
    const list=mus.filter(m=>A.regionForMU(m)===k);
-   return list.length?'<div data-unit-group><div class="pv-group">'+k+' · '+regions[k]+'</div><div class="pv-wmu-grid">'+list.map(m=>'<button data-pv-wmu="'+m+'">'+display(m)+'</button>').join('')+'</div></div>':'';
+   return list.length?'<div data-unit-group><div class="pv-group">'+k+' · '+regions[k]+'</div><div class="pv-wmu-grid">'+list.map(m=>'<button data-pv-wmu="'+m+'"'+(context.has(m)?' class="pv-reference-unit" title="Source reference; verify restrictions"':'')+'>'+display(m)+(context.has(m)?' · *':'')+'</button>').join('')+'</div></div>':'';
   }).join('');
  }
  const bands=bandsFor(s.rows,s.wmu,s.sp).sort((a,b)=>a.start.localeCompare(b.start)||a.end.localeCompare(b.end));
@@ -155,7 +172,7 @@ function render(){
  if(lastKey===key){tabUI();return}lastKey=key;
  const top=s.wmu?'WMU '+display(s.wmu):s.region?'Region '+s.region:s.regs.length?s.regs.length+' regions':'General open seasons';
  const subtitle=s.region?regions[s.region]:'British Columbia';
- const sp=choices(BC_OS_DATA_RAW.map(r=>r.species)),cl=choices([...s.speciesRows.map(r=>r.class),s.cls]);
+ const sp=allSpecies(),cl=choices([...s.speciesRows.map(r=>r.class),...matchingReferences(s,true).map(r=>r.cls),s.cls]);
  const ops=[...new Map(s.classRows.map(r=>[osOpportunityKey(r),osSeasonText(r)+' · '+r.class+' · '+r.weapon_type])).entries()];
  if(s.opp&&!ops.some(([key])=>key===s.opp))ops.push([s.opp,'Unavailable in this selection']);
  const filtered=!!(s.cls||s.opp||osSelMethod||osSelMonth);
@@ -191,7 +208,7 @@ function change(key,value){
  if(key==='series')elkSeries=value;
  if(['unit','species','season','class','month'].includes(key))advanced=false;
  if(key==='unit'){if(value)return selectWMU(value);key='region';value=state().region}
- if(key==='reset'){osSelMonth='';osSelMethod='';osSelClass='';osSelectedOpportunity='';if(!state().rows.length)osSelSpecies='';advanced=false}
+ if(key==='reset'){osSelMonth='';osSelMethod='';osSelClass='';osSelectedOpportunity='';if(!state().rows.length&&!matchingReferences(state()).length)osSelSpecies='';advanced=false}
  if(key==='month'){osSelMonth=value;osSelectedOpportunity='';osSelClass=''}
  if(key==='species'&&!value)view='overview';
  if(key==='region'){osSelectedRegions.clear();if(value)osSelectedRegions.add(value);osSyncSelectedRegionVar();osSelectedWMU=null;osSelClass='';osSelectedOpportunity=''}
@@ -215,7 +232,7 @@ osSelectWMU=function(mu){
 };
 const oldBuild=window.osBuildFilters;
 if(typeof oldBuild==='function'){
- const fix=function(){oldBuild.apply(this,arguments);const el=document.getElementById('osSpeciesSel');if(!el)return;const v=osSelSpecies||el.value;el.innerHTML=option('','All species',v)+A.groupedGosSpecies(choices(BC_OS_DATA.map(r=>r.species)).map(v=>[v,v])).map(([g,a])=>'<optgroup label="'+esc(g)+'">'+a.map(([x,t])=>option(x,t,v)).join('')+'</optgroup>').join('');el.value=v};
+ const fix=function(){oldBuild.apply(this,arguments);const el=document.getElementById('osSpeciesSel');if(!el)return;const v=osSelSpecies||el.value;el.innerHTML=option('','All species',v)+A.groupedGosSpecies(allSpecies().map(v=>[v,v])).map(([g,a])=>'<optgroup label="'+esc(g)+'">'+a.map(([x,t])=>option(x,t,v)).join('')+'</optgroup>').join('');el.value=v};
  window.osBuildFilters=fix;try{osBuildFilters=fix}catch{}
 }
 document.addEventListener('change',e=>{const f=e.target.closest('#gosPrototype [data-pv-filter]');if(f){let k=f.dataset.pvFilter;change(k,f.value);root.querySelector('[data-pv-filter='+k+']')?.focus({preventScroll:true})}});
@@ -324,7 +341,7 @@ async function switchResearch(mode){
   const p=new URLSearchParams(location.hash.slice(7)),wmu=clean(fullMapSelectedWMU),region=A.regionForMU(wmu)||fullMapResearchRegion||'';
   const sp=fullMapSelectedSpecies||((p.get('wmu')||'')===wmu?p.get('origin'):'')||'';
   const species=({'Bighorn Sheep':'Bighorn Mountain Sheep','Thinhorn Sheep':'Thinhorn Mountain Sheep','Mule Deer':'Mule Deer (Black-tailed)','Rocky Mountain Elk':'Elk','Roosevelt Elk':'Elk'})[sp]||sp;
-  location.assign('/bc-gos/#bcgos?'+new URLSearchParams({gos:1,regions:region,wmu,species:BC_OS_DATA.some(r=>r.species===species)?species:''}));
+  location.assign('/bc-gos/#bcgos?'+new URLSearchParams({gos:1,regions:region,wmu,species:hasSpecies(species)?species:''}));
  }
 }
 window.addEventListener('click',event=>{
@@ -335,6 +352,31 @@ window.addEventListener('click',event=>{
  }
 },true);
 // The shared handler can consume a click without updating the selection.
+const contextLayer='hs-gos-source-context',contextSource=contextLayer+'-src';
+let contextGeo=null,contextLoading=null,contextTicket=0;
+function updateContextMap(){
+ const ticket=++contextTicket,map=osMapInstance;
+ if(!map)return;
+ const s=state(),wanted=new Set(s.sp?referenceUnits({...s,wmu:''}):[]);
+ const apply=geo=>{
+  if(ticket!==contextTicket||map!==osMapInstance||!map.getLayer('os-wmu-fill'))return;
+  const data={type:'FeatureCollection',features:(geo?.features||[]).filter(f=>wanted.has(clean(f.properties?.wmu_id||f.properties?.MU||f.properties?.WMUNIT_NUM)))};
+  try{
+   if(map.getSource(contextSource))map.getSource(contextSource).setData(data);
+   else if(data.features.length)map.addSource(contextSource,{type:'geojson',data});
+   if(data.features.length&&!map.getLayer(contextLayer))map.addLayer({id:contextLayer,type:'line',source:contextSource,paint:{'line-color':'#e3b65f','line-width':3,'line-dasharray':[2,2],'line-opacity':.95}});
+  }catch(e){console.warn('GOS source context',e)}
+ };
+ if(!wanted.size){apply({features:[]});return}
+ const existing=osGetWMUGeoJSON();
+ if(existing?.features?.length){apply(existing);return}
+ if(contextGeo){apply(contextGeo);return}
+ if(!contextLoading)contextLoading=fetch('/map-tiles/bc-success-boundaries.json').then(r=>{if(!r.ok)throw Error('Context geometry unavailable');return r.json()}).then(d=>contextGeo=d.bc.index).catch(e=>{console.warn(e);return null}).finally(()=>contextLoading=null);
+ contextLoading.then(apply);
+}
+const originalRefresh=osRefreshMapStates;
+osRefreshMapStates=function(...args){const result=originalRefresh.apply(this,args);updateContextMap();return result};
+window.osRefreshMapStates=osRefreshMapStates;
 function connectUnitLayer(attempt=0){
  const map=osMapInstance;
  if(!map?.getLayer('os-wmu-fill')){
@@ -343,6 +385,7 @@ function connectUnitLayer(attempt=0){
  }
  if(map.__pvConnected)return;
  map.__pvConnected=true;
+ map.on('style.load',()=>setTimeout(updateContextMap,150));updateContextMap();
  map.on('click',event=>{
   if(!osWMUInteractionActive()||!map.getLayer('os-wmu-fill'))return;
   const hit=map.queryRenderedFeatures(event.point,{layers:['os-wmu-fill']})[0]?.properties;
@@ -353,7 +396,7 @@ function connectUnitLayer(attempt=0){
   const match=BC_OS_DATA.some(r=>r.species===s.sp&&units(r).includes(mu)&&
    !window.osGOSRowQualityIssue?.(r)&&(!s.cls||r.class===s.cls)&&(!s.opp||osOpportunityKey(r)===s.opp)&&
    (!osSelMonth||osRowInMonth(r,osSelMonth))&&(!osSelMethod||osMethodMatches(r,osSelMethod)));
-  if(match)selectWMU(mu);
+  if(match||referenceUnits({...s,wmu:''}).includes(mu))selectWMU(mu);
  });
 }
 function boot(){
@@ -373,9 +416,9 @@ function boot(){
    if(osSelectedWMU)osSelectedRegions.add(A.regionForMU(m));
    else for(const k of (p.get('regions')||'').split(','))if(Object.hasOwn(regions,k))osSelectedRegions.add(k);
    osSyncSelectedRegionVar();
-   osSelSpecies=BC_OS_DATA.some(r=>r.species===sp)?sp:'';
+   osSelSpecies=hasSpecies(sp)?sp:'';
    osSelMonth=/^([1-9]|1[012])$/.test(p.get('month'))?p.get('month'):'';
-   osSelClass=BC_OS_DATA.some(r=>r.species===sp&&r.class===p.get('class'))?p.get('class'):'';
+   osSelClass=(BC_OS_DATA.some(r=>r.species===sp&&r.class===p.get('class'))||appendix.some(r=>r.species===sp&&r.cls===p.get('class')))?p.get('class'):'';
    osSelectedOpportunity=BC_OS_DATA.some(r=>r.species===sp&&osOpportunityKey(r)===p.get('opportunity'))?p.get('opportunity'):'';
   }
   refresh();

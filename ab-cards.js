@@ -770,10 +770,17 @@ function renderAbProfileBanner() {
  const codes={'antelope archery':10,'non trophy antelope':11,'trophy antelope':12,'antlered mule deer':13,'antlerless mule deer':14,'antlered white tailed deer':15,'antlerless white tailed deer':16,'camp wainwright deer':17,'antlered elk':18,'antlerless elk':19,'wmu 300 elk':21,'antlerless moose':27,'calf moose':28,'non trophy sheep':29,'wmu 410 trophy sheep':30,'nr trophy sheep':31,'wild turkey':32,'antlered moose':33,'wmu 437 trophy sheep':34,'mountain goat':35,'goat':35,'wmu 408 trophy sheep':36,'wmu 444/446 trophy sheep':37,'wmu 438 trophy sheep':38,'wmu 212 antlerless elk':40,'either sex elk':41};
  const category=s=>codes[String(s||'').toLowerCase().replace(/-/g,' ').replace(/\s+draw$/,'').replace(/\s+/g,' ').trim()];
  const root='/ab-hunt-zones/';
- let indexPromise=null, active=null, sequence=0, serial=0;
+ let indexPromise=null, active=null, sequence=0, serial=0, officialByArea=new Map();
  const byPanel=new WeakMap();
  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
- function index(){return indexPromise||(indexPromise=fetch(root+'index.json').then(r=>{if(!r.ok)throw Error('Boundary index unavailable');return r.json()}).then(x=>{if(x.metadata?.edition!==2026||!x.choices)throw Error('Unreviewed boundary dataset');return x}).catch(e=>{indexPromise=null;throw e}))}
+ function index(){return indexPromise||(indexPromise=fetch(root+'index.json').then(r=>{if(!r.ok)throw Error('Boundary index unavailable');return r.json()}).then(x=>{if(x.metadata?.edition!==2026||!x.choices)throw Error('Unreviewed boundary dataset');
+   const byArea=new Map();
+   for(const entry of Object.values(x.choices)){const sp=officialSpecies(entry.licence);if(!sp)continue;for(const area of entry.areas||[]){const k=String(area);if(!byArea.has(k))byArea.set(k,new Set());byArea.get(k).add(sp)}}
+   officialByArea=byArea;return x;
+ }).catch(e=>{indexPromise=null;throw e}))}
+ function officialSpecies(name){return /elk/i.test(name)?'Elk':/moose/i.test(name)?'Moose':/mule deer/i.test(name)?'Mule Deer':/white.tail|wainwright/i.test(name)?'White-tailed Deer':/sheep/i.test(name)?'Sheep':/goat/i.test(name)?'Goat':/antelope/i.test(name)?'Antelope':/bison/i.test(name)?'Bison':/turkey/i.test(name)?'Wild Turkey':/deer/i.test(name)?'Mule Deer':''}
+ window.HSABOfficialCatalogue={ensure:index,matches:(id,species='')=>{const set=officialByArea.get(String(id));return !!set?.size&&(!species||set.has(species))},species:officialSpecies};
+
  function historyFor(c){if(c.latestChoices?.length)return c.latestChoices;return buildABCards().find(x=>x.species===c.species&&x.draw===c.draw&&x.wmu===c.wmu)?.latestChoices||[]}
  function observed(y,p){const row=y?.points.find(v=>v.pointBalance===p&&v.totalApplicants>0);return row?{pct:100*row.drawApplicants/row.totalApplicants,...row}:null}
  function visible(el){return el.isConnected&&el.getClientRects().length>0&&el.offsetWidth>0}
@@ -1027,27 +1034,34 @@ function renderAbProfileBanner() {
    if(typeof fullMapShowResults!=='function'||typeof fullMapHideResults!=='function'||typeof fullMapSetProvince!=='function')return;
    if(window.__hsABMainMapChoices)return;window.__hsABMainMapChoices=true;
    const SOURCE='hs-ab-official-choice',FILL=SOURCE+'-fill',LINE=SOURCE+'-line';
-   let selected=null,version=0,control=null,selector=null,status=null,open=null;
+   let selected=null,version=0,control=null,selector=null,status=null,open=null,catalogue=null,cataloguePending=false;
    function removeOverlay(){
      ++version;const old=selected;selected=null;
      if(!old?.map)return;
      try{old.map.off('style.load',old.restore);old.map.off('idle',old.restore);if(old.map.getLayer(LINE))old.map.removeLayer(LINE);if(old.map.getLayer(FILL))old.map.removeLayer(FILL);if(old.map.getSource(SOURCE))old.map.removeSource(SOURCE)}catch(e){}
    }
-   function reset(){removeOverlay();if(selector)selector.value='';if(status)status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';if(open)open.hidden=true}
+   function reset(){removeOverlay();if(selector)selector.value='';if(status)status.textContent='Choose a draw choice. Official boundaries and historical records are listed separately when unmatched.';if(open)open.hidden=true}
    function clear(){reset();control?.remove();control=selector=status=open=null}
    function candidates(){
      if(fullMapProvince!=='AB'||!fullMapSelRegions.size)return [];
      const regions=[...fullMapSelRegions],result=new Map();
      for(const c of buildABCards()){
        if(!c||!regions.some(id=>abCardMatchesWMU(c,id))||!_fullMapDrawMatchesSpeciesName(c.species))continue;
-       const code=category(c.draw);if(!code)continue;
+       const code=category(c.draw);
        for(const ch of historyFor(c)){
-         const key=code+'-'+ch.choice;
+         const key=(code||'unmapped-'+String(c.draw).toLowerCase())+'-'+ch.choice;
          // The same geometry may appear in multiple WMU groups. Keep a card
          // whose research is already unlocked when one exists.
          if(!result.has(key)||window.HSResearchPreview?.locked('AB',result.get(key).card)&&!window.HSResearchPreview?.locked('AB',c))
-           result.set(key,{key,code,choice:ch.choice,card:c,label:(c.draw||c.species).replace(/ Draw$/i,'')+' · '+ch.choice+' · WMU '+c.wmu});
+           result.set(key,{key,code,choice:ch.choice,card:c,label:(c.draw||c.species).replace(/ Draw$/i,'')+' · '+ch.choice+' · WMU '+c.wmu+(!code?' · Boundary not supplied':catalogue&&!catalogue.choices[key]?' · No current boundary':'')});
        }
+     }
+     // Discover official-only choices even when their latest historical record is absent.
+     for(const [key,entry] of Object.entries(catalogue?.choices||{})){
+       if(result.has(key)||!entry.areas?.some(id=>regions.includes(String(id))))continue;
+       const name=entry.licence||'',species=window.HSABOfficialCatalogue?.species(name);
+       if(!species||!_fullMapDrawMatchesSpeciesName(species))continue;
+       result.set(key,{key,code:entry.drawCode,choice:entry.drawChoice,card:null,label:name.replace(/ Special Licence Draw$/i,'')+' · '+entry.drawChoice+' · Official boundary only'});
      }
      return [...result.values()].sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}));
    }
@@ -1062,11 +1076,12 @@ function renderAbProfileBanner() {
    }
    async function choose(item){
      removeOverlay();if(open)open.hidden=true;
-     if(!item){status.textContent='Select a historical draw choice to show its matching official 2026 boundary.';return}
-     if(window.HSResearchPreview?.locked('AB',item.card)){
+     if(!item){status.textContent='Choose a draw choice. Official boundaries and historical records are listed separately when unmatched.';return}
+     if(item.card&&window.HSResearchPreview?.locked('AB',item.card)){
        status.textContent='Unlock this hunt’s research to view its official boundary.';open.hidden=false;
        open.onclick=()=>openABDrawDetailFromMap(item.card.draw,item.card.wmu);return;
      }
+     if(!item.code){status.textContent='Official digital boundary not supplied for this licence; consult current official regulations. No substitute polygon is shown.';return}
      const request=version,map=fullMapInstance;if(!map){status.textContent='Map is not ready. Select again after it loads.';return}status.textContent='Loading official 2026 boundary…';
      try{
        const catalog=await index(),entry=catalog.choices[item.key];
@@ -1078,18 +1093,20 @@ function renderAbProfileBanner() {
        if(!geo.features?.length||geo.features.some(f=>f.properties?.drawCode!==item.code||f.properties?.drawChoice!==item.choice||!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw Error('Boundary identity mismatch');
        const record={...item,map,entry,geo,restore:null,needsFit:true};record.restore=()=>{try{if(record.needsFit||!map.getSource(SOURCE))paint(record,false)}catch(e){if(selected===record&&status)status.textContent='Boundary could not be restored on this basemap.'}};
        selected=record;map.on('style.load',record.restore);map.on('idle',record.restore);paint(record,true);
-       status.textContent='Official 2026 boundary · '+entry.areas.join(', ')+' · Check current regulations and access.';
+       status.textContent='Official 2026 boundary · '+entry.areas.join(', ')+' · '+(item.card?'':'Historical draw statistics unavailable · ')+'Check current regulations and access.';
      }catch(e){if(request===version&&status){removeOverlay();status.textContent='Boundary unavailable. Select again to retry.'}}
    }
    function refresh(){
      if(fullMapProvince!=='AB'||!fullMapSelRegions.size){clear();return}
      const grid=document.getElementById('fullMapResultsGrid');if(!grid)return;
-     const items=candidates();if(!items.length){clear();return}
+     const items=candidates();
+     if(!catalogue&&!cataloguePending){cataloguePending=true;index().then(value=>{catalogue=value;cataloguePending=false;if(fullMapProvince==='AB'){if(typeof fullMapRefreshStyles==='function')fullMapRefreshStyles();refresh()}}).catch(()=>{cataloguePending=false})}
+     if(!items.length){clear();return}
      const prior=selector?.value||'';
      if(!control||!control.isConnected){
        control=node('section',null,'hs-ab-research hs-ab-main-choices');control.style.cssText='padding:8px 12px;margin:0;border-bottom:1px solid var(--border);flex-shrink:0';
        const label=node('label','Official hunt zone · 2026');label.style.margin='0';selector=node('select');selector.setAttribute('aria-label','Alberta official hunt zone');label.append(selector);control.append(label);
-       status=node('p','Select a historical draw choice to show its matching official 2026 boundary.');status.setAttribute('role','status');status.style.margin='4px 0';control.append(status);
+       status=node('p','Choose a draw choice. Official boundaries and historical records are listed separately when unmatched.');status.setAttribute('role','status');status.style.margin='4px 0';control.append(status);
        open=button('Open hunt research');open.hidden=true;control.append(open);grid.before(control);
      }
      selector.replaceChildren(node('option','Choose draw choice'));selector.firstChild.value='';

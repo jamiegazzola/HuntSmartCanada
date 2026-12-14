@@ -110,7 +110,7 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
   base.el('hs-harvest-period').value='1989';base.el('hs-harvest-period').change();
   await flush();
   const oldLayer=base.layers.at(-1);
-  assert(oldLayer!==m && oldLayer?.fc?.features?.length===225,'1989 mule deer WMU geometry visible');
+  assert(oldLayer===m && oldLayer.map && oldLayer?.fc?.features?.length===225,'1989 reuses the visible 225-WMU geometry');
   oldLayer.listener({feature:{getProperty:()=> '3-27'},latLng:{}});
   assert(base.el('hs-wmu-meta').textContent.includes('1989'),'Historical year labelled in WMU card');
   assert(base.el('hs-wmu-caveats').textContent.includes('current WMU shapes'),
@@ -190,7 +190,8 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
   assert.equal(sparseCoast.style({getProperty:()=> '1-5'}).fillColor,'#879bb2',
     'Roosevelt 1-5 documented kills must remain visible with an insufficient success sample');
   sparseCoast.listener({feature:{getProperty:()=> '1-5'},latLng:{}});
-  assert.equal(base.el('hs-wmu-rate').textContent,'—','No success probability from small sample');
+  assert.equal(base.el('hs-wmu-rate').textContent,'81.8%','Valid annual ratio remains visible in the sidebar');
+  assert(base.el('hs-wmu-caveats').textContent.includes('Map shading is muted'),'Small sample must retain the map shading caveat');
   assert(base.el('hs-wmu-recorded').textContent.startsWith('27 inspected Roosevelt elk hunter kills'),
     'Roosevelt 1-5 documented harvest still visible');
   assert.equal(sparseCoast.style({getProperty:()=> '1-5'}).clickable,true);
@@ -238,14 +239,14 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
   base.setSpecies('wood_bison');await flush();
   assert.equal(base.api.isEnabled(),false,'Ambiguous bison hunt areas must not produce WMU rates');
   assert.equal(base.el('hs-harvest-toggle').disabled,true);
-  assert.equal(base.el('hs-harvest-toggle').textContent,'Success unavailable');
+  assert.equal(base.el('hs-harvest-toggle').textContent,'Harvest unavailable');
   assert(base.el('hs-harvest-detail').textContent.includes('cross WMUs'));
   base.el('hs-harvest-toggle').click();await flush();
   assert.equal(base.api.isEnabled(),false);
   base.setSpecies('black_bear');await flush();
   assert.equal(base.el('hs-harvest-toggle').disabled,false);
   base.el('hs-harvest-toggle').click();await flush();
-  assert.equal(base.el('hs-harvest-toggle').textContent,'Success');
+  assert.equal(base.el('hs-harvest-toggle').textContent,'Harvest');
   assert(base.el('hs-harvest-detail').textContent.includes('resident harvest estimates'));
   base.setProvince('ab');
   assert.equal(base.api.isEnabled(),false);

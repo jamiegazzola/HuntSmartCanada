@@ -85,15 +85,16 @@ async function testMainMapChoice(){
    on:(event,fn)=>handlers.set(event,fn),off:(event,fn)=>{if(handlers.get(event)===fn)handlers.delete(event)},
    fitBounds(){this.fitCount++}
  };
- const env={grid,map,elk,index,shape,requests,locked:true,Element};
+ const officialShape=JSON.parse(fs.readFileSync("ab-hunt-zones/19-111.geojson","utf8"));
+ const env={grid,map,elk,index,shape,officialShape,requests,locked:true,Element};
  const setup=new Function('env',`
-  const {grid,map,elk,index:catalog,shape,requests,Element}=env;
-  const window={HSResearchPreview:{locked:()=>env.locked}};
+  const {grid,map,elk,index:catalog,shape,officialShape,requests,Element}=env;
+  const window={HSResearchPreview:{locked:()=>env.locked},HSABOfficialCatalogue:{species:name=>/elk/i.test(name)?"Elk":""}};
   const document={getElementById:()=>grid};
   const node=(...a)=>new Element(...a),button=t=>node('button',t);
   const category=()=>18,historyFor=c=>c.latestChoices,root='/ab-hunt-zones/';
   const index=async()=>catalog;
-  const fetch=async url=>{requests.push(url);return {ok:true,json:async()=>shape}};
+  const fetch=async url=>{requests.push(url);return {ok:true,json:async()=>url.includes("19-111")?officialShape:shape}};
   let fullMapProvince='AB',fullMapInstance=map,fullMapSelRegions=new Set(['509']);
   function buildABCards(){return [elk]}
   function abCardMatchesWMU(c,id){return c.wmu===id}
@@ -104,7 +105,7 @@ async function testMainMapChoice(){
   function fullMapSetProvince(p){fullMapProvince=p}
   `+source.slice(marker,end)+`
   initABMainMapChoices();
-  return {show:()=>fullMapShowResults(),hide:()=>fullMapHideResults(),province:p=>fullMapSetProvince(p)};
+  return {show:()=>fullMapShowResults(),hide:()=>fullMapHideResults(),province:p=>fullMapSetProvince(p),selectArea:id=>{fullMapSelRegions=new Set([id]);fullMapShowResults()}};
  `);
  const api=setup(env);api.show();
  const panel=grid.previous,selector=panel.children[0].children[0],status=panel.children[1],open=panel.children[2];
@@ -123,6 +124,11 @@ async function testMainMapChoice(){
  selector.value='';await selector.onchange();
  assert.equal(sources.size,0);assert.equal(layers.size,0);
  selector.value='18-509';await selector.onchange();
+ api.selectArea('624');await Promise.resolve();
+ assert(selector.children.some(x=>x.value==='19-111'));assert(selector.children.some(x=>x.value==='19-117'));
+ env.locked=true;selector.value='19-111';await selector.onchange();
+ assert.equal(sources.get('hs-ab-official-choice').data.features[0].properties.drawChoice,'111');
+ assert.match(status.textContent,/Historical draw statistics unavailable/);
  api.province('BC');assert.equal(sources.size,0);assert.equal(handlers.size,0);assert.equal(panel.isConnected,false);
  console.log('PASS: Alberta main map exact boundary, credit gate, basemap restore and province cleanup');
 }

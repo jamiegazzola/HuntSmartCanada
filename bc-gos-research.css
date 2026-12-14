@@ -281,3 +281,10 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
  :is(#hsLehHistory,#gosPrototype) .hs-trophy-smart-range button,
  :is(#hsLehHistory,#gosPrototype) .hs-research-inline-controls select{min-height:44px!important}
 }
+
+#gosPrototype .pv-reference{border-color:#95783c}
+#gosPrototype .pv-reference .pv-ref{padding:12px}
+#gosPrototype .pv-ref-status{display:block;color:#e3b65f;font-size:11px;margin-top:4px}
+#gosPrototype .pv-reference-unit{border:1px dashed #e3b65f;color:#e3b65f}
+
+#bcOpenSeasonsPage .hs-gos-context-key{display:inline-block;width:14px;height:9px;border:1px dashed #e3b65f;background:none;vertical-align:middle}

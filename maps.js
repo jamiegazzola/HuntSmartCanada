@@ -823,6 +823,9 @@ function watchHuntMapStartup(map, statusId, layerId, isCurrent, reset) {
 
 function fullMapInit() {
   const province = fullMapProvince;
+  if(province==='AB'&&window.HSABOfficialCatalogue&&!fullMapInstance){
+    window.HSABOfficialCatalogue.ensure().then(()=>{if(fullMapProvince==='AB'){fullMapBuildSelectors();fullMapRefreshStyles();if(fullMapSelRegions.size)fullMapShowResults()}}).catch(e=>console.warn('Official Alberta boundaries unavailable',e));
+  }
   if (fullMapInstance && fullMapInitialized[province]) {
     fullMapInstance.resize();
     return;
@@ -1084,7 +1087,7 @@ function _fullMapInitAB() {
     const allCards = buildABCards().filter(c => c !== null);
     AB_WMU_GEOJSON.features.forEach((feat, i) => {
       const id = String(feat.properties.WMUNIT_NUM || '');
-      const hasDraws = allCards.some(c => abCardMatchesWMU(c, id));
+      const hasDraws = allCards.some(c => abCardMatchesWMU(c, id))||!!window.HSABOfficialCatalogue?.matches(id);
       const matchesSpecies = _fullMapUnitMatchesSpecies(id);
       map.setFeatureState({ source: _SRC_WMU, id: i }, { hasDraws, matchesSpecies, selected: false, hovered: false });
     });
@@ -1110,7 +1113,7 @@ function _fullMapInitAB() {
     map.on('click', _LYR_WMU_FILL, e => {
       const id = String(e.features[0].properties.WMUNIT_NUM || '');
       const allCards = buildABCards().filter(c => c !== null);
-      if (!allCards.some(c => abCardMatchesWMU(c, id))) return;
+      if (!allCards.some(c => abCardMatchesWMU(c, id))&&!window.HSABOfficialCatalogue?.matches(id)) return;
       _fullMapToggleRegion(id, e.features[0].id);
     });
 
@@ -1649,6 +1652,7 @@ function _fullMapUnitMatchesSpecies(id) {
     if (typeof DATA === 'undefined') return false;
     return DATA.some(r => bcMUMatchesPolygon(r.MU, id) && _fullMapRowMatchesBC(r));
   }
+  if(window.HSABOfficialCatalogue?.matches(id,fullMapSelectedSpecies))return true;
   if (typeof AB_DATA === 'undefined' || !AB_DATA.length || typeof buildABCards !== 'function') return false;
   const cards = buildABCards().filter(Boolean);
   if (!fullMapSelectedSpecies) return cards.some(c => abCardMatchesWMU(c, id));
@@ -1677,7 +1681,7 @@ function _fullMapAllWMUs() {
   }
   if (typeof AB_WMU_GEOJSON === 'undefined') return [];
   const cards = (typeof AB_DATA !== 'undefined' && AB_DATA.length && typeof buildABCards === 'function') ? buildABCards().filter(Boolean) : [];
-  return AB_WMU_GEOJSON.features.map(f => String(f.properties.WMUNIT_NUM || '')).filter(id => id && (!cards.length || cards.some(c => abCardMatchesWMU(c, id)))).sort((a,b)=>parseInt(a)-parseInt(b));
+  return AB_WMU_GEOJSON.features.map(f => String(f.properties.WMUNIT_NUM || '')).filter(id => id && (!cards.length || cards.some(c => abCardMatchesWMU(c, id)) || window.HSABOfficialCatalogue?.matches(id))).sort((a,b)=>parseInt(a)-parseInt(b));
 }
 function fullMapBuildSelectors() {
   const speciesSel = document.getElementById('fullMapSpeciesSelect');
@@ -1796,11 +1800,13 @@ function fullMapLocateUser() {
 function fullMapRefreshStyles() {
   if (!fullMapInstance || !fullMapInstance.getSource(_SRC_WMU)) return;
   const geojson = fullMapProvince === 'BC' ? (bcWmuGeoJSON || BC_WMU_GEOJSON) : AB_WMU_GEOJSON;
+  const abCards=fullMapProvince==='AB'?buildABCards().filter(Boolean):[];
   geojson.features.forEach((feat, i) => {
     const id = fullMapProvince === 'BC' ? (feat.properties.wmu_id||'') : String(feat.properties.WMUNIT_NUM||'');
     fullMapInstance.setFeatureState({ source: _SRC_WMU, id: i }, {
       selected: fullMapProvince==='BC'?[...fullMapSelRegions].some(mu=>bcMUMatchesPolygon(mu,id)):fullMapSelRegions.has(id),
-      matchesSpecies: _fullMapUnitMatchesSpecies(id)
+      matchesSpecies: _fullMapUnitMatchesSpecies(id),
+      ...(fullMapProvince==='AB'?{hasDraws:!!window.HSABOfficialCatalogue?.matches(id)||abCards.some(c=>abCardMatchesWMU(c,id))}:{})
     });
   });
   _contextLEHRefreshPaint();
@@ -1875,7 +1881,7 @@ function _reAddWMULayers() {
     const id = fullMapProvince === 'BC' ? (feat.properties.wmu_id||'') : String(feat.properties.WMUNIT_NUM||'');
     const hasDraws = fullMapProvince === 'BC'
       ? DATA.some(r => bcMUMatchesPolygon(r.MU, id))
-      : (() => { const c = buildABCards().filter(x=>x); return c.some(x => abCardMatchesWMU(x,id)); })();
+      : (() => { const c = buildABCards().filter(x=>x); return c.some(x => abCardMatchesWMU(x,id))||!!window.HSABOfficialCatalogue?.matches(id); })();
     const matchesSpecies = _fullMapUnitMatchesSpecies(id);
     fullMapInstance.setFeatureState({ source: _SRC_WMU, id: i }, { hasDraws, matchesSpecies, selected: fullMapSelRegions.has(id), hovered: false });
   });
@@ -2357,7 +2363,7 @@ function fullMapShowResults() {
     if(grid._hsScopeKey!==scopeKey){grid._hsScopeKey=scopeKey;grid._hsLimit=pageSize;}
     const cap=fullMapProvince==='BC'?grid._hsLimit:cards.length;
     grid.innerHTML = cards.length === 0
-      ? '<div class="fm-no-results">'+(fullMapProvince==='BC'&&!regions.length&&!fullMapResearchRegion&&!fullMapSelectedSpecies?'Choose a region or species to explore draws.':'No draws found for this selection.')+'</div>'
+      ? '<div class="fm-no-results">'+(fullMapProvince==='BC'&&!regions.length&&!fullMapResearchRegion&&!fullMapSelectedSpecies?'Choose a region or species to explore draws.':(fullMapProvince==='AB'&&regions.some(id=>window.HSABOfficialCatalogue?.matches(id,fullMapSelectedSpecies))?'No historical draw statistics for this selection. See the official hunt-zone selector above.':'No draws found for this selection.'))+'</div>'
       : (cards.slice(0,cap).some(c=>c.presentation?.priorClass)?'<div class="hs-prior-note">* Animal class changed. Prior-class odds are excluded from rankings.</div>':'') + '<div class="fm-comparison-heading" hidden aria-hidden="true"><span>Hunt / Zone</span><span>Odds</span><span>Success</span></div>' + cards.slice(0,cap).map(c => {
           const cls = c.presentation&&c.presentation.state!=='established'?'hs-bc-state-'+c.presentation.state : c.isNew ? 'new' : (fullMapProvince==='BC' ? ((c.odds||0)>=5?'green':(c.odds||0)>=1?'yellow':'red') : ((c.odds||0)>=20?'green':(c.odds||0)>=5?'yellow':'red'));
           const oddsStr = c._type==='BC' ? c.presentation.title : c.isNew ? 'NEW' : (c.odds!=null ? (((c.odds > 0 && c.odds.toFixed(1)==='0.0') ? c.odds.toFixed(2) : (c.odds>=10?Math.round(c.odds):c.odds.toFixed(1))) + '%') : 'No data');

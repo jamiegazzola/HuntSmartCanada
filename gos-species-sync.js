@@ -50,7 +50,7 @@
       if (typeof BC_OS_DATA !== 'undefined' && Array.isArray(BC_OS_DATA)) rows = BC_OS_DATA;
     } catch (_) {}
     var seen = new Set();
-    rows.forEach(function (row) {
+    rows.concat(typeof HS_GOS_REFERENCE_ROWS!=='undefined'?HS_GOS_REFERENCE_ROWS:[]).forEach(function (row) {
       var species = clean(row && row.species);
       if (species) seen.add(species);
     });

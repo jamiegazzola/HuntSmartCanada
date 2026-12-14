@@ -31,3 +31,23 @@ assert(!raw.some(r=>r.region===4&&['4.1','7.1'].includes(r.source_item)),'Cranbr
 assert(!raw.some(r=>r.region===2&&r.source_item==='6.1'),'2-11 partial zone must not be promoted');
 assert(d.unmapped.some(r=>r.item==='13.1'&&r.region===7),'Unmapped bison law must remain in source appendix');
 console.log('PASS current GOS source, all regions, class and exact full-unit constraints');
+
+// Every excluded schedule/candidate must remain discoverable independently of whole-WMU data.
+const refs=JSON.parse(source.match(/const HS_GOS_REFERENCE_ROWS = (\[[\s\S]*?\]);/)[1]);
+assert.equal(refs.length,d.unmapped.length);
+for(let i=0;i<refs.length;i++){
+ const r=refs[i],u=d.unmapped[i],v=u.source;
+ assert(r.species&&r.cls&&r.units.length&&r.season&&r.text&&r.kind);
+ assert.equal(r.id,String(i+1));assert.equal(r.item,u.item??null);
+ assert.equal(r.text,v.source_units||v.units);assert.equal(r.season,v.season||v.dates.join(' – '));
+ assert(r.units.every(m=>region(m)&&String(region(m)).startsWith(String(u.region))));
+}
+const sheepRef=refs.find(r=>r.region==='3'&&r.item==='13');assert.deepEqual(sheepRef.units,['3-17']);assert.equal(sheepRef.species,'Bighorn Mountain Sheep');assert.equal(sheepRef.kind,'partial');assert(sheepRef.mapUrl.includes('gos_s_3-17c.pdf'));
+assert.deepEqual(refs.find(r=>r.species==='Bison').units,['7-42','7-57','7-58']);
+const browser=fs.readFileSync('bc-gos-research.js','utf8');
+assert(browser.includes('...appendix.map(r=>r.species)'));assert(browser.includes('...whole,...context'));assert(browser.includes("'line-dasharray':[2,2]"));assert(browser.includes('Exact legal boundary not verified'));
+const referenceStart=browser.indexOf('function referenceMonth'),referenceEnd=browser.indexOf('function exceptions');
+const {referenceUnits,matchingReferences}=new Function('appendix','A','choices','osSelMethod','osSelMonth','osRowInMonth',browser.slice(referenceStart,referenceEnd)+';return {referenceUnits,matchingReferences}')(refs,{regionForMU:region},x=>[...new Set(x)],'', '',()=>true);
+const state={sp:'Bighorn Mountain Sheep',regs:['3'],wmu:'',cls:'',opp:''};assert.deepEqual(referenceUnits(state),['3-17']);assert.equal(matchingReferences({...state,wmu:'3-17'}).length,1);assert.equal(matchingReferences({...state,wmu:'3-31'}).length,0);
+assert.deepEqual(referenceUnits({...state,sp:'Bison',regs:[]}),['7-42','7-57','7-58']);
+console.log('PASS all 32 omitted GOS records retained, partial 3-17 and Bison discovery, source provenance and distinct context styling');
