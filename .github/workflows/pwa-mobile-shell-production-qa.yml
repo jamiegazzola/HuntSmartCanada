@@ -34,7 +34,7 @@ jobs:
       - name: Verify production PWA shell and map viewport
         env:
           URL: https://huntsmartcanada.ca/
-          EXPECTED_PWA_VERSION: 2026-12-13-pwa-v4
+          EXPECTED_PWA_VERSION: 2026-12-13-pwa-v5
         run: |
           node <<'NODE'
           const { chromium } = require('playwright');
@@ -94,6 +94,7 @@ jobs:
               appleStatus: document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.content,
               manifestHref: document.querySelector('link[rel="manifest"]')?.getAttribute('href'),
               touchIcon: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'),
+              favicon16: document.querySelector('link[rel="icon"][sizes="16x16"]')?.getAttribute('href'),
               favicon: document.querySelector('link[rel="icon"][sizes="32x32"]')?.getAttribute('href')
             }));
             assert(head.appleCapable === 'yes', `apple standalone meta missing: ${JSON.stringify(head)}`);
@@ -101,8 +102,9 @@ jobs:
             assert(head.manifestHref === '/site.webmanifest', `manifest link wrong: ${JSON.stringify(head)}`);
             assert(head.touchIcon === '/app-icons/huntsmart-v1-180.png', `touch icon wrong: ${JSON.stringify(head)}`);
 
-            assert(head.favicon === '/app-icons/huntsmart-v1-32.png', 'browser favicon missing');
-            for (const icon of [...manifest.data.icons, { src: head.touchIcon, sizes: '180x180' }, { src: head.favicon, sizes: '32x32' }]) {
+            assert(head.favicon16 === '/app-icons/hs-v2-16.png', '16px browser favicon missing');
+            assert(head.favicon === '/app-icons/hs-v2-32.png', 'browser favicon missing');
+            for (const icon of [...manifest.data.icons, { src: head.touchIcon, sizes: '180x180' }, { src: head.favicon16, sizes: '16x16' }, { src: head.favicon, sizes: '32x32' }]) {
               const asset = await page.evaluate(async (url) => {
                 const response = await fetch(url, { cache: 'no-store' });
                 const bitmap = await createImageBitmap(await response.blob());

@@ -3,7 +3,7 @@
   'use strict';
   if (window.__HUNTSMART_PWA_SHELL__) return;
 
-  var VERSION = '2026-12-13-pwa-v4';
+  var VERSION = '2026-12-13-pwa-v5';
   var mobileMq = window.matchMedia('(max-width: 980px)');
   var standaloneMq = window.matchMedia('(display-mode: standalone)');
   var installPrompt = null;
