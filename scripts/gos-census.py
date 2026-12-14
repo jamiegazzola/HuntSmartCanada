@@ -17,6 +17,7 @@ def download(name,url):
   raw=subprocess.check_output(['curl','-fsSL','--max-time','60','--retry','2',url])
   if name.endswith('.pdf'):
    if not raw.startswith(b'%PDF'):raise ValueError(url)
+  elif name.endswith('.json'):json.loads(raw)
   elif b'Hunting Regulation' not in raw:raise ValueError(url)
   temp=p.with_suffix('.part');temp.write_bytes(raw);temp.replace(p)
  return p.read_bytes()
@@ -102,8 +103,10 @@ for r in data['rows']:
   pairs[r['species'],u].append(r)
 for (sp,u),rr in sorted(pairs.items()):
  add('WMU context',sp+'@'+u,sp+' · '+u,'Context' if u in wmus else 'Review',' | '.join(r['class']+' · '+r['season_text']+' · '+r['weapon_type']+' · '+r['source_units'] for r in rr),rr[0]['source_synopsis'],str(rr[0]['source_region']),u,sp)
+from gos_workload import reconcile
+workload=reconcile(root,rows,law,zones,download)
 assert len({(r['group'],r['key']) for r in rows})==len(rows)
-output={'edition':data['edition'],'consolidation':re.search(r'current to ([^.]+)',plain(law))[1],'sources':sources,'rows':rows}
+output={'workload':workload,'edition':data['edition'],'consolidation':re.search(r'current to ([^.]+)',plain(law))[1],'sources':sources,'rows':rows}
 dest=root/'census.json'
 if dest.exists():
  def byid(o):return {r['group']+' / '+r['key']:r for r in o['rows']}

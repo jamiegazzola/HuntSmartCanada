@@ -49,3 +49,11 @@ To regenerate, populate the cached regional PDFs using the census and run script
 - H12 supplies approximate agricultural exclusions for 7-21 and 7-46, and the shared 7-20 deer estimate. Check eligibility separately for youth and class-specific rows.
 - F2 failed the 6-9 unit fit. Keep the source link until correct geography is available. No LEH substitution.
 - The regional source list joins explicit MU mentions in diagram captions. It includes materials for other species and cannot establish access, current closures or any open season.
+
+### Counting boundary work
+
+The local dashboard at /gos-coverage/ groups synopsis map IDs, Schedule 9 titles and selected regulation paragraphs using review-links.json. Each map ID stays visible, including cross-references. Unmatched titles and written areas receive separate review items. Search Legal text by the IDs inside each item to inspect the linked paragraphs. Review these links again when source identifiers change.
+
+One item may require multiple shapes or share a boundary with another item. Preview coverage counts map IDs with existing geometry. LEH candidates need an edition and boundary comparison before reuse. Neither status certifies a boundary.
+
+Section 19 entries are grouped separately by normalized name. A unique registry name match supplies a potential administrative ID only. Check each subsection, date, exception and partial area against the source before using geometry. Never add this list to the map count or treat it as a blanket closure layer.

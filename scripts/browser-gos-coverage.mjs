@@ -16,8 +16,14 @@ for(const width of [1280,390]){
  for(let i=0;i<100&&!await ev("document.querySelector('article')!=null");i++)await sleep(200);
  assert.equal(await ev("document.querySelectorAll('article').length"),25);
  assert(await ev("document.documentElement.scrollWidth<=innerWidth"));
- assert.equal(await ev("el('next').click();document.querySelectorAll('article').length"),6);
- assert.equal(await ev("el('metrics').children[2].click();document.querySelectorAll('article').length"),1);
+ assert.equal(await ev("Array.from(el('metrics').querySelectorAll('b'),n=>n.textContent).join(',')"),'339,11,23,538');
+ assert(await ev("group.value==='Boundary work'&&el('sub').textContent.includes('328 review items')"));
+ for(const [id,n] of [['H12',4],['H25',2]]){
+  assert.equal(await ev(`rows.find(r=>r.group==='Boundary work'&&r.key==='${id}').detail.split('Preview IDs • ')[1].split(' · ')[0].split(', ').length`),n);
+ }
+ assert(await ev("el('metrics').children[3].click();group.value==='Protected lands'&&document.documentElement.scrollWidth<=innerWidth"));
+ assert.equal(await ev("selectGroup('Schedule 9');el('next').click();document.querySelectorAll('article').length"),6);
+ assert.equal(await ev("selectGroup('Season links');status.value='Review';render(0);document.querySelectorAll('article').length"),1);
  assert.equal(await ev("selectGroup('Synopsis maps');q.value='F29';render(0);document.querySelector('summary').innerText.includes('F29')"),true);
  assert(await ev("document.querySelector('summary').click();document.querySelector('details').open&&document.querySelector('article a').href.includes('skeena')"));
  assert(await ev("el('reset').click();selectGroup('WMU context');q.value='3-17';render(0);document.querySelectorAll('article').length>0&&document.documentElement.scrollWidth<=innerWidth"));
