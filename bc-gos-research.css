@@ -307,3 +307,9 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
 #gosPrototype .pv-zone-select:focus-visible{outline:2px solid #a7cfb0;outline-offset:-3px}
 #gosPrototype .pv-zone-card.is-selected{border-color:#78ad87;box-shadow:inset 0 0 0 1px #78ad8740}
 #gosPrototype .pv-zone-source{margin:0 12px 10px}
+
+/* Local GOS context and restricted-area swatches. */
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key{display:inline-block!important;width:16px!important;height:9px!important;background:#8cbd915c!important;border:1px solid #fff!important}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key.unmapped{background:transparent!important}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key{display:inline-block!important;width:16px!important;height:9px!important;background:#236641!important;border:1px solid #c9ae68!important}
+#gosPrototype .pv-zone-card:not(:has(.is-unmapped)):not(:has(.is-closure)) .pv-zone-swatch{background:#236641;border:1px solid #c9ae68}

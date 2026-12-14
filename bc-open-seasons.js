@@ -4891,6 +4891,7 @@ Object.assign(window, {
       if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
     });
     map.on('mouseleave', () => {
+      window.HSGOSClearZoneHover?.(map);
       if (osHoveredWMU !== null) { try { map.setFeatureState({ source: OS_WMU_SRC, id: osHoveredWMU }, { hovered:false }); } catch(err) {} osHoveredWMU = null; }
       if (osHoveredRegion !== null) { try { map.setFeatureState({ source: OS_REGION_SRC, id: osHoveredRegion }, { hovered:false }); } catch(err) {} osHoveredRegion = null; }
       map.getCanvas().style.cursor = '';
