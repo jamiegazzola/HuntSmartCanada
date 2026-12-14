@@ -796,6 +796,7 @@
 
   function showMobileCard() {
     if (!isMobile()) return;
+    if (typeof fullMapProvince!=='undefined'&&fullMapProvince==='BC'&&!fullMapResearchRegion&&!fullMapSelRegions.size) return;
     const d = drawer();
     const body = document.getElementById('fullMapBody');
     if (!d) return;

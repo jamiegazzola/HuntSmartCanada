@@ -17,4 +17,7 @@ leh.fullMapShowResults();assert.equal(hidden,1);assert.equal(lookups,0,'species 
 leh.fullMapResearchRegion='6';leh.fullMapShowResults();assert.equal(lookups,1);
 leh.fullMapResearchRegion='';leh.fullMapSelRegions.add('6-19');leh.fullMapShowResults();assert.equal(lookups,2);
 leh.fullMapSelRegions.clear();leh.fullMapProvince='AB';leh.fullMapShowResults();assert.equal(lookups,3,'AB unchanged');
+const premium=fs.readFileSync('map-premium-shell.js','utf8');
+const mobile=vm.createContext({isMobile:()=>true,fullMapProvince:'BC',fullMapResearchRegion:'',fullMapSelRegions:new Set(),drawer:()=>{throw Error('empty BC mobile drawer must not open')}});
+vm.runInContext(premium.slice(premium.indexOf('function showMobileCard()'),premium.indexOf('function hideMobileCard()')),mobile);mobile.showMobileCard();
 console.log('PASS: geographic sidebar gate, region/WMU context, dismissal, province return, and Alberta isolation');
