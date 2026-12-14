@@ -1,0 +1,73 @@
+{
+  "source": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/statreg/190_84_00_multi",
+  "hash": "9d8bbbf915eb6ef7b8bfe30e8c859d5817cf99b13e64ebe0035d46f5cb426b65",
+  "consolidation": "December 1, 2026",
+  "corrections": "https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates",
+  "updatesHash": "324c679b2abf075979dbae99e75ba5c998968954d9f5b4dce51eea63487c0254",
+  "updatesDate": "August 19, 2026",
+  "partialRows": {
+    "7": {
+      "phrase": "6.1 MULE (Black-tailed) DEER Antlerless Zone A of 2-11 as shown on map '2010 Mule Deer GOS Zone A of 2-11'** Sept. 10 to Sept. 30",
+      "matchCount": 1
+    },
+    "13": {
+      "phrase": "13 MOUNTAIN SHEEP Mature ram only Zone C of 3-17 as shown on map '2022 Mountain Sheep GOS Zone C of 3-17'** Sept. 10 to Oct. 20",
+      "matchCount": 1
+    },
+    "14": {
+      "phrase": "4.1 MULE (Black-tailed) DEER Either sex Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season' Jan. 5 to Jan. 31",
+      "matchCount": 1
+    },
+    "15": {
+      "phrase": "7.1 WHITE-TAILED DEER Either sex Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season' Jan. 5 to Jan. 31",
+      "matchCount": 1
+    },
+    "16": {
+      "phrase": "15 MOUNTAIN GOAT 6-7, 6-17 to 6-19, 6-30, Zone D of 6-20 as shown on map '2010 Mountain Goat GOS Zone D of 6-20, 6-21 to 6-30'** Aug. 1 to Oct. 15",
+      "matchCount": 1
+    },
+    "17": {
+      "phrase": "17 MOUNTAIN GOAT 6-3, Zone A of 6-9, as shown on map '2012 Mountain Goat GOS Zone A of 6-09', 6-11, 6-14 to 6-16** Aug. 1 to Nov. 15",
+      "matchCount": 1
+    },
+    "20": {
+      "phrase": "12 WHITE-TAILED DEER Antlerless 7-2 to 7-18, 7-23 to 7-30, 7-32 to 7-34, 7-37 to 7-41, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20' Oct. 10 to Oct. 31",
+      "matchCount": 1
+    },
+    "21": {
+      "phrase": "12.1 WHITE-TAILED DEER Antlerless 7-2 to 7-5, 7-7 to 7-10, 7-12, 7-13, 7-15, 7-17, 7-32 to 7-34, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'** Nov. 1 to Nov. 30",
+      "matchCount": 1
+    },
+    "22": {
+      "phrase": "13.1 BISON Zone E of 7-42 as shown on map '2020 Bison GOS Zone E of 7-42' and Zone F of 7-57, 7-58 as shown on map '2020 Bison GOS Zone F of 7-57, 7-58' Sept. 1 to Jan. 31",
+      "matchCount": 1
+    },
+    "23": {
+      "phrase": "22 ELK Bulls (3 pt.) 7-49, 7-50 and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42** Aug. 15 to Sept. 9",
+      "matchCount": 1
+    },
+    "24": {
+      "phrase": "23 ELK Bulls (6 pt.) 7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'** Sept. 1 to Oct. 31",
+      "matchCount": 1
+    },
+    "25": {
+      "phrase": "24 ELK Bulls (3 pt.) 7-35, 7-44, 7-45, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', Zone B of 7-43 as described in section 2 (10) of Part 2 Sept. 1 to Oct. 31",
+      "matchCount": 1
+    },
+    "26": {
+      "phrase": "25 ELK Bulls (6 pt.) 7-37, 7-41, 7-57, Zone B of 7-42 as shown on map '2010 Elk GOS Zone B of 7-42' Aug. 15 to Oct. 31",
+      "matchCount": 1
+    },
+    "27": {
+      "phrase": "26 ELK Bulls (6 pt.) 7-48, 7-49, 7-50** and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42 Sept. 10 to Oct. 31",
+      "matchCount": 1
+    },
+    "28": {
+      "phrase": "27.11 ELK Antlerless 7-44, 7-45, 7-49, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', 7-35, Zone B of 7-43 as described in section 2 (10) of Part 2 Sept. 15 to Oct. 15",
+      "matchCount": 1
+    }
+  },
+  "closureClause": true,
+  "pilotUpdateTerms": [],
+  "scope": "Text matching only. Review amendments, footnotes, map edition and schedule scope separately. An empty keyword result cannot rule out regional changes."
+}

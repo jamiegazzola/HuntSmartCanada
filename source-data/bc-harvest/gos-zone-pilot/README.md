@@ -1,0 +1,31 @@
+# BC GOS local geographic pilot
+
+Use the existing localhost server on port 8080. No preview in this directory has legal boundary clearance. Confirm the current regulation, updates, private access and closure maps independently.
+
+## Reading the results
+
+The nine cases use ten geometries. Elk 7-20 has separate inside and outside estimates. Its outside geometry is the WMU difference for that specific reference, with all other constraints still applicable. Elk 7-42 reference 26 has no mapped Zone B. It must never fall back to Zone A. The red Camelsfoot feature represents an exclusion. It does not establish an opening in the rest of the unit.
+
+The four dashed estimates use the original PDF fills. The transformation uses provincial geographical names and a least-squares similarity fit in BC Albers. Coordinates in the control table refer to the published crops at three pixels per PDF point. The final number in each control disambiguates names using rounded easting. The extra points were excluded from fitting but assisted visual review. Errors reflect landmark discrepancies, including generalization and label placement. They are neither confidence bounds nor recommended buffers.
+
+| Map | Largest check discrepancy | Important limitation |
+| --- | ---: | --- |
+| F29 Dawson | 2,940 m | The map spans two units. The 6-20 estimate intersects about 13 square kilometres of LEH B. Obtain the scheduled Zone D map and resolve this overlap. |
+| B20 Pemberton | 1,862 m | The discrepancy is substantial relative to the width of the valley. Verify the 300 m contour and the official agricultural boundary. |
+| H12 Peace | 6,598 m | The agricultural diagram is regional. Its clipped overlap with LEH A has an intersection over union of about 0.886. Obtain the GOS Zone A source before relying on either side. |
+| C21 Camelsfoot | 1,245 m | Reconcile road alignments, stream crossings and written coordinates in Schedule 3 before field use. |
+
+The five earlier previews retain their original status. Independent checks use named Freshwater Atlas streams and do not move a polygon to maximize correspondence. The preferred offsets for the two bison previews were 150 m and 300 m south in a coarse scan. Check independent road or park controls before shifting either outline. Sheep 3-17 still has a draft source. Cranbrook crosses units. Elk 7-42 A closely matches the clipped LEH vector.
+
+## Reproduction
+
+Run at the repository root with Python, NumPy, Shapely 2, pyproj, SciPy and PyMuPDF 1.26.5. The scripts cache provincial inputs under ~/Library/Caches/HuntSmart/gos-sources or GOS_MAPS. Use a fresh cache to review a new edition. If hashes change, recheck the crop, path and controls before changing the manifest.
+
+1. Run python3 scripts/audit-gos-references.py to compare the partial rows with BC Laws. Review the correction page manually as well.
+2. Run python3 scripts/register-gos-diagrams.py without flags to check sources and geometry. Run python3 scripts/verify-gos-paths.py to compare the four paths against the actual PDFs.
+3. Run python3 scripts/register-gos-diagrams.py --write to update zones.json, registration.json and the embedded collection. This retains the five earlier features. The historical extraction script is not a full rebuild.
+4. Run python3 scripts/check-gos-streams.py and node scripts/inventory-gos-boundaries.cjs. Inventory entries are schedule and reference records, not counts of unique polygons. Review mixed clauses before assigning geography. Unmatched records and source exceptions can overlap.
+5. Run node scripts/refresh-local-gos.cjs and node scripts/test-gos-zone-pilot.cjs. Also run test-bc-current-gos.cjs and test-map-sidebar-context.cjs with Node.
+6. Run the three Node browser scripts browser-gos-registration.mjs, browser-gos-layers.mjs and browser-gos-discovery.mjs under scripts sequentially. They use local Chrome and simulated mobile touch. The application stays on port 8080.
+
+For each future boundary, record a stable geometry identifier, legal reference, source edition and hash, applicable units, species, class, eligibility, dates and inclusion or exclusion. Keep uncertain associations out of production. Check independent landmarks across the footprint, shared edges, excluded areas and alternate seasons before promotion.

@@ -313,3 +313,6 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
 #bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key.unmapped{background:transparent!important}
 #bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key{display:inline-block!important;width:16px!important;height:9px!important;background:#236641!important;border:1px solid #c9ae68!important}
 #gosPrototype .pv-zone-card:not(:has(.is-unmapped)):not(:has(.is-closure)) .pv-zone-swatch{background:#236641;border:1px solid #c9ae68}
+#gosPrototype .pv-zone-card .pv-zone-head .pv-zone-swatch.is-estimate,
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.estimate{background:#b98d37!important;border:1px dashed #ffe0a0!important}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.closure{background:#b63d38!important;border:1px dashed #ed7166!important}

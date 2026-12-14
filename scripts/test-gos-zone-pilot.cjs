@@ -6,7 +6,7 @@ const rows=JSON.parse(fs.readFileSync('bc-open-seasons.js','utf8').match(/const 
 assert.equal(cases.length,9);
 for(const c of cases.filter(c=>!c.closure))assert(rows.some(r=>r.kind==='partial'&&r.species===c.species&&r.units.includes(c.wmu)),c.wmu);
 assert.deepEqual(geo,require('../source-data/bc-harvest/gos-zone-pilot/zones.json'));
-assert.equal(geo.features.length,5);assert.deepEqual(geo.features[1].properties.referenceIds,["23","27"]);assert.equal(geo.features[1].properties.boundaryId,"E_7-42A");
+assert.equal(geo.features.length,10);assert.deepEqual(geo.features[1].properties.referenceIds,["23","27"]);assert.equal(geo.features[1].properties.boundaryId,"E_7-42A");
 const f=geo.features[0];assert.equal(f.properties.wmu,'3-17');assert.equal(f.properties.status,'draft-source');assert(f.properties.georefResidualM<5);
 assert(src.includes("['localhost','127.0.0.1'].includes(location.hostname)"));
 assert(src.includes('Hunting boundary not mapped'));
@@ -16,7 +16,7 @@ const sourcePolygons=require('../source-data/bc-harvest/gos-zone-pilot/previews/
 console.log('PASS nine source-backed local pilot cases, draft provenance, no fabricated geometry, local-only scope');
 assert(src.includes('window.HSGOSZoneHover=function(map,event)'));
 assert(src.includes('queryRenderedFeatures(event.point,{layers:[pilotLayer]})'));
-assert(src.includes("+' — GOS zone</b>'"));
+assert(src.includes(" — GOS zone"));
 assert(src.includes('Area restrictions &amp; source'));
 assert(!src.includes('Local GOS area preview ·'));
 assert(fs.readFileSync('bc-open-seasons.js','utf8').includes('if (window.HSGOSZoneHover?.(map,e))'));
@@ -41,3 +41,16 @@ console.log('PASS two-layer context, gold boundary, dynamic legend, opacity and 
 assert(src.includes('if(source)source.open=true'));
 assert(fs.readFileSync('bc-open-seasons.js','utf8').includes('if (window.HSGOSUpdatePilotLegend?.()) return;'));
 console.log('PASS missing-boundary fallback and delayed legend protection');
+
+const report=require('../source-data/bc-harvest/gos-zone-pilot/registration.json');
+assert.equal(Object.keys(report.cases).length,9);
+const findPilot=new Function('pilotGeo',src.slice(src.indexOf('function pilotFeature('),src.indexOf('function pilotSelection('))+'return pilotFeature')(geo);
+for(const f of geo.features){
+ const p=f.properties,s={wmu:p.wmu,sp:p.species};
+ for(const id of p.referenceIds)assert.equal(findPilot(s,{id}),f);
+ assert.equal(findPilot(s,{id:'unrelated'}),null);
+ if(p.status==='diagram-estimate')assert(p.checkM>0);
+}
+assert.equal(findPilot({wmu:'7-42',sp:'Elk'},{id:'26'}),null);
+assert.equal(findPilot({wmu:'3-32',sp:'Bighorn Mountain Sheep'},{id:'closure'}).properties.closure,true);
+console.log('PASS reference-specific selection and exclusion semantics');

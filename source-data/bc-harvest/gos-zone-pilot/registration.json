@@ -1,0 +1,805 @@
+{
+  "crs": 3005,
+  "edition": "2026–28",
+  "controlsSha256": "e9dd69d55c7793d39ee0e9a30a4f6ab0cb24f3f3327b268d068e7ae6f91e8e48",
+  "sourcePathsSha256": "a7b745c59a307e016d7e69827d4fea9588fbc42454dae270a135fe5b82b1cfdb",
+  "cases": {
+    "sheep-3-17": {
+      "file": "sheep-3-17.jpg",
+      "caption": "Map C2",
+      "page": 4,
+      "sourceSha256": "ef2cff7163e81d04cef2bb415d2f9f9373420cdf40099aceb22e7c671ab685e3",
+      "sourcePdf": "syn-3.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "3-17",
+            "species": "Bighorn Mountain Sheep",
+            "zone": "C",
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_s_3-17c.pdf",
+            "sourceSha256": "6ab1c8e7c8c8b3a943c669d072f6ef34be063f795fc1f3cd1360a862146081e4",
+            "status": "draft-source",
+            "areaKm2": 1410.42,
+            "georefResidualM": 0.08,
+            "referenceIds": [
+              "13"
+            ]
+          },
+          "rows": [
+            {
+              "species": "Bighorn Mountain Sheep",
+              "cls": "Mature Bighorn Rams",
+              "units": [
+                "3-17"
+              ],
+              "season": "Sept. 10 to Oct. 20",
+              "method": "Verify restrictions",
+              "text": "Zone C of 3-17 as shown on map '2022 Mountain Sheep GOS Zone C of 3-17'**",
+              "animal": "MOUNTAIN SHEEP Mature ram only",
+              "region": "3",
+              "item": "13",
+              "kind": "partial",
+              "id": "13",
+              "mapUrl": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_s_3-17c.pdf"
+            }
+          ],
+          "areaKm2": 1410.2185221333934,
+          "insideFraction": 0.9866711984807921,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1304198.3884760588,
+            589635.2619017048,
+            1334590.1848891652,
+            662868.3022320159
+          ]
+        }
+      ]
+    },
+    "deer-2-11": {
+      "file": "deer-2-11.jpg",
+      "caption": "Map B20",
+      "page": 5,
+      "sourceSha256": "42881ee4eae625e747a381ae1c5fcb7cd86f34ecb2231369087dde6c5f61a738",
+      "sourcePdf": "syn-2.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "2-11",
+            "species": "Mule Deer (Black-tailed)",
+            "zone": "A",
+            "referenceIds": [
+              "7"
+            ],
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-2-lower-mainland.pdf",
+            "sourceSha256": "42881ee4eae625e747a381ae1c5fcb7cd86f34ecb2231369087dde6c5f61a738",
+            "status": "diagram-estimate",
+            "map": "Map B20",
+            "checkM": 1862,
+            "areaKm2": 84.43,
+            "closure": false
+          },
+          "rows": [
+            {
+              "species": "Mule Deer (Black-tailed)",
+              "cls": "Antlerless",
+              "units": [
+                "2-11"
+              ],
+              "season": "Sept. 10 to Sept. 30",
+              "method": "Verify restrictions",
+              "text": "Zone A of 2-11 as shown on map '2010 Mule Deer GOS Zone A of 2-11'**",
+              "animal": "MULE (Black-tailed) DEER Antlerless",
+              "region": "2",
+              "item": "6.1",
+              "kind": "partial",
+              "id": "7"
+            }
+          ],
+          "areaKm2": 84.45132703900579,
+          "insideFraction": 0.9999999999999943,
+          "components": 2,
+          "holes": 0,
+          "bounds": [
+            1201374.25595514,
+            591690.0022302406,
+            1231156.7371162558,
+            621444.8065467124
+          ]
+        }
+      ],
+      "method": "Least squares similarity, 3x PDF crop pixels to BC Albers. Diagnostic only. Held-out features informed visual review, not a blind test.",
+      "controls": [
+        [
+          "Pemberton Meadows",
+          452,
+          434,
+          1218760
+        ],
+        [
+          "Pemberton",
+          645,
+          742,
+          1227184
+        ],
+        [
+          "Mount Currie",
+          795,
+          764,
+          1233628
+        ]
+      ],
+      "checks": [
+        [
+          "Miller Creek",
+          570,
+          638,
+          1225267
+        ],
+        [
+          "Owl Creek",
+          787,
+          631,
+          1232689
+        ]
+      ],
+      "errorsMetres": {
+        "Pemberton Meadows": 101,
+        "Pemberton": 317,
+        "Mount Currie": 242,
+        "Miller Creek": 1483,
+        "Owl Creek": 1862
+      },
+      "sourceTopology": "Self-intersection[1231023.76941121 592601.276244344]",
+      "rawKm2": 84.42686289259377,
+      "insideFraction": 0.9999812108194724
+    },
+    "goat-6-20": {
+      "file": "goat-6-20.jpg",
+      "caption": "Map F29",
+      "page": 6,
+      "sourceSha256": "d9054460f4318a2b0854a01fa21eaf5a2ecd5ccdd399bf5b80c711cea457dc97",
+      "sourcePdf": "syn-6.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "6-20",
+            "species": "Mountain Goat",
+            "zone": "D",
+            "referenceIds": [
+              "16"
+            ],
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-6-skeena.pdf",
+            "sourceSha256": "d9054460f4318a2b0854a01fa21eaf5a2ecd5ccdd399bf5b80c711cea457dc97",
+            "status": "diagram-estimate",
+            "map": "Map F29",
+            "checkM": 2940,
+            "areaKm2": 3624.94,
+            "closure": false
+          },
+          "rows": [
+            {
+              "species": "Mountain Goat",
+              "cls": "Any",
+              "units": [
+                "6-20"
+              ],
+              "season": "Aug. 1 to Oct. 15",
+              "method": "Verify restrictions",
+              "text": "6-7, 6-17 to 6-19, 6-30, Zone D of 6-20 as shown on map '2010 Mountain Goat GOS Zone D of 6-20, 6-21 to 6-30'**",
+              "animal": "MOUNTAIN GOAT",
+              "region": "6",
+              "item": "15",
+              "kind": "partial",
+              "id": "16"
+            }
+          ],
+          "areaKm2": 3624.9974925537977,
+          "insideFraction": 0.9999999999999922,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            836288.135055402,
+            1345973.4989551676,
+            922017.4732886549,
+            1413751.5665699402
+          ]
+        }
+      ],
+      "method": "Least squares similarity, 3x PDF crop pixels to BC Albers. Diagnostic only. Held-out features informed visual review, not a blind test.",
+      "controls": [
+        [
+          "Dease Lake",
+          110,
+          32,
+          766736
+        ],
+        [
+          "Klappan River",
+          182,
+          200,
+          783442
+        ],
+        [
+          "Pitman River",
+          402,
+          189,
+          851763
+        ],
+        [
+          "Chukachida River",
+          586,
+          294,
+          905251
+        ],
+        [
+          "Mink Creek",
+          393,
+          316,
+          846635
+        ]
+      ],
+      "checks": [
+        [
+          "Cold Fish Lake",
+          352,
+          302,
+          834235
+        ],
+        [
+          "Laslui Lake",
+          528,
+          416,
+          885709
+        ],
+        [
+          "Buckinghorse Creek",
+          391,
+          386,
+          844635
+        ],
+        [
+          "Ross River",
+          492,
+          311,
+          874105
+        ],
+        [
+          "Happy Creek",
+          481,
+          452,
+          871635
+        ]
+      ],
+      "errorsMetres": {
+        "Dease Lake": 1439,
+        "Klappan River": 1328,
+        "Pitman River": 117,
+        "Chukachida River": 1459,
+        "Mink Creek": 1346,
+        "Cold Fish Lake": 1485,
+        "Laslui Lake": 341,
+        "Buckinghorse Creek": 367,
+        "Ross River": 2940,
+        "Happy Creek": 1309
+      },
+      "sourceTopology": "Valid Geometry",
+      "rawKm2": 3819.546566606116,
+      "insideFraction": 0.9490499203589094,
+      "lehConflictKm2": {
+        "A": 0.0,
+        "B": 13.354236020141672,
+        "C": 0.43220227725717797
+      }
+    },
+    "elk-7-20": {
+      "file": "elk-7-20.jpg",
+      "caption": "Map H12",
+      "page": 5,
+      "sourceSha256": "b252a27d3d734a670c75661f73044d85731bdd8f9ac607609c13ea82a807435f",
+      "sourcePdf": "syn-7B.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "7-20",
+            "species": "Elk",
+            "zone": "A",
+            "referenceIds": [
+              "25",
+              "28"
+            ],
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7a-omineca.pdf",
+            "sourceSha256": "b252a27d3d734a670c75661f73044d85731bdd8f9ac607609c13ea82a807435f",
+            "status": "diagram-estimate",
+            "map": "Map H12",
+            "checkM": 6598,
+            "areaKm2": 1298.75,
+            "closure": false
+          },
+          "rows": [
+            {
+              "species": "Elk",
+              "cls": "3 Point Bulls",
+              "units": [
+                "7-20",
+                "7-43"
+              ],
+              "season": "Sept. 1 to Oct. 31",
+              "method": "Verify restrictions",
+              "text": "7-35, 7-44, 7-45, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', Zone B of 7-43 as described in section 2 (10) of Part 2",
+              "animal": "ELK Bulls (3 pt.)",
+              "region": "7",
+              "item": "24",
+              "kind": "partial",
+              "id": "25"
+            },
+            {
+              "species": "Elk",
+              "cls": "Antlerless",
+              "units": [
+                "7-20",
+                "7-43"
+              ],
+              "season": "Sept. 15 to Oct. 15",
+              "method": "Verify restrictions",
+              "text": "7-44, 7-45, 7-49, 7-58, Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20', 7-35, Zone B of 7-43 as described in section 2 (10) of Part 2",
+              "animal": "ELK Antlerless",
+              "region": "7",
+              "item": "27.11",
+              "kind": "partial",
+              "id": "28"
+            }
+          ],
+          "areaKm2": 1298.7722613195615,
+          "insideFraction": 0.9999999999999944,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1329840.090513884,
+            1163991.8883119873,
+            1377500.033571201,
+            1211317.132155576
+          ]
+        },
+        {
+          "properties": {
+            "wmu": "7-20",
+            "species": "Elk",
+            "zone": "Outside Zone A",
+            "referenceIds": [
+              "24"
+            ],
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7a-omineca.pdf",
+            "sourceSha256": "b252a27d3d734a670c75661f73044d85731bdd8f9ac607609c13ea82a807435f",
+            "status": "diagram-estimate",
+            "map": "Map H12",
+            "checkM": 6598,
+            "areaKm2": 3073.79,
+            "closure": false
+          },
+          "rows": [
+            {
+              "species": "Elk",
+              "cls": "6 Point Bulls",
+              "units": [
+                "7-19",
+                "7-20",
+                "7-21",
+                "7-22",
+                "7-31",
+                "7-36",
+                "7-43",
+                "7-46"
+              ],
+              "season": "Sept. 1 to Oct. 31",
+              "method": "Verify restrictions",
+              "text": "7-19 to 7-22, 7-31, 7-36, Zone A of 7-43 as described in section 2 (10) of Part 2, those portions of 7-20, 7-21 and 7-46 located outside Zone A of 7-20 as shown on map '2010 Elk GOS Zone A of 7-20'**",
+              "animal": "ELK Bulls (6 pt.)",
+              "region": "7",
+              "item": "23",
+              "kind": "partial",
+              "id": "24"
+            }
+          ],
+          "areaKm2": 3073.7658630197307,
+          "insideFraction": 0.9999999999999811,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1318291.940345252,
+            1105996.1066727883,
+            1381778.8674593843,
+            1182255.5413471595
+          ]
+        }
+      ],
+      "method": "Least squares similarity, 3x PDF crop pixels to BC Albers. Diagnostic only. Held-out features informed visual review, not a blind test.",
+      "controls": [
+        [
+          "Hudson's Hope",
+          161,
+          435,
+          1254048
+        ],
+        [
+          "Fort St. John",
+          418,
+          346,
+          1318434
+        ],
+        [
+          "Dawson Creek",
+          548,
+          533,
+          1360583
+        ],
+        [
+          "Chetwynd",
+          244,
+          559,
+          1273409
+        ]
+      ],
+      "checks": [
+        [
+          "Moberly Lake",
+          223,
+          507,
+          1265897
+        ],
+        [
+          "Prespatou Creek",
+          421,
+          150,
+          1311899
+        ],
+        [
+          "Pine River",
+          452,
+          392,
+          1328145
+        ]
+      ],
+      "errorsMetres": {
+        "Hudson's Hope": 3614,
+        "Fort St. John": 2528,
+        "Dawson Creek": 992,
+        "Chetwynd": 2869,
+        "Moberly Lake": 3179,
+        "Prespatou Creek": 6598,
+        "Pine River": 3143
+      },
+      "sourceTopology": "Self-intersection[1280403.83080982 1189514.4963419]",
+      "rawKm2": 16844.024221840195,
+      "insideFraction": 0.07710451162961762,
+      "lehIntersectionOverUnion": 0.8856771381755169
+    },
+    "bison-7-42": {
+      "file": "bison-7-42.jpg",
+      "caption": "Zone E detailed map",
+      "page": 1,
+      "sourceSha256": "93fa10b8b84490c6acf814f4f7ed67e8f3d58c12dec9c369dce3e1ffaad8591c",
+      "sourcePdf": "gos_b_7-42e.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "7-42",
+            "species": "Bison",
+            "zone": "E",
+            "referenceIds": [
+              "22"
+            ],
+            "status": "registered-raster-preview",
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_b_7-42e.pdf",
+            "sourceSha256": "93fa10b8b84490c6acf814f4f7ed67e8f3d58c12dec9c369dce3e1ffaad8591c",
+            "registrationScore": 0.311149001121521,
+            "wmuOverlap": 0.9962504714268565,
+            "scaleMPerPixel": 77.611
+          },
+          "rows": [
+            {
+              "species": "Bison",
+              "cls": "Any",
+              "units": [
+                "7-42",
+                "7-57",
+                "7-58"
+              ],
+              "season": "Sept. 1 to Jan. 31",
+              "method": "Verify restrictions",
+              "text": "Zone E of 7-42 as shown on map '2020 Bison GOS Zone E of 7-42' and Zone F of 7-57, 7-58 as shown on map '2020 Bison GOS Zone F of 7-57, 7-58'",
+              "animal": "BISON",
+              "region": "7",
+              "item": "13.1",
+              "kind": "partial",
+              "id": "22",
+              "mapUrl": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_b_7-42e.pdf"
+            }
+          ],
+          "areaKm2": 1182.7168436792167,
+          "insideFraction": 0.9962504714268604,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1111536.746083087,
+            1364910.9787995678,
+            1189225.3570830869,
+            1389436.0547995719
+          ]
+        }
+      ]
+    },
+    "bison-7-57": {
+      "file": "bison-7-57.jpg",
+      "caption": "Zone F detailed map",
+      "page": 1,
+      "sourceSha256": "fd6d8431b39d2c8f4110e7393e22d758bdcfc5c643d50f99a5b06d1afbc741c7",
+      "sourcePdf": "gos_b_7-57_7-58f.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "7-57",
+            "species": "Bison",
+            "zone": "F (7-57 and 7-58)",
+            "referenceIds": [
+              "22"
+            ],
+            "status": "registered-raster-preview",
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_b_7-57_7-58f.pdf",
+            "sourceSha256": "fd6d8431b39d2c8f4110e7393e22d758bdcfc5c643d50f99a5b06d1afbc741c7",
+            "registrationScore": 0.24460932612419128,
+            "wmuOverlap": 0.9817298393582781,
+            "scaleMPerPixel": 77.611
+          },
+          "rows": [
+            {
+              "species": "Bison",
+              "cls": "Any",
+              "units": [
+                "7-42",
+                "7-57",
+                "7-58"
+              ],
+              "season": "Sept. 1 to Jan. 31",
+              "method": "Verify restrictions",
+              "text": "Zone E of 7-42 as shown on map '2020 Bison GOS Zone E of 7-42' and Zone F of 7-57, 7-58 as shown on map '2020 Bison GOS Zone F of 7-57, 7-58'",
+              "animal": "BISON",
+              "region": "7",
+              "item": "13.1",
+              "kind": "partial",
+              "id": "22",
+              "mapUrl": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_b_7-42e.pdf"
+            }
+          ],
+          "areaKm2": 1007.5062262461072,
+          "insideFraction": 0.9817298393582761,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1130528.9179085123,
+            1316589.089845851,
+            1207130.9749085119,
+            1345848.436845856
+          ]
+        }
+      ]
+    },
+    "deer-4-3": {
+      "file": "deer-4-3.jpg",
+      "caption": "Cranbrook detailed map",
+      "page": 1,
+      "sourceSha256": "7c07aa7efd4f1c69a87d0c47b2bac487cd58518d0927d29c6fbdd25945101408",
+      "sourcePdf": "cranbrook_deer_hunt_detailed_map.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "4-3",
+            "species": "Mule Deer (Black-tailed)",
+            "zone": "Cranbrook multi-WMU area",
+            "referenceIds": [
+              "14"
+            ],
+            "status": "digitized-source",
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/cranbrook_deer_hunt_detailed_map.pdf",
+            "sourceSha256": "7c07aa7efd4f1c69a87d0c47b2bac487cd58518d0927d29c6fbdd25945101408",
+            "areaKm2": 367.24,
+            "georefResidualM": 0.01
+          },
+          "rows": [
+            {
+              "species": "Mule Deer (Black-tailed)",
+              "cls": "Either Sex",
+              "units": [
+                "4-3",
+                "4-4",
+                "4-5",
+                "4-20"
+              ],
+              "season": "Jan. 5 to Jan. 31",
+              "method": "Verify restrictions",
+              "text": "Those portions of 4-3 to 4-5 and 4-20 shown on map '2025 Mule Deer & White-Tail Deer Cranbrook General Open Season'",
+              "animal": "MULE (Black-tailed) DEER Either sex",
+              "region": "4",
+              "item": "4.1",
+              "kind": "partial",
+              "id": "14"
+            }
+          ],
+          "areaKm2": 367.2020225249399,
+          "insideFraction": 0.9952037448042469,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1727235.4690755643,
+            537724.1912705684,
+            1752917.634600196,
+            564156.5677332206
+          ]
+        }
+      ]
+    },
+    "elk-7-42": {
+      "file": "elk-7-42.jpg",
+      "caption": "Map H21; see Map H20 on preceding page",
+      "page": 6,
+      "sourceSha256": "b252a27d3d734a670c75661f73044d85731bdd8f9ac607609c13ea82a807435f",
+      "sourcePdf": "syn-7B.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "7-42",
+            "species": "Elk",
+            "zone": "A",
+            "referenceIds": [
+              "23",
+              "27"
+            ],
+            "status": "referenced-leh-source",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/134_93_02",
+            "sourceSha256": "aa1757e1c3e42f07c6f490cf2ce74b919630bee802c7f22b0cf366efb7cd372f",
+            "boundaryId": "E_7-42A",
+            "areaKm2": 2250.31
+          },
+          "rows": [
+            {
+              "species": "Elk",
+              "cls": "3 Point Bulls",
+              "units": [
+                "7-49",
+                "7-50",
+                "7-42"
+              ],
+              "season": "Aug. 15 to Sept. 9",
+              "method": "Verify restrictions",
+              "text": "7-49, 7-50 and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42**",
+              "animal": "ELK Bulls (3 pt.)",
+              "region": "7",
+              "item": "22",
+              "kind": "partial",
+              "id": "23"
+            },
+            {
+              "species": "Elk",
+              "cls": "6 Point Bulls",
+              "units": [
+                "7-48",
+                "7-49",
+                "7-50",
+                "7-42"
+              ],
+              "season": "Sept. 10 to Oct. 31",
+              "method": "Verify restrictions",
+              "text": "7-48, 7-49, 7-50** and Zone A of M.U. 7-42 as described in the Limited Entry Hunting Regulation, Schedule II, as shown on map 2009/2010 Elk Zone A and B of 7-42",
+              "animal": "ELK Bulls (6 pt.)",
+              "region": "7",
+              "item": "26",
+              "kind": "partial",
+              "id": "27"
+            }
+          ],
+          "areaKm2": 2250.306092372866,
+          "insideFraction": 0.9999820941960834,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1069341.5931563834,
+            1390712.207951465,
+            1176580.461548911,
+            1442162.68379957
+          ]
+        }
+      ]
+    },
+    "sheep-3-32": {
+      "file": "sheep-3-32.jpg",
+      "caption": "Map C21",
+      "page": 4,
+      "sourceSha256": "ef2cff7163e81d04cef2bb415d2f9f9373420cdf40099aceb22e7c671ab685e3",
+      "sourcePdf": "syn-3.pdf",
+      "verifiedLegalBoundary": false,
+      "variants": [
+        {
+          "properties": {
+            "wmu": "3-32",
+            "species": "Bighorn Mountain Sheep",
+            "zone": "Camelsfoot closure",
+            "referenceIds": [
+              "closure"
+            ],
+            "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf",
+            "sourceSha256": "ef2cff7163e81d04cef2bb415d2f9f9373420cdf40099aceb22e7c671ab685e3",
+            "status": "diagram-estimate",
+            "map": "Map C21",
+            "checkM": 1245,
+            "areaKm2": 860.94,
+            "closure": true
+          },
+          "rows": [],
+          "areaKm2": 860.9272078044314,
+          "insideFraction": 0.9999999999999852,
+          "components": 1,
+          "holes": 0,
+          "bounds": [
+            1237410.1241281715,
+            666342.2902409892,
+            1281482.0366617178,
+            701810.0766429055
+          ]
+        }
+      ],
+      "method": "Least squares similarity, 3x PDF crop pixels to BC Albers. Diagnostic only. Held-out features informed visual review, not a blind test.",
+      "controls": [
+        [
+          "Davey Jones Creek",
+          38,
+          135,
+          1240972
+        ],
+        [
+          "French Bar Creek",
+          245,
+          47,
+          1267067
+        ],
+        [
+          "Junction Creek",
+          186,
+          274,
+          1259330
+        ]
+      ],
+      "checks": [
+        [
+          "Watson Bar Creek",
+          333,
+          145,
+          1277976
+        ],
+        [
+          "South French Bar Creek",
+          215,
+          57,
+          1263807
+        ]
+      ],
+      "errorsMetres": {
+        "Davey Jones Creek": 964,
+        "French Bar Creek": 834,
+        "Junction Creek": 924,
+        "Watson Bar Creek": 1245,
+        "South French Bar Creek": 222
+      },
+      "sourceTopology": "Valid Geometry",
+      "rawKm2": 872.6892250549728,
+      "insideFraction": 0.9865373021875837
+    }
+  }
+}
