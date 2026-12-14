@@ -29,3 +29,11 @@ Run at the repository root with Python, NumPy, Shapely 2, pyproj, SciPy and PyMu
 6. Run the three Node browser scripts browser-gos-registration.mjs, browser-gos-layers.mjs and browser-gos-discovery.mjs under scripts sequentially. They use local Chrome and simulated mobile touch. The application stays on port 8080.
 
 For each future boundary, record a stable geometry identifier, legal reference, source edition and hash, applicable units, species, class, eligibility, dates and inclusion or exclusion. Keep uncertain associations out of production. Check independent landmarks across the footprint, shared edges, excluded areas and alternate seasons before promotion.
+
+## Province-wide source census
+
+Run `bash scripts/refresh-gos-coverage.sh --refresh` to download current provincial sources, rebuild the inventory and dashboard, and run local tests. Omit --refresh for cached processing. Use Node 22, Chrome and Python with PyMuPDF. Open http://localhost:8080/gos-coverage/ and select Review queue. The local page is generated separately from public application assets. Rebuild after replacing site/.
+
+Each collection uses a different counting unit. Season links are partial references paired with units. The review queue groups unresolved pairs by source. The WMU collection counts distinct species and unit combinations from schedule rows alone. Regional IDs include caption and cross-reference matches. Legal text uses a keyword scan that can miss tables, images, indirect cross-references and rules spanning paragraphs. Neither count proves complete geographic coverage.
+
+The latest nonempty record diff is in ~/Library/Caches/HuntSmart/gos-sources/last-census-changes.json. A changed PDF hash requires edition review even if extracted captions look the same. The census never changes the season extract or authorizes new map geometry.
