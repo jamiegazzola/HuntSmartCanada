@@ -740,7 +740,8 @@
       const kicker = document.createElement('span');
       kicker.className = 'hs-premium-kicker';
       kicker.textContent = 'Selected unit';
-      titleWrap.insertBefore(kicker, title);
+      if (title.parentNode === titleWrap) titleWrap.insertBefore(kicker, title);
+      else titleWrap.prepend(kicker);
     }
 
     let summary = header && header.querySelector('.hs-premium-inspector-summary');
@@ -767,7 +768,7 @@
       summary.innerHTML = '<span class="hs-premium-summary-label"></span>' +
         '<strong class="hs-premium-summary-species"></strong>' +
         '<b class="hs-premium-summary-value"></b>';
-      if (sortRow) header.insertBefore(summary, sortRow);
+      if (sortRow && sortRow.parentNode === header) header.insertBefore(summary, sortRow);
       else header.appendChild(summary);
     }
     if (summary) {
