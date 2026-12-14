@@ -67,11 +67,30 @@ function pilotSelection(s){
  const r=pilotRef==='overview'?null:refs.find(x=>x.id===pilotRef)||(!s.rows.length?refs[0]:null);
  return {c,refs,r,feature:r?pilotGeo.features.find(f=>f.properties.wmu===s.wmu&&f.properties.species===s.sp&&(!f.properties.referenceIds||f.properties.referenceIds.includes(r.id))):null};
 }
+function pilotZoneName(zone){
+ const z=String(zone||'').trim();
+ return /^[A-Z](?:$|\s|\/)/.test(z)?'Zone '+z:z||'Hunting area';
+}
 function pilotMarkup(s){
  const v=pilotSelection(s);if(!v)return '';
  const {c,r,feature}=v;
- return '<div class="pv-source" data-gos-pilot><strong>Local GOS area preview · '+esc(feature?.properties.zone||c.zone)+'</strong><p>'+(c.closure?'Species-specific closure shown in Map C21. Inspect the published closure polygon below. Selected WMU remains neutral.':!r?'Choose an area-restricted season below to preview its boundary.':feature?(feature.properties.status==='draft-source'?'Digitized from a government map marked DRAFT — research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary. Clipped to the selected WMU for research preview; confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration to WMU boundaries — local design preview, not a GPS-ready legal boundary.':'Digitized government source — research preview; confirm legal boundaries.'):'Geographic registration unavailable; inspect the published polygon below. Selected WMU remains neutral.')+'</p><a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(c.previewImage)+'" alt="'+esc(c.previewCaption)+'"><span>Inspect polygon · '+esc(c.previewCaption)+' ↗</span></a>'+link(c.synopsis,'Current regional synopsis')+(feature?' · '+link(feature.properties.source,feature.properties.status==='referenced-leh-source'?'LEH boundary regulation':'Detailed government map'):c.wmu==='7-42'&&c.species==='Bison'?' · '+link('https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/gos_b_7-42e.pdf','Government Zone E map'):'')+(r&&!c.closure?'<button data-pilot-clear>Show WMU overview</button>':'')+'</div>';
+ const name=pilotZoneName(feature?.properties.zone||c.zone);
+ const note=c.closure?'Species-specific closure shown in Map C21. Geographic registration unavailable; inspect the published polygon.':!r?'Choose a season below to display its boundary.':feature?(feature.properties.status==='draft-source'?'Boundary digitized from a government map marked DRAFT. Research preview only.':feature.properties.status==='referenced-leh-source'?'GOS references this official LEH boundary; clipped to the selected WMU. Confirm legal boundaries.':feature.properties.status==='registered-raster-preview'?'Approximate raster registration — not a GPS-ready legal boundary.':'Digitized government source. Confirm legal boundaries.'):'Geographic registration unavailable; inspect the published polygon. The WMU remains neutral.';
+ const details='<p>'+esc(note)+'</p>'+(r?.text?'<p>'+esc(r.text)+'</p><p>'+esc(r.method||'')+'</p>':'')+'<a class="pv-pilot-source-map" href="'+esc('/gos-zone-pilot/inspect.html?case='+c.previewImage.split('/').pop().replace('.jpg',''))+'" target="_blank" rel="noopener">Inspect polygon · '+esc(c.previewCaption)+' ↗</a>'+link(c.synopsis,'Regional synopsis')+(feature?' · '+link(feature.properties.source,'Boundary source'):'')+(r?.item?' · '+link(law(r.region),'Regulation'):'')+(r&&!c.closure?'<div><button class="pv-zone-overview" data-pilot-clear>Show WMU overview</button></div>':'');
+ const animal=(r?.animal||'').replace(/^MOUNTAIN SHEEP\s*/i,'').trim();
+ return '<div class="pv-season pv-zone-card" data-gos-pilot><div class="pv-zone-head"><span class="pv-zone-swatch'+(c.closure?' is-closure':feature?'':' is-unmapped')+'"></span><strong>'+esc(name)+'</strong><span class="pv-method">'+(c.closure?'Closure':feature?'GOS area':'GOS restriction')+'</span></div>'+(r?.season?'<div class="pv-season-date">'+esc(r.season)+'</div>':'')+(animal?'<div class="pv-zone-animal">'+esc(animal)+'</div>':'')+(!feature?'<div class="pv-zone-unmapped">'+(c.closure?'See closure boundary':'Boundary map available')+'</div>':'')+'<details class="pv-zone-source"><summary>Area restrictions &amp; source</summary><div class="pv-ref">'+details+'</div></details></div>';
 }
+// Use the same existing hover label as the WMU/region map. Only an actual rendered GOS polygon can take priority.
+window.HSGOSZoneHover=function(map,event){
+ if(!isLocalPilot()||!location.pathname.startsWith('/bc-gos')||!map.getLayer(pilotLayer))return false;
+ const hit=map.queryRenderedFeatures(event.point,{layers:[pilotLayer]})[0];
+ if(!hit)return false;
+ const v=pilotSelection(state());
+ if(!v?.feature||hit.properties?.wmu!==v.c.wmu||hit.properties?.species!==v.c.species)return false;
+ map.getCanvas().style.cursor='pointer';
+ osShowHoverLabel(event.lngLat,'<b>'+esc(pilotZoneName(hit.properties.zone))+' — GOS zone</b>');
+ return true;
+};
 function syncPilot(){
  pilotSyncQueued=false;
  if(!isLocalPilot())return;
@@ -100,7 +119,8 @@ window.osRefreshMapStates=osRefreshMapStates;
 function exceptions(s){
  if(!s.wmu)return '';
  const special=s.wmu==='6-25'&&(!s.sp||s.sp==='Moose')?'<div class="pv-alert"><b>Teslin Lake · Moose exception</b><br>Part of 6-25 requires LEH. Check map F40 and the '+link(official+'/regulation-synopsis-corrections-and-updates','BC update')+' before using the schedule.</div>':'';
- const refs=matchingReferences(s);
+ const selectedPilot=pilotSelection(s);
+ const refs=matchingReferences(s).filter(r=>r.id!==selectedPilot?.r?.id);
  const cards=refs.map(r=>'<details class="pv-season"><summary><span class="pv-season-title"><strong>'+esc(r.animal)+'</strong><span class="pv-method">'+(r.kind==='partial'?'Area restriction':'Check details')+'</span></span><span class="pv-season-date">'+esc(r.season)+'</span><span class="pv-season-meta">'+(r.kind==='partial'?'View open area &amp; restrictions':'View regulations')+'</span></summary><div class="pv-ref"><p>'+esc(r.text)+'</p><p>'+esc(r.method)+'</p>'+(r.kind==='partial'?'<p>Only the listed area is open. The WMU shading is not the legal hunt boundary.</p>':'')+(r.kind==='partial'&&isLocalPilot()&&pilotCases.some(c=>c.wmu===s.wmu&&c.species===s.sp)?'<button data-pilot-ref="'+esc(r.id)+'">Show this area on map</button>':'')+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></details>').join('');
  return special+(refs.length?'<div class="pv-section-title"><strong>Additional seasons</strong><small>'+refs.length+'</small></div>'+cards:'');
 }

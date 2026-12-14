@@ -14,3 +14,10 @@ for(const c of cases){assert(c.previewImage);assert(fs.existsSync('source-data/b
 assert(geo.features.some(f=>f.properties.wmu==='4-3'&&f.properties.georefResidualM<1));assert(src.includes('event.stopImmediatePropagation();event.preventDefault();selectWMU(id)'));
 const sourcePolygons=require('../source-data/bc-harvest/gos-zone-pilot/previews/source-polygons.json');assert.equal(Object.keys(sourcePolygons).length,9);assert.equal(Object.values(sourcePolygons).filter(f=>f.space==='published-map').length,4);for(const f of Object.values(sourcePolygons)){assert(f.path.startsWith('M '));assert(f.viewBox.length===4)}
 console.log('PASS nine source-backed local pilot cases, draft provenance, no fabricated geometry, local-only scope');
+assert(src.includes('window.HSGOSZoneHover=function(map,event)'));
+assert(src.includes('queryRenderedFeatures(event.point,{layers:[pilotLayer]})'));
+assert(src.includes("+' — GOS zone</b>'"));
+assert(src.includes('Area restrictions &amp; source'));
+assert(!src.includes('Local GOS area preview ·'));
+assert(fs.readFileSync('bc-open-seasons.js','utf8').includes('if (window.HSGOSZoneHover?.(map,e))'));
+console.log('PASS compact zone card and polygon-first hover label');

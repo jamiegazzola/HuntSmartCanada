@@ -4854,6 +4854,11 @@ Object.assign(window, {
     if (!map || map._osEventsBoundV63) return;
     map._osEventsBoundV63 = true;
     map.on('mousemove', e => {
+      if (window.HSGOSZoneHover?.(map,e)) {
+        if (osHoveredWMU !== null) { try { map.setFeatureState({source:OS_WMU_SRC,id:osHoveredWMU},{hovered:false}); } catch(err) {} osHoveredWMU=null; }
+        if (osHoveredRegion !== null) { try { map.setFeatureState({source:OS_REGION_SRC,id:osHoveredRegion},{hovered:false}); } catch(err) {} osHoveredRegion=null; }
+        return;
+      }
       const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
       if (wmuMode) {
         const wf = wmuFeatureNearPoint(e.point);
