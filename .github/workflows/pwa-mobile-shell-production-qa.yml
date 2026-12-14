@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - site.webmanifest
+      - app-icons/**
+      - index.html
       - build-pwa-shell.py
       - mobile-pwa-shell.css
       - mobile-pwa-shell.js
@@ -32,7 +34,7 @@ jobs:
       - name: Verify production PWA shell and map viewport
         env:
           URL: https://huntsmartcanada.ca/
-          EXPECTED_PWA_VERSION: 2026-11-21-pwa-v3
+          EXPECTED_PWA_VERSION: 2026-12-13-pwa-v4
         run: |
           node <<'NODE'
           const { chromium } = require('playwright');
@@ -91,13 +93,25 @@ jobs:
               appleCapable: document.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content,
               appleStatus: document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.content,
               manifestHref: document.querySelector('link[rel="manifest"]')?.getAttribute('href'),
-              touchIcon: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href')
+              touchIcon: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'),
+              favicon: document.querySelector('link[rel="icon"][sizes="32x32"]')?.getAttribute('href')
             }));
             assert(head.appleCapable === 'yes', `apple standalone meta missing: ${JSON.stringify(head)}`);
             assert(!head.appleStatus, `deprecated apple status-bar mode still present: ${JSON.stringify(head)}`);
             assert(head.manifestHref === '/site.webmanifest', `manifest link wrong: ${JSON.stringify(head)}`);
-            assert(head.touchIcon === '/images/logo.png', `touch icon wrong: ${JSON.stringify(head)}`);
+            assert(head.touchIcon === '/app-icons/huntsmart-v1-180.png', `touch icon wrong: ${JSON.stringify(head)}`);
 
+            assert(head.favicon === '/app-icons/huntsmart-v1-32.png', 'browser favicon missing');
+            for (const icon of [...manifest.data.icons, { src: head.touchIcon, sizes: '180x180' }, { src: head.favicon, sizes: '32x32' }]) {
+              const asset = await page.evaluate(async (url) => {
+                const response = await fetch(url, { cache: 'no-store' });
+                const bitmap = await createImageBitmap(await response.blob());
+                const result = { ok: response.ok, type: response.headers.get('content-type'), width: bitmap.width, height: bitmap.height };
+                bitmap.close();
+                return result;
+              }, icon.src);
+              assert(asset.ok && asset.type.includes('image/png') && icon.sizes === `${asset.width}x${asset.height}`, `Bad icon: ${JSON.stringify({icon, asset})}`);
+            }
             const swText = await page.evaluate(async () => (await fetch('/hs-offline-lite-sw.js', { cache: 'no-store' })).text());
             const cacheSource = require('node:fs').readFileSync('hs-offline-lite-sw.js', 'utf8');
             const cacheName = cacheSource.match(/const HS_CACHE = '([^']+)'/)?.[1];

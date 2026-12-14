@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import shutil
 
-VERSION = "2026-11-21-pwa-v3"
+VERSION = "2026-12-13-pwa-v4"
 SITE = Path("site")
 INDEX = SITE / "index.html"
 MANIFEST_SOURCE = Path("site.webmanifest")
@@ -15,6 +15,8 @@ for path in (INDEX, MANIFEST_SOURCE, SW):
         raise SystemExit(f"Missing required PWA build input: {path}")
 
 shutil.copy2(MANIFEST_SOURCE, MANIFEST_DEST)
+shutil.copytree(Path("app-icons"), SITE / "app-icons", dirs_exist_ok=True)
+shutil.copy2(Path("app-icons/favicon.ico"), SITE / "favicon.ico")
 
 html = INDEX.read_text(encoding="utf-8")
 start = "<!-- huntsmart-pwa-shell:start -->"
@@ -29,7 +31,10 @@ block = f'''{start}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HuntSmart">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="apple-touch-icon" href="/images/logo.png">
+<link rel="icon" type="image/x-icon" href="/app-icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/app-icons/huntsmart-v1-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/app-icons/huntsmart-v1-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/app-icons/huntsmart-v1-180.png">
 {end}'''
 
 if "</head>" not in html:

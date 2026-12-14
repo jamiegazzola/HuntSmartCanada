@@ -1,10 +1,14 @@
 /* HuntSmart offline-lite cache: current app shell + conservative offline fallback. */
-const HS_CACHE = 'huntsmart-offline-lite-v83';
+const HS_CACHE = 'huntsmart-offline-lite-v84';
 const HS_CORE = [
   './', './index.html', './site.webmanifest', './style.css', './terrain-intelligence.css',
   './maps.js', './terrain-intelligence.js', './bc-open-seasons.js', './data.js',
   './draws.json', './bc-draws.js', './bc-filters.js', './bc-detail.js',
-  './ab-draws.js', './ab-filters.js', './images/logo.png'
+  './ab-draws.js', './ab-filters.js', './images/logo.png',
+  './app-icons/huntsmart-v1-32.png', './app-icons/huntsmart-v1-48.png',
+  './app-icons/huntsmart-v1-180.png', './app-icons/huntsmart-v1-192.png',
+  './app-icons/huntsmart-v1-512.png', './app-icons/huntsmart-v1-maskable-512.png',
+  './app-icons/favicon.ico', './favicon.ico'
 ];
 
 self.addEventListener('install', event => {
