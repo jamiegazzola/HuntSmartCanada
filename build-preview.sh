@@ -83,6 +83,12 @@ for file in "${FILES[@]}"; do
   cp -p "$file" "site/$file"
 done
 
+# Local-only source review gallery; do not publish from a production branch.
+if [ "${HS_LOCAL_GOS_PILOT:-0}" = "1" ]; then
+  mkdir -p site/gos-zone-pilot
+  cp -p source-data/bc-harvest/gos-zone-pilot/previews/* site/gos-zone-pilot/
+fi
+
 if [ -s netlify/generated/trophy-payload.mjs ]; then
   node scripts/build-bc-trophy-rankings.mjs
   node scripts/test-bc-trophy-sort.cjs

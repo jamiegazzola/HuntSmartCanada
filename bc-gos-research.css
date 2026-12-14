@@ -281,3 +281,6 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
  :is(#hsLehHistory,#gosPrototype) .hs-trophy-smart-range button,
  :is(#hsLehHistory,#gosPrototype) .hs-research-inline-controls select{min-height:44px!important}
 }
+
+/* Local source-map inspection */
+#gosPrototype .pv-pilot-source-map{display:block;margin:9px 0 12px;text-decoration:none;border:1px solid #41564a;border-radius:8px;overflow:hidden}#gosPrototype .pv-pilot-source-map img{display:block;width:100%;max-height:180px;object-fit:contain;background:#ecefe9}#gosPrototype .pv-pilot-source-map span{display:block;padding:8px;color:#bde3c5;font-size:12px}
