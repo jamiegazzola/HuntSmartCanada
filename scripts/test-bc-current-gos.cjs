@@ -46,7 +46,7 @@ const sheepRef=refs.find(r=>r.region==='3'&&r.item==='13');assert.deepEqual(shee
 assert.deepEqual(refs.find(r=>r.species==='Bison').units,['7-42','7-57','7-58']);
 const browser=fs.readFileSync('bc-gos-research.js','utf8');
 assert(browser.includes('...appendix.map(r=>r.species)'));assert(browser.includes('...referenceUnits(s)'));assert(!browser.includes('hs-gos-source-context'));assert(!browser.includes('pv-reference-unit'));assert(browser.includes('The WMU shading is not the legal hunt boundary'));assert(source.includes('window.HSGOSMatchingReferenceUnits?.(osSelectedRegionKeys())'));
-const referenceStart=browser.indexOf('function referenceMonth'),referenceEnd=browser.indexOf('function exceptions');
+const referenceStart=browser.indexOf('function referenceMonth'),referenceEnd=browser.indexOf('const pilotCases=');
 const {referenceUnits,matchingReferences}=new Function('appendix','A','choices','osSelMethod','osSelMonth','osRowInMonth',browser.slice(referenceStart,referenceEnd)+';return {referenceUnits,matchingReferences}')(refs,{regionForMU:region},x=>[...new Set(x)],'', '',()=>true);
 const state={sp:'Bighorn Mountain Sheep',regs:['3'],wmu:'',cls:'',opp:''};assert.deepEqual(referenceUnits(state),['3-17']);assert.equal(matchingReferences({...state,wmu:'3-17'}).length,1);assert.equal(matchingReferences({...state,wmu:'3-31'}).length,0);
 assert.deepEqual(referenceUnits({...state,sp:'Bison',regs:[]}),['7-42','7-57','7-58']);
