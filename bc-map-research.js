@@ -398,7 +398,7 @@
     }catch(e){body.textContent='WMU comparison unavailable. Close and reopen to retry.'}finally{delete node.dataset.loading}
   }
   function focusWMU(mode,mu){
-    if(mode==='leh'){fullMapSelectWMU(mu,true);if(fullMapMobileIsNarrow())document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');}
+    if(mode==='leh'){fullMapSelectWMU(mu,true);if(fullMapMobileIsNarrow()&&(fullMapResearchRegion||fullMapSelRegions.size))document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');}
     else {osSelectWMU(mu);osSetPanelOpen(true,true);}
   }
   function fitLEHRegion(region){
@@ -417,7 +417,7 @@
     if(key==='season'){fullMapResearchSeason=value;}
     fullMapBuildSelectors();fullMapRefreshStyles();fullMapUpdateChips();fullMapShowResults();fullMapUpdateLEHSpeciesDropdown();
     if(key==='region')fitLEHRegion(value);
-    if(fullMapMobileIsNarrow())document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');
+    if(fullMapMobileIsNarrow()&&(fullMapResearchRegion||fullMapSelRegions.size))document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');
   }
   function applyGOS(key,value){
     if(key==='region'){
@@ -428,7 +428,7 @@
     if(key==='class'){osSelClass=value;osSelectedOpportunity='';}
     if(key==='season'){osSelectedOpportunity=value;if(value)osSelClass=osOpportunityLabel(value).cls==='Any'?'':osOpportunityLabel(value).cls;}
     osUserClosedPanel=false;osSyncFilterControls();osRefreshMapStates();osRenderPanel();
-    osSetPanelOpen(true,true);
+    osSetPanelOpen(osHasSelectedRegions()||!!osSelectedWMU,false);
     if(key==='region')osFitSelectionOrBC();
     else if(osHasSelectedRegions()&&osSelSpecies&&osPanelRows().length)osZoomToRows(osPanelRows());
   }
@@ -459,7 +459,7 @@
         fullMapSelRegions.add(fullMapSelectedWMU);
       }
       fullMapBuildSelectors();fullMapRefreshStyles();fullMapUpdateChips();fullMapShowResults();fullMapUpdateLEHSpeciesDropdown();if(fullMapSelectedWMU)fullMapSelectWMU(fullMapSelectedWMU,true);else fitLEHRegion(region);
-      if(fullMapMobileIsNarrow())document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');
+      if(fullMapMobileIsNarrow()&&(fullMapResearchRegion||fullMapSelRegions.size))document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');
     }
   }
   function lehShareURL(){
@@ -500,7 +500,7 @@
   }
   function open(mode){
     if(mode==='gos'){osSetPanelOpen(true,true);renderGOS(document.getElementById('hsGosResearch'));}
-    else if(fullMapProvince==='BC'){fullMapShowResults();if(fullMapMobileIsNarrow())document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');}
+    else if(fullMapProvince==='BC'){fullMapShowResults();if(fullMapMobileIsNarrow()&&(fullMapResearchRegion||fullMapSelRegions.size))document.getElementById('fullMapResultsDrawer')?.classList.add('hs-drawer-open');}
   }
   const api={compareUnits,sheet,gosSpeciesCategory,groupedGosSpecies,gosSeasonBands,cleanMU,regionForMU,matchesRegion,matchesLEH,unique,trophySpecies,fitLEHRegion,openLEH,restoreLEH,renderLEH,renderGOS,configureLEHContext,open,switchMode,legalRows,legalUnits};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;

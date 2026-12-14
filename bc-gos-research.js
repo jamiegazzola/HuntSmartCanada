@@ -200,7 +200,7 @@ function render(){
  root.parentElement.scrollTop=0;
 }
 function refresh(fit=false){
- osUserClosedPanel=false;osSyncFilterControls();osRefreshMapStates();osRenderPanel();osSetPanelOpen(true,true);
+ osUserClosedPanel=false;osSyncFilterControls();osRefreshMapStates();osRenderPanel();osSetPanelOpen(osHasSelectedRegions()||!!osSelectedWMU,false);
  if(fit)osFitSelectionOrBC();
  render();
 }
@@ -303,7 +303,7 @@ A.returnGOSProvince=function(){
  url.searchParams.delete('map');
  history.replaceState(history.state,'',url);
  refresh();
- if(innerWidth<=820)osSetPanelOpen(false,true);
+ osSetPanelOpen(false,false);
  osMapInstance.stop();
  osMapInstance.setPadding({top:0,left:0,bottom:0,right:0});
  frame([[-139.3,48.1],[-113.8,60.2]],5);

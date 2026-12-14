@@ -1873,9 +1873,9 @@ function osEnsureProfessionalShell() {
 }
 
 function osSetPanelOpen(open, userAction=false) {
-  osPanelOpen = !!open;
+  osPanelOpen = !!open && (osHasSelectedRegions() || !!osSelectedWMU) && (userAction || !osUserClosedPanel);
   if (userAction && !open) osUserClosedPanel = true;
-  if (userAction && open) osUserClosedPanel = false;
+  if (userAction && osPanelOpen) osUserClosedPanel = false;
   const panel = document.querySelector('.os-panel');
   const btn = document.getElementById('osPanelToggle');
   if (panel) panel.classList.toggle('open', osPanelOpen);
@@ -1884,7 +1884,7 @@ function osSetPanelOpen(open, userAction=false) {
 }
 
 function osShouldAutoOpenPanel() {
-  return osHasSelectedRegions() || !!osSelSpecies || !!osSelectedOpportunity || !!osSelectedWMU || !!osSelMethod || !!osSelMonth;
+  return osHasSelectedRegions() || !!osSelectedWMU;
 }
 
 function osMaybeAutoPanel() {
@@ -3307,7 +3307,7 @@ Object.assign(window, {
 
   // Keep the details panel closed until the user actually selects a region/WMU/opportunity.
   osShouldAutoOpenPanel = function() {
-    return (typeof osHasSelectedRegions === 'function' && osHasSelectedRegions()) || !!osSelectedWMU || !!osSelectedOpportunity;
+    return (typeof osHasSelectedRegions === 'function' && osHasSelectedRegions()) || !!osSelectedWMU;
   };
 
   // With a species selected, stay in region-select mode so users can select multiple regions.
@@ -3323,6 +3323,7 @@ Object.assign(window, {
     if (!osSelectedRegions || !(osSelectedRegions instanceof Set)) osSelectedRegions = new Set();
     if (osSelectedRegions.has(key)) osSelectedRegions.delete(key);
     else osSelectedRegions.add(key);
+    osUserClosedPanel=false;
 
     if (typeof osSyncSelectedRegionVar === 'function') osSyncSelectedRegionVar();
     osSelectedWMU = null;
@@ -7429,7 +7430,7 @@ Object.assign(window, {
     }
     if (type === 'details') {
       const panel = document.querySelector('#bcOpenSeasonsPage .os-panel');
-      if (panel) panel.classList.toggle('open');
+      if (panel) osSetPanelOpen(!osPanelOpen,true);
       setTimeout(() => { try { osMapInstance && osMapInstance.resize(); } catch(e) {} }, 80);
     }
   };
@@ -7963,7 +7964,7 @@ Object.assign(window, {
     if (typeof oldMobileOpenTool === 'function') return oldMobileOpenTool.apply(this, arguments);
     if (type === 'layers' && typeof osToggleLayersPanel === 'function') return osToggleLayersPanel();
     if (type === 'filters' && typeof osToggleFilterPanel === 'function') return osToggleFilterPanel();
-    if (type === 'details') document.querySelector('#bcOpenSeasonsPage .os-panel')?.classList.toggle('open');
+    if (type === 'details') osSetPanelOpen(!osPanelOpen,true);
   };
 
   const oldInit = window.initOpenSeasonsPage || (typeof initOpenSeasonsPage === 'function' ? initOpenSeasonsPage : null);

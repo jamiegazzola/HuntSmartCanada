@@ -1003,7 +1003,7 @@ function _fullMapInitBC() {
       if(e.originalEvent)e.originalEvent._hsReturnBC=true;
       fullMapResearchRegion='';
       fullMapSelectWMU('',false);
-      if(fullMapMobileIsNarrow())fullMapHideResults();else fullMapShowResults();
+      fullMapHideResults();
       if(location.hash.startsWith('#bcleh?')){
         const params=new URLSearchParams({species:fullMapSelectedSpecies||'',cls:fullMapResearchClass||'',season:fullMapResearchSeason||''});
         history.replaceState(history.state,'','#bcleh?'+params);
@@ -2304,7 +2304,8 @@ function fullMapClearAll() {
 // ── Results drawer ──
 function fullMapHideResults() {
   const d = document.getElementById('fullMapResultsDrawer');
-  if (d) { d.style.display = 'none'; d.classList.remove('is-collapsed'); }
+  if (d) { d.style.display = 'none'; d.classList.remove('is-collapsed','hs-drawer-open','hs-compact-results'); }
+  document.getElementById('fullMapBody')?.classList.remove('hs-drawer-open','drawer-open');
   setTimeout(() => fullMapInstance && fullMapInstance.resize(), 50);
   fullMapMobileRefresh();
 }
@@ -2319,6 +2320,8 @@ function fullMapCloseResults() {
 }
 
 function fullMapShowResults() {
+  // The BC map is the default view; species filters alone are not a geographic selection.
+  if(fullMapProvince==='BC'&&!fullMapResearchRegion&&!fullMapSelRegions.size){fullMapHideResults();return;}
   const drawer = document.getElementById('fullMapResultsDrawer');
   if (!drawer) return;
   const regions = [...fullMapSelRegions];
@@ -4025,6 +4028,7 @@ window.openABDrawDetailFromMap = function(draw, wmu) {
     if(!mob())return;
     var drawer=$('fullMapResultsDrawer'),body=$('fullMapBody'),cluster=$('hsBrCluster'),btn=$('hsRbCards');
     if(!drawer)return;
+    if(fullMapProvince==='BC'&&!fullMapResearchRegion&&!fullMapSelRegions.size){fullMapHideResults();return;}
     var open=drawer.classList.contains('hs-drawer-open');
     if(open){drawer.classList.remove('hs-drawer-open');if(body)body.classList.remove('hs-drawer-open');if(cluster)cluster.classList.remove('hs-hidden');if(btn)btn.classList.remove('hs-active');}
     else{if(typeof fullMapShowResults==='function')fullMapShowResults();drawer.classList.add('hs-drawer-open');if(body)body.classList.add('hs-drawer-open');if(cluster)cluster.classList.add('hs-hidden');if(btn)btn.classList.add('hs-active');setTimeout(resize,80);}
