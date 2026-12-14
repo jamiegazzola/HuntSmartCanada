@@ -1199,6 +1199,7 @@ function osActiveRegions() {
     const rid = osWMURegion(mu);
     if (OS_REGION_LABELS[rid]) active.add(rid);
   }));
+  for(const mu of window.HSGOSMatchingReferenceUnits?.([])||[]){const rid=osWMURegion(mu);if(OS_REGION_LABELS[rid])active.add(rid);}
   return active;
 }
 function osActiveWMUs() {
@@ -1210,6 +1211,7 @@ function osActiveWMUs() {
     const id = osNormalizeWMU(mu);
     if (osSelectedRegionContainsWMU(id)) active.add(id);
   }));
+  for(const mu of window.HSGOSMatchingReferenceUnits?.(osSelectedRegionKeys())||[])active.add(osNormalizeWMU(mu));
   return active;
 }
 function osWMUsForRows(rows) {
@@ -4128,7 +4130,7 @@ Object.assign(window, {
     try {
       const rows = (typeof osPanelRows === 'function') ? osPanelRows() : [];
       const ids = (typeof osWMUsForRows === 'function') ? osWMUsForRows(rows) : [];
-      return new Set(ids.map(id => (typeof osNormalizeWMU === 'function' ? osNormalizeWMU(id) : String(id))));
+      return new Set([...ids,...(window.HSGOSMatchingReferenceUnits?.(osSelectedRegionKeys())||[])].map(id => (typeof osNormalizeWMU === 'function' ? osNormalizeWMU(id) : String(id))));
     } catch(e) { return new Set(); }
   }
 
@@ -4779,7 +4781,7 @@ Object.assign(window, {
     try {
       const rows = osSelectedRegionsRows().filter(r=>!osSelectedOpportunity||osRowsSameOpportunity(r,osSelectedOpportunity));
       const ids = (typeof osWMUsForRows === 'function') ? osWMUsForRows(rows) : [];
-      return new Set(ids.map(id => (typeof osNormalizeWMU === 'function' ? osNormalizeWMU(id) : String(id))));
+      return new Set([...ids,...(window.HSGOSMatchingReferenceUnits?.(osSelectedRegionKeys())||[])].map(id => (typeof osNormalizeWMU === 'function' ? osNormalizeWMU(id) : String(id))));
     } catch(e) { return new Set(); }
   }
   function refreshMapStatesV63() {
@@ -5000,7 +5002,7 @@ Object.assign(window, {
 
   function cleanupLegend(){
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
-      el.innerHTML = '<span><i class="selected matching"></i> Whole-unit reference</span><span><i class="hs-gos-context-key"></i> Restricted / verify area</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
+      el.innerHTML = '<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });
   }
 
@@ -5216,7 +5218,7 @@ Object.assign(window, {
 
   function polishLegend(){
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
-      el.innerHTML = '<span><i class="selected matching"></i> Whole-unit reference</span><span><i class="hs-gos-context-key"></i> Restricted / verify area</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
+      el.innerHTML = '<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });
   }
 

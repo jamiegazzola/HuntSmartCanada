@@ -56,8 +56,8 @@ function exceptions(s){
  if(!s.wmu)return '';
  const special=s.wmu==='6-25'&&(!s.sp||s.sp==='Moose')?'<div class="pv-alert"><b>Teslin Lake · Moose exception</b><br>Part of 6-25 requires LEH. Check map F40 and the '+link(official+'/regulation-synopsis-corrections-and-updates','BC update')+' before using the schedule.</div>':'';
  const refs=matchingReferences(s);
- const cards=refs.map(r=>'<article class="pv-season pv-reference"><div class="pv-ref"><b>'+esc(r.animal)+'</b><span class="pv-ref-status">'+(r.kind==='partial'?'Partial / complex area':'Source review required')+'</span><p class="pv-season-date">'+esc(r.season)+'</p><p>'+esc(r.text)+'</p><p>'+esc(r.method)+' · '+(r.kind==='partial'?'Exact legal boundary not verified; dashed WMU outline is context only.':'Confirm dates, method and area in the official reference.')+'</p>'+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></article>').join('');
- return special+(refs.length?'<div class="pv-section-title"><strong>Restricted / source references</strong><small>'+refs.length+'</small></div>'+cards+(osSelMonth?'<p class="pv-note">Reference dates shown as published; confirm applicability to the selected month.</p>':''):'');
+ const cards=refs.map(r=>'<details class="pv-season"><summary><span class="pv-season-title"><strong>'+esc(r.animal)+'</strong><span class="pv-method">'+(r.kind==='partial'?'Area restriction':'Check details')+'</span></span><span class="pv-season-date">'+esc(r.season)+'</span><span class="pv-season-meta">'+(r.kind==='partial'?'View open area &amp; restrictions':'View regulations')+'</span></summary><div class="pv-ref"><p>'+esc(r.text)+'</p><p>'+esc(r.method)+'</p>'+(r.kind==='partial'?'<p>Only the listed area is open. The WMU shading is not the legal hunt boundary.</p>':'')+(r.item?link(law(r.region),'Schedule '+r.region+' · item '+r.item):link(official,'Official synopsis · page '+r.page))+(r.mapUrl?' · '+link(r.mapUrl,r.mapUrl.includes('gos_s_3-17c')?'Government area map (marked DRAFT)':'Official area map'):'')+'</div></details>').join('');
+ return special+(refs.length?'<div class="pv-section-title"><strong>Additional seasons</strong><small>'+refs.length+'</small></div>'+cards:'');
 }
 const labelDate=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
 const dates=b=>labelDate(b.start)+'–'+labelDate(b.end);
@@ -86,17 +86,17 @@ function ensureRoot(){
 }
 function sourceMarkup(s){
  const ref=s.rows[0]||BC_OS_DATA_RAW.find(r=>r.source_region===s.region);
- return '<div class="pv-source"><strong>BC 2026–28 · Schedule reference</strong><p>Checked against the Nov 17, 2026 extract. Solid shading covers whole-unit schedule references; dashed gold outlines identify restricted or source-review WMU context, not legal hunt boundaries. Confirm boundaries, footnotes, limits and closures before relying on a date.</p>'+(s.region&&ref?regional({...ref,source_page:null})+' · '+link(law(s.region),'Schedule '+s.region[0])+'<br>':link(official,'BC synopsis')+' · ')+link(official+'/regulation-synopsis-corrections-and-updates','In-season updates')+'</div>';
+ return '<div class="pv-source"><strong>BC 2026–28 · Schedule reference</strong><p>Checked against the Nov 17, 2026 extract. Shading identifies WMUs with matching GOS opportunities, not exact open-area boundaries. Check season details and closures.</p>'+(s.region&&ref?regional({...ref,source_page:null})+' · '+link(law(s.region),'Schedule '+s.region[0])+'<br>':link(official,'BC synopsis')+' · ')+link(official+'/regulation-synopsis-corrections-and-updates','In-season updates')+'</div>';
 }
 function seasonCards(s){
  if(!s.rows.length&&!matchingReferences(s).length)return '<div class="pv-empty">No matching reference. Check current official regulations.<br><button data-pv-reset>Clear filters</button></div>';
- if(s.wmu&&!s.rows.length)return '<p class="pv-note">No verified whole-WMU season. See the source references above.</p>';
+ if(s.wmu&&!s.rows.length)return '';
  if(!s.sp)return A.groupedGosSpecies(choices([...s.rows.map(r=>r.species),...matchingReferences(s).map(r=>r.species)]).map(sp=>[sp,sp])).map(([g,v])=>'<div class="pv-section-title"><strong>'+g+'</strong><small>'+v.length+' species groups</small></div><div class="pv-choices">'+v.map(([sp])=>'<button class="pv-species-choice" data-pv-species="'+esc(sp)+'">'+esc(sp)+'<span>›</span></button>').join('')+'</div>').join('');
  if(!s.wmu){
-  const whole=new Set(s.rows.flatMap(units));const context=new Set(referenceUnits(s));const mus=choices([...whole,...context].filter(m=>!s.regs.length||s.regs.includes(A.regionForMU(m))));
-  return '<div class="pv-section-title"><strong>Matching WMUs</strong><small>'+mus.length+' units</small></div>'+(context.size?'<p class="pv-note">* Restricted or source-review reference. Dashed outline indicates WMU context, not an open hunting boundary.</p>':'')+'<input type="search" class="pv-search" data-pv-search placeholder="Find a unit, e.g. 3-17" aria-label="Filter matching WMUs"><p hidden class="pv-note" data-no-result>No matching units. Try another number.</p>'+Object.keys(regions).sort().map(k=>{
+  const mus=choices([...s.rows.flatMap(units),...referenceUnits(s)].filter(m=>!s.regs.length||s.regs.includes(A.regionForMU(m))));
+  return '<div class="pv-section-title"><strong>Matching WMUs</strong><small>'+mus.length+' units</small></div>'+'<input type="search" class="pv-search" data-pv-search placeholder="Find a unit, e.g. 3-17" aria-label="Filter matching WMUs"><p hidden class="pv-note" data-no-result>No matching units. Try another number.</p>'+Object.keys(regions).sort().map(k=>{
    const list=mus.filter(m=>A.regionForMU(m)===k);
-   return list.length?'<div data-unit-group><div class="pv-group">'+k+' · '+regions[k]+'</div><div class="pv-wmu-grid">'+list.map(m=>'<button data-pv-wmu="'+m+'"'+(context.has(m)?' class="pv-reference-unit" title="Source reference; verify restrictions"':'')+'>'+display(m)+(context.has(m)?' · *':'')+'</button>').join('')+'</div></div>':'';
+   return list.length?'<div data-unit-group><div class="pv-group">'+k+' · '+regions[k]+'</div><div class="pv-wmu-grid">'+list.map(m=>'<button data-pv-wmu="'+m+'">'+display(m)+'</button>').join('')+'</div></div>':'';
   }).join('');
  }
  const bands=bandsFor(s.rows,s.wmu,s.sp).sort((a,b)=>a.start.localeCompare(b.start)||a.end.localeCompare(b.end));
@@ -352,31 +352,8 @@ window.addEventListener('click',event=>{
  }
 },true);
 // The shared handler can consume a click without updating the selection.
-const contextLayer='hs-gos-source-context',contextSource=contextLayer+'-src';
-let contextGeo=null,contextLoading=null,contextTicket=0;
-function updateContextMap(){
- const ticket=++contextTicket,map=osMapInstance;
- if(!map)return;
- const s=state(),wanted=new Set(s.sp?referenceUnits({...s,wmu:''}):[]);
- const apply=geo=>{
-  if(ticket!==contextTicket||map!==osMapInstance||!map.getLayer('os-wmu-fill'))return;
-  const data={type:'FeatureCollection',features:(geo?.features||[]).filter(f=>wanted.has(clean(f.properties?.wmu_id||f.properties?.MU||f.properties?.WMUNIT_NUM)))};
-  try{
-   if(map.getSource(contextSource))map.getSource(contextSource).setData(data);
-   else if(data.features.length)map.addSource(contextSource,{type:'geojson',data});
-   if(data.features.length&&!map.getLayer(contextLayer))map.addLayer({id:contextLayer,type:'line',source:contextSource,paint:{'line-color':'#e3b65f','line-width':3,'line-dasharray':[2,2],'line-opacity':.95}});
-  }catch(e){console.warn('GOS source context',e)}
- };
- if(!wanted.size){apply({features:[]});return}
- const existing=osGetWMUGeoJSON();
- if(existing?.features?.length){apply(existing);return}
- if(contextGeo){apply(contextGeo);return}
- if(!contextLoading)contextLoading=fetch('/map-tiles/bc-success-boundaries.json').then(r=>{if(!r.ok)throw Error('Context geometry unavailable');return r.json()}).then(d=>contextGeo=d.bc.index).catch(e=>{console.warn(e);return null}).finally(()=>contextLoading=null);
- contextLoading.then(apply);
-}
-const originalRefresh=osRefreshMapStates;
-osRefreshMapStates=function(...args){const result=originalRefresh.apply(this,args);updateContextMap();return result};
-window.osRefreshMapStates=osRefreshMapStates;
+// Geography matching is separate from whole-WMU legal season rows.
+window.HSGOSMatchingReferenceUnits=(regs=[])=>referenceUnits({...state(),regs,wmu:''});
 function connectUnitLayer(attempt=0){
  const map=osMapInstance;
  if(!map?.getLayer('os-wmu-fill')){
@@ -385,7 +362,7 @@ function connectUnitLayer(attempt=0){
  }
  if(map.__pvConnected)return;
  map.__pvConnected=true;
- map.on('style.load',()=>setTimeout(updateContextMap,150));updateContextMap();
+
  map.on('click',event=>{
   if(!osWMUInteractionActive()||!map.getLayer('os-wmu-fill'))return;
   const hit=map.queryRenderedFeatures(event.point,{layers:['os-wmu-fill']})[0]?.properties;
