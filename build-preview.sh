@@ -11,6 +11,7 @@ FILES=(
   "index.html"
   "admin.html"
   "style.css"
+  "hunt-cards.css"
   "homepage-polish.css"
   "auth-styles.css"
   "stripe-styles.css"

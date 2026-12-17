@@ -314,7 +314,7 @@
     const open=panel.classList.contains('open');
     card.classList.toggle('hs-v4-open',open);
     const toggle=q(card,'.expand-toggle');
-    if (toggle) { toggle.textContent=open?'Hide details':'Show details'; toggle.setAttribute('aria-expanded',String(open)); }
+    if (toggle && !card.classList.contains('hs-dcard')) { toggle.textContent=open?'Hide details':'Show details'; toggle.setAttribute('aria-expanded',String(open)); }
     if (!open || panel.classList.contains('hs-v4-detail-ready')) return;
     const collapse = document.createElement('button');
     collapse.className='hs-v4-mobile-collapse'; collapse.type='button'; collapse.textContent='Hide details';
@@ -322,7 +322,7 @@
     panel.prepend(collapse);
     const index=Number((panel.id||'').replace(/^exp-/,''));
     const r=Number.isInteger(index)?lookupRecord(index):null;
-    const chartBlocks=Array.from(panel.children).filter(node=>node.tagName==='DIV' && node!==q(panel,'.expand-grid') && (node.querySelector('.chart-toggle-wrap') || node.querySelector('.chart-label')));
+    const chartBlocks=Array.from(panel.children).filter(node=>node.tagName==='DIV' && node!==q(panel,'.expand-grid') && !node.classList.contains('hs-bc-history-grid') && (node.querySelector('.chart-toggle-wrap') || node.querySelector('.chart-label')));
     chartBlocks.forEach((node,i)=>{
       node.classList.add('hs-v4-chart-card');
       const label=document.createElement('div');

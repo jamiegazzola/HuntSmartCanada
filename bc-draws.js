@@ -16,6 +16,7 @@ let bcWmuGeoLayer = null;
 let bcWmuGeoJSON = null;
 const BC_WMU_GEOJSON_URL = 'https://raw.githubusercontent.com/jamiegazzola/HuntSmartCanada/main/bc_wmu.geojson';
 let selMinOdds = 0;
+let selOddsBands = new Set(); // 'good' | 'fair' | 'tough', from the odds chips above the results
 let selMinHarvest = 0;
 let sortMode = 'odds';
 let filtered = [];
@@ -127,6 +128,46 @@ function getBCDrawOdds(r) {
   return {pct:null,year:actual?.year??null,basis:actual?.first_choice_applicants===0?actual.year+' no applicants':r?.is_new?'New hunt':'No actual odds',seasonChanged:false};
 }
 function bcFormatDrawOdds(p) {return typeof p==='number'&&Number.isFinite(p)?(p>0&&p<.1?p.toFixed(2):p.toFixed(1))+'%':'—';}
+function bcOddsBand(p) {return typeof p!=='number'||!Number.isFinite(p)?'':p>=5?'good':p>=1?'fair':'tough';}
+const BC_ODDS_VERDICT = {good:'Good odds',fair:'Fair odds',tough:'Tough draw'};
+function bcOddsMeterPos(p) {return p<1?Math.max(2,p*10):p<5?10+(p-1)/4*20:Math.min(97,30+(p-5)/45*67);}
+function bcDriveText(mu) {try{const d=typeof getBCDriveTime==='function'?getBCDriveTime(mu):null;return d?'~'+d.formatted:'';}catch(_){return '';}}
+function bcSyncSaveBtn(btn) {const on=btn.classList.contains('starred');btn.setAttribute('aria-pressed',String(on));const l=btn.querySelector('.hs-dc-save-label');if(l)l.textContent=on?'Saved':'Save';}
+function toggleOddsBand(band) {
+  if (selOddsBands.has(band)) selOddsBands.delete(band); else selOddsBands.add(band);
+  applyFilters();
+}
+function bcSyncOddsBandChips() {
+  document.querySelectorAll('#bcOddsBands [data-band]').forEach(b=>{const on=selOddsBands.has(b.dataset.band);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+}
+let _bcActiveChipActions = [];
+function bcRemoveActiveFilter(i) {const fn=_bcActiveChipActions[i];if(fn)fn();}
+function bcRenderActiveFilters() {
+  const box=document.getElementById('bcActiveFilters');
+  if (!box) return;
+  const chips=[];
+  const add=(label,fn)=>chips.push([label,fn]);
+  selSpecies.forEach(s=>add(s,()=>toggleSpecies(s)));
+  selMUs.forEach(m=>add('Region '+m+' '+(MU_NAMES[m]||''),()=>toggleMU(m)));
+  if (!selFpZoneCodes.size && selMUsFull.size) add(selMUsFull.size+' WMU'+(selMUsFull.size===1?'':'s'),()=>{selMUsFull.clear();if(typeof bcUpdateMapChips==='function')bcUpdateMapChips();if(typeof bcUpdateMapStyles==='function')bcUpdateMapStyles();applyFilters();});
+  if (selAreas.size) add(selAreas.size===1?[...selAreas][0]:selAreas.size+' areas',()=>{selAreas.clear();applyFilters();});
+  selClass.forEach(c=>add(c,()=>toggleClass(c)));
+  if (selMinOdds>0) add('Odds ≥ '+selMinOdds+'%',()=>{const sl=document.getElementById('oddsSlider');if(sl)sl.value=0;onSlider(0);});
+  if (selMinHarvest>0) add('Harvest ≥ '+selMinHarvest+'%',()=>{selMinHarvest=0;applyFilters();});
+  selSpecialTags.forEach(t=>add(t,()=>{selSpecialTags.delete(t);buildSpecialTagChips();applyFilters();}));
+  if (selSeasonFrom||selSeasonTo) add('Season dates',()=>clearFilter('seasonDate'));
+  _bcActiveChipActions=chips.map(c=>c[1]);
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  box.innerHTML=chips.map(([label],i)=>`<button type="button" class="hs-active-chip" onclick="bcRemoveActiveFilter(${i})" aria-label="Remove filter: ${esc(label)}">${esc(label)}<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`).join('')+(chips.length>1?'<button type="button" class="hs-active-clear" onclick="resetAll()">Clear all</button>':'');
+  box.hidden=!chips.length;
+}
+function bcSetCardView(mode) {
+  const list=mode==='list';
+  try{localStorage.setItem('hsDrawsView',list?'list':'cards');}catch(_){}
+  document.getElementById('cardsGrid')?.classList.toggle('hs-list-view',list);
+  document.querySelectorAll('#bcViewToggle [data-view]').forEach(b=>{const on=(b.dataset.view==='list')===list;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+}
+function bcOpenHunt(i) {window.__drawDetailReturnPage='draws';openDrawDetail(i);}
 function bcMatchesMinOdds(r,min) {const p=getBCDrawOdds(r).pct;return min<=0||(p!==null&&p>=min);}
 function bcBestObservedOdds(rows){const values=rows.map(r=>getBCDrawOdds(r).pct).filter(v=>v!==null);return values.length?Math.max(...values):null;}
 // Presentation only: never feed status strings or tentative quotas into odds calculations.
@@ -275,7 +316,12 @@ function toggleStar(i) {
   localStorage.setItem('huntodds_saved', JSON.stringify(savedDraws));
   updateSavedBadge();
   const btn = document.querySelector(`.star-btn[onclick*="toggleStar(${i})"]`);
-  if (btn) btn.classList.toggle('starred', idx < 0);
+  if (btn) {
+    btn.classList.toggle('starred', idx < 0);
+    btn.setAttribute('aria-pressed', String(idx < 0));
+    const label = btn.querySelector('.hs-dc-save-label');
+    if (label) label.textContent = idx < 0 ? 'Saved' : 'Save';
+  }
 }
 
 
@@ -896,7 +942,7 @@ function setSort(mode) {
 function resetAll() {
   selFpZoneCodes.clear();
   selSpecialTags.clear(); selSeasonFrom=''; selSeasonTo=''; syncSeasonDateControls();
-  selSpecies.clear(); selMUs.clear(); selMUsFull.clear(); selMinOdds=0; selMinHarvest=0; selClass.clear();
+  selSpecies.clear(); selMUs.clear(); selMUsFull.clear(); selMinOdds=0; selMinHarvest=0; selClass.clear(); selOddsBands.clear();
     document.getElementById('oddsSlider').value=0;
   onSlider(0);
   bcUpdateMapChips(); bcUpdateMapStyles();
@@ -915,6 +961,7 @@ function applyFilters() {
     if (!selFpZoneCodes.size && selMUsFull.size>0 && !selMUsFull.has(bcNormalizeMU(r.MU))) return false;
     if (selAreas.size>0 && !selAreas.has(r.Area)) return false;
     if (!bcMatchesMinOdds(r,selMinOdds)) return false;
+    if (selOddsBands.size && !selOddsBands.has(bcHuntPresentation(r).state==='established' ? bcOddsBand(getBCDrawOdds(r).pct) : '')) return false;
     if (selMinHarvest > 0) {
       const hr = computeHarvestAvg(r.yearly_fill_rates);
       if (hr === null || hr < selMinHarvest) return false;
@@ -971,6 +1018,8 @@ function applyFilters() {
   document.getElementById('resultsTitle').textContent=title;
   document.getElementById('countDisplay').textContent=filtered.length.toLocaleString();
   const zoneFilter=document.getElementById('fpResultZoneFilter');if(zoneFilter){zoneFilter.hidden=!selFpZoneCodes.size;zoneFilter.textContent='LEH zone filter ×';}
+  bcSyncOddsBandChips(); bcRenderActiveFilters();
+  bcSetCardView((()=>{try{return localStorage.getItem('hsDrawsView');}catch(_){return '';}})()==='list'?'list':'cards');
 
   renderCards();
 }
@@ -988,10 +1037,11 @@ function toggleCard(i) {
   const btn=document.getElementById('expbtn-'+i);
   if (!el) return;
   const open=el.classList.contains('open');
-  if (open) { el.classList.remove('open'); btn.textContent='▾ Show details'; }
+  const viewLabel=btn&&btn.querySelector('.hs-dc-view-label');
+  if (open) { el.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.classList.remove('open'); if(viewLabel)viewLabel.textContent='View details'; }
   else {
     el.classList.add('open');
-    btn.textContent='▴ Hide details';
+    btn.setAttribute('aria-expanded','true'); btn.classList.add('open'); if(viewLabel)viewLabel.textContent='Hide details';
     // Init the LEH zone map for this card if not already done
     const r = filtered[i];
     if (r && typeof bcCardMapInit === 'function') {
@@ -1150,40 +1200,45 @@ function renderCards() {
 
     const expandHTML = buildBCExpandHTML(r, i);
 
-    return `<div class="card hs-bc-hunt-card hs-bc-state-${presentation.state} ${cls}" style="position:relative">
-      <button class="star-btn ${isStarred(r) ? 'starred' : ''}" onclick="event.stopPropagation();toggleStar(${i})" title="Save draw">\u2605</button>
-      <div class="card-header">
-        <div>
-          <div class="card-species">${r.Species}</div>
-          <div class="card-class">${r.Class}${r.Zone?' &nbsp;·&nbsp; Zone '+r.Zone:''}</div>
+    const band = presentation.state==='established' ? bcOddsBand(drawOdds.pct) : '';
+    const verdict = band ? BC_ODDS_VERDICT[band] : presentation.state==='new' ? 'New hunt' : presentation.state==='revised' ? 'Changed hunt' : 'No recent result';
+    const harvestText = fr!=null ? frFmt : presentation.missingHarvest;
+    const harvestStat = `<span class="hs-dc-stat-v">${harvestText}</span>`;
+    const drive = bcDriveText(r.MU);
+    const regionNum = bcDrawRegion(r);
+    const meter = band ? `<div class="hs-dc-meter" aria-hidden="true"><span style="left:${bcOddsMeterPos(drawOdds.pct).toFixed(1)}%"></span></div>` : '';
+    const chevron = '<svg class="hs-dc-chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+    return `<article class="card hs-bc-hunt-card hs-dcard hs-bc-state-${presentation.state} ${cls} hs-tone-${band||'none'}" style="position:relative">
+      <div class="hs-dc-head">
+        <div class="hs-dc-id">
+          <div class="hs-dc-eyebrow">${r.Species}<span class="hs-dc-code"> · #${r.Code}</span></div>
+          <h3 class="hs-dc-title">${r.Area||r.Species}</h3>
+          <div class="hs-dc-sub">${r.Class}${r.Zone?' · Zone '+r.Zone:''}</div>
           ${bcRestrictionLabels(r)}
-          ${window.HSResearchPreview?.badge("BC",r,fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">${presentation.missingHarvest}</span></span>`)??(fr!=null?`<span class="fill-badge ${frCls}" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="fill-pct">${frFmt}</span><span class="fill-sub">&nbsp;Harvest Success</span></span>`:`<span class="fill-badge fill-none"><span class="fill-sub">${presentation.missingHarvest}</span></span>`)}
         </div>
-        <div class="odds-badge">
-          <div class="odds-pct">${pct}</div>
-          <div class="odds-ratio">${presentation.sub}</div>
+        <div class="hs-dc-odds">
+          <div class="hs-dc-pct">${pct}</div>
+          <div class="hs-dc-verdict">${verdict}</div>
+          <div class="hs-dc-basis">${presentation.sub}</div>
         </div>
       </div>
-      <div class="card-info">
-        <div class="ci"><div class="ci-label">Area</div><div class="ci-val hl">${r.Area}</div></div>
-        <div class="ci"><div class="ci-label">Region</div><div class="ci-val">${bcDrawRegion(r)} — ${MU_NAMES[bcDrawRegion(r)]}</div></div>
-        <div class="ci"><div class="ci-label">MU</div><div class="ci-val">${r.MU}</div></div>
-        <div class="ci"><div class="ci-label">${presentation.quotaLabel}</div><div class="ci-val">${presentation.quota??'—'}</div></div>
-        ${(function(){ var pill=typeof renderDriveTimePill==='function'?renderDriveTimePill('BC',r.MU):''; return pill?'<div class="ci ci-drive">'+pill+'</div>':''; })()}
+      ${meter}
+      <div class="hs-dc-stats">
+        <div class="hs-dc-stat"><span class="hs-dc-stat-l">${presentation.quotaLabel}</span><span class="hs-dc-stat-v">${presentation.quota??'—'}</span></div>
+        <div class="hs-dc-stat" data-tooltip="Harvest Success Rate: % of drawn hunters who reported harvesting an animal, averaged over available years."><span class="hs-dc-stat-l">Harvest success</span>${window.HSResearchPreview?.badge("BC",r,harvestStat)??harvestStat}</div>
+        ${drive?`<div class="hs-dc-stat hs-dc-stat-drive"><span class="hs-dc-stat-l">Drive</span><span class="hs-dc-stat-v">${drive}</span></div>`:''}
       </div>
+      <div class="hs-dc-meta"><span>Region ${regionNum} ${MU_NAMES[regionNum]||''}</span><span>MU ${r.MU}</span><span>${bcAdditionalBowSeason(r)?'Any weapon: ':''}${r.Season}</span></div>
       ${sortMode==='trophy'?window.HSTrophySort?.card(r)||'':''}
       ${bcHuntStatusNote(r)}
       ${bcBowSeasonNote(r)}
-      <div class="card-footer">
-        <div class="cf-item">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 1v2M8 1v2M1 5h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          ${bcAdditionalBowSeason(r)?'Any Weapon: ':''}${r.Season}
-        </div>
-        ${typeof renderDriveTimePill === 'function' ? renderDriveTimePill('BC', r.MU) : ''}
+      <div class="hs-dc-actions">
+        <button type="button" class="expand-toggle hs-dc-view" id="expbtn-${i}" aria-expanded="false" aria-controls="exp-${i}" onclick="toggleCard(${i})"><span class="hs-dc-view-label">View details</span>${chevron}</button>
+        <button type="button" class="star-btn hs-dc-save ${isStarred(r) ? 'starred' : ''}" aria-pressed="${isStarred(r)}" onclick="event.stopPropagation();toggleStar(${i});bcSyncSaveBtn(this)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span class="hs-dc-save-label">${isStarred(r) ? 'Saved' : 'Save'}</span></button>
       </div>
       <div class="card-expand" id="exp-${i}">${expandHTML}</div>
-      <button class="expand-toggle" id="expbtn-${i}" onclick="toggleCard(${i})">▾ Show details</button>
-    </div>`;
+    </article>`;
   }
 
   // Chunked render — paint first 30 cards immediately
