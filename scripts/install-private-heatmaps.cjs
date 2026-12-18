@@ -70,12 +70,32 @@ const appReplacements = [
 `    const item = speciesByKey[select.value];
     if (!item || !map) return;
     const eraControl = document.querySelector('.era-control');
-    const isRoosevelt = item.type === 'roosevelt';
-    eraControl.hidden = isRoosevelt;
-    eraControl.style.display = isRoosevelt ? 'none' : '';
-    if (isRoosevelt && viewMode !== 'modern') {
-      viewMode = 'modern';
+    const elkPolicy = window.HUNTSMART_ELK_POLICY;
+    if (!elkPolicy) throw new Error('HuntSmart elk identity rules did not load.');
+    const isRoosevelt = elkPolicy.isRoosevelt(item.key);
+    const isRockyElk = elkPolicy.isRocky(item.key) && (typeof province === 'undefined' || province === 'bc');
+    // Keep the common toolbar visible: Success is a child of .era-control.
+    eraControl.hidden = false;
+    eraControl.style.display = '';
+    // Each elk distribution has one defensible era; other species keep both.
+    eraModern.hidden = isRockyElk;
+    eraHistorical.hidden = isRoosevelt;
+    eraModern.textContent = isRoosevelt ? 'Distribution' : 'Modern';
+    if ((isRoosevelt && viewMode !== 'modern') || (isRockyElk && viewMode !== 'historical')) {
+      viewMode = isRoosevelt ? 'modern' : 'historical';
       setEraButtons();
+    }
+    const bcBison = item.key === 'wood_bison' && (typeof province === 'undefined' || province === 'bc');
+    const bcBear = item.key === 'black_bear' && (typeof province === 'undefined' || province === 'bc');
+    document.body.classList.toggle('bc-bear-bison', bcBison || bcBear);
+    if (bcBear) {
+      eraModern.hidden = true;
+      if (viewMode !== 'historical') { viewMode = 'historical'; setEraButtons(); }
+    }
+    if (bcBison) {
+      eraHistorical.hidden = true;
+      eraModern.textContent = 'Partial range';
+      if (viewMode !== 'modern') { viewMode = 'modern'; setEraButtons(); }
     }`,
   ],
   [
@@ -268,6 +288,64 @@ const appReplacements = [
         document.getElementById('layer-source').href = 'https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/wildlife-wildlife-habitat/caribou/bc_caribou_herds_population_estimates.pdf';
         document.getElementById('layer-attribution').hidden = true;
         document.getElementById('layer-note-text').textContent = 'Modern: official BC caribou herd boundaries combined with the province’s latest published herd population estimates. Colour ranks estimated management-range density (population ÷ mapped herd area) by quartile: green lower, yellow moderate, orange high, red highest. IPM estimates are used where available; otherwise survey, minimum-known-alive or expert estimates. Grey means no defensible current estimate. This is average herd-range density, not animal locations; combined, minimum-count and transboundary values are approximate.';
+      } else if (window.HUNTSMART_ELK_POLICY.isRocky(item.key)) {
+        // ROCKY_MOUNTAIN_ELK_ONLY: render the precise historical March 2005
+        // image from the user's KMZ, masked against BC Region 1/2 polygons.
+        // Do not alter the independent Roosevelt Elk rendering path.
+        const cacheKey = 'rocky_elk_march_2005_clipped';
+        let rockyUrl = dynamicCache.get(cacheKey);
+        if (!rockyUrl) {
+          const kmzUrl = await kmzOverlayUrl('kmz-elk-historic.png', renderAbort.signal);
+          const response = await fetch('data/rocky-elk-excluded-regions.geojson?v=2005-1', { signal: renderAbort.signal });
+          if (!response.ok) throw new Error('Rocky Mountain Elk region boundaries are unavailable.');
+          const regions = await response.json();
+          if (regions?.type !== 'FeatureCollection' || regions.features?.length !== 2 ||
+              !['1','2'].every(id => regions.features.some(feature => feature.properties?.region_id === id))) {
+            throw new Error('Rocky Mountain Elk exclusion boundaries are invalid.');
+          }
+          const image = await loadKmzImage(kmzUrl, renderAbort.signal);
+          if (version !== renderVersion) return;
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          if (!canvas.width || !canvas.height) throw new Error('Rocky Mountain Elk KMZ dimensions are invalid.');
+          const ctx = canvas.getContext('2d', { alpha:true });
+          ctx.drawImage(image, 0, 0);
+          const mercator = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+          const northM = mercator(BOUNDS.north);
+          const southM = mercator(BOUNDS.south);
+          const project = point => [
+            (point[0] - BOUNDS.west) / (BOUNDS.east - BOUNDS.west) * canvas.width,
+            (northM - mercator(point[1])) / (northM - southM) * canvas.height
+          ];
+          ctx.globalCompositeOperation = 'destination-out';
+          for (const feature of regions.features) {
+            const geometry = feature.geometry;
+            const polygons = geometry?.type === 'Polygon' ? [geometry.coordinates] :
+              geometry?.type === 'MultiPolygon' ? geometry.coordinates : [];
+            if (!polygons.length) throw new Error('Rocky Mountain Elk region geometry is invalid.');
+            for (const polygon of polygons) {
+              ctx.beginPath();
+              for (const ring of polygon) {
+                ring.forEach((point, i) => {
+                  const xy = project(point);
+                  if (i === 0) ctx.moveTo(xy[0], xy[1]);
+                  else ctx.lineTo(xy[0], xy[1]);
+                });
+                ctx.closePath();
+              }
+              ctx.fill('evenodd');
+            }
+          }
+          rockyUrl = canvas.toDataURL('image/png');
+          dynamicCache.set(cacheKey, rockyUrl);
+        }
+        if (version !== renderVersion) return;
+        activeOverlay = new google.maps.GroundOverlay(rockyUrl, BOUNDS, { map, opacity:1, clickable:false });
+        document.getElementById('layer-note').hidden = false;
+        document.getElementById('layer-source').hidden = true;
+        document.getElementById('layer-attribution').hidden = true;
+        document.getElementById('layer-note-text').textContent = 'Rocky Mountain Elk — March 2005 historical relative-abundance source; original colour classes preserved.';
       } else if (!showEvidence && KMZ_HEATMAPS.has(item.key) && !(item.key === 'wild_sheep' && viewMode === 'historical') && (viewMode === 'modern' || viewMode === 'historical')) {`,
   ],
   [
@@ -395,6 +473,143 @@ function patchKmzGeoref(input) {
   return app;
 }
 
+function patchKmzBackgroundPreload(input) {
+  let app = input;
+
+  const cacheAnchor = '  const kmzOverlayCache = new Map();\n  let kmzManifestPromise = null;\n';
+  const cacheReplacement = '  const kmzOverlayCache = new Map();\n  const kmzGroundOverlayCache = new Map();\n  const historicalArchiveCache = new Map();\n  const historicalDataLayerCache = new Map();\n  let kmzManifestPromise = null;\n  let backgroundKmzPreloadStarted = false;\n';
+  if (!app.includes(cacheAnchor)) throw new Error('KMZ URL cache anchor is missing');
+  app = app.replace(cacheAnchor, cacheReplacement);
+
+  const helperAnchor = '  async function rasterUrl(item) {';
+  const helper = [
+    '  async function getKmzGroundOverlay(assetName, signal) {',
+    '    if (kmzGroundOverlayCache.has(assetName)) return kmzGroundOverlayCache.get(assetName);',
+    '    const promise = (async () => {',
+    '      const url = await kmzOverlayUrl(assetName, signal);',
+    "      if (signal?.aborted) throw new DOMException('The request was aborted.', 'AbortError');",
+    '      return new google.maps.GroundOverlay(url, BOUNDS, { opacity:1, clickable:false });',
+    '    })();',
+    '    kmzGroundOverlayCache.set(assetName, promise);',
+    '    promise.catch(() => kmzGroundOverlayCache.delete(assetName));',
+    '    return promise;',
+    '  }',
+    '',
+    '  async function loadHistoricalArchive(taxon) {',
+    '    if (historicalArchiveCache.has(taxon)) return historicalArchiveCache.get(taxon);',
+    "    const promise = fetch('/species-map/api/species-data?kind=historicalSpecies&taxon=' + encodeURIComponent(taxon))",
+    "      .then(response => { if (!response.ok) throw new Error('Historical archive unavailable'); return response.json(); })",
+    "      .then(data => { if (data?.type !== 'FeatureCollection' || !Array.isArray(data.features) || !data.features.length) throw new Error('Invalid historical archive'); return data; });",
+    '    historicalArchiveCache.set(taxon, promise);',
+    '    promise.catch(() => historicalArchiveCache.delete(taxon));',
+    '    return promise;',
+    '  }',
+    '',
+    '  async function getWildSheepHistoricalLayer() {',
+    "    const key = 'wild_sheep:historical';",
+    '    if (historicalDataLayerCache.has(key)) return historicalDataLayerCache.get(key);',
+    "    const promise = Promise.all(['stone','dall','rocky','california'].map(loadHistoricalArchive)).then(collections => {",
+    '      const features = collections.flatMap(collection => collection.features);',
+    '      const layer = new google.maps.Data();',
+    "      layer.addGeoJson({ type:'FeatureCollection', features });",
+    '      layer.setStyle(feature => {',
+    "        const color = { L:'#3f9646', M:'#f4d03f', H:'#d73027' }[feature.getProperty('historical_class')] || '#3f9646';",
+    "        return { fillColor:color, fillOpacity:0.62, strokeColor:'#fff', strokeOpacity:0.25, strokeWeight:0.5, zIndex:1, clickable:false };",
+    '      });',
+    '      return layer;',
+    '    });',
+    '    historicalDataLayerCache.set(key, promise);',
+    '    promise.catch(() => historicalDataLayerCache.delete(key));',
+    '    return promise;',
+    '  }',
+    '',
+    '  function scheduleBackgroundKmzPreload() {',
+    '    if (backgroundKmzPreloadStarted) return;',
+    '    backgroundKmzPreloadStarted = true;',
+    '    const keys = [...KMZ_HEATMAPS];',
+    "    const queue = [...keys.map(key => 'kmz-' + key + '-historic.png'), ...keys.filter(key => key !== 'caribou').map(key => 'kmz-' + key + '-modern.png')];",
+    '    const preloadController = new AbortController();',
+    '    let index = 0;',
+    '    let vectorWarmupStarted = false;',
+    '',
+    '    const warmVectors = () => {',
+    '      if (vectorWarmupStarted) return;',
+    '      vectorWarmupStarted = true;',
+    '      Promise.allSettled([',
+    '        getWildSheepHistoricalLayer(),',
+    '        historicRoosevelt(preloadController.signal),',
+    '        recentRoosevelt(preloadController.signal),',
+    "        staticRange({ asset:'data/caribou-herds.geojson', key:'caribou' }, preloadController.signal),",
+    '      ]);',
+    '    };',
+    '',
+    '    const schedule = () => {',
+    '      if (index >= queue.length) { warmVectors(); return; }',
+    '      if (index >= keys.length) warmVectors();',
+    '      const run = async () => {',
+    '        const assetName = queue[index++];',
+    '        try {',
+    '          await getKmzGroundOverlay(assetName, preloadController.signal);',
+    '        } catch (error) {',
+    "          if (error?.name !== 'AbortError') console.warn('Species background preload failed:', assetName, error);",
+    '        }',
+    '        schedule();',
+    '      };',
+    "      if ('requestIdleCallback' in window) {",
+    '        window.requestIdleCallback(() => { void run(); }, { timeout:800 });',
+    '      } else {',
+    '        setTimeout(() => { void run(); }, 40);',
+    '      }',
+    '    };',
+    '',
+    '    schedule();',
+    '  }',
+    '',
+  ].join('\n');
+  if (!app.includes(helperAnchor)) throw new Error('Species raster helper anchor is missing');
+  app = app.replace(helperAnchor, helper + helperAnchor);
+
+  const overlayBefore = [
+    "        const kmzAsset = `kmz-${item.key}-${historical ? 'historic' : 'modern'}.png`;",
+    '        const kmzUrl = await kmzOverlayUrl(kmzAsset, renderAbort.signal);',
+    '        if (version !== renderVersion) return;',
+    '        activeOverlay = new google.maps.GroundOverlay(kmzUrl, BOUNDS, { map, opacity: 1, clickable: false });',
+  ].join('\n');
+  const overlayAfter = [
+    "        const kmzAsset = 'kmz-' + item.key + '-' + (historical ? 'historic' : 'modern') + '.png';",
+    '        const overlay = await getKmzGroundOverlay(kmzAsset, renderAbort.signal);',
+    '        if (version !== renderVersion) return;',
+    '        overlay.setMap(map);',
+    '        activeOverlay = overlay;',
+  ].join('\n');
+  if (!app.includes(overlayBefore)) throw new Error('KMZ GroundOverlay render anchor is missing');
+  app = app.replace(overlayBefore, overlayAfter);
+
+  const sheepBranchAnchor = "      } else if (!showEvidence && KMZ_HEATMAPS.has(item.key) && !(item.key === 'wild_sheep' && viewMode === 'historical') && (viewMode === 'modern' || viewMode === 'historical')) {";
+  const sheepBranchReplacement = [
+    "      } else if (item.key === 'wild_sheep' && viewMode === 'historical') {",
+    '        const layer = await getWildSheepHistoricalLayer();',
+    '        if (version !== renderVersion) return;',
+    '        layer.setMap(map);',
+    '        activeData = layer;',
+    "        document.getElementById('layer-source').href = 'https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=40140';",
+    "        document.getElementById('layer-attribution').hidden = true;",
+    "        document.getElementById('layer-note-text').textContent = 'Historical: BC 1988 wild sheep distribution. Green, yellow and red show historical low, medium and high classes, not current density or confirmed present-day range.';",
+    sheepBranchAnchor,
+  ].join('\n');
+  if (!app.includes(sheepBranchAnchor)) throw new Error('Historical wild sheep render anchor is missing');
+  app = app.replace(sheepBranchAnchor, sheepBranchReplacement);
+
+  const initAnchor = '      renderSelected();\n    } catch (error) {';
+  const initReplacement = '      renderSelected();\n      scheduleBackgroundKmzPreload();\n    } catch (error) {';
+  if (!app.includes(initAnchor)) throw new Error('Species-map init render anchor is missing');
+  app = app.replace(initAnchor, initReplacement);
+
+  if (!app.includes('kmzGroundOverlayCache')) throw new Error('GroundOverlay cache patch failed');
+  if (!app.includes('getWildSheepHistoricalLayer')) throw new Error('Historical wild sheep cache patch failed');
+  if (!app.includes('scheduleBackgroundKmzPreload();')) throw new Error('Background preload hook patch failed');
+  return app;
+}
 function patchProductionApp(input) {
   let app = input;
   for (const [before, after] of appReplacements) {
@@ -402,6 +617,7 @@ function patchProductionApp(input) {
     app = app.replace(before, after);
   }
   app = patchKmzGeoref(app);
+  app = patchKmzBackgroundPreload(app);
   // Parse the exact production output during every build, including deploy previews,
   // so a malformed build-time replacement cannot reach main unnoticed.
   new Function(app);
@@ -426,6 +642,7 @@ fs.writeFileSync(path.join(dest, '..', 'app.js'), patchedApp);
 const catalogPath = path.join(dest, '..', 'species-catalog.js');
 let catalog = fs.readFileSync(catalogPath, 'utf8');
 catalog = catalog.replace("label: 'Mule Deer (including Black-tailed Deer)'", "label: 'Mule Deer'");
+catalog = catalog.replace("label: 'Elk'", "label: 'Rocky Mountain Elk'");
 // Exclude Bison from the published registry, not just its dropdown.
 catalog = catalog.replace(/^\s*\{ key: 'wood_bison', [^\n]*\},\r?\n/m, '\n');
 if (catalog.includes("key: 'wood_bison'")) throw new Error('Bison must not be published in the species registry');

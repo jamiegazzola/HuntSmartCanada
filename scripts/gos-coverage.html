@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HuntSmart · BC boundary review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:4vw;background:#101b19;color:#edf4ee;font:15px/1.55 system-ui}header,section,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}header{font-weight:700;letter-spacing:.12em;font-size:12px;color:#aed793}h1{font-size:clamp(28px,4vw,46px);margin:24px 0 0;letter-spacing:-.04em}p,small{color:#afc3bc}p{margin:6px 0 20px}section{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0}section button{text-align:left;padding:16px;background:#1b2c28}b{display:block;font-size:30px;color:#cae99f}select,input,button{font:inherit;border:1px solid #415650;border-radius:8px;background:#172522;color:inherit;padding:10px;min-width:0}button,select{cursor:pointer}button:hover,button:focus{border-color:#c4e69a}button:disabled{opacity:.4}input{flex:1;min-width:180px}a{color:#b9e499}article{padding:16px 0;border-top:1px solid #344842;display:grid;grid-template-columns:150px 1fr 74px;gap:14px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}summary:hover{color:#cdf2b0}details p{margin:10px 0}span{color:#eac084;font-size:13px}footer{margin:18px 0}small{display:block}#count{margin:22px 0 10px}@media(max-width:720px){section{grid-template-columns:repeat(2,1fr)}article{display:block}nav>*{width:100%}article a{font-size:13px}section button{font-size:13px;padding:10px}header{letter-spacing:.04em}summary{margin:5px 0}}
+</style>
+<header>HUNTSMART CANADA · LOCAL REVIEW <a href="/bc-gos/">Open GOS map ↗</a></header>
+<h1>BC boundary inventory</h1><p id="sub"></p><section id="metrics"></section>
+<nav><select id="group" aria-label="Collection"></select><select id="status" aria-label="Status"></select><input id="query" type="search" placeholder="Search species, WMU, map or text" aria-label="Search"><button id="reset">Clear</button></nav>
+<p id="count" aria-live="polite"></p><main></main>
+<footer><button id="prev">Previous</button><small id="page"></small><button id="next">Next</button></footer>
+<small>Collections overlap. Map numbers include cross-references. Automated labels require review. WMU context shows schedule coverage only. No geometry in this pilot is approved for field navigation.</small>
+<script>
+const el=id=>document.getElementById(id),group=el('group'),status=el('status'),q=el('query'),main=document.querySelector('main');
+let page=0,rows=[],size=25;
+function node(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function selectGroup(name){
+ group.value=name;status.replaceChildren(new Option('All statuses',''));
+ for(const s of new Set(rows.filter(r=>r.group===name).map(r=>r.status)))status.add(new Option(s,s));
+ render(0)
+}
+function render(p){
+ page=p;const term=q.value.toLowerCase().trim();
+ const hits=rows.filter(r=>r.group===group.value&&(!status.value||r.status===status.value)&&(!term||[r.title,r.key,r.detail,r.units,r.region,r.species].join(' ').toLowerCase().includes(term)));
+ main.replaceChildren();el('count').textContent=hits.length.toLocaleString()+' matching records';
+ for(const r of hits.slice(p*size,(p+1)*size)){
+ const a=node('article','',main),left=node('div','',a);node('span',r.status,left);node('small',r.group==='Synopsis maps'?r.key:r.region?'Region '+r.region:'',left);
+ const d=node('details','',a);node('summary',r.title,d);node('p',r.detail,d);
+ if(r.url.startsWith('https://')){const link=node('a','Source ↗',a);link.href=r.url;link.target='_blank';link.rel='noopener'}
+ }
+ el('prev').disabled=!p;el('next').disabled=(p+1)*size>=hits.length;el('page').textContent=hits.length?'Page '+(p+1)+' of '+Math.ceil(hits.length/size):'No matches'
+}
+el('prev').onclick=()=>{render(page-1);group.scrollIntoView()};el('next').onclick=()=>{render(page+1);group.scrollIntoView()};
+el('reset').onclick=()=>{q.value='';selectGroup(group.value)};group.onchange=()=>selectGroup(group.value);status.onchange=q.oninput=()=>render(0);
+fetch('./census.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+ rows=data.rows;el('sub').textContent='BC '+data.edition+' · Regulation consolidated to '+data.consolidation+'. Select a collection, then expand a record to review its source.';
+ const groups=[...new Set(rows.map(r=>r.group))];for(const g of groups)group.add(new Option(g+' ('+rows.filter(r=>r.group===g).length+')',g));
+ for(const [g,label,filter] of [['Boundary work','Review items'],['Boundary work','With previews','Preview'],['Boundary work','Potential LEH reuse','LEH candidate'],['Protected lands','Protected names']]){
+ const btn=node('button','',el('metrics'));node('b',rows.filter(r=>r.group===g&&(!filter||r.status===filter)).length,btn);btn.append(label);btn.onclick=()=>{q.value='';selectGroup(g);if(filter){status.value=filter;render(0)}}}
+ const w=data.workload;
+ el('sub').textContent+=' Previews cover '+w.mapsWithPreview+' of '+w.maps+' regional map IDs ('+(100*w.mapsWithPreview/w.maps).toFixed(1)+'%). '+(w.reviewItems-w.mapsWithPreview)+' review items lack previews. Protected areas overlap and are counted separately. No previews are approved for field use.';
+ selectGroup('Boundary work')
+}).catch(()=>el('count').textContent='Inventory unavailable. Run the local census again.');
+</script></html>

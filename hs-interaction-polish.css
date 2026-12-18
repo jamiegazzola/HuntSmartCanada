@@ -1,0 +1,93 @@
+/* HuntSmart interaction polish. Reuses the existing charcoal/green theme. */
+:root{
+  --hs-ease:cubic-bezier(.2,.8,.2,1);
+  --hs-skel-base:#232b25;
+  --hs-skel-glow:rgba(190,231,195,.07);
+  --hs-accent:#8ac996;
+}
+
+/* ── 1. Skeleton loading ─────────────────────────────────────────────── */
+.hs-skel{position:relative;overflow:hidden;font-size:11px!important;line-height:1.4!important;color:#7f8a82!important;text-align:left!important;font-style:normal!important}
+.hs-skel::before{content:"";display:block;margin-top:9px;height:48px;
+  background:
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 0/92% 10px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 19px/76% 10px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 38px/54% 10px no-repeat}
+.hs-skel[data-hs-skel=chart]::before{height:138px;
+  background:
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 0/31% 42px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 50% 0/31% 42px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 100% 0/31% 42px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 54px/100% 84px no-repeat}
+.hs-skel[data-hs-skel=list]{padding:10px 12px!important}
+.hs-skel[data-hs-skel=list]::before{height:94px;
+  background:
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 0/58% 10px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 15px/38% 7px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 100% 2px/44px 14px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 38px/66% 10px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 53px/34% 7px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 100% 40px/44px 14px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 76px/48% 10px no-repeat,
+    linear-gradient(var(--hs-skel-base),var(--hs-skel-base)) 0 91px/30% 3px no-repeat}
+/* Compositor-only shimmer: a translated band, not an animated background. */
+.hs-skel::after,
+:is(#fullMapLoading,#osMapLoading)[data-state=loading]::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 25%,var(--hs-skel-glow) 50%,transparent 75%);
+  transform:translateX(-100%);animation:hs-shimmer 1.4s var(--hs-ease) infinite;will-change:transform}
+@keyframes hs-shimmer{to{transform:translateX(100%)}}
+
+/* Map start-up: replace the spinner with a calm placeholder bar and sweep. */
+:is(#fullMapLoading,#osMapLoading)[data-state=loading]{overflow:hidden}
+:is(#fullMapLoading,#osMapLoading)[data-state=loading] .map-spinner{display:none!important}
+:is(#fullMapLoading,#osMapLoading)[data-state=loading] .map-loading-inner{display:flex;flex-direction:column;align-items:center;gap:10px;color:#9aa59c;font-size:12px}
+:is(#fullMapLoading,#osMapLoading)[data-state=loading] .map-loading-inner::before{content:"";width:180px;height:8px;border-radius:5px;
+  background:linear-gradient(90deg,var(--hs-skel-base) 0 40%,#2f3b31 50%,var(--hs-skel-base) 60%) 0 0/250% 100%;animation:hs-bar 1.4s linear infinite}
+@keyframes hs-bar{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ── 2. Search result types ──────────────────────────────────────────── */
+.fsr-badge.species,.fsr-badge.hunt,.fsr-badge.region{flex:0 0 auto}
+.fsr-badge.species{background:rgba(138,201,150,.14);color:#bee7c3}
+.fsr-badge.hunt{background:rgba(231,185,74,.14);color:#f2d68c}
+.fsr-badge.region{background:rgba(132,170,214,.14);color:#b9d3ee}
+.hs-flash{animation:hs-flash 1.5s var(--hs-ease)}
+@keyframes hs-flash{0%,35%{box-shadow:inset 0 0 0 2px var(--hs-accent),0 0 0 4px rgba(138,201,150,.16)}100%{box-shadow:inset 0 0 0 2px transparent,0 0 0 4px transparent}}
+
+/* ── 4. Sliding selection indicators ─────────────────────────────────── */
+.hs-seg-ready>button{position:relative;z-index:1}
+.hs-seg>button{transition:color 180ms ease,background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.hs-seg-pill.hs-seg-ready::before{content:"";position:absolute;left:0;top:0;z-index:0;pointer-events:none;
+  width:var(--hs-w,0);height:var(--hs-h,0);transform:translate(var(--hs-x,0),var(--hs-y,0));
+  background:var(--hs-thumb-bg);box-shadow:var(--hs-thumb-shadow);border-radius:var(--hs-thumb-radius,6px);
+  transition:transform 210ms var(--hs-ease),width 210ms var(--hs-ease),height 210ms var(--hs-ease)}
+.hs-seg-pill.hs-seg-ready>button{background-color:transparent!important;box-shadow:none!important}
+.hs-seg-pill.hs-seg-ready>button:not(.hs-seg-active):not(:disabled):hover{background-color:rgba(255,255,255,.05)!important}
+.hs-seg-underline.hs-seg-ready::after{content:"";position:absolute;left:0;top:0;z-index:2;pointer-events:none;height:2px;border-radius:2px;
+  width:var(--hs-w,0);transform:translate(var(--hs-x,0),var(--hs-y,0));background:var(--hs-thumb-bg,var(--hs-accent));
+  transition:transform 210ms var(--hs-ease),width 210ms var(--hs-ease)}
+.hs-seg-underline.hs-seg-ready>button{border-bottom-color:transparent!important;box-shadow:none!important}
+.hs-seg-underline.hs-seg-ready>button::after{opacity:0!important}
+.hs-seg-instant::before,.hs-seg-instant::after{transition:none!important}
+
+/* ── 5. Disclosures ─────────────────────────────────────────────────── */
+details>summary{transition:color 160ms ease,background-color 160ms ease}
+
+/* ── 6. Sticky research controls ─────────────────────────────────────── */
+.hs-sticky{position:sticky!important;top:0;z-index:6;transition:box-shadow 180ms ease}
+.hs-sticky.hs-is-stuck{box-shadow:0 8px 14px -10px rgba(0,0,0,.75)}
+
+/* ── 7. Map → panel continuity ──────────────────────────────────────── */
+.hs-map-ripple{position:absolute;z-index:6;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(138,201,150,.9);background:radial-gradient(circle,rgba(138,201,150,.35) 0 5px,transparent 6px);
+  animation:hs-ripple 250ms ease-out forwards}
+@keyframes hs-ripple{from{transform:scale(.25);opacity:1}to{transform:scale(1);opacity:0}}
+
+/* Focus visibility on the controls we touch. */
+:is(.hs-seg,.pv-tabs,#fullMapResultsDrawer,.os-panel) :is(button,summary,select):focus-visible{outline:2px solid var(--hs-accent);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .hs-skel::after,:is(#fullMapLoading,#osMapLoading)[data-state=loading]::after,
+  :is(#fullMapLoading,#osMapLoading)[data-state=loading] .map-loading-inner::before,.hs-flash,.hs-map-ripple{animation:none!important}
+  .hs-map-ripple{display:none}
+  .hs-seg::before,.hs-seg::after,.hs-seg>button,.hs-sticky,details>summary{transition:none!important}
+}

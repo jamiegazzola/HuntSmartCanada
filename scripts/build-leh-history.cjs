@@ -94,9 +94,23 @@ if(process.argv.includes('--self-test')){
   console.log('LEH CSV parser and bison single-WMU aggregation self-test passed');
   process.exit(0);
 }
-const csv=execFileSync('curl',['--fail','--location','--silent','--show-error','--retry','2','--max-time','45',URL],{
-  encoding:'utf8',maxBuffer:20*1024*1024
-});
+// The BC catalogue host intermittently stops responding from build networks.
+// Fall back to the pinned copy of the same published CSV (checksum-verified)
+// so a transient upstream outage cannot block a release.
+const PINNED=path.join(__dirname,'..','data','sources','leh-survey-estimates-1984-to-2023.csv');
+const PINNED_SHA256='60cffe17db5ca4f757520646991a64b127d4febf3a2e3f159f1a710424268322';
+let csv;
+try{
+  csv=execFileSync('curl',['--fail','--location','--silent','--show-error','--retry','1','--connect-timeout','15','--max-time','45',URL],{
+    encoding:'utf8',maxBuffer:20*1024*1024
+  });
+}catch(error){
+  const pinned=fs.readFileSync(PINNED);
+  const digest=require('node:crypto').createHash('sha256').update(pinned).digest('hex');
+  assert.equal(digest,PINNED_SHA256,'Pinned LEH survey CSV checksum mismatch');
+  console.warn('BC catalogue download failed; using pinned LEH survey CSV',PINNED_SHA256.slice(0,12));
+  csv=pinned.toString('utf8');
+}
 const result=compile(csv);
 const dest=path.join('site','species-map','data','bc-leh-single-wmu-1984-2023.json');
 fs.mkdirSync(path.dirname(dest),{recursive:true});

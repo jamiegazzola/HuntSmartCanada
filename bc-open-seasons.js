@@ -4835,15 +4835,8 @@ Object.assign(window, {
     try { if (typeof osApplyOverlayOpacity === 'function') osApplyOverlayOpacity(osOverlayVisibility); } catch(e) {}
     setTimeout(refreshLEHZones, 0);
   }
-  function candidateRowsForWMU(id) {
-    try {
-      return BC_OS_DATA.filter(r =>
-        (!osHasSelectedRegions || !osHasSelectedRegions() || osRowHasAnyWMUInSelectedRegions(r)) &&
-        osRowPassesGlobalFilters(r) &&
-        (!osSelectedOpportunity || osRowsSameOpportunity(r, osSelectedOpportunity)) &&
-        osRowAppliesToWMU(r, id)
-      );
-    } catch(e) { return []; }
+  function canSelectMatchingWMU(id) {
+    return osActiveWMUs().has(osNormalizeWMU(id));
   }
   function wmuFeatureNearPoint(point) {
     const map = (typeof osMapInstance !== 'undefined' && osMapInstance) || window.osMapInstance;
@@ -4861,6 +4854,11 @@ Object.assign(window, {
     if (!map || map._osEventsBoundV63) return;
     map._osEventsBoundV63 = true;
     map.on('mousemove', e => {
+      if (window.HSGOSZoneHover?.(map,e)) {
+        if (osHoveredWMU !== null) { try { map.setFeatureState({source:OS_WMU_SRC,id:osHoveredWMU},{hovered:false}); } catch(err) {} osHoveredWMU=null; }
+        if (osHoveredRegion !== null) { try { map.setFeatureState({source:OS_REGION_SRC,id:osHoveredRegion},{hovered:false}); } catch(err) {} osHoveredRegion=null; }
+        return;
+      }
       const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
       if (wmuMode) {
         const wf = wmuFeatureNearPoint(e.point);
@@ -4893,37 +4891,34 @@ Object.assign(window, {
       if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
     });
     map.on('mouseleave', () => {
+      window.HSGOSClearZoneHover?.(map);
       if (osHoveredWMU !== null) { try { map.setFeatureState({ source: OS_WMU_SRC, id: osHoveredWMU }, { hovered:false }); } catch(err) {} osHoveredWMU = null; }
       if (osHoveredRegion !== null) { try { map.setFeatureState({ source: OS_REGION_SRC, id: osHoveredRegion }, { hovered:false }); } catch(err) {} osHoveredRegion = null; }
       map.getCanvas().style.cursor = '';
       if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
     });
     map.on('click', e => {
-      if(osHasSelectedRegions()){
-        const hit=map.queryRenderedFeatures(e.point,{layers:[OS_WMU_FILL]})[0]?.properties;
-        const mu=hit?.wmu_id||hit?.WMUNIT_NUM;
-        const region=mu?osWMURegion(mu):map.queryRenderedFeatures(e.point,{layers:[OS_REGION_FILL]})[0]?.properties?.region_id;
-        if(!osSelectedRegionKeys().includes(String(region))){
+      const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+      const wf = wmuMode ? wmuFeatureNearPoint(e.point) : null;
+      const p = wf?.properties || {};
+      const id = osNormalizeWMU(p.wmu_id || p.MU || p.WMUNIT_NUM || p.mu || '');
+      if (osHasSelectedRegions()) {
+        const hit = id || map.queryRenderedFeatures(e.point,{layers:[OS_WMU_FILL]})[0]?.properties?.wmu_id;
+        const region = hit ? osWMURegion(hit) : map.queryRenderedFeatures(e.point,{layers:[OS_REGION_FILL]})[0]?.properties?.region_id;
+        if (!osSelectedRegionKeys().includes(String(region))) {
           osHideHoverLabel?.();
-          if(window.HSMapResearch?.returnGOSProvince)window.HSMapResearch.returnGOSProvince();
+          if (window.HSMapResearch?.returnGOSProvince) window.HSMapResearch.returnGOSProvince();
           else osBackToProvince();
           return;
         }
       }
-
-      const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
       if (wmuMode) {
-        const wf = wmuFeatureNearPoint(e.point);
-        if (wf) {
-          const p = wf.properties || {};
-          const id = osNormalizeWMU(p.wmu_id || p.MU || p.WMUNIT_NUM || p.mu || '');
-          if (id && (!osSelectedRegionContainsWMU || osSelectedRegionContainsWMU(id))) {
-            const rows = candidateRowsForWMU(id);
-            if (rows.length) { osSelectWMU(id); return; }
-            return; // consume non-matching WMU clicks in WMU mode
-          }
+        if (id && osSelectedRegionContainsWMU(id) && canSelectMatchingWMU(id)) {
+          // Use the same selection path as the research WMU buttons, including explicit panel opening.
+          if (window.GOSPreview?.selectWMU) window.GOSPreview.selectWMU(id);
+          else { osSelectWMU(id); osSetPanelOpen(true,true); }
         }
-        return; // don't fall through to region reset while WMUs are visible
+        return;
       }
       const rf = typeof osTopRegionFeatureAtPoint === 'function' ? osTopRegionFeatureAtPoint(e.point) : null;
       if (rf) {
@@ -5001,6 +4996,7 @@ Object.assign(window, {
   function currWMU(){ return String((typeof osSelectedWMU !== 'undefined' && osSelectedWMU) || '').trim(); }
 
   function cleanupLegend(){
+    if (window.HSGOSUpdatePilotLegend?.()) return;
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
       el.innerHTML = '<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });
@@ -5217,6 +5213,7 @@ Object.assign(window, {
   try { osSetWildfireOpacity = window.osSetWildfireOpacity; } catch(e) {}
 
   function polishLegend(){
+    if (window.HSGOSUpdatePilotLegend?.()) return;
     document.querySelectorAll('#bcOpenSeasonsPage .os-map-legend').forEach(el => {
       el.innerHTML = '<span><i class="selected matching"></i> WMUs with matching GOS opportunities</span><span>2026–2028 reference</span><a class="os-synopsis-link" href="https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/hunting/regulations-synopsis/regulation-synopsis-corrections-and-updates" target="_blank" rel="noopener">Synopsis changes</a>';
     });

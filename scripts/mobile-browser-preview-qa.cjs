@@ -216,9 +216,10 @@ async function mobile(browser, w, h) {
     const started = Date.now();
     await page.evaluate(() => fpBcToggleMap());
     await page.locator('#fpBcMapPanel').waitFor({state:'visible'});
+    // The BC filter map renders compact province-wide WMU geometry; full vector
+    // geometry is no longer required for this view. Require the real outlines.
     await page.waitForFunction(() =>
-      Boolean(document.querySelector('#fpBcLeafletMap .leaflet-overlay-pane path') &&
-        window.__HS_WMU_VECTOR_TILES__?.snapshot().bcFullGeometry),
+      document.querySelectorAll('#fpBcLeafletMap .leaflet-overlay-pane path').length >= 200,
       null, {timeout:45000});
     console.log('FILTER_BC', JSON.stringify({
       initialized: await page.evaluate(() => fpBcMapInitialized),
@@ -558,7 +559,10 @@ async function species(browser, w, h) {
   if (w === 390) {
     assert.equal(await page.locator('#hsSpeciesTabbar [data-tab="draws"]').getAttribute('href'),'/bc-leh/');
     await page.locator('#hsSpeciesTabbar [data-tab="draws"]').click();
-    await page.locator('#hsDrawsSheetBackdrop.open').waitFor({state:'visible',timeout:30000});
+    // Since the 2026-12-13 clean-URL release this tab links straight to BC LEH
+    // (/bc-leh/) instead of /?hsTab=draws, so no province chooser opens.
+    await page.waitForURL(url => new URL(url).pathname === '/bc-leh/', {timeout:30000});
+    await page.locator('#hsMobileTabbar').waitFor({state:'visible',timeout:30000});
     assert(await page.locator('#hsMobileTabbar').isVisible(),'Main navigation missing after returning from species map');
     await image(page,w+'-distribution-return-draws');
   }

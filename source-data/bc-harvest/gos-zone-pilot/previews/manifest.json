@@ -1,0 +1,65 @@
+[
+  {
+    "file": "sheep-3-17.jpg",
+    "caption": "Map C2",
+    "page": 4,
+    "sourceSha256": "ef2cff7163e81d04cef2bb415d2f9f9373420cdf40099aceb22e7c671ab685e3",
+    "sourcePdf": "syn-3.pdf"
+  },
+  {
+    "file": "deer-2-11.jpg",
+    "caption": "Map B20",
+    "page": 5,
+    "sourceSha256": "42881ee4eae625e747a381ae1c5fcb7cd86f34ecb2231369087dde6c5f61a738",
+    "sourcePdf": "syn-2.pdf"
+  },
+  {
+    "file": "goat-6-20.jpg",
+    "caption": "Map F29",
+    "page": 6,
+    "sourceSha256": "d9054460f4318a2b0854a01fa21eaf5a2ecd5ccdd399bf5b80c711cea457dc97",
+    "sourcePdf": "syn-6.pdf"
+  },
+  {
+    "file": "elk-7-20.jpg",
+    "caption": "Map H12",
+    "page": 5,
+    "sourceSha256": "b252a27d3d734a670c75661f73044d85731bdd8f9ac607609c13ea82a807435f",
+    "sourcePdf": "syn-7B.pdf"
+  },
+  {
+    "file": "bison-7-42.jpg",
+    "caption": "Zone E detailed map",
+    "page": 1,
+    "sourceSha256": "93fa10b8b84490c6acf814f4f7ed67e8f3d58c12dec9c369dce3e1ffaad8591c",
+    "sourcePdf": "gos_b_7-42e.pdf"
+  },
+  {
+    "file": "bison-7-57.jpg",
+    "caption": "Zone F detailed map",
+    "page": 1,
+    "sourceSha256": "fd6d8431b39d2c8f4110e7393e22d758bdcfc5c643d50f99a5b06d1afbc741c7",
+    "sourcePdf": "gos_b_7-57_7-58f.pdf"
+  },
+  {
+    "file": "deer-4-3.jpg",
+    "caption": "Cranbrook detailed map",
+    "page": 1,
+    "sourceSha256": "7c07aa7efd4f1c69a87d0c47b2bac487cd58518d0927d29c6fbdd25945101408",
+    "sourcePdf": "cranbrook_deer_hunt_detailed_map.pdf"
+  },
+  {
+    "file": "elk-7-42.jpg",
+    "caption": "Map H21; see Map H20 on preceding page",
+    "page": 6,
+    "sourceSha256": "b252a27d3d734a670c75661f73044d85731bdd8f9ac607609c13ea82a807435f",
+    "sourcePdf": "syn-7B.pdf"
+  },
+  {
+    "file": "sheep-3-32.jpg",
+    "caption": "Map C21",
+    "page": 4,
+    "sourceSha256": "ef2cff7163e81d04cef2bb415d2f9f9373420cdf40099aceb22e7c671ab685e3",
+    "sourcePdf": "syn-3.pdf"
+  }
+]

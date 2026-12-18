@@ -1,0 +1,120 @@
+{
+  "description": "BC Freshwater Atlas named streams of order 4+ compared with exterior samples every 100 m in EPSG:3005. Offset scan is a diagnostic only. Low correspondence is inconclusive where boundaries follow roads or ridges. Do not reposition geometry from this score.",
+  "results": {
+    "bison-7-42": {
+      "sampleCount": 2291,
+      "within150mFraction": 0.1807,
+      "bestOffsetDiagnostic": [
+        0.2361,
+        0,
+        -150
+      ],
+      "nearbySamplesByStream": {
+        "Colledge Creek": 10,
+        "Sikanni Chief River": 7,
+        "Buckinghorse River": 3,
+        "Pocketknife Creek": 62,
+        "Neves Creek": 22,
+        "Besa River": 206,
+        "Keily Creek": 6,
+        "Petrie Creek": 98
+      },
+      "networkHash": "10287b647c8c97835383f238487a56a718b8e8f05fadf4e3eda600838f93c3c6"
+    },
+    "bison-7-57": {
+      "sampleCount": 2584,
+      "within150mFraction": 0.1819,
+      "bestOffsetDiagnostic": [
+        0.2357,
+        0,
+        -300
+      ],
+      "nearbySamplesByStream": {
+        "Cypress Creek": 96,
+        "Halfway River": 351,
+        "Elbow Creek": 14,
+        "Two Bit Creek": 3,
+        "Headstone Creek": 2,
+        "Turnoff Creek": 4
+      },
+      "networkHash": "4080eef9f28358b5de375ff37809fdf66e8703f24da54a568930cd17a59c023f"
+    },
+    "elk-7-42": {
+      "sampleCount": 3329,
+      "within150mFraction": 0.4031,
+      "bestOffsetDiagnostic": [
+        0.4031,
+        0,
+        0
+      ],
+      "nearbySamplesByStream": {
+        "Prophet River": 421,
+        "Milliken Creek": 1,
+        "Richards Creek": 2,
+        "Muskwa River": 912,
+        "Crehan Creek": 1,
+        "Wenger Creek": 5
+      },
+      "networkHash": "bec05acf808cc480ef9aa221a45c8efe272b2636eb1472adc4dd427d0db795eb",
+      "lehIoU": 0.9999632308648186
+    },
+    "sheep-3-17": {
+      "sampleCount": 2086,
+      "within150mFraction": 0.8078,
+      "bestOffsetDiagnostic": [
+        0.8078,
+        0,
+        0
+      ],
+      "nearbySamplesByStream": {
+        "Fraser River": 135,
+        "Laluwissin Creek": 53,
+        "North Laluwissin Creek": 72,
+        "Hat Creek": 505,
+        "Pocock Creek": 5,
+        "Phil Creek": 2,
+        "McDonald Creek": 1,
+        "Anderson Creek": 2,
+        "Two Spring Creek": 2,
+        "Robertson Creek": 2,
+        "Bonaparte River": 245,
+        "Cache Creek": 2,
+        "Thompson River": 619,
+        "Barnard Creek": 3,
+        "Pukaist Creek": 2,
+        "Inkikuh Creek": 3,
+        "Pimainus Creek": 3,
+        "Twaal Creek": 1,
+        "Nicola River": 4,
+        "Murray Creek": 1,
+        "Squianny Creek": 2,
+        "Nicoamen River": 2,
+        "Stein River": 3,
+        "Nekertch Creek": 4,
+        "Inkoiko Creek": 3,
+        "Nikwoi Creek": 3,
+        "Siwhe Creek": 3,
+        "Intlpam Creek": 3
+      },
+      "networkHash": "22c7e1c07d66aac101f4fb13d463a4bac4246905aa1964193dcd88570ab35ae2"
+    },
+    "deer-4-3": {
+      "sampleCount": 1081,
+      "within150mFraction": 0.222,
+      "bestOffsetDiagnostic": [
+        0.222,
+        0,
+        0
+      ],
+      "nearbySamplesByStream": {
+        "Mayook Creek": 3,
+        "Joseph Creek": 13,
+        "Peavine Creek": 5,
+        "Moyie River": 17,
+        "Palmer Bar Creek": 58,
+        "St. Mary River": 144
+      },
+      "networkHash": "9e105d1c362f8cb69ff1494a8190ce82eb030555f797cb0250a567319390ea02"
+    }
+  }
+}

@@ -184,6 +184,52 @@ function disposeDetailMap(){
   delete _lehCardMaps.ddPremiumMap;
 }
 
+function bcDetailEnhance(page,r,presentation,drawOdds){
+  const root=page.querySelector('.hs-pd-bc');if(!root)return;
+  const pct=drawOdds&&drawOdds.pct!=null?+drawOdds.pct:null;
+  const odd=root.querySelector('.hs-pd-odd');
+  if(odd&&presentation.state==='established'&&pct!=null&&isFinite(pct)){
+    const band=pct>=5?'good':pct>=1?'fair':'tough';
+    const label={good:'Good odds',fair:'Fair odds',tough:'Tough draw'}[band];
+    odd.classList.add('hs-tone-'+band);
+    const v=document.createElement('div');v.className='hs-pd-verdict';
+    const ratio=pct>0?Math.max(1,Math.round(100/pct)):null;
+    v.innerHTML='<span class="hs-pd-chip">'+label+'</span>'+(ratio?'<span class="hs-pd-ratio">About 1 in '+ratio.toLocaleString()+' drawn</span>':'');
+    odd.appendChild(v);
+  }
+  const kids=[...root.children];
+  const find=fn=>kids.find(fn)||null;
+  const has=(el,c)=>el.classList&&el.classList.contains(c);
+  const history=find(el=>has(el,'hs-pd-history'));
+  const results=find(el=>/Actual draw results/.test(el.querySelector(':scope > .hs-pd-h')?.textContent||''));
+  let records=null;
+  if(history&&results){for(let el=history.nextElementSibling;el&&el!==results;el=el.nextElementSibling){if(el.textContent.trim()){records=el;break;}}}
+  const odds=find(el=>has(el,'hs-pd-intel'))||find(el=>/Historical harvest success/.test(el.textContent)&&has(el,'hs-pd-panel'))||history;
+  const sections=[
+    ['map','Map & terrain',find(el=>has(el,'hs-pd-field-grid'))],
+    ['notes','Restrictions',find(el=>has(el,'hs-pd-notes'))],
+    ['odds','Odds & harvest',odds],
+    ['records','Records',records],
+    ['results','Draw results',results],
+    ['sources','Sources',find(el=>has(el,'hs-pd-src'))]
+  ].filter(s=>s[2]);
+  if(sections.length<3)return;
+  const nav=document.createElement('nav');nav.className='hs-pd-jump';nav.setAttribute('aria-label','Jump to section');
+  sections.forEach(([id,label,el])=>{el.id='hs-pd-sec-'+id;el.setAttribute('data-hs-section',id);const a=document.createElement('a');a.href='#hs-pd-sec-'+id;a.textContent=label;a.dataset.target=id;nav.appendChild(a);});
+  const quick=find(el=>has(el,'hs-pd-quick'));
+  (quick||root.querySelector('.hs-pd-hero'))?.after(nav);
+  const scroller=document.getElementById('drawDetailPage');
+  const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const links=[...nav.querySelectorAll('a')];
+  const setActive=id=>links.forEach(a=>{const on=a.dataset.target===id;a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','true');const nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<nr.left||ar.right>nr.right)nav.scrollTo({left:a.offsetLeft-16,behavior:reduce()?'auto':'smooth'});}else a.removeAttribute('aria-current');});
+  let lock=0,picked='';
+  nav.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();const el=document.getElementById('hs-pd-sec-'+a.dataset.target);if(!el)return;picked=a.dataset.target;setActive(picked);lock=Date.now()+700;el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});});
+  const spy=()=>{if(!nav.isConnected){(scroller||window).removeEventListener('scroll',onScroll);return;}if(Date.now()<lock)return;const line=nav.getBoundingClientRect().bottom+24;let cur=sections[0][0];for(const [id,,el] of sections){if(el.getBoundingClientRect().top<=line)cur=id;}const sc=scroller||document.scrollingElement;if(sc&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4)cur=picked||sections[sections.length-1][0];setActive(cur);};
+  let raf=0;const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;spy();});};
+  (scroller||window).addEventListener('scroll',onScroll,{passive:true});
+  ['wheel','touchmove','keydown'].forEach(t=>(scroller||window).addEventListener(t,()=>{picked='';},{passive:true}));
+  requestAnimationFrame(spy);
+}
 function renderBC(page,r){css();disposeDetailMap();const previewLocked=window.HSResearchPreview?.locked('BC',r)||false;const presentation=bcHuntPresentation(r),drawOdds=getBCDrawOdds(r),tr=trend(r,drawOdds),hv=harvest(r),yrs=+(r.fill_rate_years||Object.keys(r.yearly_fill_rates||{}).length||0),cf=conf(yrs),dr=drive(r),saved=ddDetailIsSaved?.()||false,ratio=r.Synopsis_Odds||'—',map='ddPremiumMap';let chart='';if(tr.h.length>=2&&typeof buildOddsLineChart==='function'){const d={};tr.h.forEach(x=>d[x[0]]=x[1]);try{chart=buildOddsLineChart(d,'ddPremiumOdds',tr.ten==null?undefined:+tr.ten.toFixed(1))}catch(_){}}let hchart='';const fills=Object.entries(r.yearly_fill_rates||{}).map(([y,v])=>{v=n(v);return[y,v!=null&&v<=1?v*100:v]}).filter(x=>x[1]!=null);if(fills.length>=3&&typeof buildGreenBarChart==='function'){const d={};fills.forEach(x=>d[x[0]]=x[1]);try{hchart=buildGreenBarChart(d,'ddPremiumHarvest')}catch(_){}}
 const area=['MU '+(r.MU||'—'),r.Zone?'Zone '+r.Zone:'',r.MU_Name||r.Area||''].filter(Boolean).join(' · '),note=String(r.Notes||'').replace(/^📝\s*/,'')||'BC Limited Entry Hunting data and current provincial regulations.',wu=String(r.writeup||(typeof getWriteup==='function'?getWriteup(r):'')||'').split('|||');
 page.innerHTML=`<div class="draw-detail-wrap hs-dd-v80-wrap hs-pd hs-pd-bc"><div class="hs-pd-top"><button class="hs-pd-btn" onclick="ddReturnToPreviousPage('draws')">${window.__drawDetailReturnPage==='map'?'← Back to map':'← Back to draws'}</button><div class="hs-pd-actions"><button class="hs-pd-btn ${saved?'green':''}" onclick="ddToggleDetailSave()">${saved?'★ Saved':'☆ Save hunt'}</button><button class="hs-pd-btn" onclick="ddPremiumCompare()">⇄ Compare</button></div></div>
@@ -205,6 +251,7 @@ if(!previewLocked&&!wu[0]&&!wu[1]&&typeof loadWriteups==='function') {
     if(field?.isConnected)field.innerHTML=fieldMarkup(String((typeof getWriteup==='function'?getWriteup(r):'')||'').split('|||'),false);
   }).catch(()=>{if(field?.isConnected)field.innerHTML=fieldMarkup([],false);});
 }
+try{bcDetailEnhance(page,r,presentation,drawOdds)}catch(_){}
 const container=page.querySelector('#ddPremiumMap');
 if(container)requestAnimationFrame(()=>{
   if(container.isConnected&&_drawDetailData?.data===r&&!container.dataset.tile)window.ddLoadInteractiveMap('satellite');
