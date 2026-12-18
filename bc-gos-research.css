@@ -316,3 +316,7 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
 #gosPrototype .pv-zone-card .pv-zone-head .pv-zone-swatch.is-estimate,
 #bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.estimate{background:#b98d37!important;border:1px dashed #ffe0a0!important}
 #bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.closure{background:#b63d38!important;border:1px dashed #ed7166!important}
+
+/* Closed sidebar is translated off-canvas: hide it from focus and assistive tech once it has slid out. */
+body #bcOpenSeasonsPage .os-panel.pv-panel:not(.open){visibility:hidden;transition:transform .22s,visibility 0s linear .22s}
+body #bcOpenSeasonsPage .os-panel.pv-panel.open{visibility:visible;transition:transform .22s,visibility 0s}
