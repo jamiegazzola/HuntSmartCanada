@@ -557,12 +557,11 @@ async function species(browser, w, h) {
   }
   if (fullViewer) assert.equal(await page.locator(backSelector).getAttribute('href'),'/interactive-map/');
   if (w === 390) {
-    assert.equal(await page.locator('#hsSpeciesTabbar [data-tab="draws"]').getAttribute('href'),'/bc-leh/');
+    // Draws from the species map opens the BC / Alberta province chooser.
+    assert.equal(await page.locator('#hsSpeciesTabbar [data-tab="draws"]').getAttribute('href'),'/?hsDraws=choose');
     await page.locator('#hsSpeciesTabbar [data-tab="draws"]').click();
-    // Since the 2026-12-13 clean-URL release this tab links straight to BC LEH
-    // (/bc-leh/) instead of /?hsTab=draws, so no province chooser opens.
-    await page.waitForURL(url => new URL(url).pathname === '/bc-leh/', {timeout:30000});
-    await page.locator('#hsMobileTabbar').waitFor({state:'visible',timeout:30000});
+    await page.locator('#hsDrawsSheetBackdrop.open').waitFor({state:'visible',timeout:30000});
+    assert.equal(new URL(page.url()).search,'','Chooser marker should be removed from the URL');
     assert(await page.locator('#hsMobileTabbar').isVisible(),'Main navigation missing after returning from species map');
     await image(page,w+'-distribution-return-draws');
   }
