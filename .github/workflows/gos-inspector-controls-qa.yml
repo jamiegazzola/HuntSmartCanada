@@ -46,7 +46,9 @@ jobs:
                 return !!page && getComputedStyle(page).display !== 'none' && !!document.getElementById('osMapControlStack');
               }, null, { timeout: 45000 });
               // Select a real region so the application does not auto-close an empty inspector.
-              await page.waitForFunction(() => typeof osSelectRegion === 'function' && osMapInstance && osMapInstance.isStyleLoaded(), null, { timeout: 45000 });
+              // isStyleLoaded() also waits for every tile source, which can exceed 45s on
+              // software-rendered CI runners; region selection only needs the parsed style.
+              await page.waitForFunction(() => typeof osSelectRegion === 'function' && osMapInstance && (osMapInstance.isStyleLoaded() || osMapInstance.style?._loaded === true), null, { timeout: 90000 });
               await page.evaluate(() => osSelectRegion('3'));
               await page.waitForFunction(() => {
                 const panel = document.querySelector('#bcOpenSeasonsPage .os-panel.open');
