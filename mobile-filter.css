@@ -2,6 +2,8 @@
    Restores the one-screen 3 Dec layout: species chips, one "Hunting area" row
    that opens the existing region/WMU map full-screen, stacked full-width
    sliders and a Show button pinned above the tab bar. Desktop is untouched. */
+/* Phone-only controls: hidden at every other width. */
+#hsMfAreaRow, #hsMfMapBar { display: none; }
 @media (max-width: 767px) {
   html body.hs-mf-b #filterPage .fp-map-layout { display: block !important; min-height: 0 !important; }
   html body.hs-mf-b #filterPage .fp-filter-column {
@@ -17,7 +19,7 @@
   html body.hs-mf-b #filterPage .fp-map-footer .fp-match-display { display: none !important; }
 
   /* Hunting area row */
-  #hsMfAreaRow {
+  html body.hs-mf-b #hsMfAreaRow {
     display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px;
     padding: 9px 12px; border-radius: 12px; border: 1px solid #2f3b33;
     background: #151917; color: #f0f2f4; text-align: left; cursor: pointer;
@@ -45,7 +47,6 @@
   }
   html body.hs-mf-b #filterPage.hs-mf-map-open #fpBcMapPanel { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; border-radius: 0 !important; }
   html body.hs-mf-b #filterPage.hs-mf-map-open #fpBcLeafletMap { height: 100% !important; min-height: 0 !important; border-radius: 0 !important; }
-  #hsMfMapBar { display: none; }
   html body.hs-mf-b #filterPage.hs-mf-map-open #hsMfMapBar {
     display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px;
     padding: 10px 14px; background: #0d0f0e; border-bottom: 1px solid #23272b; color: #f0f2f4;

@@ -341,7 +341,9 @@
       label.textContent=(i===0?'Draw odds by year':'Harvest success by year');
       node.prepend(label);
     });
-    if (r) {
+    // bc-draws.js now renders both history charts itself (single-year states
+    // included); the legacy single-year fallbacks below would duplicate them.
+    if (r && !panel.querySelector('[data-bc-chart]')) {
       const history=Object.entries(r.yearly_draw_odds||{}).filter(([year,value])=>Number(year)<=2025 && Number.isFinite(Number(value)) && Number(value)>=0);
       if (history.length===1) {
         const placeholder=[...panel.querySelectorAll('.chart-label')].find(n=>/no data available/i.test(n.textContent));
