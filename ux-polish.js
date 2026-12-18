@@ -149,6 +149,17 @@
     });
 
     syncMobileTabs();
+
+    // Species map "Draws" tab links to /?hsDraws=choose: open the province
+    // chooser (BC or Alberta), exactly like the main Draws tab.
+    try {
+      var url = new URL(location.href);
+      if (url.searchParams.get('hsDraws') === 'choose') {
+        url.searchParams.delete('hsDraws');
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+        setTimeout(openSheet, 0);
+      }
+    } catch (_) {}
   }
 
   function detailRowValue(labelStartsWith) {

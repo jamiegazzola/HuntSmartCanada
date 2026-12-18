@@ -1,0 +1,91 @@
+/* BC LEH filter page — phone layout (design option B).
+   Restores the one-screen 3 Dec layout: species chips, one "Hunting area" row
+   that opens the existing region/WMU map full-screen, stacked full-width
+   sliders and a Show button pinned above the tab bar. Desktop is untouched. */
+@media (max-width: 767px) {
+  html body.hs-mf-b #filterPage .fp-map-layout { display: block !important; min-height: 0 !important; }
+  html body.hs-mf-b #filterPage .fp-filter-column {
+    display: flex !important; flex-direction: column !important; gap: 18px !important;
+    padding: 14px 12px 16px !important; border-right: 0 !important;
+  }
+  html body.hs-mf-b #filterPage .fp-filter-column > .fp-section { width: 100% !important; max-width: none !important; margin: 0 !important; }
+  html body.hs-mf-b #filterPage .fp-filter-column .fp-slider { width: 100% !important; }
+  html body.hs-mf-b #filterPage .fp-filter-column .fp-ticks { display: flex !important; justify-content: space-between; font-size: 11px; gap: 0; }
+  html body.hs-mf-b #filterPage .fp-area-section,
+  html body.hs-mf-b #filterPage .fp-map-instructions,
+  html body.hs-mf-b #filterPage .hs-map-expand-btn,
+  html body.hs-mf-b #filterPage .fp-map-footer .fp-match-display { display: none !important; }
+
+  /* Hunting area row */
+  #hsMfAreaRow {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px;
+    padding: 9px 12px; border-radius: 12px; border: 1px solid #2f3b33;
+    background: #151917; color: #f0f2f4; text-align: left; cursor: pointer;
+    font: inherit; transition: border-color .18s ease, background-color .18s ease;
+  }
+  #hsMfAreaRow:active { background: #1a211c; border-color: #3a7d44; }
+  #hsMfAreaRow:focus-visible { outline: 2px solid #5cb86a; outline-offset: 2px; }
+  #hsMfAreaRow .hs-mf-ico { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #17261c; color: #7fcf8c; }
+  #hsMfAreaRow .hs-mf-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  #hsMfAreaRow .hs-mf-lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8e9ba4; }
+  #hsMfAreaRow .hs-mf-val { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hsMfAreaRow .hs-mf-sub { font-size: 12px; color: #8e9ba4; }
+  #hsMfAreaRow .hs-mf-chev { flex: none; color: #8e9ba4; font-size: 20px; line-height: 1; }
+
+  /* Inline map is parked off-screen (kept sized so Leaflet stays initialised). */
+  html body.hs-mf-b #filterPage #fpBcMapFilterWrap {
+    position: fixed !important; left: -200vw !important; top: 0 !important;
+    width: 100vw !important; height: 100dvh !important; min-height: 0 !important;
+    visibility: hidden !important; pointer-events: none !important;
+  }
+  html body.hs-mf-b #filterPage.hs-mf-map-open #fpBcMapFilterWrap {
+    left: 0 !important; top: var(--hs-mf-top, 56px) !important; height: calc(100dvh - var(--hs-mf-top, 56px)) !important; z-index: 2147482000 !important;
+    visibility: visible !important; pointer-events: auto !important;
+    display: flex !important; flex-direction: column !important; background: #0f1311 !important;
+  }
+  html body.hs-mf-b #filterPage.hs-mf-map-open #fpBcMapPanel { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; border-radius: 0 !important; }
+  html body.hs-mf-b #filterPage.hs-mf-map-open #fpBcLeafletMap { height: 100% !important; min-height: 0 !important; border-radius: 0 !important; }
+  #hsMfMapBar { display: none; }
+  html body.hs-mf-b #filterPage.hs-mf-map-open #hsMfMapBar {
+    display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; background: #0d0f0e; border-bottom: 1px solid #23272b; color: #f0f2f4;
+  }
+  #hsMfMapBar .hs-mf-bar-title { display: flex; flex-direction: column; min-width: 0; }
+  #hsMfMapBar strong { font-size: 16px; }
+  #hsMfMapBar span { font-size: 12px; color: #8e9ba4; }
+  #hsMfMapBar button {
+    flex: none; min-height: 40px; padding: 0 18px; border-radius: 10px; border: 1px solid #3a7d44;
+    background: #5cb86a; color: #0d1410; font: 700 15px 'DM Sans', sans-serif; cursor: pointer;
+  }
+  /* Selected areas (and LEH zone options) ride along at the bottom of the map. */
+  html body.hs-mf-b #filterPage.hs-mf-map-open .fp-area-section {
+    display: block !important; position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 2147482001;
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom)) !important; background: #0d0f0ef2; border-top: 1px solid #23272b;
+    max-height: 34dvh; overflow-y: auto;
+  }
+  html body.hs-mf-b #filterPage.hs-mf-map-open .fp-area-section #fpBcAreaHint { font-size: 12px; margin-top: 4px; }
+  html body.hs-mf-b #filterPage.hs-mf-map-open .fp-map-instructions:has(#fpBcZoneOptions:not([hidden])) {
+    display: block !important; position: fixed !important; left: 0; right: 0; top: calc(var(--hs-mf-top, 56px) + 62px); z-index: 2147482001;
+    padding: 8px 14px !important; background: #0d0f0ef2; border-bottom: 1px solid #23272b;
+  }
+  /* The card's backdrop blur would otherwise contain the fixed overlay. */
+  html body.hs-mf-b #filterPage.hs-mf-map-open .fp-card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html body.hs-mf-b #filterPage.hs-mf-map-open .fp-map-footer { display: none !important; }
+  html body.hs-mf-b.hs-mf-map-lock { overflow: hidden !important; }
+  html body.hs-mf-b.hs-mf-map-lock #hsMobileTabbar { visibility: hidden; }
+
+  /* Show button pinned above the tab bar. */
+  html body.hs-mf-b #filterPage .fp-map-footer {
+    position: fixed !important; left: 10px !important; right: 10px !important; width: auto !important;
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important; z-index: 900 !important;
+    padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  }
+  html body.hs-mf-b #filterPage .fp-map-footer .fp-cta {
+    width: 100% !important; max-width: none !important; min-height: 50px !important; font-size: 16px !important;
+    box-shadow: 0 8px 28px rgba(0,0,0,.55) !important;
+  }
+  html body.hs-mf-b #filterPage .filter-page-content { padding-bottom: calc(140px + env(safe-area-inset-bottom)) !important; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  #hsMfAreaRow { transition: none; }
+}
