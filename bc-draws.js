@@ -1203,7 +1203,7 @@ function renderCards() {
     const band = presentation.state==='established' ? bcOddsBand(drawOdds.pct) : '';
     const verdict = band ? BC_ODDS_VERDICT[band] : presentation.state==='new' ? 'New hunt' : presentation.state==='revised' ? 'Changed hunt' : 'No recent result';
     const harvestText = fr!=null ? frFmt : presentation.missingHarvest;
-    const harvestStat = `<span class="hs-dc-stat-v">${harvestText}</span>`;
+    const harvestStat = `<span class="hs-dc-stat-v fill-pct">${harvestText}</span>`;
     const drive = bcDriveText(r.MU);
     const regionNum = bcDrawRegion(r);
     const meter = band ? `<div class="hs-dc-meter" aria-hidden="true"><span style="left:${bcOddsMeterPos(drawOdds.pct).toFixed(1)}%"></span></div>` : '';

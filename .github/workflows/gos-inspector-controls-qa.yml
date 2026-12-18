@@ -82,9 +82,11 @@ jobs:
               assert(open.overflow === 'auto' && open.canScroll, 'Active GOS inspector no longer scrolls');
               if (open.scrollOwner === 'inspector') assert(open.nestedOverflow === 'visible', 'Nested results must not create a competing scroll pane');
               // Explicitly close the inspector, even if a species filter remains active.
-              await page.locator('#osPanelCloseBtn').click();
+              // The GOS research sidebar replaces the legacy panel header with its own close control.
+              await page.locator('#osPanelCloseBtn:visible, #gosPrototype .pv-header [aria-label="Close sidebar"]:visible').first().click();
               await page.waitForFunction(() => !document.querySelector('#bcOpenSeasonsPage .os-panel.open'), null, { timeout: 15000 });
-              await page.waitForTimeout(400);
+              // Allow the 180 ms slide to finish even when software rendering delays frames.
+              await page.waitForFunction(() => document.getElementById('osMapControlStack').getBoundingClientRect().right > innerWidth - 80, null, { timeout: 5000 }).catch(() => {});
               const closed = await page.locator('#osMapControlStack').boundingBox();
               console.log('GOS closed:', JSON.stringify(closed));
               assert(closed.x > open.controlsRight + 150, 'Zoom/3D controls did not return to right edge');

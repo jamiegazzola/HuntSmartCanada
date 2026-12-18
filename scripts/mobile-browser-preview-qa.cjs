@@ -216,9 +216,10 @@ async function mobile(browser, w, h) {
     const started = Date.now();
     await page.evaluate(() => fpBcToggleMap());
     await page.locator('#fpBcMapPanel').waitFor({state:'visible'});
+    // The BC filter map renders compact province-wide WMU geometry; full vector
+    // geometry is no longer required for this view. Require the real outlines.
     await page.waitForFunction(() =>
-      Boolean(document.querySelector('#fpBcLeafletMap .leaflet-overlay-pane path') &&
-        window.__HS_WMU_VECTOR_TILES__?.snapshot().bcFullGeometry),
+      document.querySelectorAll('#fpBcLeafletMap .leaflet-overlay-pane path').length >= 200,
       null, {timeout:45000});
     console.log('FILTER_BC', JSON.stringify({
       initialized: await page.evaluate(() => fpBcMapInitialized),
