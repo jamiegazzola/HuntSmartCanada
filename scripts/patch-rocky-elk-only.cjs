@@ -62,11 +62,14 @@ const eraReplacement = `    const eraControl = document.querySelector('.era-cont
       eraModern.textContent = 'Partial range';
       if (viewMode !== 'modern') { viewMode = 'modern'; setEraButtons(); }
     }`;
-if (!source.includes(eraAnchor)) throw new Error('Species era-control anchor is missing');
-source = source.replace(eraAnchor, eraReplacement);
+// The installer may already carry the shared elk identity rules (committed
+// directly); an earlier Roosevelt patch can also strip the early-exit marker.
+if (source.includes(eraAnchor)) source = source.replace(eraAnchor, eraReplacement);
+else if (!source.includes('const elkPolicy = window.HUNTSMART_ELK_POLICY;')) throw new Error('Species era-control anchor is missing');
 
 const branchAnchor = "      } else if (!showEvidence && KMZ_HEATMAPS.has(item.key) && !(item.key === 'wild_sheep' && viewMode === 'historical') && (viewMode === 'modern' || viewMode === 'historical')) {";
 if (!source.includes(branchAnchor)) throw new Error('Species KMZ branch anchor is missing');
+const branchAlreadyInstalled = source.includes('ROCKY_MOUNTAIN_ELK_ONLY');
 
 const branchReplacement = `      } else if (window.HUNTSMART_ELK_POLICY.isRocky(item.key)) {
         // ROCKY_MOUNTAIN_ELK_ONLY: render the precise historical March 2005
@@ -127,12 +130,12 @@ const branchReplacement = `      } else if (window.HUNTSMART_ELK_POLICY.isRocky(
         document.getElementById('layer-attribution').hidden = true;
         document.getElementById('layer-note-text').textContent = 'Rocky Mountain Elk — March 2005 historical relative-abundance source; original colour classes preserved.';
       } else if (!showEvidence && KMZ_HEATMAPS.has(item.key) && !(item.key === 'wild_sheep' && viewMode === 'historical') && (viewMode === 'modern' || viewMode === 'historical')) {`;
-source = source.replace(branchAnchor, branchReplacement);
+if (!branchAlreadyInstalled) source = source.replace(branchAnchor, branchReplacement);
 
 const catalogAnchor = "catalog = catalog.replace(\"label: 'Mule Deer (including Black-tailed Deer)'\", \"label: 'Mule Deer'\");";
 const catalogReplacement = `${catalogAnchor}\ncatalog = catalog.replace(\"label: 'Elk'\", \"label: 'Rocky Mountain Elk'\");`;
 if (!source.includes(catalogAnchor)) throw new Error('Species catalog rename anchor is missing');
-source = source.replace(catalogAnchor, catalogReplacement);
+if (!source.includes(catalogReplacement)) source = source.replace(catalogAnchor, catalogReplacement);
 
 fs.writeFileSync(installerPath, source);
 console.log('Installed Rocky Mountain Elk-only renderer and preserved unknown caribou population states.');
