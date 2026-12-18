@@ -151,7 +151,8 @@ async function run(browser,w,h) {
     await route.continue();
   });
   await page.locator('#hsHuntingMapLink').click();
-  await page.waitForURL(url => new URL(url).pathname === '/', {timeout:35000});
+  // Clean-URL release (2026-12-13): Hunting map lives at /interactive-map/.
+  await page.waitForURL(url => new URL(url).pathname === '/interactive-map/', {timeout:35000});
   await page.waitForFunction(() =>
     window.__HUNTSMART_MAIN_APP_READY__ === true &&
     getComputedStyle(document.getElementById('mapPage')).display !== 'none' &&
@@ -174,7 +175,7 @@ async function run(browser,w,h) {
   await page.waitForURL(url => new URL(url).pathname.startsWith('/species-map/'),{timeout:35000});
   await page.locator('#hsSpeciesTabbar [data-tab="maps"]').waitFor({state:'visible',timeout:20000});
   await page.locator('#hsSpeciesTabbar [data-tab="maps"]').click();
-  await page.waitForURL(url => new URL(url).pathname === '/',{timeout:35000});
+  await page.waitForURL(url => new URL(url).pathname === '/interactive-map/',{timeout:35000});
   await page.waitForFunction(() =>
     window.__HUNTSMART_MAIN_APP_READY__ === true &&
     getComputedStyle(document.getElementById('mapPage')).display !== 'none' &&
