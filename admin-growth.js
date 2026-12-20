@@ -1,5 +1,6 @@
 import { initializeApp, getApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDgiLQD2MVdX-OoeviFpQSRPT6isZNJVVQ',
@@ -231,5 +232,20 @@ async function loadGrowth() {
   }
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadGrowth);
-else loadGrowth();
+// Firestore rules allow the aggregate users read only for the `admin` custom
+// claim, so wait for an admin sign-in (admin.html shows the sign-in gate).
+let growthLoaded = false;
+function startWhenAdmin() {
+  onAuthStateChanged(getAuth(app), async (user) => {
+    if (!user || growthLoaded) return;
+    try {
+      const token = await user.getIdTokenResult();
+      if (token.claims.admin !== true) return;
+    } catch (_) { return; }
+    growthLoaded = true;
+    loadGrowth();
+  });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWhenAdmin);
+else startWhenAdmin();

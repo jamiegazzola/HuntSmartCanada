@@ -14,7 +14,7 @@ from pathlib import Path
 ANALYTICS = '<script type="module" src="/hs-analytics.js?v=20261122c"></script>'
 ATTRIBUTION = '<script type="module" src="/hs-auth-attribution.js?v=20261026a"></script>'
 ADMIN_CSS = '<link rel="stylesheet" href="/admin-growth.css?v=20261026a">'
-ADMIN_JS = '<script type="module" src="/admin-growth.js?v=20261026a"></script>'
+ADMIN_JS = '<script type="module" src="/admin-growth.js?v=20261220a"></script>'
 TRAFFIC_CSS = '<link rel="stylesheet" href="/admin-traffic.css?v=20261122b">'
 TRAFFIC_JS = '<script defer src="/admin-traffic.js?v=20261122c"></script>'
 BLOG_CARD_CSS = '<link rel="stylesheet" href="/blog-card-visuals.css?v=20261026a">'
