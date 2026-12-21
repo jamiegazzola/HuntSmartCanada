@@ -423,14 +423,31 @@ https://huntsmartcanada.netlify.app/*  https://huntsmartcanada.ca/:splat  301!
 /*  /index.html  200
 EOF
 
+# Cache policy: do NOT put a blanket Cache-Control on /*. A site-wide no-store can
+# cancel the long-lived rules in netlify.toml (/map-tiles/*, /app-data/*, geojson)
+# and forces every visit to re-download map tiles and draw data. Documents, the
+# species viewer and admin stay no-store; every other path keeps Netlify's default
+# (revalidate with ETag) unless netlify.toml sets a longer lifetime for it.
 cat > site/_headers <<'EOF'
 /*
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+/
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+
+/index.html
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+
+/*.html
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+
+/species-map/*
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+
 /admin/*
   X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 EOF
 
 node scripts/check-bc-journey.cjs --render
