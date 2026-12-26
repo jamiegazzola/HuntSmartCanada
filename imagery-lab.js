@@ -135,8 +135,9 @@
   function removeExperimentalUI() {
     [
       'hsImageryLabBtn','hsImageryPanel',
-      'hsTerrainLaunch','hsTerrainPanel',
-      'hsWorldSettingsBtn','hsWorldSettingsPanel'
+      'hsTerrainLaunch','hsTerrainPanel'
+      // The map Settings button (hsWorldSettingsBtn) is kept: it is the same control on BC, Alberta and Yukon. Removing it on a
+      // province switch left Alberta and Yukon without Settings, because only the first page load recreates it.
     ].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.remove();
@@ -458,10 +459,22 @@
     if (rawShowPage) return rawShowPage.call(window, page);
   }
 
+  // Research-mode navigation is synchronous: it owns the transferred state
+  // and must not be blocked by an earlier legacy UI refresh timer.
+  let openSerial=0;
+  function openResearch(mode) {
+    ++openSerial;state.switching=false;
+    state.mode=mode==='gos'?'gos':'leh';state.province='BC';
+    const result=callRawPage(state.mode==='gos'?'bcOpenSeasons':'map');
+    if(state.mode==='gos')patchGOSScope();
+    removeExperimentalUI();syncUI();
+    return result;
+  }
   function openInteractive(mode, options) {
     const opts = options || {};
     if (state.switching) return;
     state.switching = true;
+    const ticket=++openSerial;
     const from = opts.transfer || null;
 
     if (mode === 'gos') {
@@ -469,6 +482,7 @@
       state.province = 'BC';
       callRawPage('bcOpenSeasons');
       setTimeout(function () {
+        if(ticket!==openSerial)return;
         patchGOSScope();
         removeExperimentalUI();
         syncUI();
@@ -482,6 +496,7 @@
     state.province = String(opts.province || state.province || 'BC').toUpperCase();
     callRawPage('map');
     setTimeout(function () {
+      if(ticket!==openSerial)return;
       try {
         if (rawFullMapSetProvince && typeof fullMapProvince !== 'undefined' && fullMapProvince !== state.province) rawFullMapSetProvince(state.province);
         else if (typeof fullMapInit === 'function') fullMapInit();
@@ -540,12 +555,12 @@
   function patchNavigation() {
     const navMap = document.getElementById('navMap');
     if (navMap) {
-      navMap.textContent = 'Interactive Map';
+      navMap.textContent = 'Hunt Map';
 
     }
     const mobileMap = document.getElementById('mNavMap');
     if (mobileMap) {
-      mobileMap.textContent = 'Interactive Map';
+      mobileMap.textContent = 'Hunt Map';
 
     }
     ['navBCOS','mNavBCOS'].forEach(id => {
@@ -554,7 +569,7 @@
     });
     document.querySelectorAll('.home-footer-link').forEach(el => {
       if (/^map$/i.test((el.textContent || '').trim())) {
-        el.textContent = 'Interactive Map';
+        el.textContent = 'Hunt Map';
         el.onclick = function () { openInteractive('leh', { province:'BC' }); };
       }
     });
@@ -732,6 +747,7 @@
     window.__HUNTSMART_INTERACTIVE_MAP__ = {
       version: '1.1.0',
       open: openInteractive,
+      openResearch,
       switchMode,
       switchProvince,
       selectGOSRegion: setGOSRegion,

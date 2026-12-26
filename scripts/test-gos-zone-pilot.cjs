@@ -16,7 +16,7 @@ const sourcePolygons=require('../source-data/bc-harvest/gos-zone-pilot/previews/
 console.log('PASS nine source-backed local pilot cases, draft provenance, no fabricated geometry, local-only scope');
 assert(src.includes('window.HSGOSZoneHover=function(map,event)'));
 assert(src.includes('queryRenderedFeatures(event.point,{layers:[pilotLayer]})'));
-assert(src.includes(" — GOS zone"));
+assert(src.includes("pilotAreaLabel(v)"));
 assert(src.includes('Area restrictions &amp; source'));
 assert(!src.includes('Local GOS area preview ·'));
 assert(fs.readFileSync('bc-open-seasons.js','utf8').includes('if (window.HSGOSZoneHover?.(map,e))'));
@@ -26,12 +26,12 @@ assert(!src.includes('data-pilot-clear'));
 assert(src.includes('class="pv-zone-select" data-pilot-ref='));
 assert(src.includes('aria-pressed='));
 assert(src.includes('function selectPilotSeason(ref)'));
-assert(src.includes('frame(turf.bbox(v.feature),11)'));
+assert(src.includes('fitWMU(v.c.wmu)'));
 assert(src.includes("selectPilotSeason('overview')"));
 console.log('PASS direct season-card selection, cross-WMU fit and full-unit restoration');
-assert(src.includes("contextColor:'#8cbd91',contextOpacity:.23,zoneColor:'#236641',zoneOpacity:.55,border:'#c9ae68'"));
-assert(src.includes("WMU context (not open area)"));
-assert(src.includes("GOS area preview"));
+assert(src.includes("contextColor:'#53606c',contextOpacity:.26,excludedColor:'#b63d38',excludedOpacity:.52,zoneColor:'#32b66b',zoneOpacity:.62,border:'#e4bb69'"));
+assert(src.includes("Not open for this season"));
+assert(src.includes("Open for this season (estimated)"));
 assert(src.includes('pilotStyle.zoneOpacity*opacity'));
 assert(src.includes('pilotStyle.hoverBorder'));
 assert(src.includes('const oldOpacityForPilot=osApplyOverlayOpacity'));
@@ -69,3 +69,22 @@ for(const e of inventory.entries.filter(e=>e.kind==='partial')){
 }
 assert.deepEqual(counts,{preview:27,'unit-context':9,'review-required':1});
 console.log('PASS all 37 season and unit bindings',counts);
+
+assert(src.includes("pilotLabel,type:'symbol'"));assert(src.includes("government map is excluded"));assert(!src.includes("estimate?'#b98d37'"));console.log("PASS consistent area colors, precision legend, map label and source wording");
+
+assert(src.includes("pilotLabelSource=pilotLabel+\'-point\'"));assert(src.includes("geometry:pilotLabelPoint(areas.area)"));console.log("PASS single interior label source");
+
+assert(src.includes("expansion?.renderAreas?.[key]"));assert(src.includes("pair.excluded"));console.log("PASS selected WMU clipping and excluded complement");
+
+const restrictionData=require('../source-data/bc-harvest/gos-zone-pilot/restrictions.json');
+const classify=new Function(src.slice(src.indexOf('const restrictionCategories='),src.indexOf('const restrictionGroupKey='))+'return {restrictionCategories,restrictionGroup};')();
+const groupCounts={};for(const f of restrictionData.features){const group=classify.restrictionGroup(f);assert(classify.restrictionCategories.some(c=>c.id===group));groupCounts[group]=(groupCounts[group]||0)+1;}
+assert.deepEqual(groupCounts,{atv:6,closure:1,vehicle:33,'vehicle-seasonal':9,snowmobile:26,'vehicle-hunting':14,road:3});
+assert(src.includes('restrictionVisibility.get(restrictionKey(f))===true'));
+console.log('PASS all 92 restriction features classified across seven populated default-off categories',groupCounts);
+
+const routeData=require('../source-data/bc-harvest/gos-zone-pilot/routes.json');
+const routeCounts={};for(const f of routeData.features){const group=classify.restrictionGroup(f);assert(classify.restrictionCategories.some(c=>c.id===group));routeCounts[group]=(routeCounts[group]||0)+1;}
+// 194 routes whose map edition matches the regulation, plus 28 whose older-edition GIS line was checked against the current official map.
+assert.deepEqual(routeCounts,{'corridor-seasonal':51,corridor:153,'route-closed':18});
+console.log('PASS all 222 route features separated by open status and season',routeCounts);

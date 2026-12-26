@@ -197,6 +197,9 @@ async function startApp() {
     const researchLink = window.location.hash.startsWith('#bcleh?');
     const requestedHuntingMap = requestedPage === 'map';
     const requestedGosMap = requestedPage === 'bcOpenSeasons';
+    // Speed: the homepage does not wait for the 7 MB BC draw file. Draw pages are gated in showPage() until it loads;
+    // after startup it is prefetched into the HTTP cache (download only, no parse) so opening Draws stays quick.
+    const requestedHome = !researchLink && !requestedHuntingMap && !requestedGosMap && requestedPage === 'home';
     if(requestedGosMap) void window.__HS_WMU_VECTOR_TILES__?.prepareGOSRegions().catch(()=>{});
     if (researchLink || requestedHuntingMap || requestedGosMap) {
       // The map only needs the compact WMU index and draw records. Fetch in
@@ -214,8 +217,9 @@ async function startApp() {
       window.__HS_GOS_EARLY_START__ = true;
       window.HSAppRoutes.restore();
     }
-    await loadAppData();
-    if(!researchLink && !requestedHuntingMap && !requestedGosMap){
+    // GOS navigation already gates draw-dependent pages through loadAppData.
+    if ((!requestedGosMap && !requestedHome) || researchLink) await loadAppData();
+    if(!researchLink && !requestedHuntingMap && !requestedGosMap && DATA.length){
       buildSpeciesChips();
       buildMUList();
       buildClassChips();
@@ -233,13 +237,16 @@ async function startApp() {
     });
     // Also preserve taps on Draws, Maps, or Saved made before data finishes.
     if (!requestedGosMap && !userAlreadyNavigated && !researchLink) window.HSAppRoutes.restore();
-    window.__HS_GOS_EARLY_START__ = false;
+    window.__HS_GOS_EARLY_START__ = (requestedGosMap || requestedHome) && !DATA.length;
     updateSavedBadge();
     window.__HUNTSMART_MAIN_APP_READY__ = true;
     window.dispatchEvent(new Event('huntsmart:main-app-ready'));
     // Demand-load Alberta records on its existing navigation paths. Only the
     // small descriptions are warmed after startup; no 11 MB province prefetch.
-    const warmDescriptions = () => { void loadWriteups().catch(() => {}); };
+    const warmDescriptions = () => {
+      void loadWriteups().catch(() => {});
+      if (requestedHome && !DATA.length) { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = DATA_URL; document.head.appendChild(l); }
+    };
     if (!researchLink && !requestedHuntingMap && !requestedGosMap) {
       if ('requestIdleCallback' in window) requestIdleCallback(warmDescriptions, { timeout:5000 });
       else setTimeout(warmDescriptions, 3000);

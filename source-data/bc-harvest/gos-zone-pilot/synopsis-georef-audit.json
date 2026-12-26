@@ -1,0 +1,3965 @@
+{
+ "A2": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A2 Ganges - No Shooting Area (MU 1-1).",
+  "units": [
+   "1-1"
+  ],
+  "frame": [
+   250.5,
+   63.2,
+   340.0,
+   134.3
+  ],
+  "candidateLabels": 7,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A7": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A7 Sooke/Metchosin - No Shooting Area and No Shooting or Hunting Area (MUs 1-1, 1-2, and 1-3).",
+  "units": [
+   "1-1",
+   "1-2",
+   "1-3"
+  ],
+  "frame": [
+   35.4,
+   319.8,
+   548.9,
+   522.4
+  ],
+  "candidateLabels": 45,
+  "constraints": 20,
+  "constraintLabels": 14,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A4": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A4 Saturna Island - No Shooting or Hunting Area (MU 1-1).",
+  "units": [
+   "1-1"
+  ],
+  "frame": [
+   468.4,
+   63.1,
+   550.2,
+   134.3
+  ],
+  "candidateLabels": 8,
+  "constraints": 5,
+  "constraintLabels": 4,
+  "checkpoints": 3,
+  "checkM": 291,
+  "controls": [
+   {
+    "label": "Tumbo Island",
+    "kind": "poly",
+    "pdf": [
+     511.4,
+     78.1
+    ],
+    "residualM": 0,
+    "looErrorM": 291
+   },
+   {
+    "label": "Narvaez Bay",
+    "kind": "point",
+    "pdf": [
+     491.5,
+     103.7
+    ],
+    "residualM": 56,
+    "looErrorM": 123
+   },
+   {
+    "label": "East Point",
+    "kind": "point",
+    "pdf": [
+     541.8,
+     90.0
+    ],
+    "residualM": 56,
+    "looErrorM": 123
+   }
+  ],
+  "metresPerPoint": 75.3,
+  "model": "north-up scale+offset",
+  "rotationDeg": 0.0,
+  "legend": {},
+  "unclassifiedFillPt2": {},
+  "citedOverlap": 1.0,
+  "areaKm2": 1.247,
+  "result": "accepted",
+  "classes": {
+   "No shooting or hunting": [
+    "1-1"
+   ]
+  }
+ },
+ "A5": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A5 Nitinat River - No Shooting or Hunting Area (MU 1-4).",
+  "units": [
+   "1-4"
+  ],
+  "frame": [
+   244.4,
+   160.9,
+   374.1,
+   287.1
+  ],
+  "candidateLabels": 15,
+  "constraints": 6,
+  "constraintLabels": 5,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A8": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A8 Cowichan Bay (MU 1-4) No Shooting Area, Seasonal No Shooting Area and Ex-Dinsdale Property.",
+  "units": [
+   "1-4"
+  ],
+  "frame": [
+   35.2,
+   546.5,
+   178.1,
+   677.4
+  ],
+  "candidateLabels": 25,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A6": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A6 Cowichan Lake - No Shooting or Hunting Area (MU 1-4).",
+  "units": [
+   "1-4"
+  ],
+  "frame": [
+   397.7,
+   173.5,
+   550.1,
+   287.1
+  ],
+  "candidateLabels": 9,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A9": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A9 Mayo Lake - No Shooting Area (MU 1-4). Note: Cowichan River No Shooting Area within 100 m of the river from Holt Creek Trail to the municipality of Lake Cowichan.",
+  "units": [
+   "1-4"
+  ],
+  "frame": [
+   185.7,
+   546.5,
+   314.8,
+   677.3
+  ],
+  "candidateLabels": 12,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A10": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A10 Nanaimo/ Ladysmith - No Shooting Area and Bow or Discharge of Firearms Using Shot Only Area (MU 1-5) and special antlerless mule deer season (east of the powerline). Michael Lake No Shooting Area on Michael Lake ",
+  "units": [
+   "1-5"
+  ],
+  "frame": [
+   324.7,
+   546.5,
+   473.6,
+   703.6
+  ],
+  "candidateLabels": 20,
+  "constraints": 10,
+  "constraintLabels": 6,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A3": {
+  "region": "1",
+  "page": 4,
+  "caption": "Inlet Map A3 Cherry Point No Shooting Area (MU 1-4).",
+  "units": [
+   "1-4"
+  ],
+  "frame": [
+   359.3,
+   63.2,
+   449.1,
+   134.3
+  ],
+  "candidateLabels": 4,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A1": {
+  "region": "1",
+  "page": 4,
+  "caption": "Map A1 Saanich Peninsula/Gulf Islands - Firearms/hunting restrictions and special antlerless season Sidney and James Islands.",
+  "units": [
+   "1-1"
+  ],
+  "frame": [
+   35.3,
+   63.3,
+   227.3,
+   292.1
+  ],
+  "candidateLabels": 37,
+  "constraints": 16,
+  "constraintLabels": 12,
+  "checkpoints": 4,
+  "checkM": 4306,
+  "controls": [
+   {
+    "label": "Duncan",
+    "kind": "point",
+    "pdf": [
+     96.8,
+     192.2
+    ],
+    "residualM": 187,
+    "looErrorM": 263
+   },
+   {
+    "label": "Sidney",
+    "kind": "poly",
+    "pdf": [
+     158.2,
+     219.2
+    ],
+    "residualM": 2298,
+    "looErrorM": 4306
+   },
+   {
+    "label": "Nanaimo",
+    "kind": "poly",
+    "pdf": [
+     49.9,
+     83.3
+    ],
+    "residualM": 0,
+    "looErrorM": null
+   },
+   {
+    "label": "Victoria",
+    "kind": "point",
+    "pdf": [
+     159.8,
+     274.5
+    ],
+    "residualM": 1284,
+    "looErrorM": 2551
+   },
+   {
+    "label": "Ladysmith",
+    "kind": "poly",
+    "pdf": [
+     71.2,
+     141.9
+    ],
+    "residualM": 458,
+    "looErrorM": null
+   },
+   {
+    "label": "Saanich Peninsula",
+    "kind": "point",
+    "pdf": [
+     144.5,
+     248.4
+    ],
+    "residualM": 1366,
+    "looErrorM": 2171
+   }
+  ],
+  "metresPerPoint": 434.8,
+  "model": "similarity",
+  "rotationDeg": -1.82,
+  "legend": {
+   "(0.92, 0.93, 0.93)": "Island",
+   "(0.88, 0.89, 0.89)": "Saanich Peninsula/Gulf Islands Riﬂes prohibited, special antlerless season",
+   "(0.62, 0.62, 0.63)": "Valdes Island - Riﬂes Permitted, Nov 1-10 Antlerless Deer Season",
+   "(0.14, 0.12, 0.13)": "Mudge/DeCourcy Islands - No Hunting/No Shooting"
+  },
+  "unclassifiedFillPt2": {
+   "(0.92, 0.93, 0.93)": 5597
+  },
+  "citedOverlap": 1.0,
+  "areaKm2": 3.996,
+  "result": "Checkpoint error 4306 m exceeds 1500 m"
+ },
+ "A11": {
+  "region": "1",
+  "page": 5,
+  "caption": "Map A11 Englishman River - No Shooting Area (MU 1-5).",
+  "units": [
+   "1-5"
+  ],
+  "frame": [
+   27.4,
+   28.2,
+   126.3,
+   105.1
+  ],
+  "candidateLabels": 2,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A12": {
+  "region": "1",
+  "page": 5,
+  "caption": "Map A12 Nanaimo River Camp Closed Area during bow only season for grouse, mule (black-tailed) deer and black bear. Use of snowmobiles, electric bicycles, and ATV’s (including all motorcycles) prohibited from Sept 1 - Dec",
+  "units": [
+   "1-5"
+  ],
+  "frame": [
+   27.4,
+   135.8,
+   134.7,
+   232.3
+  ],
+  "candidateLabels": 8,
+  "constraints": 8,
+  "constraintLabels": 5,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A15": {
+  "region": "1",
+  "page": 5,
+  "caption": "Map A15 York Lake - No Shooting Area (MU 1-5).",
+  "units": [
+   "1-5"
+  ],
+  "result": "No map frame found next to the caption"
+ },
+ "A13": {
+  "region": "1",
+  "page": 5,
+  "caption": "Map A13 Ladysmith/Malahat - Bow or Discharge of Firearms Using Shot Only Area (MUs 1-2, 1-4, 1-5) and special antlerless mule deer season.",
+  "units": [
+   "1-2",
+   "1-4",
+   "1-5"
+  ],
+  "frame": [
+   145.5,
+   28.2,
+   309.7,
+   289.1
+  ],
+  "candidateLabels": 20,
+  "constraints": 8,
+  "constraintLabels": 6,
+  "checkpoints": 3,
+  "checkM": 1388,
+  "controls": [
+   {
+    "label": "Duncan",
+    "kind": "point",
+    "pdf": [
+     188.9,
+     120.8
+    ],
+    "residualM": 611,
+    "looErrorM": 1136
+   },
+   {
+    "label": "Sidney",
+    "kind": "poly",
+    "pdf": [
+     297.3,
+     191.8
+    ],
+    "residualM": 87,
+    "looErrorM": 1388
+   },
+   {
+    "label": "Shawnigan",
+    "kind": "point",
+    "pdf": [
+     216.9,
+     193.4
+    ],
+    "residualM": 535,
+    "looErrorM": 1310
+   }
+  ],
+  "metresPerPoint": 196.7,
+  "model": "north-up scale+offset",
+  "rotationDeg": 0.0,
+  "legend": {
+   "(0.99, 0.99, 0.99)": "Penelakut I",
+   "(0.9, 0.91, 0.91)": "Shot Only, Special Antlerless"
+  },
+  "unclassifiedFillPt2": {
+   "(0.99, 0.99, 0.99)": 45
+  },
+  "citedOverlap": 0.936,
+  "areaKm2": 157.23,
+  "result": "accepted",
+  "classes": {
+   "Weapon restriction · shot only": [
+    "1-2",
+    "1-4",
+    "1-5"
+   ]
+  }
+ },
+ "A14": {
+  "region": "1",
+  "page": 5,
+  "caption": "Map A14 Nanaimo - No Shooting Area and Bow or Discharge of Firearms Using Shot Only Area (MU 1-5) and special antlerless mule deer season.",
+  "units": [
+   "1-5"
+  ],
+  "frame": [
+   327.9,
+   28.2,
+   540.9,
+   205.6
+  ],
+  "candidateLabels": 32,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A16": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A16 Parksville-Qualicum Wildlife Management Area (WMA) (MU 1-5) Motor Vehicle Closed Area.",
+  "units": [
+   "1-5"
+  ],
+  "frame": [
+   34.5,
+   28.2,
+   299.4,
+   167.5
+  ],
+  "candidateLabels": 14,
+  "constraints": 7,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A17": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A17 Willow Creek Motor Vehicle Closed Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   305.5,
+   28.7,
+   437.5,
+   153.5
+  ],
+  "candidateLabels": 9,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A18": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A18 Woodhus Slough No Hunting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   445.2,
+   28.5,
+   548.4,
+   172.7
+  ],
+  "candidateLabels": 12,
+  "constraints": 7,
+  "constraintLabels": 6,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A19": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A19 Courtenay/Campbell River - Bow or Firearms Using Shot Only Area (MU 1-6) and special antlerless mule deer season. Gulf Island Special Licence is required on Denman and Hornby Islands - see page 20.",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   34.2,
+   206.5,
+   151.2,
+   339.7
+  ],
+  "candidateLabels": 17,
+  "constraints": 12,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A20": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A20 Qualicum/Parksville - Bow or Firearms Using Shot Only Area (MUs 1-5, 1-6) and special antlerless mule deer season. Map A21 Lazo Marsh No Shooting or Hunting Area (MU 1-6).",
+  "units": [
+   "1-5",
+   "1-6"
+  ],
+  "frame": [
+   161.7,
+   206.8,
+   289.3,
+   304.1
+  ],
+  "candidateLabels": 12,
+  "constraints": 8,
+  "constraintLabels": 5,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A21": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A20 Qualicum/Parksville - Bow or Firearms Using Shot Only Area (MUs 1-5, 1-6) and special antlerless mule deer season. Map A21 Lazo Marsh No Shooting or Hunting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   299.9,
+   206.6,
+   419.7,
+   324.2
+  ],
+  "candidateLabels": 6,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A22": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A22 Comox Harbour No Shooting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   428.5,
+   206.5,
+   548.4,
+   324.2
+  ],
+  "candidateLabels": 14,
+  "constraints": 9,
+  "constraintLabels": 6,
+  "checkpoints": 3,
+  "checkM": 1790,
+  "controls": [
+   {
+    "label": "Comox",
+    "kind": "poly",
+    "pdf": [
+     504.0,
+     265.6
+    ],
+    "residualM": 357,
+    "looErrorM": null
+   },
+   {
+    "label": "Courtenay",
+    "kind": "point",
+    "pdf": [
+     493.3,
+     255.9
+    ],
+    "residualM": 1046,
+    "looErrorM": 1790
+   },
+   {
+    "label": "Comox Lake",
+    "kind": "lake",
+    "pdf": [
+     445.2,
+     306.6
+    ],
+    "residualM": 395,
+    "looErrorM": null
+   },
+   {
+    "label": "Goose Spit",
+    "kind": "point",
+    "pdf": [
+     521.6,
+     282.6
+    ],
+    "residualM": 587,
+    "looErrorM": 867
+   },
+   {
+    "label": "Gartley Point",
+    "kind": "point",
+    "pdf": [
+     517.0,
+     296.5
+    ],
+    "residualM": 192,
+    "looErrorM": 302
+   }
+  ],
+  "metresPerPoint": 149.0,
+  "model": "similarity",
+  "rotationDeg": 6.06,
+  "legend": {
+   "(1.0, 1.0, 1.0)": "R.",
+   "(0.14, 0.12, 0.13)": "Comox"
+  },
+  "unclassifiedFillPt2": {},
+  "citedOverlap": 1.0,
+  "areaKm2": 6.796,
+  "result": "Checkpoint error 1790 m exceeds 1500 m"
+ },
+ "A23": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A23 Lukwa Lake No Hunting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   34.5,
+   402.9,
+   151.0,
+   519.4
+  ],
+  "candidateLabels": 8,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A24": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A24 Quinsam Coal Mine Site No Shooting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   161.7,
+   402.9,
+   278.2,
+   519.4
+  ],
+  "candidateLabels": 7,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A25": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A25 Shoemaker Bay No Shooting Area (MU 1-7).",
+  "units": [
+   "1-7"
+  ],
+  "frame": [
+   288.7,
+   402.9,
+   405.2,
+   519.4
+  ],
+  "candidateLabels": 21,
+  "constraints": 6,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A27": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A27 Ucluelet Inlet No Hunting or Shooting Area (MU 1-8).",
+  "units": [
+   "1-8"
+  ],
+  "frame": [
+   34.5,
+   564.3,
+   151.0,
+   680.8
+  ],
+  "candidateLabels": 3,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A29": {
+  "region": "1",
+  "page": 6,
+  "caption": "Map A29 Conuma Watershed Bow Only Area (MU 1-12). Open for Bow Only Hunting of all big game with open seasons in MU 1-12.",
+  "units": [
+   "1-12"
+  ],
+  "frame": [
+   288.8,
+   563.5,
+   405.3,
+   680.0
+  ],
+  "candidateLabels": 11,
+  "constraints": 6,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A32": {
+  "region": "1",
+  "page": 7,
+  "caption": "Map A32 Quadra Island Bow or Discharge of Firearms Using Shot Only Area (MU 1-15) and special antlerless mule deer season.",
+  "units": [
+   "1-15"
+  ],
+  "frame": [
+   378.8,
+   28.4,
+   541.4,
+   191.0
+  ],
+  "candidateLabels": 13,
+  "constraints": 3,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A33": {
+  "region": "1",
+  "page": 7,
+  "caption": "Map A33 Beaver Lodge Trust Lands No Hunting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   28.2,
+   210.6,
+   262.5,
+   502.3
+  ],
+  "candidateLabels": 20,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A37": {
+  "region": "1",
+  "page": 7,
+  "caption": "Map A37 Stamp Lagoon Firearms Using Shot Only Area (MU 1-7).",
+  "units": [
+   "1-7"
+  ],
+  "frame": [
+   376.8,
+   517.9,
+   539.3,
+   680.4
+  ],
+  "candidateLabels": 6,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "A34": {
+  "region": "1",
+  "page": 7,
+  "caption": "Map A34 Buckley Bay No Shooting Area (MU 1-6).",
+  "units": [
+   "1-6"
+  ],
+  "frame": [
+   276.0,
+   218.4,
+   536.9,
+   464.8
+  ],
+  "candidateLabels": 13,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B11": {
+  "region": "2",
+  "page": 2,
+  "caption": "Map B11. • Within portions of MU 2-19 (Chehalis) as",
+  "units": [
+   "2-6"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   227.1,
+   433.2,
+   534.8,
+   688.2
+  ],
+  "candidateLabels": 28,
+  "constraints": 6,
+  "constraintLabels": 6
+ },
+ "B1": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B1 Hope - No Shooting Area (MUs 2-2 and 2-17). Map B3 Chilliwack Valley - Firearms Using Shot Only Area (MU 2-3). Map B2 Popkum - No Shooting Area (MU 2-3).",
+  "units": [
+   "2-17",
+   "2-2"
+  ],
+  "frame": [
+   27.6,
+   67.6,
+   192.1,
+   166.6
+  ],
+  "candidateLabels": 14,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B3": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B1 Hope - No Shooting Area (MUs 2-2 and 2-17). Map B3 Chilliwack Valley - Firearms Using Shot Only Area (MU 2-3). Map B2 Popkum - No Shooting Area (MU 2-3).",
+  "units": [
+   "2-3"
+  ],
+  "frame": [
+   303.0,
+   66.6,
+   440.7,
+   165.6
+  ],
+  "candidateLabels": 10,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B2": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B1 Hope - No Shooting Area (MUs 2-2 and 2-17). Map B3 Chilliwack Valley - Firearms Using Shot Only Area (MU 2-3). Map B2 Popkum - No Shooting Area (MU 2-3).",
+  "units": [
+   "2-3"
+  ],
+  "frame": [
+   197.4,
+   67.1,
+   295.6,
+   166.1
+  ],
+  "candidateLabels": 10,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B4": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B4 Provincial Jail Camp No. 1 No Shooting Area (MU 2-3).",
+  "units": [
+   "2-3"
+  ],
+  "frame": [
+   448.6,
+   75.8,
+   542.1,
+   174.8
+  ],
+  "candidateLabels": 8,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B5": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B5 Pender Harbour - No Shooting Area and Firearms Using Shot Only Area (MU 2-5).",
+  "units": [
+   "2-5"
+  ],
+  "frame": [
+   27.2,
+   187.9,
+   213.3,
+   358.1
+  ],
+  "candidateLabels": 33,
+  "constraints": 6,
+  "constraintLabels": 5,
+  "checkpoints": 4,
+  "checkM": 566,
+  "controls": [
+   {
+    "label": "Garden Bay",
+    "kind": "point",
+    "pdf": [
+     118.3,
+     264.2
+    ],
+    "residualM": 176,
+    "looErrorM": 507
+   },
+   {
+    "label": "Cecil Hill",
+    "kind": "point",
+    "pdf": [
+     140.3,
+     301.1
+    ],
+    "residualM": 83,
+    "looErrorM": 341
+   },
+   {
+    "label": "Francis Point",
+    "kind": "point",
+    "pdf": [
+     53.2,
+     318.2
+    ],
+    "residualM": 40,
+    "looErrorM": 566
+   },
+   {
+    "label": "Madeira Park",
+    "kind": "point",
+    "pdf": [
+     106.9,
+     279.4
+    ],
+    "residualM": 275,
+    "looErrorM": 265
+   }
+  ],
+  "metresPerPoint": 45.5,
+  "model": "similarity",
+  "rotationDeg": 8.75,
+  "legend": {
+   "(0.75, 0.02, 0.18)": "FIREARMS USING SHOT ONLY AREA",
+   "(0.82, 0.83, 0.83)": "NO SHOOTING AREA"
+  },
+  "unclassifiedFillPt2": {},
+  "citedOverlap": 1.0,
+  "areaKm2": 19.297,
+  "result": "accepted",
+  "classes": {
+   "No shooting": [
+    "2-5"
+   ]
+  }
+ },
+ "B7": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B7 Sechelt/Gibsons - No Shooting Area and Firearms Using Shot Only Area (MU 2-5).",
+  "units": [
+   "2-5"
+  ],
+  "frame": [
+   321.7,
+   231.1,
+   541.9,
+   363.7
+  ],
+  "candidateLabels": 28,
+  "constraints": 16,
+  "constraintLabels": 12,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B8": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B8 Waugh Lake/Skookumchuck - No Shooting Area (MU 2-5).",
+  "units": [
+   "2-5"
+  ],
+  "frame": [
+   28.6,
+   390.2,
+   207.9,
+   496.3
+  ],
+  "candidateLabels": 27,
+  "constraints": 14,
+  "constraintLabels": 9,
+  "checkpoints": 4,
+  "checkM": 1514,
+  "controls": [
+   {
+    "label": "Nelson Island",
+    "kind": "poly",
+    "pdf": [
+     55.0,
+     397.8
+    ],
+    "residualM": 154,
+    "looErrorM": null
+   },
+   {
+    "label": "Ruby Lake",
+    "kind": "lake",
+    "pdf": [
+     56.5,
+     481.0
+    ],
+    "residualM": 24,
+    "looErrorM": 1514
+   },
+   {
+    "label": "Earls Cove",
+    "kind": "point",
+    "pdf": [
+     58.2,
+     426.6
+    ],
+    "residualM": 145,
+    "looErrorM": 233
+   },
+   {
+    "label": "Nile Point",
+    "kind": "point",
+    "pdf": [
+     86.7,
+     394.3
+    ],
+    "residualM": 73,
+    "looErrorM": 159
+   },
+   {
+    "label": "Waugh Lake",
+    "kind": "lake",
+    "pdf": [
+     153.9,
+     453.1
+    ],
+    "residualM": 0,
+    "looErrorM": 276
+   }
+  ],
+  "metresPerPoint": 45.5,
+  "model": "similarity",
+  "rotationDeg": 3.1,
+  "legend": {
+   "(0.98, 0.98, 0.98)": "Lake",
+   "(0.0, 0.0, 0.0)": "Skookumchuck"
+  },
+  "unclassifiedFillPt2": {},
+  "result": "No restriction fill identified in the map"
+ },
+ "B6": {
+  "region": "2",
+  "page": 4,
+  "caption": "Map B6 Evans Lake - No Shooting Area (MU 2-6).",
+  "units": [
+   "2-6"
+  ],
+  "frame": [
+   219.5,
+   185.9,
+   313.2,
+   282.0
+  ],
+  "candidateLabels": 5,
+  "constraints": 6,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B17": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B17 Whistler - No Shooting Area (MUs 2-09 and 2-11).",
+  "units": [
+   "2-11",
+   "2-9"
+  ],
+  "frame": [
+   160.1,
+   201.4,
+   222.6,
+   366.8
+  ],
+  "candidateLabels": 6,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B16": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B16 Garibaldi - No Shooting Area and Garibaldi Civil Defence Zone (MUs 2-6 and 2-7). This is a high risk slide area. People who hunt or trap in this area do so at their own risk.",
+  "units": [
+   "2-6",
+   "2-7"
+  ],
+  "frame": [
+   34.6,
+   166.3,
+   214.9,
+   369.8
+  ],
+  "candidateLabels": 19,
+  "constraints": 12,
+  "constraintLabels": 9,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B22": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B22 Lund - No Shooting Area and Savary Island Firearms Using Shot Only Area (MU 2-12).",
+  "units": [
+   "2-12"
+  ],
+  "frame": [
+   346.7,
+   570.1,
+   547.8,
+   690.1
+  ],
+  "candidateLabels": 12,
+  "constraints": 5,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B21": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B21 Powell River Firearms Using Shot Only Area (MU 2-12).",
+  "units": [
+   "2-12"
+  ],
+  "frame": [
+   347.1,
+   396.9,
+   548.2,
+   556.2
+  ],
+  "candidateLabels": 29,
+  "constraints": 9,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B12": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B12 Buntzen Lake - No Shooting Area (MU 2-8).",
+  "units": [
+   "2-8"
+  ],
+  "frame": [
+   34.6,
+   30.1,
+   142.1,
+   144.4
+  ],
+  "candidateLabels": 11,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B13": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B13 Squamish - No Shooting Area (MU 2-8).",
+  "units": [
+   "2-6",
+   "2-8"
+  ],
+  "frame": [
+   152.6,
+   29.7,
+   260.1,
+   144.4
+  ],
+  "candidateLabels": 8,
+  "constraints": 6,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B14": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B14 Lion’s Bay - No Shooting Area (MU 2-8).",
+  "units": [
+   "2-8"
+  ],
+  "frame": [
+   270.6,
+   30.0,
+   378.1,
+   144.1
+  ],
+  "candidateLabels": 6,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B15": {
+  "region": "2",
+  "page": 5,
+  "caption": "Map B15 Pemberton - Firearms Using Shot Only Area (MUs 2-9, 2-10, and 2-11).",
+  "units": [
+   "2-10",
+   "2-11",
+   "2-9"
+  ],
+  "frame": [
+   387.7,
+   30.1,
+   549.2,
+   168.4
+  ],
+  "candidateLabels": 19,
+  "constraints": 6,
+  "constraintLabels": 5,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B23": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B23 Saltery Bay - No Shooting Area (MU 2-12).",
+  "units": [
+   "2-12"
+  ],
+  "frame": [
+   25.0,
+   29.7,
+   223.3,
+   140.6
+  ],
+  "candidateLabels": 13,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B24": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B24 Blubber Bay - No Shooting Area (MU 2-16).",
+  "units": [
+   "2-16"
+  ],
+  "frame": [
+   231.2,
+   30.1,
+   358.6,
+   187.9
+  ],
+  "candidateLabels": 13,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B26": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B26 Vananda - No Shooting Area (MU 2-16).",
+  "units": [
+   "2-16"
+  ],
+  "frame": [
+   27.9,
+   155.5,
+   220.3,
+   313.4
+  ],
+  "candidateLabels": 18,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B25": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B25 Gillies Bay - No Shooting Area (MU 2-16).",
+  "units": [
+   "2-16"
+  ],
+  "frame": [
+   372.0,
+   30.1,
+   540.1,
+   188.1
+  ],
+  "candidateLabels": 21,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "checkpoints": 3,
+  "checkM": 1283,
+  "controls": [
+   {
+    "label": "Harwood Point",
+    "kind": "point",
+    "pdf": [
+     466.2,
+     161.0
+    ],
+    "residualM": 159,
+    "looErrorM": 269
+   },
+   {
+    "label": "Gillies Bay",
+    "kind": "point",
+    "pdf": [
+     423.6,
+     83.1
+    ],
+    "residualM": 77,
+    "looErrorM": 1283
+   },
+   {
+    "label": "Dick Island",
+    "kind": "poly",
+    "pdf": [
+     488.4,
+     174.8
+    ],
+    "residualM": 206,
+    "looErrorM": 527
+   }
+  ],
+  "metresPerPoint": 16.7,
+  "model": "north-up scale+offset",
+  "rotationDeg": 0.0,
+  "legend": {
+   "(0.0, 0.0, 0.0)": "700 m"
+  },
+  "unclassifiedFillPt2": {
+   "(0.0, 0.0, 0.0)": 55
+  },
+  "citedOverlap": 1.0,
+  "areaKm2": 2.415,
+  "result": "accepted",
+  "classes": {
+   "No shooting": [
+    "2-16"
+   ]
+  }
+ },
+ "B30": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B30 Yale - No Shooting Area (MU 2-18).",
+  "units": [
+   "2-18"
+  ],
+  "frame": [
+   27.9,
+   584.2,
+   139.4,
+   695.7
+  ],
+  "candidateLabels": 6,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B31": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B31 North Thormanby Island - No Shooting or Hunting Area (MU 2-16).",
+  "units": [
+   "2-16"
+  ],
+  "frame": [
+   147.1,
+   584.2,
+   258.6,
+   695.7
+  ],
+  "candidateLabels": 9,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B28": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B28 Central Road/ Shelter Point Road - No Shooting Area (MU 2-16).",
+  "units": [
+   "2-16"
+  ],
+  "frame": [
+   27.9,
+   334.3,
+   322.2,
+   566.0
+  ],
+  "candidateLabels": 25,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B32": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B32 Hemlock Valley - No Shooting Area (MU 2-19).",
+  "units": [
+   "2-19"
+  ],
+  "frame": [
+   266.4,
+   584.2,
+   377.9,
+   695.7
+  ],
+  "candidateLabels": 8,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B29": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B29 Elbow Lake - No Shooting Area (MU 2-19).",
+  "units": [
+   "2-19"
+  ],
+  "frame": [
+   367.8,
+   385.2,
+   524.3,
+   541.7
+  ],
+  "candidateLabels": 17,
+  "constraints": 5,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B27": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B27 Pipeline/Bell Road - No Shooting Area (MU 2-16).",
+  "units": [
+   "2-16"
+  ],
+  "frame": [
+   339.0,
+   206.1,
+   541.4,
+   363.8
+  ],
+  "candidateLabels": 11,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "B33": {
+  "region": "2",
+  "page": 6,
+  "caption": "Map B33 Chehalis-Fleetwood No Shooting Area. Discharge of firearms for the purpose of hunting permitted (MU 2-19).",
+  "units": [
+   "2-19"
+  ],
+  "frame": [
+   387.1,
+   558.7,
+   523.9,
+   678.7
+  ],
+  "candidateLabels": 4,
+  "constraints": 4,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C5": {
+  "region": "3",
+  "page": 2,
+  "caption": "(except for Duffy Lake Road, Beaton Lake Road and Greenstone Mountain Road). See Map C5.",
+  "units": [
+   "3-19"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   27.6,
+   231.3,
+   139.9,
+   330.8
+  ],
+  "candidateLabels": 13,
+  "constraints": 4,
+  "constraintLabels": 1
+ },
+ "C3": {
+  "region": "3",
+  "page": 2,
+  "caption": "3-30, and that portion of MU 3-17 shown on Map C3.",
+  "units": [
+   "3-17"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   281.9,
+   60.0,
+   402.4,
+   211.6
+  ],
+  "candidateLabels": 20,
+  "constraints": 20,
+  "constraintLabels": 15
+ },
+ "C1": {
+  "region": "3",
+  "page": 2,
+  "caption": "Hewitt-Bostock and Stoyoma Mountain area (MUs 3-13, 3-14) from May 1 - Nov 30 inclusive (except for Cabin Lake Rd). See Map C1. H \u0007Skull Mountain Special Resource",
+  "units": [
+   "3-13",
+   "3-14"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   27.5,
+   59.6,
+   164.9,
+   196.6
+  ],
+  "candidateLabels": 7,
+  "constraints": 3,
+  "constraintLabels": 2
+ },
+ "C6": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C6 No Shooting Area (MU 3-19). Map C7 Kamloops - No Shooting or Hunting Area and No Shooting Area (MUs 3-19, 3-20, 3-26, 3-27, and 3-28).",
+  "units": [
+   "3-19"
+  ],
+  "frame": [
+   144.8,
+   243.0,
+   216.5,
+   330.7
+  ],
+  "candidateLabels": 3,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C7": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C6 No Shooting Area (MU 3-19). Map C7 Kamloops - No Shooting or Hunting Area and No Shooting Area (MUs 3-19, 3-20, 3-26, 3-27, and 3-28).",
+  "units": [
+   "3-19",
+   "3-20",
+   "3-26",
+   "3-27",
+   "3-28"
+  ],
+  "frame": [
+   221.0,
+   243.0,
+   329.2,
+   342.2
+  ],
+  "candidateLabels": 14,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C4": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C4 Highland Valley No Shooting Area (MU 3-18).",
+  "units": [
+   "3-18"
+  ],
+  "frame": [
+   407.5,
+   60.2,
+   541.5,
+   180.6
+  ],
+  "candidateLabels": 18,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C8": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C8 Blind Bay - No Shooting Area (MU 3-26).",
+  "units": [
+   "3-26"
+  ],
+  "frame": [
+   333.8,
+   231.3,
+   451.1,
+   323.8
+  ],
+  "candidateLabels": 19,
+  "constraints": 11,
+  "constraintLabels": 6,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C9": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C9 Sicamous - No Shooting or Hunting Area (MU 3-26).",
+  "units": [
+   "3-26"
+  ],
+  "frame": [
+   456.5,
+   201.8,
+   541.5,
+   331.3
+  ],
+  "candidateLabels": 6,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C13": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C13 Skull Mountain Motor Vehicle Closed Area (MU 3-28). Roads shown as open lines are open year-round. All other roads closed from Sept 1 - Dec 10.",
+  "units": [
+   "3-28"
+  ],
+  "frame": [
+   333.8,
+   342.0,
+   451.8,
+   496.2
+  ],
+  "candidateLabels": 22,
+  "constraints": 7,
+  "constraintLabels": 5,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C16": {
+  "region": "3",
+  "page": 4,
+  "caption": "Red Point Frederick Map C16 Dewdrop/Rosseau Motor Vehicle Closed Area (MU 3-29). Roads shown as open lines are open year-round.",
+  "units": [
+   "3-29"
+  ],
+  "frame": [
+   190.3,
+   485.6,
+   328.2,
+   573.4
+  ],
+  "candidateLabels": 21,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C22": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C22 Miledge, Chappell, and Lempriere Creeks Motor Vehicle Closed Area (MU 3-44). Snowmobile use allowed in area shown (above 1900 m contour) from Dec 1 - May 31.",
+  "units": [
+   "3-44"
+  ],
+  "frame": [
+   334.0,
+   537.3,
+   450.9,
+   639.4
+  ],
+  "candidateLabels": 10,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C10": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C10 Salmon Arm - No Shooting or Hunting Area (MU 3-26).",
+  "units": [
+   "3-26"
+  ],
+  "frame": [
+   27.4,
+   366.4,
+   111.8,
+   438.8
+  ],
+  "candidateLabels": 10,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C12": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C12 McQueen Lake - No Shooting Area (MU 3-28).",
+  "units": [
+   "3-28"
+  ],
+  "frame": [
+   225.0,
+   366.5,
+   329.5,
+   461.8
+  ],
+  "candidateLabels": 9,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C11": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C11 Sun Peaks - No Shooting or Hunting Area 400 m from existing ski lift, run, facility or development of the Sun Peaks Resort (MU 3-27).",
+  "units": [
+   "3-27"
+  ],
+  "frame": [
+   115.9,
+   366.5,
+   220.8,
+   438.6
+  ],
+  "candidateLabels": 10,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C17": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C17 Tranquille Wildlife Management Area - No Shooting or Hunting Area (Lac du Bois Grasslands Provincial Park in MU 3-29).",
+  "units": [
+   "3-29"
+  ],
+  "frame": [
+   456.5,
+   485.9,
+   541.6,
+   558.2
+  ],
+  "candidateLabels": 6,
+  "constraints": 7,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C19": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C19 Clinton Creek Motor Vehicle Closed Area (MU 3-31).",
+  "units": [
+   "3-31"
+  ],
+  "frame": [
+   190.4,
+   602.3,
+   256.5,
+   666.7
+  ],
+  "candidateLabels": 4,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C20": {
+  "region": "3",
+  "page": 4,
+  "caption": "Gold Bridge Map C20 Spruce Lake Motor Vehicle Closed Area (Spruce Lake Protected Area in MU 3-32). Closed from June 1 - Nov 30. Roads shown as open lines are open year-round.",
+  "units": [
+   "3-32"
+  ],
+  "frame": [
+   261.8,
+   602.3,
+   328.2,
+   666.7
+  ],
+  "candidateLabels": 10,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C18": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C18 Sharp-tailed Grouse closed area (MU 3-30).",
+  "units": [
+   "3-30"
+  ],
+  "frame": [
+   27.2,
+   642.3,
+   184.8,
+   715.7
+  ],
+  "candidateLabels": 5,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "C14": {
+  "region": "3",
+  "page": 4,
+  "caption": "Map C14 Marble Canyon Provincial Park - No Shooting or Hunting Area (MU 3-17).",
+  "units": [
+   "3-17"
+  ],
+  "frame": [
+   455.5,
+   361.1,
+   540.6,
+   433.4
+  ],
+  "candidateLabels": 7,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D4": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D4 Summit Creek Campground and Recreation Area and Corn Creek Marsh No Hunting Areas (MU 4-7).",
+  "units": [
+   "4-7"
+  ],
+  "frame": [
+   42.0,
+   303.6,
+   169.1,
+   420.0
+  ],
+  "candidateLabels": 15,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D5": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D5 Selkirk No Shooting Area (MUs 4-7 and 4-8). Watch for mountain caribou.",
+  "units": [
+   "4-7",
+   "4-8"
+  ],
+  "frame": [
+   197.1,
+   302.6,
+   341.9,
+   440.1
+  ],
+  "candidateLabels": 5,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D3": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D3 Crawford Bay No Shooting Area (MU 4-6).",
+  "units": [
+   "4-6"
+  ],
+  "frame": [
+   409.1,
+   182.6,
+   534.3,
+   310.4
+  ],
+  "candidateLabels": 3,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D2": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D2 Elizabeth Lake No Hunting, Shooting, or Trapping Area and Motor Vehicle Closed Area AMA (MU 4-3).",
+  "units": [
+   "4-3"
+  ],
+  "frame": [
+   228.8,
+   181.6,
+   332.2,
+   280.4
+  ],
+  "candidateLabels": 8,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D1": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D1 McDougall Wildlife Sanctuary (MU 4-1). No Shooting, Hunting, or Trapping Area and Motor Vehicle Closed Area.",
+  "units": [
+   "4-1"
+  ],
+  "frame": [
+   41.0,
+   183.6,
+   176.9,
+   282.4
+  ],
+  "candidateLabels": 6,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D8": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D8 Fry Creek No Shooting Area (MU 4-19).",
+  "units": [
+   "4-19"
+  ],
+  "frame": [
+   158.9,
+   451.1,
+   255.2,
+   535.7
+  ],
+  "candidateLabels": 5,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D7": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D7 Argenta Marsh Conservation Land No Shooting or Hunting Area (MU 4-19).",
+  "units": [
+   "4-19"
+  ],
+  "frame": [
+   43.7,
+   440.1,
+   139.8,
+   524.5
+  ],
+  "candidateLabels": 7,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D6": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D6 Walter Clough Conservation Land No Shooting or Hunting Area (MU 4-17).",
+  "units": [
+   "4-17"
+  ],
+  "frame": [
+   406.8,
+   323.0,
+   533.9,
+   452.1
+  ],
+  "candidateLabels": 4,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D10": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D10 Wasa Slough Wildlife Sanctuary (MU 4-21) No Shooting, Hunting or Trapping Area.",
+  "units": [
+   "4-21"
+  ],
+  "frame": [
+   422.9,
+   471.4,
+   540.3,
+   580.2
+  ],
+  "candidateLabels": 9,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D9": {
+  "region": "4",
+  "page": 5,
+  "caption": "Map D9 Skookumchuck Pulp Mill No Shooting Area (MU 4-20).",
+  "units": [
+   "4-20"
+  ],
+  "frame": [
+   275.5,
+   451.3,
+   399.6,
+   560.3
+  ],
+  "candidateLabels": 4,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D16": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D16 Fording River, Greenhills, Line Creek, Elkview, Coal Mountain Operations No Hunting/ No Shooting and No Shooting Areas (MU 4-23) are situated on private property and permission from companies is required prior to",
+  "units": [
+   "4-23"
+  ],
+  "frame": [
+   27.0,
+   224.8,
+   161.1,
+   515.1
+  ],
+  "candidateLabels": 17,
+  "constraints": 17,
+  "constraintLabels": 11,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D15": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D15 Mount Assiniboine Park No Hunting Area (MU 4-25).",
+  "units": [
+   "4-25"
+  ],
+  "frame": [
+   293.1,
+   61.2,
+   420.4,
+   193.0
+  ],
+  "candidateLabels": 13,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D13": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D13 Teck Coal Limited Coal Mountain Mine No Shooting Area (MU 4-23).",
+  "units": [
+   "4-23"
+  ],
+  "frame": [
+   28.2,
+   58.7,
+   164.7,
+   195.8
+  ],
+  "candidateLabels": 5,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D17": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D17 Canal Flats Firearms Using Shot Only Area (MU 4-25).",
+  "units": [
+   "4-25"
+  ],
+  "frame": [
+   174.3,
+   61.2,
+   278.6,
+   165.5
+  ],
+  "candidateLabels": 11,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D23": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D23 Columbia Lake and River Wildlife Sanctuary (MUs 4-25 and 4-26) No Shooting, Hunting or Trapping Area.",
+  "units": [
+   "4-25",
+   "4-26"
+  ],
+  "frame": [
+   434.5,
+   318.6,
+   539.0,
+   419.4
+  ],
+  "candidateLabels": 11,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D26": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D26 Bergenham and Moberly Marsh Wildlife Sanctuaries (MU 4-36) No Shooting, Hunting or Trapping Areas.",
+  "units": [
+   "4-36"
+  ],
+  "frame": [
+   146.2,
+   614.0,
+   262.5,
+   719.9
+  ],
+  "candidateLabels": 8,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D25": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D25 Edgewater No Shooting or Hunting Area (MU 4-35).",
+  "units": [
+   "4-35"
+  ],
+  "frame": [
+   164.2,
+   489.4,
+   270.8,
+   604.6
+  ],
+  "candidateLabels": 12,
+  "constraints": 3,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D20": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D20 Windermere No Shooting Area (MU 4-25).",
+  "units": [
+   "4-25"
+  ],
+  "frame": [
+   345.0,
+   318.6,
+   429.3,
+   436.0
+  ],
+  "candidateLabels": 8,
+  "constraints": 6,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D18": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D18 Sunshine Meadows No Hunting Area (MU 4-25).",
+  "units": [
+   "4-25"
+  ],
+  "frame": [
+   174.0,
+   183.6,
+   263.7,
+   271.8
+  ],
+  "candidateLabels": 21,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D19": {
+  "region": "4",
+  "page": 6,
+  "caption": "93 95 Map D19 Fairmont No Shooting Area (MU 4-25).",
+  "units": [
+   "4-25"
+  ],
+  "frame": [
+   441.1,
+   61.1,
+   540.7,
+   161.9
+  ],
+  "candidateLabels": 12,
+  "constraints": 4,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D22": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D22 Radium No Shooting or Hunting Area (MUs 4-25 and 4-35). Map D14 Hwy 3 No Hunting/Shooting Area (MU 4-23)",
+  "units": [
+   "4-25",
+   "4-35"
+  ],
+  "frame": [
+   443.5,
+   189.5,
+   539.0,
+   292.8
+  ],
+  "candidateLabels": 6,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "D14": {
+  "region": "4",
+  "page": 6,
+  "caption": "Map D22 Radium No Shooting or Hunting Area (MUs 4-25 and 4-35). Map D14 Hwy 3 No Hunting/Shooting Area (MU 4-23)",
+  "units": [
+   "4-23"
+  ],
+  "frame": [
+   275.0,
+   213.9,
+   430.4,
+   295.7
+  ],
+  "candidateLabels": 8,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E18": {
+  "region": "5",
+  "page": 2,
+  "caption": "Quesnel limits to the northern boundary and entry point of the Fraser River Breaks Provincial Park on Meldrum Creek Road (52.22244, -122.28515), see Map E18.",
+  "units": [
+   "5-13",
+   "5-14",
+   "5-2"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   28.3,
+   36.2,
+   193.2,
+   384.5
+  ],
+  "candidateLabels": 20,
+  "constraints": 8,
+  "constraintLabels": 5
+ },
+ "E1": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E1 100 Mile House No Shooting Area (MU 5-2).",
+  "units": [
+   "5-2"
+  ],
+  "frame": [
+   26.9,
+   378.2,
+   129.3,
+   482.8
+  ],
+  "candidateLabels": 7,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E2": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E2 Rose Lake No Shooting Area (MU 5-2).",
+  "units": [
+   "5-2"
+  ],
+  "frame": [
+   139.3,
+   378.2,
+   246.1,
+   482.8
+  ],
+  "candidateLabels": 6,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E3": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E3 Williams Lake and Williams Lake River No Shooting Area (MU 5-2).",
+  "units": [
+   "5-2"
+  ],
+  "frame": [
+   256.1,
+   378.2,
+   417.4,
+   482.8
+  ],
+  "candidateLabels": 13,
+  "constraints": 5,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E5": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E5 Reidemann Wildlife Sanctuary (MU 5-2). No Shooting, Hunting or Trapping Area.",
+  "units": [
+   "5-2"
+  ],
+  "frame": [
+   26.9,
+   509.4,
+   129.3,
+   578.4
+  ],
+  "candidateLabels": 3,
+  "constraints": 3,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E4": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E4 Gibraltar Mines No shooting Area (MU 5-2).",
+  "units": [
+   "5-2"
+  ],
+  "frame": [
+   427.3,
+   378.3,
+   541.4,
+   482.7
+  ],
+  "candidateLabels": 4,
+  "constraints": 5,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E6": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E6 Knife Creek Motor Vehicle Closed Area (MU 5-2). Road shown as dashed line is open.",
+  "units": [
+   "5-2"
+  ],
+  "frame": [
+   138.3,
+   509.4,
+   255.5,
+   616.8
+  ],
+  "candidateLabels": 1,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E7": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E7 Gaspard - Churn Creek ATV and Snowmobile Closed Area and sharp-tailed grouse closed area (MU 5-3).",
+  "units": [
+   "5-3"
+  ],
+  "frame": [
+   267.8,
+   509.4,
+   414.3,
+   671.5
+  ],
+  "candidateLabels": 10,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E8": {
+  "region": "5",
+  "page": 4,
+  "caption": "Map E8 Ocean Falls No Shooting Area (MU 5-9).",
+  "units": [
+   "5-9"
+  ],
+  "frame": [
+   434.4,
+   509.4,
+   541.2,
+   604.5
+  ],
+  "candidateLabels": 11,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E17": {
+  "region": "5",
+  "page": 5,
+  "caption": "Map E17 Tweedsmuir Park Bow Only Area. The bow and arrow only season for mule (black-tailed) deer bucks is Dec 1 - Dec 24 (MU 5-11). See Map E17 for Tweedsmuir Park No Hunting Areas.",
+  "units": [
+   "5-11"
+  ],
+  "frame": [
+   383.3,
+   547.3,
+   548.9,
+   682.0
+  ],
+  "candidateLabels": 9,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E9": {
+  "region": "5",
+  "page": 5,
+  "caption": "Map E9 Taseko-Chilko Lake ATVs and Snowmobiles for Hunting Closed Area (MU 5-4).",
+  "units": [
+   "5-4"
+  ],
+  "frame": [
+   53.6,
+   58.3,
+   267.6,
+   308.4
+  ],
+  "candidateLabels": 24,
+  "constraints": 11,
+  "constraintLabels": 10,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E15": {
+  "region": "5",
+  "page": 5,
+  "caption": "M.U. 5–5 Map E15 Valleau Creek Motor Vehicle Closed Area (MU 5-5).",
+  "units": [
+   "5-5"
+  ],
+  "frame": [
+   46.0,
+   536.1,
+   191.7,
+   688.0
+  ],
+  "candidateLabels": 6,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E12": {
+  "region": "5",
+  "page": 5,
+  "caption": "Map E12 Horn-Bluff Lakes Quarter Mile Single Projectile Closed Area (MU 5-5).",
+  "units": [
+   "5-5"
+  ],
+  "frame": [
+   53.6,
+   356.0,
+   171.4,
+   498.3
+  ],
+  "candidateLabels": 8,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E16": {
+  "region": "5",
+  "page": 5,
+  "caption": "Map E16 Tweedsmuir Park No Hunting Areas (MUs 5-10, 5-11, 6-1, and 6-2). Hatched areas shows LEH Bull Moose hunting area. See Map F1 on page 51 for more details.",
+  "units": [
+   "5-10",
+   "5-11"
+  ],
+  "frame": [
+   213.4,
+   542.3,
+   359.1,
+   684.8
+  ],
+  "candidateLabels": 19,
+  "constraints": 4,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E11": {
+  "region": "5",
+  "page": 5,
+  "caption": "Map E11 No Hunting Area within 400m of the portion of the Elkin Creek-Lord River Forest Service Road that lies within the Declared Title Area. (MU 5-4).",
+  "units": [
+   "5-4"
+  ],
+  "frame": [
+   283.5,
+   202.2,
+   413.0,
+   336.0
+  ],
+  "candidateLabels": 23,
+  "constraints": 5,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E10": {
+  "region": "5",
+  "page": 5,
+  "caption": "Map E10 No Hunting",
+  "units": [
+   "5-4",
+   "5-5"
+  ],
+  "result": "No map frame found next to the caption"
+ },
+ "E23": {
+  "region": "5",
+  "page": 6,
+  "caption": "Map E23 Wells No Shooting Area (MU 5-15).",
+  "units": [
+   "5-15"
+  ],
+  "frame": [
+   28.1,
+   416.0,
+   192.9,
+   562.9
+  ],
+  "candidateLabels": 7,
+  "constraints": 6,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E19": {
+  "region": "5",
+  "page": 6,
+  "caption": "Map E19 Tibbles Road Quarter Mile Single Projectile Closed Area (MU 5-13).",
+  "units": [
+   "5-13"
+  ],
+  "frame": [
+   202.0,
+   62.3,
+   366.9,
+   204.6
+  ],
+  "candidateLabels": 8,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E20": {
+  "region": "5",
+  "page": 6,
+  "caption": "Map E20 Junction Motor Vehicle Closed Area (MU 5-14), except commercial vehicles allowed. Road shown as dashed lines are open Apr 1 - Nov 30.",
+  "units": [
+   "5-14"
+  ],
+  "frame": [
+   372.7,
+   60.9,
+   537.2,
+   247.6
+  ],
+  "candidateLabels": 14,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E21": {
+  "region": "5",
+  "page": 6,
+  "caption": "Map E21 Eureka Peak Motor Vehicle Closed Area (MU 5-15). Check the LEH synopsis for areas open to Limited Entry Hunting. Snowmobiles are allowed in portions of the Eureka Peak motor vehicle closure from Dec 1 - Apr 30. T",
+  "units": [
+   "5-15"
+  ],
+  "frame": [
+   202.0,
+   237.2,
+   367.0,
+   371.8
+  ],
+  "candidateLabels": 7,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E24": {
+  "region": "5",
+  "page": 6,
+  "caption": "Map E24 Sharp-tailed Grouse Closed Area (MU 5-14).",
+  "units": [
+   "5-14"
+  ],
+  "frame": [
+   27.2,
+   576.5,
+   192.3,
+   707.5
+  ],
+  "candidateLabels": 15,
+  "constraints": 14,
+  "constraintLabels": 7,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "E25": {
+  "region": "5",
+  "page": 6,
+  "caption": "Map E25 Itcha Ilgachuz Motor Vehicle Closed Area (MUs 5-12 and 5-13). Closed year-round to the operation of motor vehicles except: ATV trail to the north-eastern edge of Itcha Ilgachuz Park open in August; snowmobile tra",
+  "units": [
+   "5-12",
+   "5-13"
+  ],
+  "frame": [
+   237.5,
+   436.0,
+   509.7,
+   665.9
+  ],
+  "candidateLabels": 42,
+  "constraints": 4,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F1": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F1 Tweedsmuir Park No Hunting Areas (MUs 6-1 and 6-2). The general open hunting season for bull moose in that portion of 6-2 located within Tweedsmuir Park is Oct 20 - Nov 15.",
+  "units": [
+   "6-1",
+   "6-2"
+  ],
+  "frame": [
+   27.4,
+   363.4,
+   106.5,
+   430.8
+  ],
+  "candidateLabels": 0,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F3": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F3 Babine River No Shooting Area (year-round) 1 km on either side of river (MU 6-8).",
+  "units": [
+   "6-8"
+  ],
+  "frame": [
+   245.6,
+   363.6,
+   330.6,
+   440.3
+  ],
+  "candidateLabels": 3,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F4": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F4 Blunt Mountain Special Bow Only Season (MU 6-8). The bow only open season for billy (male) mountain goats only is Aug 15 - Oct 19.",
+  "units": [
+   "6-8"
+  ],
+  "frame": [
+   340.4,
+   363.5,
+   430.8,
+   440.4
+  ],
+  "candidateLabels": 11,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F5": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F5 Tatlow Road No Shooting Area 0.4 km either side of road (MU 6-9).",
+  "units": [
+   "6-9"
+  ],
+  "frame": [
+   440.6,
+   363.6,
+   534.2,
+   440.3
+  ],
+  "candidateLabels": 9,
+  "constraints": 3,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F7": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F7 Grantham Road No Shooting Area (MU 6-9).",
+  "units": [
+   "6-9"
+  ],
+  "frame": [
+   244.4,
+   492.4,
+   322.5,
+   580.1
+  ],
+  "candidateLabels": 8,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F8": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F8 Kathlyn Lake No Shooting Area (MU 6-9).",
+  "units": [
+   "6-9"
+  ],
+  "frame": [
+   332.5,
+   492.4,
+   410.0,
+   580.1
+  ],
+  "candidateLabels": 3,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F9": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F9 Hudson Bay Mountain and Smithers Community Forest No Shooting Area (MU 6-9). Map F10 Telkwa Mountains Area (MU 6-9). Use of motor vehicles prohibited year-round with the exception of Grizzly Plateau and the Meat C",
+  "units": [
+   "6-9"
+  ],
+  "frame": [
+   419.9,
+   467.8,
+   542.2,
+   580.2
+  ],
+  "candidateLabels": 8,
+  "constraints": 9,
+  "constraintLabels": 6,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F12": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F12 Houston Community Forest No Shooting Area (MU 6-9). M.U. 6–9",
+  "units": [
+   "6-9"
+  ],
+  "frame": [
+   371.3,
+   598.6,
+   485.6,
+   710.0
+  ],
+  "candidateLabels": 12,
+  "constraints": 4,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F11": {
+  "region": "6",
+  "page": 4,
+  "caption": "Map F11 Equity Mines Property No Shooting Area (MU 6-9).",
+  "units": [
+   "6-9"
+  ],
+  "frame": [
+   280.3,
+   598.7,
+   358.7,
+   677.0
+  ],
+  "candidateLabels": 13,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F23": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F23 North Kitsumkalum Lake No Shooting or Hunting Area (MU 6-15).",
+  "units": [
+   "6-15"
+  ],
+  "frame": [
+   344.6,
+   386.1,
+   433.7,
+   501.1
+  ],
+  "candidateLabels": 5,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F20": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F20 Port Clements No Shooting Area and Kumdis Bay Firearms Using Shot Only Area (MU 6-13).",
+  "units": [
+   "6-13"
+  ],
+  "frame": [
+   452.2,
+   311.8,
+   541.7,
+   391.4
+  ],
+  "candidateLabels": 20,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F19": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F19 Masset No Shooting Area (MU 6-13) and Delkatla Slough Wildlife Sanctuary No Shooting, Hunting or Trapping Area.",
+  "units": [
+   "6-13"
+  ],
+  "frame": [
+   234.2,
+   295.8,
+   328.4,
+   401.5
+  ],
+  "candidateLabels": 11,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F18": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F18 Queen Charlotte City No Shooting Area (MU 6-13).",
+  "units": [
+   "6-13"
+  ],
+  "frame": [
+   132.3,
+   294.6,
+   221.2,
+   371.8
+  ],
+  "candidateLabels": 3,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F27": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F27 Todagin Mountain No Shooting/Archery only Area and Mountain Goat Closed Area (MU 6-20). See page 49 for mining access road restrictions.",
+  "units": [
+   "6-20"
+  ],
+  "frame": [
+   445.2,
+   545.8,
+   548.9,
+   661.2
+  ],
+  "candidateLabels": 25,
+  "constraints": 9,
+  "constraintLabels": 7,
+  "checkpoints": 4,
+  "checkM": 5518,
+  "controls": [
+   {
+    "label": "Ealue Lake",
+    "kind": "lake",
+    "pdf": [
+     488.6,
+     611.9
+    ],
+    "residualM": 931,
+    "looErrorM": 5518
+   },
+   {
+    "label": "Eddontenajon",
+    "kind": "point",
+    "pdf": [
+     460.5,
+     608.6
+    ],
+    "residualM": 1186,
+    "looErrorM": 2346
+   },
+   {
+    "label": "Tatogga",
+    "kind": "point",
+    "pdf": [
+     461.5,
+     626.0
+    ],
+    "residualM": 426,
+    "looErrorM": 626
+   },
+   {
+    "label": "Todagin Creek",
+    "kind": "stream",
+    "pdf": [
+     481.7,
+     647.4
+    ],
+    "residualM": 918,
+    "looErrorM": null
+   },
+   {
+    "label": "Kluea Lake",
+    "kind": "lake",
+    "pdf": [
+     489.5,
+     636.9
+    ],
+    "residualM": 509,
+    "looErrorM": 966
+   }
+  ],
+  "metresPerPoint": 494.5,
+  "model": "similarity",
+  "rotationDeg": -8.24,
+  "legend": {
+   "(0.82, 0.83, 0.83)": "NO SHOOTING",
+   "(0.98, 0.98, 0.98)": "River NO SHOOTING AREA & GOAT"
+  },
+  "unclassifiedFillPt2": {},
+  "citedOverlap": 0.948,
+  "areaKm2": 708.429,
+  "result": "Checkpoint error 5518 m exceeds 1500 m"
+ },
+ "F17": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F17 Sandspit No Shooting Area (MU 6-12).",
+  "units": [
+   "6-12"
+  ],
+  "frame": [
+   34.4,
+   293.6,
+   124.1,
+   370.7
+  ],
+  "candidateLabels": 6,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F21": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F21 Naikoon Park No Shooting or Hunting Area (MU 6-13). The 50 m strips along the banks of the Tlell River are open for Firearms Using Shot Only as indicated on map (closed along Hwy).",
+  "units": [
+   "6-13"
+  ],
+  "frame": [
+   66.5,
+   398.9,
+   138.7,
+   496.5
+  ],
+  "candidateLabels": 19,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F15": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F15 City of Terrace No Shooting Area (MUs 6-11 and 6-15). Princess Royal Island",
+  "units": [
+   "6-11",
+   "6-15"
+  ],
+  "frame": [
+   427.8,
+   74.4,
+   549.4,
+   150.7
+  ],
+  "candidateLabels": 8,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F14": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F14 Black Bear No Hunting Areas, portions of M.U.s 5-9, 6-3, and 6-11.",
+  "units": [
+   "6-11",
+   "6-3"
+  ],
+  "frame": [
+   239.1,
+   63.0,
+   418.6,
+   269.3
+  ],
+  "candidateLabels": 32,
+  "constraints": 5,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F16": {
+  "region": "6",
+  "page": 5,
+  "caption": "Map F16 Lakelse Lake No Shooting Area and Firearms Using Shot Only Area (MU 6-11).",
+  "units": [
+   "6-11"
+  ],
+  "frame": [
+   427.8,
+   175.3,
+   549.1,
+   283.8
+  ],
+  "candidateLabels": 16,
+  "constraints": 8,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F28": {
+  "region": "6",
+  "page": 6,
+  "caption": "Map F28 Spatsizi (Gladys Lake) Ecological Reserve No Hunting Area (MU 6-20). Cold Fish Lake Camp No Shooting Area: The discharge of firearms is prohibited within 1 km of Cold Fish Lake Camp.",
+  "units": [
+   "6-20"
+  ],
+  "frame": [
+   52.2,
+   31.8,
+   178.4,
+   150.7
+  ],
+  "candidateLabels": 7,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F35": {
+  "region": "6",
+  "page": 6,
+  "caption": "Map F35 Atlin Park No Hunting Area in portions of MUs 6-25 and 6-27.",
+  "units": [
+   "6-25",
+   "6-27"
+  ],
+  "frame": [
+   33.5,
+   505.2,
+   179.6,
+   687.1
+  ],
+  "candidateLabels": 29,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "F38": {
+  "region": "6",
+  "page": 7,
+  "caption": "Map F38 K’waal Kitkiata No Hunting Area from Jan 1 - Oct 31 (MU 6-11).",
+  "units": [
+   "6-11"
+  ],
+  "frame": [
+   85.2,
+   40.5,
+   264.0,
+   223.7
+  ],
+  "candidateLabels": 17,
+  "constraints": 9,
+  "constraintLabels": 6,
+  "checkpoints": 5,
+  "checkM": 3060,
+  "controls": [
+   {
+    "label": "Kitkiata Inlet",
+    "kind": "point",
+    "pdf": [
+     217.6,
+     149.2
+    ],
+    "residualM": 580,
+    "looErrorM": 1061
+   },
+   {
+    "label": "Foch Lake",
+    "kind": "lake",
+    "pdf": [
+     242.7,
+     69.7
+    ],
+    "residualM": 0,
+    "looErrorM": 1126
+   },
+   {
+    "label": "Gavel Lake",
+    "kind": "lake",
+    "pdf": [
+     140.5,
+     109.8
+    ],
+    "residualM": 262,
+    "looErrorM": 3060
+   },
+   {
+    "label": "Simpson Lake",
+    "kind": "lake",
+    "pdf": [
+     121.3,
+     142.6
+    ],
+    "residualM": 0,
+    "looErrorM": 2133
+   },
+   {
+    "label": "Kiskosh Inlet",
+    "kind": "point",
+    "pdf": [
+     206.3,
+     197.4
+    ],
+    "residualM": 460,
+    "looErrorM": 1224
+   }
+  ],
+  "metresPerPoint": 215.3,
+  "model": "similarity",
+  "rotationDeg": 2.59,
+  "legend": {
+   "(0.89, 0.89, 0.89)": "Gavel Lake"
+  },
+  "unclassifiedFillPt2": {
+   "(0.89, 0.89, 0.89)": 3461
+  },
+  "citedOverlap": 1.0,
+  "areaKm2": 320.913,
+  "result": "Checkpoint error 3060 m exceeds 1500 m"
+ },
+ "G10": {
+  "region": "7A",
+  "page": 4,
+  "caption": "Map G10 Purden Lake Park addition (MU 7-7). Shaded area is open to hunting and the discharge of firearms, bows, crossbows only during a lawful game hunting season.",
+  "units": [
+   "7-7"
+  ],
+  "frame": [
+   320.5,
+   205.7,
+   417.2,
+   289.2
+  ],
+  "candidateLabels": 3,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G11": {
+  "region": "7A",
+  "page": 4,
+  "caption": "Map G11 Tabor Mtn No Shooting or Hunting Area (MU 7-9).",
+  "units": [
+   "7-9"
+  ],
+  "frame": [
+   423.9,
+   239.7,
+   548.7,
+   368.0
+  ],
+  "candidateLabels": 2,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G12": {
+  "region": "7A",
+  "page": 4,
+  "caption": "Map G12 Red Rock Seed Orchard. No Shooting Area (MU 7-10).",
+  "units": [
+   "7-10"
+  ],
+  "frame": [
+   35.1,
+   386.2,
+   170.1,
+   559.6
+  ],
+  "candidateLabels": 5,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G13": {
+  "region": "7A",
+  "page": 4,
+  "caption": "Map G13 Dahl Lake Park addition (MU 7-12). Shaded area is open to hunting and the discharge of firearms, bows, crossbows only during a lawful game hunting season.",
+  "units": [
+   "7-12"
+  ],
+  "frame": [
+   179.9,
+   386.0,
+   282.2,
+   464.4
+  ],
+  "candidateLabels": 3,
+  "constraints": 7,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G14": {
+  "region": "7A",
+  "page": 4,
+  "caption": "Map G14 Paaren’s Beach No Shooting Area (MUs 7-13 and 7-25).",
+  "units": [
+   "7-13",
+   "7-25"
+  ],
+  "frame": [
+   292.1,
+   353.0,
+   417.0,
+   491.7
+  ],
+  "candidateLabels": 6,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G2": {
+  "region": "7A",
+  "page": 4,
+  "caption": "Map G2 Robert W. Starratt Wildlife Sanctuary No Shooting, Hunting or Trapping Area (MU 7-2).",
+  "units": [
+   "7-2"
+  ],
+  "frame": [
+   121.7,
+   65.8,
+   199.8,
+   149.4
+  ],
+  "candidateLabels": 9,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G17": {
+  "region": "7A",
+  "page": 5,
+  "caption": "Map G17 No Shooting Area (MU 7-15).",
+  "units": [
+   "7-15"
+  ],
+  "frame": [
+   27.3,
+   28.3,
+   133.8,
+   145.0
+  ],
+  "candidateLabels": 2,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "G20": {
+  "region": "7A",
+  "page": 5,
+  "caption": "Map G20 Kennedy Siding No Shooting or Hunting Area (MU 7-23). Hunting and discharge of firearms is prohibited from Sept 1 - Mar 31.",
+  "units": [
+   "7-23"
+  ],
+  "frame": [
+   422.0,
+   28.3,
+   541.7,
+   115.3
+  ],
+  "candidateLabels": 3,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H7": {
+  "region": "7B",
+  "page": 2,
+  "caption": "of snowmobiles (less than 450 kg in weight) is allowed from Nov 1 - Apr 30. Onion Lake Trail (MU 7-21) and West Bullmoose Road are open year-round. Contact Ministry office in Fort St. John for more information. See Map H",
+  "units": [
+   "7-21"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   282.1,
+   589.4,
+   402.6,
+   678.6
+  ],
+  "candidateLabels": 6,
+  "constraints": 3,
+  "constraintLabels": 2
+ },
+ "H1": {
+  "region": "7B",
+  "page": 4,
+  "caption": "Map H1 Kakwa Park and Recreation Area No Hunting Area (MU 7-19).",
+  "units": [
+   "7-19"
+  ],
+  "frame": [
+   26.7,
+   414.4,
+   120.1,
+   565.2
+  ],
+  "candidateLabels": 18,
+  "constraints": 12,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H2": {
+  "region": "7B",
+  "page": 4,
+  "caption": "Map H2 Bear Mountain No Hunting Area (MU 7-20), from June 1 - Oct 15.",
+  "units": [
+   "7-20"
+  ],
+  "frame": [
+   130.2,
+   429.4,
+   243.1,
+   558.5
+  ],
+  "candidateLabels": 6,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H3": {
+  "region": "7B",
+  "page": 4,
+  "caption": "Map H3 One Island Pasture Firearms Using Shot Only Area (MU 7-20) from June 1 - Oct 15.",
+  "units": [
+   "7-20"
+  ],
+  "frame": [
+   257.9,
+   430.4,
+   389.9,
+   558.5
+  ],
+  "candidateLabels": 14,
+  "constraints": 5,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H4": {
+  "region": "7B",
+  "page": 4,
+  "caption": "Map H4 Bear Mountain Nordic Ski Area - No Shooting Area (MU 7-20).",
+  "units": [
+   "7-20"
+  ],
+  "frame": [
+   407.3,
+   433.0,
+   539.2,
+   556.5
+  ],
+  "candidateLabels": 9,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H5": {
+  "region": "7B",
+  "page": 4,
+  "caption": "Map H5 Mt. Bergeron-Tumbler Ridge No Shooting or Hunting Area (MU 7-21).",
+  "units": [
+   "7-21"
+  ],
+  "frame": [
+   29.0,
+   588.5,
+   145.9,
+   694.6
+  ],
+  "candidateLabels": 9,
+  "constraints": 4,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H8": {
+  "region": "7B",
+  "page": 4,
+  "caption": "Map H8 Groundbirch Firearms Using Shot Only Area (MU 7-21) from June 1 - Oct 31.",
+  "units": [
+   "7-21"
+  ],
+  "frame": [
+   433.1,
+   594.4,
+   528.5,
+   670.9
+  ],
+  "candidateLabels": 9,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H9": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H9 Dokie Subdivision No Shooting Area (MUs 7-22 and 7-31).",
+  "units": [
+   "7-22",
+   "7-31"
+  ],
+  "frame": [
+   37.1,
+   72.0,
+   140.8,
+   148.4
+  ],
+  "candidateLabels": 8,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H13": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H13 Sunset Prairie No Hunting Area (MU 7-32) from June 1 - Oct 31.",
+  "units": [
+   "7-32"
+  ],
+  "frame": [
+   284.6,
+   286.4,
+   404.7,
+   415.5
+  ],
+  "candidateLabels": 6,
+  "constraints": 2,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H15": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H15 Cecil Lake Community Pasture No Hunting Area (MU 7-33) from June 1 - Oct 15.",
+  "units": [
+   "7-33"
+  ],
+  "frame": [
+   35.8,
+   466.2,
+   156.4,
+   566.8
+  ],
+  "candidateLabels": 3,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H17": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H17 Peace River Migratory Game Bird Closed Area (MU 7-33).",
+  "units": [
+   "7-33"
+  ],
+  "frame": [
+   86.3,
+   596.7,
+   204.0,
+   705.1
+  ],
+  "candidateLabels": 8,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H16": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H16 Charlie Lake. No Shooting Area (MU 7-33).",
+  "units": [
+   "7-33"
+  ],
+  "frame": [
+   169.8,
+   468.2,
+   279.4,
+   568.7
+  ],
+  "candidateLabels": 7,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H14": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H14 Dawson Creek Environmental Demonstration - No Shooting Area between 9:30 am and 3:30 pm daily. (MU 7-33).",
+  "units": [
+   "7-33"
+  ],
+  "frame": [
+   420.5,
+   284.0,
+   545.8,
+   390.1
+  ],
+  "candidateLabels": 9,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H19": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H19 Upper Halfway No Shooting Area (MU 7-44).",
+  "units": [
+   "7-44"
+  ],
+  "frame": [
+   415.5,
+   462.1,
+   541.8,
+   590.7
+  ],
+  "candidateLabels": 9,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H10": {
+  "region": "7B",
+  "page": 5,
+  "caption": "Map H10 Lower Burnt River No Hunting Area (MU 7-22).",
+  "units": [
+   "7-22"
+  ],
+  "frame": [
+   154.2,
+   61.5,
+   276.2,
+   164.7
+  ],
+  "candidateLabels": 1,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H26": {
+  "region": "7B",
+  "page": 6,
+  "caption": "Map H26 Muskwa-Kechika Access Management Area (MUs 7-36, 7-42, 7-43, 7-50, 7-51, 7-52, 7-54, 7-57) and Klingzut Mountain Motor Vehicle Closed Area (MU 7-42). Maps showing boundaries and motor vehicle routes within the Mu",
+  "units": [
+   "7-36",
+   "7-42",
+   "7-43",
+   "7-50",
+   "7-51",
+   "7-52",
+   "7-54",
+   "7-57"
+  ],
+  "frame": [
+   297.4,
+   174.0,
+   540.7,
+   443.9
+  ],
+  "candidateLabels": 46,
+  "constraints": 5,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "H24": {
+  "region": "7B",
+  "page": 6,
+  "caption": "Map H24 Fontas No Hunting Area (MUs 7-47, 7-48, and 7-56)",
+  "units": [
+   "7-47",
+   "7-48",
+   "7-56"
+  ],
+  "frame": [
+   64.0,
+   127.1,
+   217.7,
+   217.4
+  ],
+  "candidateLabels": 12,
+  "constraints": 6,
+  "constraintLabels": 4,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J14": {
+  "region": "8",
+  "page": 2,
+  "caption": "FSR. Snowmobiles allowed Nov 1 - May 31. See Map J14. Detailed maps are available online at www.gov.bc.ca/okanaganaccess. 6 \u0007Galloping Hills (MU 8-15) from Jun 1 - Oct 31",
+  "units": [
+   "8-14",
+   "8-15"
+  ],
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)",
+  "frame": [
+   316.8,
+   36.6,
+   535.5,
+   284.5
+  ],
+  "candidateLabels": 37,
+  "constraints": 2,
+  "constraintLabels": 2
+ },
+ "J7": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J7 Garnet Valley - Motor Vehicle Closed Area (MU 8-8). An authorized trapper is exempt from this restriction for the purpose of trapping.",
+  "units": [
+   "8-8"
+  ],
+  "frame": [
+   24.2,
+   394.3,
+   182.3,
+   575.3
+  ],
+  "candidateLabels": 23,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J1": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J1 Osoyoos Oxbows Motor Vehicle Closed Area and No Shooting or Hunting Area (MU 8-1). The operation of vehicles is restricted to established road shown as open lines. No shooting or hunting from Mar 1 - Sept 30, in t",
+  "units": [
+   "8-1"
+  ],
+  "frame": [
+   27.3,
+   36.8,
+   193.3,
+   210.6
+  ],
+  "candidateLabels": 13,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J6": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J6 Mascot Gold Mines No Shooting Area (MU 8-7).",
+  "units": [
+   "8-7"
+  ],
+  "frame": [
+   402.0,
+   186.1,
+   506.2,
+   287.8
+  ],
+  "candidateLabels": 5,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J5": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J5 Willow Heights No Shooting Area (MU 8-6).",
+  "units": [
+   "8-6"
+  ],
+  "frame": [
+   237.2,
+   174.5,
+   334.4,
+   327.7
+  ],
+  "candidateLabels": 6,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J3": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J3 Similkameen Mining Co. Ltd. No Shooting or Hunting Area (MUs 8-4 and 8-5).",
+  "units": [
+   "8-4",
+   "8-5"
+  ],
+  "frame": [
+   409.3,
+   37.7,
+   524.9,
+   150.4
+  ],
+  "candidateLabels": 3,
+  "constraints": 0,
+  "constraintLabels": 0,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J9": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J9 Brenda Mines No Shooting Area (MU 8-8).",
+  "units": [
+   "8-8"
+  ],
+  "frame": [
+   212.8,
+   566.6,
+   355.9,
+   701.0
+  ],
+  "candidateLabels": 13,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J10": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J10 Kaleden, and Okanagan Falls No Shooting Areas and Skaha Lake Firearms Using Shot Only Area (MUs 8-1, 8-8 and 8-9).",
+  "units": [
+   "8-1",
+   "8-8",
+   "8-9"
+  ],
+  "frame": [
+   377.3,
+   340.2,
+   542.0,
+   690.8
+  ],
+  "candidateLabels": 26,
+  "constraints": 9,
+  "constraintLabels": 6,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J2": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J2 Oliver Mountain Motor Vehicle Closed Area (MU 8-1).",
+  "units": [
+   "8-1"
+  ],
+  "frame": [
+   212.2,
+   36.2,
+   378.8,
+   156.9
+  ],
+  "candidateLabels": 3,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J8": {
+  "region": "8",
+  "page": 4,
+  "caption": "Map J8 Upper Carmi Road No Shooting Area (MU 8-9). The Upper Carmi Road No Shooting Area is almost entirely private land, and it is unlawful to hunt private land without consent of the appropriate landowner.",
+  "units": [
+   "8-9"
+  ],
+  "frame": [
+   206.7,
+   366.0,
+   349.8,
+   505.7
+  ],
+  "candidateLabels": 8,
+  "constraints": 1,
+  "constraintLabels": 1,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J13": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J13 Grand Forks Closed Area (MU 8-15). Discharge of rifles prohibited.",
+  "units": [
+   "8-15"
+  ],
+  "frame": [
+   153.8,
+   215.0,
+   306.8,
+   307.0
+  ],
+  "candidateLabels": 16,
+  "constraints": 4,
+  "constraintLabels": 3,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J15": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J15 Ward Lake No Hunting, Shooting or Trapping Area (MU 8-15).",
+  "units": [
+   "8-15"
+  ],
+  "frame": [
+   34.0,
+   289.3,
+   143.9,
+   416.7
+  ],
+  "candidateLabels": 11,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J17": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J17 Swan Lake No Shooting or Hunting Area (MU 8-22).",
+  "units": [
+   "8-22"
+  ],
+  "frame": [
+   370.8,
+   334.4,
+   457.8,
+   467.1
+  ],
+  "candidateLabels": 4,
+  "constraints": 3,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J16": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J16 Silver Star Park No Hunting Area (MUs 8-22, 8-25, and 8-26). Contact Ministry offices in Vernon or Penticton for details. Kalamalka Lake",
+  "units": [
+   "8-22",
+   "8-25",
+   "8-26"
+  ],
+  "frame": [
+   154.1,
+   334.6,
+   360.5,
+   496.3
+  ],
+  "candidateLabels": 14,
+  "constraints": 7,
+  "constraintLabels": 5,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J18": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J18 Kalamalka Lake Park No Shooting or Hunting Area (MU 8-22).",
+  "units": [
+   "8-22"
+  ],
+  "frame": [
+   34.3,
+   444.3,
+   144.0,
+   554.3
+  ],
+  "candidateLabels": 12,
+  "constraints": 7,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J19": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J19 Monashee Park Addition (MU 8-23) No Hunting Area.",
+  "units": [
+   "8-23"
+  ],
+  "frame": [
+   33.9,
+   582.3,
+   143.9,
+   673.5
+  ],
+  "candidateLabels": 5,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J20": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J20 Placer Mountain and Crater Mountain Motor Vehicle Closed Area (MUs 8-3 and 8-4). Closed year-round to the operation of motor vehicles, except; roads shown as white are open year-round.",
+  "units": [
+   "8-3",
+   "8-4"
+  ],
+  "frame": [
+   153.9,
+   524.3,
+   362.1,
+   630.1
+  ],
+  "candidateLabels": 13,
+  "constraints": 4,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J11": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J11 Naramata No Shooting Area and Firearms Using Shot Only Area (MU 8-9).",
+  "units": [
+   "8-9"
+  ],
+  "frame": [
+   34.4,
+   36.5,
+   143.8,
+   258.8
+  ],
+  "candidateLabels": 15,
+  "constraints": 2,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J12": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J12 Jewel Lake No Shooting or Hunting Area (MU 8-14).",
+  "units": [
+   "8-14"
+  ],
+  "frame": [
+   153.9,
+   36.6,
+   306.7,
+   193.7
+  ],
+  "candidateLabels": 13,
+  "constraints": 6,
+  "constraintLabels": 2,
+  "result": "Fewer than 3 agreeing named-feature controls (or fewer than 3 point checkpoints)"
+ },
+ "J21": {
+  "region": "8",
+  "page": 5,
+  "caption": "Map J21 Joss-Tsuius-Mabel Mountain Motor Vehicle Closed Area (MUs 8-23 and 8-24). The operation of vehicles is restricted to permitted forest service roads from May 1-Nov 30. Snowmobiles allowed.",
+  "units": [
+   "8-23",
+   "8-24"
+  ],
+  "result": "No map frame found next to the caption"
+ }
+}

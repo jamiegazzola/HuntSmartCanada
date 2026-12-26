@@ -1,0 +1,240 @@
+[
+ {
+  "file": "closed_area_7-45_22.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/motor-vehicle-prohibitions/firearms-restrictions-closed-areas/closed_area_7-45_22.pdf",
+  "synopsisKey": "A18",
+  "title": "Woodhus Slough",
+  "cls": "No hunting",
+  "label": "No hunting",
+  "mode": "area",
+  "georefResidualM": 0.291,
+  "areaKm2": 0.951,
+  "units": [
+   "1-6"
+  ],
+  "sha256": "a72ef34a332e1a02ecac112a0c97ab404be9adf79d9100317e39540e216ce3f3"
+ },
+ {
+  "file": "closed_area_51-13_22.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/motor-vehicle-prohibitions/firearms-restrictions-closed-areas/closed_area_51-13_22.pdf",
+  "synopsisKey": null,
+  "title": "Squamish River Valley",
+  "cls": "No shooting",
+  "label": "No shooting",
+  "mode": "area",
+  "georefResidualM": 0.211,
+  "areaKm2": 1.315,
+  "units": [
+   "2-6"
+  ],
+  "sha256": "b7aa53100495bbd6384e6a1fbd06022406dd55d14cdacf4a9bb599fd3ebadfbd"
+ },
+ {
+  "file": "closed_area_51-14_22.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/motor-vehicle-prohibitions/firearms-restrictions-closed-areas/closed_area_51-14_22.pdf",
+  "synopsisKey": "B33",
+  "title": "Chehalis-Fleetwood",
+  "cls": "No shooting",
+  "label": "No shooting within 400 m of highlighted roads and streams",
+  "mode": "400",
+  "georefResidualM": 0.035,
+  "areaKm2": 4.767,
+  "units": [
+   "2-19"
+  ],
+  "sha256": "5c7aa0a00979d9c3f86d4284cfc954b8d4b829f597171d69b882da9dff0b523f",
+  "roadKm": 10.1
+ },
+ {
+  "file": "closed_area_7-53_22.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/motor-vehicle-prohibitions/firearms-restrictions-closed-areas/closed_area_7-53_22.pdf",
+  "synopsisKey": "D14",
+  "title": "Highway 3 (Corbin Road area)",
+  "cls": "No hunting",
+  "label": "No hunting within 400 m of highlighted roads",
+  "mode": "400",
+  "georefResidualM": 0.232,
+  "areaKm2": 3.864,
+  "units": [
+   "4-23"
+  ],
+  "sha256": "5049fd821a4a1af5ba209c5a46a07bdfe728ee249cc435c168f4917eb918f3ba",
+  "roadKm": 4.2
+ },
+ {
+  "file": "closed_areas_reg_3-68_26.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/closed_areas_reg_3-68_26.pdf",
+  "synopsisKey": "H10",
+  "title": "Lower Burnt River",
+  "cls": "No hunting",
+  "label": "No shooting or hunting",
+  "mode": "area",
+  "georefResidualM": 0.06,
+  "areaKm2": 1.392,
+  "units": [
+   "7-22"
+  ],
+  "sha256": "39b0635f19d483577bfeba112409940e82edcebd2231ae1261d1e503fd80d732"
+ },
+ {
+  "file": "fontas_no_hunting_area_mu_7-47__7-48_and_7-56.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/fontas_no_hunting_area_mu_7-47__7-48_and_7-56.pdf",
+  "synopsisKey": "H24",
+  "title": "Fontas",
+  "cls": "No hunting",
+  "label": "No hunting",
+  "mode": "area",
+  "georefResidualM": 0.018,
+  "areaKm2": 56.424,
+  "units": [
+   "7-47",
+   "7-56",
+   "7-48"
+  ],
+  "sha256": "98438fde176f9271af3202df67054259b1ba5fc336e3b9d5b06865f01479423d"
+ },
+ {
+  "file": "nha_8_5_20.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/nha_8_5_20.pdf",
+  "synopsisKey": "F38",
+  "title": "K'waal and Kitkiata watersheds",
+  "cls": "No hunting",
+  "label": "No hunting",
+  "mode": "area",
+  "georefResidualM": 0.305,
+  "areaKm2": 275.575,
+  "units": [
+   "6-11"
+  ],
+  "sha256": "53385aeb5b633af2e237dbbff4d518985f56c8d9921e8dad76b5b9ebf541b4ee"
+ },
+ {
+  "file": "nsa_5_139.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/nsa_5_139.pdf",
+  "synopsisKey": "F9",
+  "title": "Hudson Bay Mountain / Smithers Community Forest",
+  "cls": "No shooting",
+  "label": "No shooting",
+  "mode": "area",
+  "georefResidualM": 0.125,
+  "areaKm2": 81.137,
+  "units": [
+   "6-9"
+  ],
+  "sha256": "fd11afff46b042b518f4464528972a32fcbfadc806df77a7b9fb42f8a1b9b753"
+ },
+ {
+  "file": "nsha_kalamalka_lake_park.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/motor-vehicle-prohibitions/firearms-restrictions-closed-areas/nsha_kalamalka_lake_park.pdf",
+  "synopsisKey": "J18",
+  "title": "Kalamalka Lake Park",
+  "cls": "No hunting",
+  "label": "No shooting or hunting",
+  "mode": "area",
+  "georefResidualM": 0.179,
+  "areaKm2": 10.282,
+  "units": [
+   "8-22"
+  ],
+  "sha256": "2d6db115e229e068bc68257b0486681c8fd1b7ec75a6d93204a0086947fcee92"
+ },
+ {
+  "file": "no_hunting_area_-_400m_chilko-newton_road_mu_5-4_and_5-5.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/no_hunting_area_-_400m_chilko-newton_road_mu_5-4_and_5-5.pdf",
+  "synopsisKey": "E10",
+  "title": "Chilko-Newton Road (Declared Title Area)",
+  "cls": "No hunting",
+  "label": "No hunting within 400 m of highlighted road",
+  "mode": "400",
+  "georefResidualM": 0.114,
+  "areaKm2": 43.658,
+  "units": [
+   "5-5",
+   "5-4"
+  ],
+  "sha256": "9e06b75ccb7152e44582f708d232082126ac39593c0ea89dc4b68f2456818016",
+  "roadKm": 53.9
+ },
+ {
+  "file": "no_hunting_area_-_400m_elkin_creek-lord_river_fsr_mu_5-4.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/maps/no_hunting_area_-_400m_elkin_creek-lord_river_fsr_mu_5-4.pdf",
+  "synopsisKey": "E11",
+  "title": "Elkin Creek-Lord River FSR (Declared Title Area)",
+  "cls": "No hunting",
+  "label": "No hunting within 400 m of highlighted road",
+  "mode": "400",
+  "georefResidualM": 0.063,
+  "areaKm2": 6.337,
+  "units": [
+   "5-4"
+  ],
+  "sha256": "cb356e3f0c98ff578122814c73271a4de1b376adfe57363079220772cef0518a",
+  "roadKm": 7.4
+ },
+ {
+  "file": "closed_areas_reg_9-22t_26.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/closed_areas_reg_9-22t_26.pdf",
+  "synopsisKey": "E18",
+  "title": "West Fraser Road",
+  "cls": "Weapon restriction",
+  "label": "Single projectile prohibited within 400 m of highlighted roads (shot only)",
+  "mode": "400",
+  "georefResidualM": 0.009,
+  "areaKm2": 77.095,
+  "units": [
+   "5-14",
+   "5-13",
+   "5-2"
+  ],
+  "sha256": "875bcd8719627986f18920f98367f14241b3d27f042ddfbf1e18f63cb7a148de",
+  "roadKm": 98.2
+ },
+ {
+  "file": "closed_areas_reg_3-67_26.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/closed_areas_reg_3-67_26.pdf",
+  "synopsisKey": null,
+  "title": "Shaman Island",
+  "cls": "No hunting",
+  "label": "No shooting or hunting",
+  "mode": "area",
+  "georefResidualM": 0.106,
+  "areaKm2": 0.1,
+  "units": [
+   "6-25"
+  ],
+  "sha256": "1606638e8b55f4bcde1dcde0b24c332ba674017c729d3afb53b0b4187a58c1ea"
+ },
+ {
+  "file": "closed_areas_reg_3-69_26.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/closed_areas_reg_3-69_26.pdf",
+  "synopsisKey": null,
+  "title": "Highway 113",
+  "cls": "No hunting",
+  "label": "No shooting or hunting within 400 m of highlighted roads",
+  "mode": "400",
+  "georefResidualM": 0.145,
+  "areaKm2": 98.895,
+  "units": [
+   "6-14",
+   "6-15"
+  ],
+  "sha256": "cc3c90c86ea15e8af189b06bf7c701f9c2e39daae305998994384b88ed710129",
+  "roadKm": 124.8
+ },
+ {
+  "file": "closed_areas_reg_9-22u_26.pdf",
+  "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/closed_areas_reg_9-22u_26.pdf",
+  "synopsisKey": null,
+  "title": "Highway 113",
+  "cls": "Weapon restriction",
+  "label": "Single projectile prohibited within 400 m of highlighted roads (shot only)",
+  "mode": "400",
+  "georefResidualM": 0.093,
+  "areaKm2": 50.371,
+  "units": [
+   "6-15"
+  ],
+  "sha256": "2e760fcbe4cd86b05c140eaf8515587dc82218f5f78c345af79a592abc1402d1",
+  "roadKm": 63.4
+ }
+]

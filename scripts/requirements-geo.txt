@@ -1,0 +1,12 @@
+# Geospatial ETL (scripts/build_alberta_layers.py). Kept out of requirements.txt so the site build does not install them.
+# Install:  python3.11 -m venv .venv-geo && .venv-geo/bin/pip install --only-binary=:all: -r scripts/requirements-geo.txt
+# (rasterio 1.4.3 is the newest with a prebuilt wheel for this Mac: macOS 12, Intel)
+geopandas==1.2.1
+pandas==3.1.2
+numpy==2.4.6
+rasterio==1.4.3
+shapely==2.2.0
+scipy==1.17.1
+pyogrio==0.13.0
+pyproj==3.7.0
+requests==2.34.2

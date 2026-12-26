@@ -23,7 +23,7 @@
     }
     var mobile = document.getElementById('mNavMap');
     if (mobile && !document.getElementById('mNavDistribution')) {
-      var link = createLink('mNavDistribution', 'Species Distribution');
+      var link = createLink('mNavDistribution', 'Species Map');
       mobile.insertAdjacentElement('afterend', link);
     }
     var footer = document.querySelector('.home-footer-links');

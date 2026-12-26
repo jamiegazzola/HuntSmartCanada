@@ -127,7 +127,8 @@
     if(!wmu){const h=document.getElementById('hsLehHistory');if(h){h.hidden=true;mount(h,'');}}
   }
   function renderLEH(container){
-    if(!container||fullMapProvince!=='BC')return;
+    if(!container)return;
+    if(fullMapProvince!=='BC'){window.HSBCRestrictions?.mountLEH(container,'');return;}
     const s=stateLEH(),selection=[...fullMapSelRegions].map(cleanMU);
     const region=s.region||(selection.length===1?regionForMU(selection[0]):'');
     const scope=DATA.filter(r=>matchesRegion(r.MU,region)&&(!selection.length||selection.some(mu=>cleanMU(r.MU)===mu)));
@@ -148,6 +149,7 @@
     const fields=(wmu?'<button type="button" class="hs-map-research-back" data-research-back="leh">← Region '+esc(region)+' overview</button>':dropdown('region','Region',regionOptions,region,'All BC')+dropdown('species','Species',asChoices(species),s.species,'All species'))+buttons+
       (s.species?'<details class="hs-refine hs-region-refine"><summary>'+esc([s.cls,s.season].filter(Boolean).join(' · ')||'Filter class & dates')+'</summary>'+refine+'</details>':'');
     configureLEHContext(wmu,region,rows.length);
+    window.HSBCRestrictions?.mountLEH(container,wmu,s.species,region);
     if(wmu){
       const controls=(availableZones.length>1||_fullMapSelectedLEHZone?buttons:'')+
         (s.cls||unique(cls).length>1?dropdown('class','Animal class',asChoices(cls),s.cls,'All classes'):'')+
@@ -402,6 +404,7 @@
     else {osSelectWMU(mu);osSetPanelOpen(true,true);}
   }
   function fitLEHRegion(region){
+    if(window.HSMapModeCamera?.get('leh'))return;
     if(!fullMapInstance){Promise.resolve(fullMapInit()).then(()=>{if(fullMapProvince==='BC'&&fullMapInstance&&fullMapResearchRegion===region){if(fullMapInstance.loaded())fitLEHRegion(region);else fullMapInstance.once('load',()=>{if(fullMapResearchRegion===region)fitLEHRegion(region);});}}).catch(()=>{});return;}
     if(!region){_fullMapFitProvinceOverview('BC');return;}
     const geo=bcWmuGeoJSON||(typeof BC_WMU_GEOJSON!=='undefined'?BC_WMU_GEOJSON:null);
@@ -472,7 +475,7 @@
     if(!location.hash.startsWith('#bcleh?')||!DATA.length)return false;
     return openLEH(new URLSearchParams(location.hash.slice(7)));
   }
-  function openLEH(p){
+  function openLEH(p,navigate=()=>showPage('map')){
     const region=p.get('region')||'',sp=p.get('species')||'',cls=p.get('cls')||'',season=p.get('season')||'';
     const r=regionOptions.some(([v])=>v===region)?region:'';
     const rows=DATA.filter(x=>matchesRegion(x.MU,r)),species=rows.some(x=>x.Species===sp)?sp:'';
@@ -482,7 +485,7 @@
     if(fullMapProvince!=='BC')fullMapSetProvince('BC');
     _fullMapClearLEHZoneFilter(false);
     fullMapResearchRegion=r;fullMapSelectedSpecies=species;fullMapResearchClass=c;fullMapResearchSeason=d;fullMapSelRegions=new Set(mus);fullMapSelectedWMU=mus.length===1?mus[0]:'';
-    showPage('map');
+    navigate();
     const url=new URL(location.href);
     url.hash='bcleh?'+p.toString();
     if(location.href!==url.href)history.replaceState(history.state,'',url);

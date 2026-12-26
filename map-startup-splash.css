@@ -1,0 +1,22 @@
+/* Opaque map-workspace startup; persistent application navigation stays outside. */
+#hs-map-startup-splash{display:none;position:fixed!important;inset:var(--hs-splash-top,0px) 0 var(--hs-splash-bottom,0px)!important;width:auto!important;height:auto!important;z-index:2147483646!important;background:#101512!important;align-items:center;justify-content:center;flex-direction:column;gap:22px;pointer-events:auto;isolation:isolate;overflow:hidden}
+html[data-hs-map-splash] #hs-map-startup-splash{display:flex!important}
+html[data-hs-map-splash] body>nav:has(#authNavBtn),html[data-hs-map-splash] #hsMobileTabbar,html[data-hs-map-splash] #hsSpeciesTabbar{z-index:2147483647!important}
+/* The species map Distribution | Hunting switch is navigation too: a slow map must never trap the user. */
+html[data-hs-map-splash] :is(#hsHuntingMapLink,#hsMapActiveLabel){z-index:2147483647!important}
+#hs-map-startup-splash .hs-map-startup-mark{position:relative;width:min(40vw,52vh);aspect-ratio:1;flex:none;isolation:isolate}
+#hs-map-startup-splash .hs-map-startup-logo{display:block;width:100%;height:100%;object-fit:contain;clip-path:inset(2.35% round 20%)}
+/* Static rounded mask; the only animated property is a compositor-friendly transform. */
+#hs-map-startup-splash .hs-map-startup-trace{display:none;position:absolute;inset:2.65%;border-radius:20%;padding:max(1px,.55%);overflow:hidden;pointer-events:none;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask-composite:xor;opacity:.96;contain:paint}
+#hs-map-startup-splash .hs-map-startup-trace::before{content:"";position:absolute;inset:-24%;background:conic-gradient(from -90deg,transparent 0deg,transparent 210deg,rgba(86,176,99,.08) 228deg,rgba(103,211,120,.34) 272deg,rgba(166,252,176,.92) 320deg,rgba(213,255,216,.98) 336deg,rgba(121,228,131,.58) 348deg,transparent 360deg);transform:translateZ(0) rotate(0turn);will-change:transform}
+html[data-hs-map-splash="loading"][data-hs-map-splash-logo-ready] #hs-map-startup-splash .hs-map-startup-trace{display:block}
+html[data-hs-map-splash="loading"][data-hs-map-splash-logo-ready] #hs-map-startup-splash .hs-map-startup-trace::before{animation:hs-map-startup-trace-spin 1.55s linear infinite}
+@keyframes hs-map-startup-trace-spin{to{transform:translateZ(0) rotate(1turn)}}
+#hs-map-startup-splash .hs-map-startup-error{display:none;color:#e5eee6;text-align:center;font:600 15px/1.45 system-ui,sans-serif;max-width:85vw}
+html[data-hs-map-splash="error"] #hs-map-startup-splash .hs-map-startup-error{display:grid;gap:12px;justify-items:center}
+#hs-map-startup-splash .hs-map-startup-error button{background:#284c34;color:#fff;border:1px solid #6b9875;border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer;font:inherit}
+#hs-map-startup-splash .hs-map-startup-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html[data-hs-map-splash="error"] #hs-map-startup-splash .hs-map-startup-sr{display:none}
+html[data-hs-map-splash] body{overflow:hidden!important}
+html[data-hs-map-splash] :is(#osMapLoading,#fullMapLoading)[data-state="loading"]{visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){html[data-hs-map-splash="loading"] #hs-map-startup-splash .hs-map-startup-trace{display:none}}

@@ -605,10 +605,14 @@
     for (const p of panels) {
       const el = doc.querySelector(p.sel);
       if (!el) continue;
-      const open = p.isOpen(el) && visible(el);
       const title = (el.querySelector(p.title)?.textContent || '').trim();
-      const prev = panelState.get(el) || { open: false, title: '' };
-      panelState.set(el, { open, title });
+      const prev = panelState.get(el) || { open: false, title: '', sig: null };
+      // Speed: isOpen/visible force a full style recalc. Skip them when nothing that decides
+      // visibility changed (own class/style/hidden, page visibility, viewport width).
+      const page = el.closest('#mapPage, #bcOpenSeasonsPage');
+      const sig = el.className + '|' + el.getAttribute('style') + '|' + el.hidden + '|' + (page ? page.getAttribute('style') : '') + '|' + innerWidth;
+      const open = sig === prev.sig ? prev.open : (p.isOpen(el) && visible(el));
+      panelState.set(el, { open, title, sig });
       if (!open) continue;
       const pt = recentPointer();
       const fromMap = pt && pt.target && pt.target.closest && pt.target.closest('canvas, .mapboxgl-canvas-container');

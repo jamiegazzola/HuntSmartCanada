@@ -17,4 +17,14 @@ handlers.fetch({request:{method:'GET',url:'https://huntsmartcanada.ca/images/log
 assert(intercepted,'Normal app images should still use the service worker');
 let active;
 handlers.activate({waitUntil(promise){active=promise;}});
-active.then(()=>{assert.deepEqual(deleted,['huntsmart-offline-lite-v80']);console.log('Private paths bypass cache and old app cache is removed.');}).catch(error=>{console.error(error);process.exitCode=1;});
+for (const [u,want] of [['/maps.js?v=abc123','script'],['/style.css?v=1','style']]) {
+  let hit = false;
+  handlers.fetch({request:{method:'GET',url:`https://huntsmartcanada.ca${u}`,destination:want},respondWith(){hit=true;}});
+  assert(hit, `${u} should be served by the offline cache`);
+}
+for (const u of ['/map-tiles/x/1/2/3.pbf','/app-data/draws.x.json','/a.geojson']) {
+  let hit = false;
+  handlers.fetch({request:{method:'GET',url:`https://huntsmartcanada.ca${u}`,destination:''},respondWith(){hit=true;}});
+  assert.equal(hit, false, `${u} must not be cached`);
+}
+active.then(()=>{assert.deepEqual(deleted,['huntsmart-offline-lite-v80','huntsmart-offline-lite-v81'],'every older app cache is removed; other caches untouched');console.log('Private paths bypass cache and old app cache is removed.');}).catch(error=>{console.error(error);process.exitCode=1;});

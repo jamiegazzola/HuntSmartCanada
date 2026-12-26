@@ -177,20 +177,12 @@ js = js.replace('mapbox-gl-js/v3.3.0/', 'mapbox-gl-js/v3.30.0/')
 js = js.replace('mapbox://styles/mapbox/satellite-streets-v12',
                 'mapbox://styles/mapbox/standard-satellite')
 
-# Add the public Resources section to desktop, mobile, and home footer navigation.
-# Keep these as ordinary links so the standalone SEO pages remain crawlable.
-desktop_saved = '<a class="nav-link" id="navSaved"'
-if 'id="navResources"' not in html and desktop_saved in html:
-    html = html.replace(desktop_saved,
-        '<a class="nav-link" id="navResources" href="/blog/">Resources</a>\n' + desktop_saved, 1)
-
-mobile_saved = '<a class="nav-link" id="mNavSaved"'
-if 'id="mNavResources"' not in html and mobile_saved in html:
-    html = html.replace(mobile_saved,
-        '<a class="nav-link" id="mNavResources" href="/blog/">Resources</a>\n' + mobile_saved, 1)
+# Keep public research articles accessible through the home footer, not primary navigation.
+for nav_id in ('navResources', 'mNavResources'):
+    html = re.sub(r'<a\b[^>]*\bid="' + nav_id + r'"[^>]*>.*?</a>\s*', '', html, flags=re.S)
 
 footer_saved = '<button class="home-footer-link" onclick="showPage(\'saved\')">Saved</button>'
-if 'href="/blog/">Resources</a>' not in html and footer_saved in html:
+if 'class="home-footer-link" href="/blog/"' not in html and footer_saved in html:
     html = html.replace(footer_saved, footer_saved + '\n      <a class="home-footer-link" href="/blog/">Resources</a>', 1)
 
 # Load scoped preview map styles without modifying the rest of the app.
@@ -473,8 +465,11 @@ grep -q 'imagery-lab.js' site/index.html
 grep -q 'imagery-lab.css' site/index.html
 grep -q 'terrain-intelligence.js' site/index.html
 grep -q 'terrain-intelligence.css' site/index.html
-grep -q 'id="navResources"' site/index.html
-grep -q 'id="mNavResources"' site/index.html
+if grep -Eq 'id="(navResources|mNavResources)"' site/index.html; then
+  echo "Resources must not appear in primary navigation" >&2
+  exit 1
+fi
+grep -q 'class="home-footer-link" href="/blog/"' site/index.html
 grep -q 'huntsmart-resources' site/index.html
 grep -q 'https://huntsmartcanada.ca/' site/index.html
 grep -q 'https://huntsmartcanada.ca/blog/' site/blog/index.html

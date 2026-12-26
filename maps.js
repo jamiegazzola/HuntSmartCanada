@@ -554,11 +554,30 @@ function bcInitLeafletMap() {
 // Some BC draw records have modifier suffixes (*, **, ***, +) that denote
 // partial-area or special-condition hunts within the same base WMU polygon.
 // Strip those suffixes so map polygon matching works for all variants.
+const _bcNormMUCache = new Map();
 function bcNormalizeMU(mu) {
   // Strip trailing modifier suffixes (* +), then remove leading zeros from
   // the sub-number so "5-01" normalizes to "5-1" to match GeoJSON IDs.
-  const stripped = String(mu || '').trim().replace(/[\s\*\+]+$/, '').trim();
-  return stripped.replace(/^(\d+)-0*(\d+)$/, '$1-$2');
+  // Memoised: called for every draw row x every polygon when styling the map.
+  const key = String(mu || '');
+  let out = _bcNormMUCache.get(key);
+  if (out === undefined) {
+    const stripped = key.trim().replace(/[\s\*\+]+$/, '').trim();
+    out = stripped.replace(/^(\d+)-0*(\d+)$/, '$1-$2');
+    if (_bcNormMUCache.size > 20000) _bcNormMUCache.clear();
+    _bcNormMUCache.set(key, out);
+  }
+  return out;
+}
+// BC draw rows grouped by normalised WMU; rebuilt only when DATA is replaced.
+let _bcRowsByMU = null, _bcRowsByMUData = null;
+function bcRowsForMU(polygonId) {
+  if (typeof DATA === 'undefined' || !DATA) return [];
+  if (_bcRowsByMUData !== DATA || !_bcRowsByMU || _bcRowsByMU._n !== DATA.length) {
+    _bcRowsByMU = new Map(); _bcRowsByMU._n = DATA.length; _bcRowsByMUData = DATA;
+    for (const r of DATA) { const k = bcNormalizeMU(r.MU); let a = _bcRowsByMU.get(k); if (!a) _bcRowsByMU.set(k, a = []); a.push(r); }
+  }
+  return _bcRowsByMU.get(bcNormalizeMU(polygonId)) || [];
 }
 function bcMUMatchesPolygon(mu, polygonId) {
   return bcNormalizeMU(mu) === bcNormalizeMU(polygonId);
@@ -732,6 +751,21 @@ const _LYR_LEH_HOVER_FILL = 'leh-hover-fill';
 const _LYR_LEH_HOVER_LINE = 'leh-hover-line';
 
 // BC region colours (for fill expression)
+// Alberta's five regulation regions; exceptional WMUs follow the official regional grouping.
+const _AB_REGION_PALETTE = [
+  ['Prairie', '#d4b35d'], ['Parkland', '#619bcc'], ['Foothills', '#d3844b'],
+  ['Mountain', '#9b82ce'], ['Northern Boreal', '#4eae94']
+];
+function abRegionColorExpression(property = 'WMUNIT_NUM') {
+  const region = ['match', ['to-string', ['get', property]],
+    '732', 1, ['728', '730', '936'], 2, '841', 5,
+    ['floor', ['/', ['to-number', ['get', property], 0], 100]]];
+  return ['match', region, ..._AB_REGION_PALETTE.flatMap(([, color], i) => [i + 1, color]), '#727d82'];
+}
+function abRegionLegendHTML() {
+  return _AB_REGION_PALETTE.map(([name, color]) => '<span><i style="background:' + color + '"></i>' + name + '</span>').join('');
+}
+
 const _BC_REGION_COLORS = {
   '1':'#4a8f5a','2':'#6aab76','3':'#9bc46a','4':'#c49a35',
   '5':'#c06828','6':'#7a8fd4','7':'#a064c8','8':'#5ab8c4','9':'#c45a8a'
@@ -773,11 +807,55 @@ function setHuntMapStatus(id, state, message = '') {
   const overlay = document.getElementById(id);
   if (!overlay) return;
   overlay.dataset.state = state;
+  window.HSMapSplash?.status(id, state);
   overlay.hidden = state === 'ready';
   overlay.style.display = state === 'ready' ? 'none' : '';
   const status = document.getElementById(id + 'Text');
   if (status.textContent !== message) status.textContent = message;
   overlay.querySelector('.map-retry').hidden = state !== 'error';
+  if (state === 'error') scheduleMapAutoRetry(id, overlay); else cancelMapAutoRetry(id);
+}
+
+// When the map fails because the connection dropped (e.g. ERR_NAME_NOT_RESOLVED for api.mapbox.com), retry by
+// itself once Mapbox is reachable again: immediately on the browser's 'online' event, otherwise by probing every
+// 5 s, backing off to 60 s. Stops as soon as the map leaves the error state or the user retries manually.
+const _mapAutoRetry = {};
+function cancelMapAutoRetry(id) {
+  const r = _mapAutoRetry[id];
+  if (!r) return;
+  clearTimeout(r.timer);
+  window.removeEventListener('online', r.onOnline);
+  delete _mapAutoRetry[id];
+}
+function scheduleMapAutoRetry(id, overlay) {
+  if (_mapAutoRetry[id]) return;
+  const r = _mapAutoRetry[id] = { delay: 5000, timer: 0, busy: false };
+  const text = document.getElementById(id + 'Text');
+  if (text && !/Reconnecting/.test(text.textContent)) text.textContent = (text.textContent || 'The map did not finish loading.') + ' Reconnecting automatically…';
+  const retry = () => {
+    if (_mapAutoRetry[id] !== r || overlay.dataset.state !== 'error') return cancelMapAutoRetry(id);
+    cancelMapAutoRetry(id);
+    overlay.querySelector('.map-retry')?.click();
+  };
+  const probe = () => {
+    if (_mapAutoRetry[id] !== r || r.busy) return;
+    if (document.hidden || navigator.onLine === false) return next();
+    r.busy = true;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const t = setTimeout(() => ctl?.abort(), 4000);
+    fetch('https://api.mapbox.com/', { mode: 'no-cors', cache: 'no-store', signal: ctl?.signal })
+      .then(retry, next)
+      .finally(() => { clearTimeout(t); r.busy = false; });
+  };
+  function next() {
+    if (_mapAutoRetry[id] !== r) return;
+    clearTimeout(r.timer);
+    r.timer = setTimeout(probe, r.delay);
+    r.delay = Math.min(60000, Math.round(r.delay * 1.6));
+  }
+  r.onOnline = () => { r.delay = 5000; clearTimeout(r.timer); r.timer = setTimeout(probe, 500); };
+  window.addEventListener('online', r.onOnline);
+  next();
 }
 
 let huntMapLibraryPending;
@@ -807,16 +885,18 @@ function ensureHuntMapLibrary() {
 
 function watchHuntMapStartup(map, statusId, layerId, isCurrent, reset) {
   const timeout = setTimeout(() => {
-    if (!isCurrent()) return;
+    if (!isCurrent() || map.getLayer(layerId)) return;
     reset();
     setHuntMapStatus(statusId, 'error', 'The map did not finish loading.');
   }, 18000);
   map.once('remove', () => clearTimeout(timeout));
   map.on('render', ready);
+  map.on('idle', ready);
   function ready() {
-    if (!isCurrent() || !map.getLayer(layerId)) return;
+    if (!isCurrent() || !map.getLayer(layerId) || !map.areTilesLoaded()) return;
     clearTimeout(timeout);
     map.off('render', ready);
+    map.off('idle', ready);
     setHuntMapStatus(statusId, 'ready');
   }
 }
@@ -848,7 +928,202 @@ function fullMapInit() {
   });
 }
 
+// Retain the geographical camera during in-app BC hunting system switches.
+// Automatic initial fits must not overwrite the transferred viewport.
+window.HSMapModeCamera = (() => {
+  let transfer = null;
+  const route = mode => mode==='gos' ? '/bc-gos' : '/interactive-map';
+  const current = mode => transfer?.mode===mode && location.pathname.startsWith(route(mode));
+  const get = mode => current(mode) ? transfer.camera : null;
+  const clear = () => { transfer=null; };
+  const release = e => {
+    if (!transfer || !current(transfer.mode)) return;
+    const page = transfer.mode==='gos' ? '#bcOpenSeasonsPage' : '#mapPage';
+    if (e.target?.closest?.(page) && !e.target.closest('[data-hs-im-mode],[data-research-mode]')) clear();
+  };
+  for (const type of ['pointerdown','wheel','keydown']) window.addEventListener(type,release,{capture:true,passive:true});
+  window.addEventListener('popstate',clear);
+  return {
+    begin(mode,map){
+      clear();
+      if(!map)return;
+      const center=map.getCenter();
+      transfer={mode,camera:{center:[center.lng,center.lat],zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch(),padding:map.getPadding()}};
+    }, get, clear,
+    navigation(page){if(transfer&&page!==(transfer.mode==='gos'?'bcOpenSeasons':'map'))clear();},
+    apply(mode,map){const camera=get(mode);if(camera&&map){map.stop();map.resize();map.jumpTo(camera);}}
+  };
+})();
+
 // ── Build base Mapbox map ──
+// Match the Species Map's one-tap coordinate copy on both Hunt Map renderers.
+function installHuntMapCoordinateCopy(map) {
+  const container = map.getContainer();
+  const canvas = map.getCanvas();
+  const canvasContainer = map.getCanvasContainer();
+  let armed = false, toastTimer;
+  const control = document.createElement('div');
+  control.className = 'mapboxgl-ctrl hs-coordinate-control';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'hs-coordinate-drop-pin';
+  button.setAttribute('aria-label', 'Copy coordinates from map');
+  button.setAttribute('aria-pressed', 'false');
+  button.title = 'Copy coordinates from map';
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>';
+  control.appendChild(button);
+  const toast = document.createElement('div');
+  toast.className = 'hs-coordinate-copy-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  container.appendChild(toast);
+  // On phones the research drawer overlays the map rather than shrinking it.
+  // Keep the coordinate tool (and its confirmation) in the exposed map area.
+  const panel = container.id === 'osMap'
+    ? document.querySelector('#bcOpenSeasonsPage .os-panel')
+    : document.getElementById('fullMapResultsDrawer');
+  let offset = 0, layoutFrame = 0;
+  const reposition = () => {
+    layoutFrame = 0;
+    const mapBounds = container.getBoundingClientRect();
+    const buttonBounds = control.getBoundingClientRect();
+    const panelBounds = panel?.getBoundingClientRect();
+    const open = panel && (panel.classList.contains('open') || panel.classList.contains('hs-drawer-open'));
+    let next = 0;
+    if (window.innerWidth <= 820 && open && panelBounds?.height &&
+        panelBounds.left < buttonBounds.right && panelBounds.right > buttonBounds.left &&
+        panelBounds.top < buttonBounds.bottom + offset && panelBounds.bottom > buttonBounds.top + offset) {
+      next = Math.max(0,Math.ceil(buttonBounds.bottom + offset - panelBounds.top + 8));
+      // A fully expanded drawer leaves no usable map; don't place a control
+      // above the map's top edge while the user is reading its contents.
+      next = Math.min(next,Math.max(0,buttonBounds.top + offset - mapBounds.top - 70));
+    }
+    if (next !== offset) {
+      offset = next;
+      container.style.setProperty('--hs-coordinate-offset',offset+'px');
+    }
+  };
+  const scheduleLayout = () => { if (!layoutFrame) layoutFrame=requestAnimationFrame(reposition); };
+  const layoutObserver = new ResizeObserver(scheduleLayout);
+  layoutObserver.observe(container);
+  layoutObserver.observe(control);
+  if (panel) layoutObserver.observe(panel);
+  const panelObserver = panel && new MutationObserver(scheduleLayout);
+  panelObserver?.observe(panel,{attributes:true,attributeFilter:['class','style','data-snap']});
+  window.addEventListener('resize',scheduleLayout);
+  panel?.addEventListener('transitionend',scheduleLayout);
+  const setArmed = value => {
+    armed = value;
+    button.setAttribute('aria-pressed', String(value));
+    container.classList.toggle('hs-coordinate-armed', value);
+  };
+  const showToast = message => {
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  };
+  const legacyCopy = text => {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none;';
+    document.body.appendChild(field);
+    field.focus({preventScroll:true});
+    field.select();
+    field.setSelectionRange(0,text.length);
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+    return copied;
+  };
+  const copy = text => {
+    const fallback = () => showToast(legacyCopy(text) ? 'Coordinates copied' : 'Could not copy coordinates');
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast('Coordinates copied')).catch(fallback);
+    else fallback();
+  };
+  button.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if(!armed)map.stop();
+    setArmed(!armed);
+  });
+  // Capture the gesture on the outer map container, before WMU pointer handlers
+  // and Mapbox's delegated overlay clicks. A tap copies once; a drag does not.
+  let press = null, consumed = null;
+  const coords = e => {
+    const bounds = canvas.getBoundingClientRect();
+    return [e.clientX - bounds.left, e.clientY - bounds.top];
+  };
+  const onMapSurface = e => e.target === canvas || e.target === canvasContainer;
+  const finish = e => {
+    const point = map.unproject(coords(e));
+    if (!Number.isFinite(point.lat) || !Number.isFinite(point.lng)) return;
+    consumed = {x:e.clientX,y:e.clientY,at:performance.now()};
+    setArmed(false);
+    const lng = ((point.lng + 180) % 360 + 360) % 360 - 180;
+    copy(`${point.lat.toFixed(6)}, ${lng.toFixed(6)}`);
+  };
+  const stopClick = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+  const onDown = e => {
+    if (!container.contains(e.target)) return;
+    if (!e.isPrimary) { if (press) press.moved = true; return; }
+    consumed = null;
+    press = armed && onMapSurface(e) && e.button === 0
+      ? {id:e.pointerId,x:e.clientX,y:e.clientY,moved:false} : null;
+  };
+  const onMove = e => {
+    if (press?.id === e.pointerId && Math.hypot(e.clientX-press.x,e.clientY-press.y)>7) press.moved=true;
+  };
+  const onCancel = e => { if (press?.id === e.pointerId) press = null; };
+  const onUp = e => {
+    if (press?.id !== e.pointerId) return;
+    const p = press; press = null;
+    if (!armed || !onMapSurface(e)) return;
+    if (p.moved || Math.hypot(e.clientX-p.x,e.clientY-p.y)>7) {
+      // Some browsers still emit a click after a map drag. Do not copy it.
+      consumed = {x:e.clientX,y:e.clientY,at:performance.now()};
+      return;
+    }
+    // Keep subsequent WMU pointer-up handlers out of this gesture. Mapbox can
+    // still finish its mouse/touch interaction via its native release events.
+    e.stopImmediatePropagation();
+    finish(e);
+  };
+  const onClick = e => {
+    if (!container.contains(e.target)) return;
+    if (consumed && performance.now()-consumed.at<800 &&
+        Math.hypot(e.clientX-consumed.x,e.clientY-consumed.y)<24) {
+      stopClick(e); return;
+    }
+    if (!armed || !onMapSurface(e)) return;
+    stopClick(e);
+    finish(e); // Fallback for keyboard/synthetic clicks without pointer events.
+  };
+  const onKey = e => { if (e.key === 'Escape' && armed) { press=null; setArmed(false); } };
+  const listeners = {pointerdown:onDown,pointermove:onMove,pointercancel:onCancel,pointerup:onUp,click:onClick};
+  for (const [type,handler] of Object.entries(listeners)) window.addEventListener(type,handler,true);
+  container.addEventListener('keydown', onKey);
+  map.addControl({
+    onAdd: () => control,
+    onRemove: () => {
+      setArmed(false);
+      clearTimeout(toastTimer);
+      cancelAnimationFrame(layoutFrame);
+      layoutObserver.disconnect();
+      panelObserver?.disconnect();
+      window.removeEventListener('resize',scheduleLayout);
+      panel?.removeEventListener('transitionend',scheduleLayout);
+      container.style.removeProperty('--hs-coordinate-offset');
+      for (const [type,handler] of Object.entries(listeners)) window.removeEventListener(type,handler,true);
+      container.removeEventListener('keydown', onKey);
+      toast.remove();
+      control.remove();
+    }
+  }, 'bottom-left');
+  scheduleLayout();
+}
+
 function _fullMapBuild(center, zoom) {
   const container = document.getElementById('fullMapLeaflet');
   if (!container) return null;
@@ -867,7 +1142,7 @@ function _fullMapBuild(center, zoom) {
     container: 'fullMapLeaflet',
     style: _MB_STYLES[_fullMapStyle] || _MB_STYLES.satellite,
     center, zoom,
-    bounds: initialBounds,
+    ...(fullMapProvince==='BC'&&window.HSMapModeCamera.get('leh') ? window.HSMapModeCamera.get('leh') : {bounds:initialBounds}),
     fitBoundsOptions: { padding:focused?70:28, duration:0 },
     minZoom: 3, maxZoom: 20,
     projection: 'mercator',
@@ -876,6 +1151,8 @@ function _fullMapBuild(center, zoom) {
   });
 
   map.addControl(new mapboxgl.ScaleControl(), 'bottom-left');
+  installHuntMapCoordinateCopy(map);
+  if(fullMapProvince==='BC')window.HSMapModeCamera.apply('leh',map);
   map.__hsWmuHover=window.HSWMUHover?.attachGL(map,mapboxgl.Marker,e=>{
     if(!map.getLayer(_LYR_WMU_FILL))return null;
     const hit=map.queryRenderedFeatures(e.point,{layers:[_LYR_WMU_FILL]})[0];
@@ -888,6 +1165,7 @@ function _fullMapBuild(center, zoom) {
 
 
 function _fullMapFitProvinceOverview(prov) {
+  if(prov==='BC'&&window.HSMapModeCamera?.get('leh'))return;
   if (!fullMapInstance) return;
   const bounds = prov === 'AB'
     ? [[-120.2, 48.8], [-109.6, 60.2]]
@@ -971,7 +1249,7 @@ function _fullMapInitBC() {
     // Set feature states
     geojson.features.forEach((feat, i) => {
       const id = feat.properties.wmu_id || '';
-      const hasDraws = DATA.some(r => bcMUMatchesPolygon(r.MU, id));
+      const hasDraws = bcRowsForMU(id).length > 0;
       const matchesSpecies = _fullMapUnitMatchesSpecies(id);
       map.setFeatureState({ source: _SRC_WMU, id: i }, { hasDraws, matchesSpecies, selected: false, hovered: false });
     });
@@ -1001,6 +1279,7 @@ function _fullMapInitBC() {
 
     // Click
     map.on('click', e=>{
+      if(fullMapProvince==='BC'&&window.HSMultiWMU?.pick('leh',map,e))return;
       if(fullMapProvince!=='BC'||!fullMapResearchRegion||!map.getLayer(_LYR_WMU_FILL))return;
       const id=map.queryRenderedFeatures(e.point,{layers:[_LYR_WMU_FILL]})[0]?.properties?.wmu_id;
       if(id&&window.HSMapResearch.matchesRegion(id,fullMapResearchRegion))return;
@@ -1016,7 +1295,7 @@ function _fullMapInitBC() {
       _fullMapFitProvinceOverview('BC');
     });
     map.on('click', _LYR_WMU_FILL, e => {
-      if (e.originalEvent?._hsReturnBC || e.originalEvent?._hsWMUToggledFromLEH) return;
+      if (e.originalEvent?._hsAreaSelection || e.originalEvent?._hsReturnBC || e.originalEvent?._hsWMUToggledFromLEH) return;
       const zoneHit = _getTopLEHFeatureAtPoint(e);
       if (zoneHit) return; // zone layer owns this click
       const id = e.features[0].properties.wmu_id || '';
@@ -1105,8 +1384,7 @@ function _fullMapInitAB() {
       id: _LYR_WMU_FILL, type: 'fill', source: _SRC_WMU,
       paint: {
         'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#4ade80',
-          ['match', ['to-string', ['floor', ['/', ['to-number', ['get', 'WMUNIT_NUM'], 0], 100]]],
-            '1','#4a8f9a','2','#6aab8a','3','#9bc47a','4','#c49a45','5','#c07838','6','#8a7fd4','#5a8fa8']
+          abRegionColorExpression()
         ],
         'fill-opacity': ['case',
           ['boolean', ['feature-state', 'selected'], false], 0.75,
@@ -1692,7 +1970,7 @@ function _fullMapRowMatchesBC(r) {
 function _fullMapUnitMatchesSpecies(id) {
   if (fullMapProvince === 'BC') {
     if (typeof DATA === 'undefined') return false;
-    return DATA.some(r => bcMUMatchesPolygon(r.MU, id) && _fullMapRowMatchesBC(r));
+    return bcRowsForMU(id).some(r => _fullMapRowMatchesBC(r));
   }
   if(window.HSABOfficialCatalogue?.matches(id,fullMapSelectedSpecies))return true;
   if (typeof AB_DATA === 'undefined' || !AB_DATA.length || typeof buildABCards !== 'function') return false;
@@ -1783,6 +2061,7 @@ function fullMapSelectWMU(id, zoomTo) {
   fullMapMobileRefresh();
 }
 function _fullMapFitFeature(feat, maxZoom, duration=900) {
+  if(fullMapProvince==='BC'&&window.HSMapModeCamera?.get('leh'))return;
   if (!fullMapInstance || !feat) return;
   const bounds=_lehGeometryBounds(feat.geometry);
   if(!bounds)return;
@@ -1902,8 +2181,7 @@ function _reAddWMULayers() {
         ['match', ['slice',['get','wmu_id'],0,['index-of','-',['get','wmu_id']]],
           ...Object.entries(_BC_REGION_COLORS).flatMap(([k,v])=>[k,v]), '#555555']]
     : ['case', ['boolean',['feature-state','selected'],false], '#4ade80',
-        ['match', ['to-string',['floor',['/',['to-number',['get','WMUNIT_NUM'],0],100]]],
-          '1','#4a8f9a','2','#6aab8a','3','#9bc47a','4','#c49a45','5','#c07838','6','#8a7fd4','#5a8fa8']];
+        abRegionColorExpression()];
 
   if (!fullMapInstance.getLayer(_LYR_WMU_FILL)) {
     fullMapInstance.addLayer({
@@ -2159,6 +2437,7 @@ function fullMapShowLEHForMUs(muSet) {
         if (f) { _setLEHHoverFromFeature(f); _showLEHMapTooltip(e, f); }
       });
       fullMapInstance.on('click', _LYR_LEH_FILL, e => {
+        if(e.originalEvent?._hsAreaSelection||window.HSMultiWMU?.pick('leh',fullMapInstance,e))return;
         const f = (e.features && e.features[0]) || _getTopLEHFeatureAtPoint(e);
         if (!f) return;
         // LEH polygons are more specific than the WMU beneath them. Selecting a
@@ -2253,6 +2532,7 @@ function _contextLEHRefreshPaint(){
   if(map.getLayer(_LYR_WMU_FILL))map.setPaintProperty(_LYR_WMU_FILL,'fill-opacity',context?['case',['boolean',['feature-state','selected'],false],0.10*m,['boolean',['feature-state','hovered'],false],0.13*m,0.035*m]:['case',['boolean',['feature-state','selected'],false],0.75*m,['boolean',['feature-state','hovered'],false],0.5*m,['boolean',['feature-state','matchesSpecies'],false],0.44*m,0.08*m]);
   if(map.getLayer(_LYR_LEH_FILL))map.setPaintProperty(_LYR_LEH_FILL,'fill-opacity',_contextLEHOpacity());
   if(map.getLayer('leh-zone-label'))map.setPaintProperty('leh-zone-label','text-opacity',_fullMapSelectedLEHZone?['case',['==',['get','id'],String(_fullMapSelectedLEHZone.id)],1,0.35]:1);
+  window.HSBCDistributionContext?.(map);
 }
 function fullMapSetLEHOpacity(val) {
   const n=Number(val);
@@ -2345,6 +2625,7 @@ function fullMapClearAll() {
 
 // ── Results drawer ──
 function fullMapHideResults() {
+  if(fullMapProvince==='BC'&&!fullMapSelectedWMU)window.HSBCRestrictions?.mountLEH(document.getElementById('hsLehResearch'),'');
   const d = document.getElementById('fullMapResultsDrawer');
   if (d) { d.style.display = 'none'; d.classList.remove('is-collapsed','hs-drawer-open','hs-compact-results'); }
   document.getElementById('fullMapBody')?.classList.remove('hs-drawer-open','drawer-open');
@@ -2385,12 +2666,19 @@ function fullMapShowResults() {
     });
   } else {
     const allCards = buildABCards().filter(c=>c!==null);
-    cards = allCards.filter(c => regions.some(id => abCardMatchesWMU(c,id)) && _fullMapDrawMatchesSpeciesName(c.species)).map(c => ({
-      _type:'AB', species:c.species, mu:c.wmu, code:c.draw,
-      odds:c.personalOdds!==null?c.personalOdds:c.latestOdds,
-      oddsBasis:abDrawOddsBasis(c),
-      success:c.harvestSuccess, successBasis:'2024 harvest', season:c.season||'', class:c.draw||''
-    }));
+    // HSABInsights (ab-draw-insights.js): odds at the user's priority points (0 if not set), points needed + trend,
+    // quota / season, hunt-area WMUs, general-licence and booklet-vs-law notes, newest matched harvest report.
+    cards = allCards.filter(c => regions.some(id => abCardMatchesWMU(c,id)) && _fullMapDrawMatchesSpeciesName(c.species)).map(c => {
+      const x = window.HSABInsights ? window.HSABInsights.row(c) : null;
+      return {
+        _type:'AB', species:c.species, mu:c.wmu, code:c.draw,
+        odds: x ? x.odds : (c.personalOdds!==null?c.personalOdds:c.latestOdds),
+        oddsBasis: x ? x.basis : abDrawOddsBasis(c),
+        success: x ? x.success : c.harvestSuccess, successBasis: x ? x.successBasis : '2024 harvest',
+        season: x ? '' : (c.season||''), class:c.draw||'',
+        abMeta: x ? x.meta : '', abNotes: x ? x.notesHtml : '', abZone: x ? x.zone : ''
+      };
+    });
   }
 
   if (fullMapSortMode==='odds')        cards.sort((a,b)=>(b.odds??-1)-(a.odds??-1));
@@ -2418,12 +2706,12 @@ function fullMapShowResults() {
           const areaLabel = c._type === 'BC' ? (c.zone ? `Zone ${c.zone}` : 'Zone —') : (c.code || 'Draw');
           const compactTitle = c.class || c.species;
           const compactLocation = [c._type === 'BC' ? (c.zone ? areaLabel : 'Hunt area ' + c.mu) : '', !fullMapSelectedSpecies && c.species !== compactTitle ? c.species : '', regions.length !== 1 && (c._type !== 'BC' || c.zone) ? 'WMU ' + c.mu : ''].filter(Boolean);
-          const compactSeason = c._type==='BC' ? [c.season && c.season!=='1' ? (c.bowSeason?'Any Weapon: ':'')+c.season.replace(/\s*-\s*/g,'–') : '', c.code ? '#'+String(c.code).padStart(4,'0') : ''].filter(Boolean).join(' · ') : '';
+          const compactSeason = c._type==='BC' ? [c.season && c.season!=='1' ? (c.bowSeason?'Any Weapon: ':'')+c.season.replace(/\s*-\s*/g,'–') : '', c.code ? '#'+String(c.code).padStart(4,'0') : ''].filter(Boolean).join(' · ') : (c.abMeta||'');
           const compactMeta = compactLocation.join(' · ');
           const compactSuccess = succStr || (c._type==='BC'?c.presentation.missingHarvest:'—');
-          return `<div class="fm-card ${cls}" role="button" tabindex="0" onclick="${click}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="${fullMapEscapeHtml([c.species,c.class,c.youthOnly?'Youth Only':'',c.archery==='full'?'Bow Only':c.archery==='partial'?'Partial Bow Only':c.archery==='check'?'Check Archery Rules':c.archery==='early'?'Additional Bow Season':c.archery==='bowshot'?'Bow or Shot Only':'',areaLabel,c.season,oddsStr+' draw odds',c.presentation?.sub,c.presentation?.note,succStr?succStr+' success, '+c.successBasis:'No success data'].filter(Boolean).join(', '))}" style="cursor:pointer">
+          return `<div class="fm-card ${cls}"${c.abZone?` data-ab-zone="${fullMapEscapeHtml(c.abZone)}"`:''} role="button" tabindex="0" onclick="${click}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="${fullMapEscapeHtml([c.species,c.class,c.youthOnly?'Youth Only':'',c.archery==='full'?'Bow Only':c.archery==='partial'?'Partial Bow Only':c.archery==='check'?'Check Archery Rules':c.archery==='early'?'Additional Bow Season':c.archery==='bowshot'?'Bow or Shot Only':'',areaLabel,c.season,oddsStr+' draw odds',c.presentation?.sub,c.presentation?.note,succStr?succStr+' success, '+c.successBasis:'No success data'].filter(Boolean).join(', '))}" style="cursor:pointer">
             <div class="fm-card-top"><div class="fm-card-identity"><div class="fm-mobile-row-copy" hidden><div class="fm-mobile-row-title">${fullMapEscapeHtml(compactTitle)}</div>${c.restrictionLabels||''}<div class="fm-mobile-row-meta">${fullMapEscapeHtml(compactMeta)}</div>${compactSeason?`<div class="fm-mobile-row-meta fm-compact-season">${fullMapEscapeHtml(compactSeason)}</div>${c.bowSeason?`<div class="fm-mobile-row-meta hs-map-bow-dates">Bow: ${fullMapEscapeHtml(c.bowSeason.replace(/-/g,'–'))}</div>`:''}`:''}</div><div class="fm-card-species">${c.species}</div><div class="fm-card-meta">WMU ${c.mu}${c.class?' · '+c.class:''}</div></div><div class="fm-card-odds-context" title="${fullMapEscapeHtml(c.presentation?.note||c.oddsBasis||'')}"><div class="fm-card-odds ${cls}">${oddsStr}</div>${c.presentation ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.presentation.sub)}</div>` : !c.isNew && c.odds != null ? `<div class="fm-card-basis">${fullMapEscapeHtml(c.oddsBasis)}</div>` : ''}</div><div class="fm-comparison-success" hidden title="${fullMapEscapeHtml(succStr?c.successBasis:compactSuccess)}"><span class="fm-mobile-row-success">${fullMapEscapeHtml(compactSuccess)}</span>${succStr&&c.successBasis?'<small>'+fullMapEscapeHtml(c.successBasis.replace('reported ','').replace(' harvest',''))+'</small>':''}</div></div>
-            <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success · ${fullMapEscapeHtml(c.successBasis)}</span>`:`<span class="fm-card-success fill-none">${c._type==='BC'?c.presentation.missingHarvest:'No success data'}</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}</div>
+            <div class="fm-card-bottom"><span class="fm-card-code">${areaLabel}</span>${succStr?`<span class="fm-card-success ${succCls}">${succStr} success · ${fullMapEscapeHtml(c.successBasis)}</span>`:`<span class="fm-card-success fill-none">${c._type==='BC'?c.presentation.missingHarvest:'No success data'}</span>`}${c.season&&c.season!=='1'?`<span class="fm-card-code">${c.season}</span>`:''}${c.abMeta?`<span class="fm-card-code">${fullMapEscapeHtml(c.abMeta)}</span>`:''}</div>${c.abNotes||''}
           </div>`;
         }).join('');
     if(cards.length>cap){
@@ -2433,7 +2721,7 @@ function fullMapShowResults() {
 
   const goto=document.getElementById('fullMapGotoBtn');if(goto)goto.hidden=fullMapProvince==='BC'&&!!(fullMapResearchRegion||fullMapResearchClass||fullMapResearchSeason);
   const research = document.getElementById('hsLehResearch');
-  if(research){research.hidden=fullMapProvince!=='BC';if(!research.hidden)window.HSMapResearch?.renderLEH(research);else window.HSMapResearch?.configureLEHContext('', '',0);}
+  if(research){research.hidden=fullMapProvince!=='BC';if(!research.hidden)window.HSMapResearch?.renderLEH(research);else {window.HSMapResearch?.configureLEHContext('', '',0);window.HSBCRestrictions?.mountLEH(research,'');}}
   drawer.style.display = 'flex';
   drawer.style.flexDirection = 'column';
   if (fullMapMobileIsNarrow()) drawer.classList.add('is-collapsed');
@@ -3954,8 +4242,12 @@ window.openABDrawDetailFromMap = function(draw, wmu) {
   if(window.__hsMobileRail)return;
   window.__hsMobileRail=true;
   var $=function(id){return document.getElementById(id);};
-  var mob=function(){return window.innerWidth<=768;};
-  function resize(){try{if(window.fullMapInstance&&fullMapInstance.resize)fullMapInstance.resize();}catch(e){}}
+  // matchMedia does not force a style/layout flush the way reading innerWidth after DOM writes can.
+  var _mobMq=window.matchMedia?matchMedia('(max-width: 768px)'):null;
+  var mob=function(){return _mobMq?_mobMq.matches:window.innerWidth<=768;};
+  // Speed: map.resize() reallocates the canvas and redraws everything; skip it when the size is unchanged.
+  var _lastSz='';
+  function resize(){try{var m=window.fullMapInstance;if(!m||!m.resize)return;var c=m.getContainer(),sz=c.clientWidth+'x'+c.clientHeight,cv=m.getCanvas();if(sz===_lastSz&&cv&&Math.abs(cv.clientWidth-c.clientWidth)<2&&Math.abs(cv.clientHeight-c.clientHeight)<2)return;_lastSz=sz;m.resize();}catch(e){}}
   function boot(){
     if(!mob())return;
     var prov=(typeof fullMapProvince!=='undefined')?fullMapProvince:'BC';
@@ -4030,15 +4322,9 @@ window.openABDrawDetailFromMap = function(draw, wmu) {
     ['hsRbLayers','hsRbSearch','hsRbLEH'].forEach(function(id){var b=$(id);if(b)b.classList.remove('hs-active');});
   };
   function _lh(){
-    var s=(typeof _fullMapStyle!=='undefined'&&_fullMapStyle)||'streets';
-    var i3=!!(typeof _fullMapTerrain3D!=='undefined'&&_fullMapTerrain3D);
-    function B(l,c,on,f){return '<button type="button" class="hs-sc '+c+(on?' hs-on':'')+'" onclick="'+f+'">'+l+'</button>';}
-    return '<div class="hs-mh"><span class="hs-mt">Map layers</span><button type="button" class="hs-mx" onclick="hsCloseModal()">&#10005;</button></div>'
-      +'<div class="hs-ml">Map type</div><div class="hs-seg3">'+B('Streets','hs-mt-btn',s==='streets',"hsSetTile('streets')")+B('Satellite','hs-mt-btn',s==='satellite',"hsSetTile('satellite')")+B('Topo','hs-mt-btn',s==='topo',"hsSetTile('topo')")+'</div>'
-      +'<div class="hs-ml">Mode</div><div class="hs-seg2">'+B('2D','hs-mode',!i3,"hsSet3D(false)")+B('3D','hs-mode',!!i3,"hsSet3D(true)")+'</div>'
-      +'<div class="hs-ml">Overlay opacity</div>'
-      +'<div class="hs-slider-row"><input type="range" min="0" max="100" value="75" oninput="var v=document.getElementById(\'hsOpV\');if(v)v.textContent=Math.round(this.value)+\'%\'"><span class="hs-sv" id="hsOpV">75%</span></div>';
+    return '<div class="hs-mh"><span class="hs-mt">Map style</span><button type="button" class="hs-mx" onclick="hsCloseModal()" aria-label="Close map style">×</button></div>'+window.HSMapStylePicker.markup('leh');
   }
+
   window.hsSetTile=function(t){if(typeof fullMapSetTile==='function')fullMapSetTile(t);var m=$('hsModal');if(m)m.innerHTML=_lh();};
   window.hsSet3D=function(on){var cur=!!(typeof _fullMapTerrain3D!=='undefined'&&_fullMapTerrain3D);if(cur!==on&&typeof fullMapToggle3D==='function')fullMapToggle3D();_s3();var m=$('hsModal');if(m)m.innerHTML=_lh();};
   function _sh(){

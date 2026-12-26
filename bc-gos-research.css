@@ -289,7 +289,7 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
 #gosPrototype .pv-zone-head{display:flex;align-items:center;gap:9px;min-width:0}
 #gosPrototype .pv-zone-head strong{font-size:16px;line-height:1.3;color:#e5eee6;flex:1}
 #gosPrototype .pv-zone-swatch{background:#419660;width:11px;height:11px;border-radius:3px;flex:none}
-#gosPrototype .pv-zone-swatch.is-closure{background:#a25550}
+#gosPrototype .pv-zone-swatch.is-closure{background:#b63d38;border:1px dashed #ed7166}
 #gosPrototype .pv-zone-swatch.is-unmapped{background:#7b897e}
 #gosPrototype .pv-zone-animal{font-size:13px;color:#c7d6ca}
 #gosPrototype .pv-zone-unmapped{font-size:12px;color:#b9c6ba}
@@ -309,14 +309,207 @@ body #mapPage #fullMapResultsDrawer.hs-bc-view :is(#hsLehContextModes,.hs-map-re
 #gosPrototype .pv-zone-source{margin:0 12px 10px}
 
 /* Local GOS context and restricted-area swatches. */
-#bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key{display:inline-block!important;width:16px!important;height:9px!important;background:#8cbd915c!important;border:1px solid #fff!important}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key{display:inline-block!important;width:16px!important;height:9px!important;background:#53606ca1!important;border:1px solid #fff!important}
 #bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key.unmapped{background:transparent!important}
-#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key{display:inline-block!important;width:16px!important;height:9px!important;background:#236641!important;border:1px solid #c9ae68!important}
-#gosPrototype .pv-zone-card:not(:has(.is-unmapped)):not(:has(.is-closure)) .pv-zone-swatch{background:#236641;border:1px solid #c9ae68}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key{display:inline-block!important;width:16px!important;height:9px!important;background:#32b66b!important;border:1px dashed #e4bb69!important}
+#gosPrototype .pv-zone-card:not(:has(.is-unmapped)):not(:has(.is-closure)) .pv-zone-swatch{background:#32b66b;border:1px dashed #e4bb69}
 #gosPrototype .pv-zone-card .pv-zone-head .pv-zone-swatch.is-estimate,
-#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.estimate{background:#b98d37!important;border:1px dashed #ffe0a0!important}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.estimate{background:#32b66b!important;border:1px dashed #e4bb69!important}
 #bcOpenSeasonsPage .os-map-legend i.hs-gos-zone-key.closure{background:#b63d38!important;border:1px dashed #ed7166!important}
 
 /* Closed sidebar is translated off-canvas: hide it from focus and assistive tech once it has slid out. */
 body #bcOpenSeasonsPage .os-panel.pv-panel:not(.open){visibility:hidden;transition:transform .22s,visibility 0s linear .22s}
 body #bcOpenSeasonsPage .os-panel.pv-panel.open{visibility:visible;transition:transform .22s,visibility 0s}
+
+/* Season-first restricted cards match the standard GOS card hierarchy. */
+#gosPrototype .pv-zone-select .pv-zone-head{justify-content:space-between;gap:7px;flex-wrap:wrap}
+#gosPrototype .pv-zone-location{display:inline-flex;align-items:center;gap:6px;color:#c7d6ca}
+
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-precision-key{display:inline-block!important;width:16px!important;height:9px!important;background:transparent!important;border:1px dashed #e4bb69!important}
+#gosPrototype .pv-zone-area-key{font-size:12px;line-height:1.45;color:#c4d9ca}
+
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-context-key.excluded{background:#b63d38!important;border:1px solid #ed7166!important}
+#bcOpenSeasonsPage .os-map-legend[data-pilot-legend]:not([data-pilot-legend^="overview"]){flex-wrap:wrap;max-width:min(690px,calc(100vw - 28px))}
+
+/* Selected-WMU restriction cards, independent of the season area. */
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-card{padding:10px 12px;display:grid;gap:8px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-head{display:flex;gap:9px;align-items:center}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-head>div{flex:1;min-width:0;display:grid;gap:3px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-head strong{color:#e5eee6;font-size:13px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-head>div>span{font-size:11px;color:#a9b9ad}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch{width:11px;height:11px;border-radius:3px;flex:none}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.access,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.access{background:#e9aa4f!important;border:1px solid #ffc267!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.closure,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.closure{background:#c32736!important;border:1px solid #ff6b74!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-toggle{display:grid;place-items:center;min-width:32px;min-height:32px;cursor:pointer}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-toggle input{width:18px;height:18px;accent-color:#74b888;cursor:pointer}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-body{display:flex;justify-content:space-between;gap:8px;color:#c4d0c6;font-size:12px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-card .pv-zone-source{margin:0;border-top:1px solid #405347}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-zoom{display:block;margin-top:8px;padding:8px 10px;border:1px solid #48604e;border-radius:6px;background:#283a2e;color:#d9e9dc;cursor:pointer;font:inherit}
+#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key{display:inline-block!important;width:16px!important;height:9px!important}
+
+
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-group{margin:0;display:grid;gap:7px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-group>.pv-section-title{padding:4px 0}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-warning{margin:0 0 2px;color:#b9c9bd;font-size:12px;line-height:1.4}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-category{background:rgba(255,255,255,.025);border:1px solid #405347;border-radius:8px;overflow:hidden}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-category-row{display:flex;align-items:center;padding:2px 5px 2px 10px;gap:4px;min-height:48px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-expand{background:none;border:0;padding:7px 3px 7px 0;display:flex;gap:8px;align-items:center;flex:1;min-width:0;text-align:left;cursor:pointer;color:#e5eee6;font:inherit}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-category-label{display:grid;gap:3px;flex:1;min-width:0}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-category-label strong{font-size:13px;line-height:1.25}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-category-label small{font-size:11px;color:#a9b9ad}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-chevron{width:7px;height:7px;border-right:1.5px solid #a9b9ad;border-bottom:1.5px solid #a9b9ad;transform:rotate(-45deg);margin:0 5px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-expand[aria-expanded=true] .pv-restriction-chevron{transform:rotate(45deg)}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-children{padding:0 8px 8px;display:grid;gap:6px}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-children[hidden]{display:none!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-children .pv-restriction-card{margin:0}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-reset{background:none;border:0;color:#acd2b7;text-align:left;font:inherit;font-size:12px;padding:5px 0;cursor:pointer}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-reset:disabled{color:#718579;cursor:default}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.closure,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.closure{background:#e45762!important;border:1px solid #e45762!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.vehicle,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.vehicle{background:#e9aa4f!important;border:1px solid #e9aa4f!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.vehicle-hunting,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.vehicle-hunting{background:#e88848!important;border:1px solid #e88848!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.atv,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.atv{background:#d5c45b!important;border:1px solid #d5c45b!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.snowmobile,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.snowmobile{background:#62acd7!important;border:1px solid #62acd7!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.road,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.road{background:#ba93e5!important;border:1px solid #ba93e5!important}
+
+#hsLehRestrictions{padding:8px 12px 12px;color:#e5eee6} #hsLehRestrictions[hidden]{display:none!important} #hsLehRestrictions .pv-restriction-card{border:1px solid #405347;border-radius:7px;background:#26352c} #hsLehRestrictions .pv-zone-source summary{cursor:pointer;color:#b7c5bb;font-size:12px;padding-top:8px} #hsLehRestrictions .pv-ref{font-size:12px;line-height:1.4;overflow-wrap:anywhere} #hsLehRestrictions a{color:#acd2b7} :is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.corridor,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.corridor{background:#58c8ef!important;border:1px solid #58c8ef!important} :is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.route-closed,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.route-closed{background:#ff7658!important;border:1px solid #ff7658!important}
+
+/* Species distribution is visually distinct from red/green season legality. */
+#hsLehDistribution{padding:0 12px 8px;flex:0 0 auto} #hsLehDistribution[hidden]{display:none!important}
+:is(#gosPrototype,#hsLehDistribution) .hs-selected-distribution{display:grid;gap:6px;border:1px solid #405347;border-radius:8px;padding:8px 10px;background:rgba(255,255,255,.025);color:#e5eee6}
+.hs-distribution-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:38px}
+.hs-distribution-toggle>span{display:grid;gap:4px;min-width:0}
+.hs-selected-distribution strong{font-size:13px}
+.hs-selected-distribution small{font-size:11px;color:#b4c4bd;line-height:1.4}
+.hs-distribution-toggle input{height:19px;width:19px;flex:none;accent-color:#74b888;cursor:pointer}
+.hs-selected-distribution [data-distribution-info]{display:grid;gap:6px}
+.hs-selected-distribution [data-distribution-info][hidden]{display:none!important}
+.hs-distribution-legend{display:flex;gap:7px 12px;flex-wrap:wrap;font-size:11px}
+.hs-distribution-legend span{display:flex;align-items:center;gap:4px}
+.hs-distribution-legend i{width:10px;height:10px;border-radius:2px;background:#3f9646}
+.hs-distribution-legend .dist-med{background:#f4d03f}.hs-distribution-legend .dist-high{background:#d73027}.hs-distribution-legend .dist-very-high{background:#d73027}
+.hs-selected-distribution a{color:#acd2b7;font-size:12px}
+.hs-selected-distribution [data-distribution-status]:empty{display:none}
+
+.hs-distribution-legend .dist-orange{background:#f48b27}
+
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.vehicle,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.vehicle{background:#d97706!important;border:1px solid #d97706!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.vehicle-seasonal,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.vehicle-seasonal{background:#efb44e!important;border:1px solid #efb44e!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.vehicle-unknown,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.vehicle-unknown{background:#e9aa4f!important;border:1px solid #e9aa4f!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.shooting,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.shooting{background:#c95b62!important;border:1px solid #c95b62!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.corridor-seasonal,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.corridor-seasonal{background:#58c8ef!important;border:1px solid #58c8ef!important}
+:is(#gosPrototype,#hsLehRestrictions) .pv-restriction-swatch.corridor-unknown,#bcOpenSeasonsPage .os-map-legend i.hs-gos-restriction-key.corridor-unknown{background:#58c8ef!important;border:1px solid #58c8ef!important}
+
+/* Explicit multi-WMU research mode; the existing single-unit layout is untouched. */
+.pv-multi-area{padding:8px 15px 10px;color:var(--text-primary,#edf3ee);font-size:13px;min-width:0}
+.pv-multi-area[hidden]{display:none!important}
+.pv-multi-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pv-multi-bar>span{font-size:12px;color:var(--text-muted,#aab9ad);font-weight:600}
+.pv-multi-switch{display:flex;gap:2px;border:1px solid #61716566;padding:3px;border-radius:7px;background:#17221c}
+.pv-multi-switch button,.pv-multi-chips button,.pv-multi-link{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 10px;border-radius:5px}
+.pv-multi-switch button[aria-pressed=true]{background:#2c5038;color:#d6f4da;font-weight:600}
+.pv-multi-body{margin-top:12px;display:grid;gap:9px}
+.pv-multi-body>.pv-note{margin:0;line-height:1.45}
+.pv-multi-add{width:100%;min-height:38px;border:1px solid #61716577;background:#202b24;color:inherit;border-radius:7px;padding:7px}
+.pv-multi-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pv-multi-chips button{border:1px solid #669876;background:#274837;color:#dcf6df}
+.pv-multi-units{display:grid;gap:5px}
+.pv-multi-units button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#202b24;color:inherit;border:1px solid #61716555;border-radius:7px;padding:10px;text-align:left;cursor:pointer;font:inherit}
+.pv-multi-units button span,.pv-multi-link{color:#a7d5b1;font-size:12px}
+#gosPrototype.pv-multi-active>.pv-tabs,#gosPrototype.pv-multi-active>.pv-content{display:none!important}
+#fullMapResultsDrawer.pv-multi-active #hsLehResearch,#fullMapResultsDrawer.pv-multi-active #hsLehOpportunityHeading,#fullMapResultsDrawer.pv-multi-active #hsLehRestrictions,#fullMapResultsDrawer.pv-multi-active #fullMapResultsGrid,#fullMapResultsDrawer.pv-multi-active #hsLehHistory,#fullMapResultsDrawer.pv-multi-active .fullmap-results-sort-row,#fullMapResultsDrawer.pv-multi-active .fullmap-results-count,#fullMapResultsDrawer.pv-multi-active #fullMapResultsTitle,#fullMapResultsDrawer.pv-multi-active #fullMapGotoBtn,#fullMapResultsDrawer.pv-multi-active .fullmap-expand-results{display:none!important}
+@media(max-width:820px){.pv-multi-area{padding:8px 12px}.pv-multi-switch button,.pv-multi-chips button{min-height:36px}}
+
+#gosPrototype.pv-multi-active .pv-heading>div,#gosPrototype.pv-multi-active [data-pv-back],#gosPrototype.pv-multi-active .pv-location,#gosPrototype.pv-multi-active [data-pv-edit],#fullMapResultsDrawer.pv-multi-active #hsLehRegionLabel{display:none!important}
+#gosPrototype.pv-multi-active .pv-heading{justify-content:flex-end}
+
+.pv-multi-fit{border:1px solid #66987666;background:#253c2c;color:#c5eacd;border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer;width:100%}.pv-multi-fit:hover{background:#34533b}
+
+/* Hover labels are informational only. A centered label must never swallow map clicks. */
+#bcOpenSeasonsPage .os-hover-fixed-label,
+#bcOpenSeasonsPage .os-hover-fixed-label *,
+#bcOpenSeasonsPage .os-leh-fixed-label-v74,
+#bcOpenSeasonsPage .os-leh-fixed-label-v74 *,
+#bcOpenSeasonsPage .os-map-tooltip,
+#bcOpenSeasonsPage .os-map-tooltip *,
+#fullMapPage .fullmap-tooltip,
+#fullMapPage .fullmap-tooltip *{pointer-events:none!important}
+
+/* Harvest tab: show the latest estimate and trend before supporting research. */
+#gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active){position:relative}
+#gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active) #hsMultiGOS{
+ position:absolute;right:15px;top:65px;width:auto;padding:0;margin:0;border:0;display:block
+}
+#gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active) .pv-multi-bar>span{display:none}
+#gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active) [data-pv-edit]{
+ width:calc(100% - 150px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left
+}
+#gosPrototype #view-harvest>.hs-resident-history[data-hs-province=BC]{position:relative;margin:0;padding:0;border:0;background:transparent}
+#view-harvest>.hs-resident-history[data-hs-province=BC]>summary{display:none!important}
+#view-harvest>.hs-resident-history[data-hs-province=BC]>.hs-expand{
+ position:absolute;top:0;right:0;width:36px;height:40px;min-width:36px;margin:0;padding:0;z-index:1
+}
+#view-harvest>.hs-resident-history[data-hs-province=BC]>.hs-expand span{display:none}
+#gosPrototype #view-harvest .hs-adaptive-history{padding:0;margin:0;gap:12px}
+#gosPrototype #view-harvest .hs-history-hero{padding:0;margin:0;border:0;background:transparent;gap:10px}
+#gosPrototype #view-harvest .hs-history-metrics{width:calc(100% - 46px);margin:0;display:flex;flex-wrap:nowrap}
+#gosPrototype #view-harvest .hs-history-metrics button{flex:1 1 auto;padding:6px 4px;font-size:12px;white-space:nowrap;min-width:0}
+#gosPrototype #view-harvest .hs-history-controls{gap:4px;margin:0;flex-wrap:nowrap}
+#gosPrototype #view-harvest .hs-history-headline{min-width:0;font-size:12px}
+#gosPrototype #view-harvest .hs-history-headline strong{font-size:34px}
+#gosPrototype #view-harvest .hs-history-ranges{width:auto;flex-wrap:nowrap}
+#gosPrototype #view-harvest .hs-history-ranges button{min-width:0;padding:6px 8px;font-size:11px;white-space:nowrap}
+#gosPrototype #view-harvest .hs-history-plot{margin:0}
+#gosPrototype #view-harvest .hs-history-coverage{margin:0;font-size:11px}
+#gosPrototype #view-harvest .hs-history-overview-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#gosPrototype #view-harvest .hs-history-overview-tiles .hs-research-tile{padding:10px 7px}
+#gosPrototype #view-harvest .hs-history-overview-tiles span{font-size:11px}
+#gosPrototype #view-harvest .hs-history-overview-tiles strong{font-size:21px}
+#gosPrototype #view-harvest .hs-history-selected>summary{margin:0;cursor:pointer}
+@media(max-width:820px){
+ #gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active) #hsMultiGOS{top:59px;right:12px}
+ #gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active) [data-pv-edit]{width:calc(100% - 164px);min-height:44px}
+ #gosPrototype.pv-harvest-active:not(.editing):not(.pv-multi-active) .pv-header{padding-bottom:6px}
+ #gosPrototype #view-harvest .hs-history-metrics button{padding:5px 2px;font-size:11px}
+ #gosPrototype #view-harvest .hs-history-ranges button{padding:5px;font-size:10px}
+}
+@media(max-width:365px){
+ #gosPrototype #view-harvest .hs-history-controls{flex-wrap:wrap}
+ #gosPrototype #view-harvest .hs-history-metrics{flex-wrap:wrap}
+}
+
+/* GOS timing: shared Harvest hierarchy, with compact filters and chart first. */
+#gosPrototype #view-timing .hs-gos-timing-layout{position:relative;padding:0!important;background:transparent;border:0}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-trophy-body{padding:0}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-view-layout{position:relative;gap:8px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-view-layout:has(.hs-expand)>:is(.hs-trophy-smart-range,[aria-label="Timing area"]):first-child,
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-view-layout:has(.hs-expand)>.hs-view-options> :is(.hs-trophy-smart-range,[aria-label="Timing area"]):first-child{width:calc(100% - 44px)}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-expand{position:absolute;top:0;right:0;width:36px;min-width:36px;height:36px;padding:0;margin:0;z-index:1}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-expand span{display:none}
+#gosPrototype #view-timing .hs-gos-timing-layout [aria-label="Timing area"]{margin:0}
+#gosPrototype #view-timing .hs-gos-timing-layout [aria-label="Timing area"] button{min-height:36px;font-size:12px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-trophy-smart-range{margin:0;gap:5px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-trophy-smart-range .trophy-caption{margin:0;font-size:12px;color:#a7c5ae}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-trophy-range-controls button{min-height:30px;padding:4px 7px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-timing-hero{border:0;background:transparent;padding:0}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-research-inline-controls{gap:6px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-timing-head{margin:10px 0;min-height:46px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-timing-head .hs-research-date{font-size:clamp(19px,2vw,25px)}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-timing-peak-share{font-size:22px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-timing-count{font-size:11px}
+#gosPrototype #view-timing .hs-gos-timing-layout .hs-timing-warning{margin:0}
+.hs-gos-timing-layout .hs-gos-timing-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.hs-gos-timing-layout .hs-gos-timing-summary .hs-research-tile{padding:9px 6px;min-width:0}
+.hs-gos-timing-layout .hs-gos-timing-summary span{font-size:11px}
+.hs-gos-timing-layout .hs-gos-timing-summary strong{font-size:20px;color:var(--research-green);overflow-wrap:anywhere}
+#gosPrototype #view-timing .pv-timing-series{border-top:1px solid #35483a;padding:8px 0}
+#gosPrototype #view-timing .pv-timing-series summary{cursor:pointer;font-size:13px;font-weight:600}
+#gosPrototype #view-timing .pv-timing-series .pv-field{margin:6px 0}
+@media(max-width:820px){
+ #gosPrototype #view-timing .hs-gos-timing-layout .hs-expand{height:44px}
+ #gosPrototype #view-timing .hs-gos-timing-layout [aria-label="Timing area"] button{min-height:44px}
+ #gosPrototype #view-timing .hs-gos-timing-layout .hs-trophy-range-controls button{min-height:39px}
+ .hs-gos-timing-layout .hs-gos-timing-summary strong{font-size:17px}
+}
+
+#gosPrototype #view-timing .hs-timing-season-context{margin:0;font-size:11px;color:#b6c9ba}
+#gosPrototype #view-timing .hs-timing-disputed{padding:7px 9px;border-left:3px solid #c98a42;background:#382b1b;color:#f3d199;font-size:12px}

@@ -243,7 +243,7 @@
     }
     return lanes;
   }
-  const SEASON_METHODS={bow:['Bow Only','#b99a5d'],any:['Any Weapon','#59976b'],partial:['Partial Bow Only','#b99a5d'],check:['Check Archery Rules','#858d85'],bowshot:['Bow or Shot Only','#b99a5d'],general:['General · Verify Method','#858d85'],methodcheck:['Verify Method','#858d85'],youth:['Youth Only','#8c9cb3'],youthbow:['Youth Bow Only','#b99a5d'],shotgun:['Shotgun','#8c9cb3']};
+  const SEASON_METHODS={disputed:['Booklet only · disputed','#c98a42'],reference:['Area / method reference','#858d85'],bow:['Bow Only','#b99a5d'],any:['Any Weapon','#59976b'],partial:['Partial Bow Only','#b99a5d'],check:['Check Archery Rules','#858d85'],bowshot:['Bow or Shot Only','#b99a5d'],general:['General · Verify Method','#858d85'],methodcheck:['Verify Method','#858d85'],youth:['Youth Only','#8c9cb3'],youthbow:['Youth Bow Only','#b99a5d'],shotgun:['Shotgun','#8c9cb3']};
   function seasonBandDate(stamp){const m=String(stamp).match(/^\d{4}-(\d{2})-(\d{2})$/);return m?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'}).format(Date.UTC(2000,+m[1]-1,+m[2])):stamp}
   function monthRangeLabel(k){
     const fmt=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
@@ -381,7 +381,10 @@
     const bands=JSON.parse(seasonBands||'[]');
     const hunt=bands.length?{mode,area,code,bands}:null;
     const mask=seasonCalendar(Array(366).fill(0),bands)?.mask;
+    const seasonOnly=node.classList.contains('hs-gos-timing-layout');
+    if(seasonOnly&&!mask){target.replaceChildren(el('p','No fixed season dates available for this selection.','trophy-caption'));return}
     const prefs=state.timing??={scope:mask?'season':'year',manual:null,range:'all',resolution:'weekly',mode:'count'};
+    if(seasonOnly)prefs.scope='season';
     const seq=++state.sequence;
     const current=()=>active.get(node)===state&&state.sequence===seq&&node.isConnected;
     target.replaceChildren(el('p','Checking historical coverage…','trophy-caption'));
@@ -424,42 +427,56 @@
         });
         const auto=timingDefault(list),index=prefs.manual??auto,item=list[index],{d,n,years,label}=item;
         target.replaceChildren();
+        const compact=node.classList.contains('hs-gos-timing-layout');
         const range=group('hs-trophy-smart-range'),buttons=group('hs-trophy-range-controls');
         range.append(el('span',species+(opt?' · '+opt.start+'–'+opt.end:''),'trophy-caption'),buttons);
         if(options.length>1)for(const o of options){
           const b=action(o.label,()=>loadRange(o.id));b.dataset.range=o.id;b.setAttribute('aria-pressed',String(o.id===prefs.range));buttons.append(b);
         }
         target.append(range);
-        if(mask)target.append(segmented('Date range',[['season','Selected season'],['year','Full year']],prefs.scope,v=>{prefs.scope=v;draw(reports,opt)}));
+        if(mask&&!seasonOnly)target.append(segmented('Date range',[['season','Selected season'],['year','Full year']],prefs.scope,v=>{prefs.scope=v;draw(reports,opt)}));
         if(list.length>1){
           const tabs=segmented('Timing area',list.map((x,i)=>[String(i),x.label]),String(index),v=>{prefs.manual=Number(v);draw(reports,opt)});
-          Array.from(tabs.children).forEach((b,i)=>b.append(el('small',number(list[i].n)+' records')));
-          target.append(tabs);
+          if(!compact)Array.from(tabs.children).forEach((b,i)=>b.append(el('small',number(list[i].n)+' records')));
+          if(compact)target.prepend(tabs);else target.append(tabs);
+        }
+        if(seasonOnly){
+          const disputed=bands.some(b=>b.kind==='disputed');
+          const referenced=bands.some(b=>b.kind==='reference');
+          const description=disputed?'Booklet dates only · disputed by regulation. Check Seasons before hunting.':referenced?'Season dates include area-specific references. Check Seasons for restrictions.':'Selected WMU season dates only';
+          target.append(el('p',description,'trophy-caption hs-timing-season-context'+(disputed?' hs-timing-disputed':'')));
         }
         const meta=group('hs-timing-scope');
         meta.setAttribute('aria-live','polite');
         meta.append(el('strong',label+' · '+number(n)+' records · '+(years.length===1?years[0][0]+' only':years.length+' reported years')));
         if(prefs.manual!==null)meta.append(action('Use auto',()=>{prefs.manual=null;draw(reports,opt)}));
-        target.append(meta);
         const reason=n<50||years.length<3?(index!==0&&prefs.manual===null?'Local and regional samples are limited. ':'Limited sample. '):
           index!==0&&prefs.manual===null?'Showing '+label+' because local coverage is limited. ':'';
-        target.append(el('p',reason+(filtered?'Calendar dates only. ':'')+'Historical records combine hunt types and animal classes'+(filters.sex!=='all'?' within the sex filter':'')+'.','trophy-caption'));
+        const scopeNote=el('p',reason+(filtered?'Calendar dates only. ':'')+'Historical records combine hunt types and animal classes'+(filters.sex!=='all'?' within the sex filter':'')+'.','trophy-caption');
+        if(!compact)target.append(meta,scopeNote);
+        else if(reason)target.append(el('p',reason.trim(),'trophy-caption hs-timing-warning'));
         const controls=group('hs-view-options'),plot=group('hs-view-plot');
         controls.append(...target.childNodes);
         target.classList.add('hs-view-layout');
         target.append(controls,plot);
-        if(!n)plot.append(el('p',filtered?'No records within these dates. Try Full year.':'No dated records for this selection.','trophy-caption'));
-        else renderTiming(plot,d,hunt,prefs);
+        if(!n)plot.append(el('p',filtered?(seasonOnly?'No historical records within these season dates.':'No records within these dates. Try Full year.'):'No dated records for this selection.','trophy-caption'));
+        else renderTiming(plot,d,hunt,prefs,compact?{years:years.length}:null);
+        if(compact){
+          const coverage=disclosure('Data coverage');
+          coverage.append(meta,scopeNote);
+          if(d)info(coverage,d);
+          controls.append(coverage);
+        }
         const method=disclosure('How the area is chosen');
         method.append(el('p','Auto uses the smallest available area with 50 dated records across at least 3 reporting years after filters. If none qualifies, it shows the largest available sample. Regional totals include local records. The cutoff is a guide, not a confidence rating.','trophy-caption'));
         controls.append(method);
-        if(d)info(controls,d);
+        if(d&&!compact)info(controls,d);
       }
       await loadRange(prefs.range);
     }catch(e){if(current())status(e.status,target,()=>timingComparison(node,target,state,species,areas,filters))}
   }
 
-  function renderTiming(target,report,hunt=null,prefs=null){
+  function renderTiming(target,report,hunt=null,prefs=null,compact=null){
     let data=report;
     if(!data.dated){target.append(el('p','No valid recorded harvest dates for these filters.'));return}
     const smallPanel=!!target.closest('#hsLehHistory,#gosPrototype,.hs-map-research,#fullMapResultsDrawer')||window.innerWidth<=760;
@@ -487,7 +504,7 @@
       const box=group('hs-timing-hero'+(hunt?.mode==='gos'?' hs-timing-compact':''));
       const choices=group('hs-research-inline-controls');
       choices.append(segmented('Period',[['weekly','Weekly'],['monthly','Monthly']],resolution,v=>{resolution=v;if(prefs)prefs.resolution=v;draw()}));
-      if(metric==='count')choices.append(segmented('Display',[['count','Count'],['percent','Percentage']],mode,v=>{mode=v;if(prefs)prefs.mode=v;draw()}));
+      if(metric==='count')choices.append(segmented('Display',[['count','Count'],['percent',compact?'Share %':'Percentage']],mode,v=>{mode=v;if(prefs)prefs.mode=v;draw()}));
       box.append(choices);
       if(metric==='count'){
         const peak=raw.reduce((a,b)=>a.n>=b.n?a:b),share=n=>100*n/data.dated;
@@ -523,7 +540,15 @@
         const bins=new Map((data.timing.weekly||[]).map(r=>[r.period,r.n]));let best={n:-1,start:1};for(let k=1;k<=51;k++){const n=(bins.get(k)||0)+(bins.get(k+1)||0)+(bins.get(k+2)||0);if(n>best.n)best={n,start:k}}
         if(best.n>=0)meta(stats,'Peak 3 weeks',number(share(best.n))+'%',weekLabel(best.start).split('–')[0]+'–'+weekLabel(best.start+2).split('–').at(-1));
         }
-        meta(stats,'Dated records',number(data.dated),filtered?'Within dates':number(report.registrations)+' total registrations');output.append(stats);
+        meta(stats,'Dated records',number(data.dated),filtered?'Within dates':number(report.registrations)+' total registrations');
+        if(compact){
+          const overview=group('hs-research-stats hs-gos-timing-summary');
+          meta(overview,'Records',number(data.dated));
+          meta(overview,'Years reported',number(compact.years));
+          meta(overview,'Outside peak',number(data.dated-peak.n));
+          output.append(overview);
+          const detail=disclosure('More timing statistics');detail.append(stats);output.append(detail);
+        }else output.append(stats);
         const d=disclosure('Exact period values');bars(d,'',records.map(r=>[r.period,mode==='percent'?share(r.n):r.n]),format,v=>number(v)+(mode==='percent'?'%':''),peak.period);output.append(d);
       }else{
         const m=labels.get(metric);box.append(el('h4','Mean '+metricName(m)));
@@ -663,6 +688,7 @@
   }
   async function open(node) {
     if(!node.open||document.hidden||active.has(node))return;
+    if(node.dataset.view==='timing'&&node.closest('#gosPrototype #view-timing'))node.classList.add('hs-gos-timing-layout');
     const body=node.querySelector('.hs-trophy-body');
     const controls=el('div'), target=el('div'), {province}=node.dataset;
     body.replaceChildren(target,controls);

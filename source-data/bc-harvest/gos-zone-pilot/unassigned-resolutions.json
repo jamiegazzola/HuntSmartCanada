@@ -1,0 +1,712 @@
+{
+ "3b7fef6412a5d04a": {
+  "how": "province-wide",
+  "units": [],
+  "provision": "Reg s.18(c)",
+  "note": "s.18(c) baiting rule for migratory game birds applies province-wide wherever bait is deposited; not a WMU geography"
+ },
+ "354fdbb85428727e": {
+  "how": "listed sub-items",
+  "units": [
+   "2-14",
+   "2-6",
+   "2-3",
+   "2-17",
+   "2-12",
+   "2-15",
+   "2-8",
+   "2-5",
+   "2-2",
+   "2-16",
+   "2-11"
+  ],
+  "provision": "Reg s.19",
+  "note": "",
+  "children": "s.19 park list; see Protected area entries per park"
+ },
+ "42837fd8684d6fcc": {
+  "how": "listed sub-items",
+  "units": [
+   "3-26",
+   "3-36"
+  ],
+  "provision": "Reg s.19(2)",
+  "note": "",
+  "children": "s.19 park list; see Protected area entries per park"
+ },
+ "fec68f12960b8c5c": {
+  "how": "listed sub-items",
+  "units": [
+   "8-3",
+   "8-8",
+   "8-11",
+   "8-15",
+   "8-23",
+   "8-10",
+   "8-12",
+   "8-13",
+   "8-14",
+   "8-2",
+   "8-7",
+   "8-9",
+   "8-22",
+   "8-25",
+   "8-26"
+  ],
+  "provision": "Reg s.19(3)",
+  "note": "",
+  "children": "s.19 park list; see Protected area entries per park"
+ },
+ "68588591cb3f2df9": {
+  "how": "listed sub-items",
+  "units": [
+   "5-3",
+   "5-4",
+   "5-8",
+   "5-15",
+   "4-23",
+   "5-9",
+   "5-2",
+   "4-14",
+   "4-17",
+   "4-30",
+   "4-40",
+   "5-5",
+   "2-15",
+   "5-12",
+   "5-14",
+   "5-13",
+   "4-6",
+   "4-36",
+   "4-15",
+   "4-32",
+   "4-21",
+   "5-7",
+   "5-10",
+   "5-11",
+   "4-16",
+   "4-7",
+   "4-24"
+  ],
+  "provision": "Reg s.19(4)",
+  "note": "",
+  "children": "s.19 park list; see Protected area entries per park"
+ },
+ "f05aaf628005e74b": {
+  "how": "listed sub-items",
+  "units": [
+   "6-13",
+   "3-40",
+   "3-46",
+   "8-3",
+   "4-17",
+   "4-18",
+   "6-23"
+  ],
+  "provision": "Reg s.19(6)",
+  "note": "",
+  "children": "s.19 park list; see Protected area entries per park"
+ },
+ "826e32223dda3ee4": {
+  "how": "named place",
+  "units": [
+   "1-1"
+  ],
+  "provision": "Sch 1 Part 2 s.1(7)",
+  "note": "BC Geographical Names 19519 (Sidney Island) and 10028 (James Island) lie in WMU 1-1; synopsis Region 1 p.2 names both under MU 1-1"
+ },
+ "303a44d500f170b7": {
+  "how": "parent clause",
+  "units": [
+   "1-1",
+   "1-2",
+   "1-4",
+   "1-5",
+   "1-6"
+  ],
+  "provision": "Sch 1 Part 2 s.1(8)(a)",
+  "note": ""
+ },
+ "44bef70a7dcfc4ed": {
+  "how": "parent clause",
+  "units": [
+   "1-1",
+   "1-2",
+   "1-4",
+   "1-5",
+   "1-6"
+  ],
+  "provision": "Sch 1 Part 2 s.1(8)(b)",
+  "note": ""
+ },
+ "058ce03713773340": {
+  "how": "parent clause",
+  "units": [
+   "1-1",
+   "1-2",
+   "1-4",
+   "1-5",
+   "1-6"
+  ],
+  "provision": "Sch 1 Part 2 s.1(8)(c)",
+  "note": ""
+ },
+ "b09e19918973bdad": {
+  "how": "parent clause",
+  "units": [
+   "1-1",
+   "1-2",
+   "1-4",
+   "1-5",
+   "1-6"
+  ],
+  "provision": "Sch 1 Part 2 s.1(8)(d)",
+  "note": ""
+ },
+ "cbf5ff06277302c7": {
+  "how": "parent clause",
+  "units": [
+   "1-1",
+   "1-2",
+   "1-4",
+   "1-5",
+   "1-6"
+  ],
+  "provision": "Sch 1 Part 2 s.1(8)(e)",
+  "note": ""
+ },
+ "784764335e69597d": {
+  "how": "listed sub-items",
+  "units": [
+   "1-13",
+   "1-8",
+   "1-15",
+   "1-6"
+  ],
+  "provision": "Sch 1 Part 2 s.5",
+  "note": ""
+ },
+ "88c7949002d7928d": {
+  "how": "parent clause",
+  "units": [
+   "1-15"
+  ],
+  "provision": "Sch 1 Part 2 s.9(b)",
+  "note": ""
+ },
+ "3afcf25e4465dcf6": {
+  "how": "parent clause",
+  "units": [
+   "1-15"
+  ],
+  "provision": "Sch 1 Part 2 s.9(c)",
+  "note": ""
+ },
+ "929893c6df79f201": {
+  "how": "parent clause",
+  "units": [
+   "1-14"
+  ],
+  "provision": "Sch 1 Part 2 s.9(2)(a)",
+  "note": ""
+ },
+ "a7834625cb0c0cf1": {
+  "how": "parent clause",
+  "units": [
+   "1-14"
+  ],
+  "provision": "Sch 1 Part 2 s.9(2)(b)",
+  "note": ""
+ },
+ "098daa6171b806d6": {
+  "how": "parent clause",
+  "units": [
+   "2-4"
+  ],
+  "provision": "Sch 2 Part 2 s.8",
+  "note": ""
+ },
+ "b83593af5493feeb": {
+  "how": "listed sub-items",
+  "units": [
+   "4-7",
+   "4-8",
+   "4-9",
+   "4-14",
+   "4-15",
+   "4-16",
+   "4-17",
+   "4-18",
+   "4-27",
+   "4-28",
+   "4-29",
+   "4-30",
+   "4-31",
+   "4-32",
+   "4-33",
+   "4-36",
+   "4-37",
+   "4-38",
+   "4-39",
+   "4-40",
+   "4-1",
+   "4-2",
+   "4-3",
+   "4-4",
+   "4-5",
+   "4-6",
+   "4-19",
+   "4-20",
+   "4-21",
+   "4-22",
+   "4-23",
+   "4-24",
+   "4-25",
+   "4-26",
+   "4-34",
+   "4-35"
+  ],
+  "provision": "Sch 4 Part 2 s.1.1",
+  "note": ""
+ },
+ "9db8a335962c6755": {
+  "how": "listed sub-items",
+  "units": [
+   "4-1",
+   "4-2",
+   "4-3",
+   "4-4",
+   "4-5",
+   "4-6",
+   "4-7",
+   "4-20",
+   "4-21",
+   "4-22",
+   "4-23",
+   "4-24",
+   "4-25",
+   "4-26",
+   "4-34",
+   "4-35",
+   "4-36",
+   "4-40",
+   "4-8",
+   "4-9",
+   "4-14",
+   "4-15",
+   "4-16",
+   "4-17",
+   "4-18",
+   "4-19",
+   "4-27",
+   "4-28",
+   "4-29",
+   "4-30",
+   "4-31",
+   "4-32",
+   "4-33",
+   "4-37",
+   "4-38"
+  ],
+  "provision": "Sch 4 Part 2 s.2(2)",
+  "note": ""
+ },
+ "aed5b8e6236c9d09": {
+  "how": "parent clause",
+  "units": [
+   "4-39"
+  ],
+  "provision": "Sch 4 Part 2 s.5(2)",
+  "note": ""
+ },
+ "cf3c7616497d9e86": {
+  "how": "listed sub-items",
+  "units": [
+   "5-4",
+   "5-5",
+   "5-6",
+   "5-15"
+  ],
+  "provision": "Sch 5 Part 2 s.1(9)",
+  "note": ""
+ },
+ "e0c4c09b10556223": {
+  "how": "regional schedule + synopsis",
+  "units": [
+   "5-1",
+   "5-2",
+   "5-3",
+   "5-4",
+   "5-5",
+   "5-6",
+   "5-10",
+   "5-11",
+   "5-12",
+   "5-13",
+   "5-14",
+   "5-15",
+   "5-7",
+   "5-8",
+   "5-9"
+  ],
+  "provision": "Sch 5 Part 2 s.9(5)",
+  "note": "Schedule 5 Part 2 applies to Region 5; scope checked against synopsis season table"
+ },
+ "48174e7863dd0ba6": {
+  "how": "parent clause",
+  "units": [
+   "5-8",
+   "5-11"
+  ],
+  "provision": "Sch 5 Part 2 s.9(7)(b)",
+  "note": ""
+ },
+ "869ac27e86bf5c01": {
+  "how": "parent clause",
+  "units": [
+   "5-5"
+  ],
+  "provision": "Sch 5 Part 2 s.10",
+  "note": ""
+ },
+ "8d933c303bf5f3e7": {
+  "how": "parent clause",
+  "units": [
+   "5-3"
+  ],
+  "provision": "Sch 5 Part 2 s.15",
+  "note": ""
+ },
+ "6165a9d665a5ab24": {
+  "how": "parent clause",
+  "units": [
+   "6-25",
+   "6-27"
+  ],
+  "provision": "Sch 6 Part 2 s.3(2)",
+  "note": ""
+ },
+ "ccae5dbc81156b90": {
+  "how": "parent clause",
+  "units": [
+   "6-8"
+  ],
+  "provision": "Sch 6 Part 2 s.3(3)",
+  "note": ""
+ },
+ "722f3a64b7e64e78": {
+  "how": "parent clause",
+  "units": [
+   "6-20"
+  ],
+  "provision": "Sch 6 Part 2 s.3(4)",
+  "note": ""
+ },
+ "ff6c51790f8c3fae": {
+  "how": "parent clause",
+  "units": [
+   "6-20"
+  ],
+  "provision": "Sch 6 Part 2 s.3(15)",
+  "note": ""
+ },
+ "ef1a0935434e6db4": {
+  "how": "named place",
+  "units": [
+   "6-14"
+  ],
+  "provision": "Sch 6 Part 2 s.3(16)",
+  "note": "Synopsis Region 6 p.5 \"no open season for mountain goats on Skip Mountain (MU 6-14)\"; BC Geographical Names 27548 lies in WMU 6-14"
+ },
+ "e55a44e49454bbab": {
+  "how": "parent clause",
+  "units": [
+   "6-16"
+  ],
+  "provision": "Sch 6 Part 2 s.3(17)",
+  "note": ""
+ },
+ "6115ed23594432cb": {
+  "how": "listed sub-items",
+  "units": [
+   "6-23",
+   "6-19",
+   "6-20",
+   "6-21",
+   "6-22",
+   "6-24",
+   "6-25",
+   "6-26"
+  ],
+  "provision": "Sch 6 Part 2 s.6(4)",
+  "note": ""
+ },
+ "8101bd433c183029": {
+  "how": "parent clause",
+  "units": [
+   "6-27"
+  ],
+  "provision": "Sch 6 Part 2 s.8(7)",
+  "note": ""
+ },
+ "735db46dba61e817": {
+  "how": "cross-reference",
+  "units": [
+   "7-2",
+   "7-3",
+   "7-4",
+   "7-5",
+   "7-6",
+   "7-7",
+   "7-8",
+   "7-9",
+   "7-10",
+   "7-11",
+   "7-12",
+   "7-13",
+   "7-14",
+   "7-15"
+  ],
+  "provision": "Sch 7 Part 2 s.1(2)",
+  "note": "Refers to subsection (4): bow-only bull moose season in M.U.s 7-2 to 7-15"
+ },
+ "f92a52355691bd51": {
+  "how": "listed sub-items",
+  "units": [
+   "7-2",
+   "7-3",
+   "7-4",
+   "7-5",
+   "7-6",
+   "7-7",
+   "7-8",
+   "7-9",
+   "7-10",
+   "7-11",
+   "7-15",
+   "7-16",
+   "7-17",
+   "7-18",
+   "7-23",
+   "7-26",
+   "7-27",
+   "7-28",
+   "7-29",
+   "7-30",
+   "7-37",
+   "7-38",
+   "7-39",
+   "7-40",
+   "7-41",
+   "7-12",
+   "7-13",
+   "7-14",
+   "7-24",
+   "7-25",
+   "7-19",
+   "7-36",
+   "7-42",
+   "7-43",
+   "7-48",
+   "7-49",
+   "7-50",
+   "7-51",
+   "7-52",
+   "7-57",
+   "7-58",
+   "7-20",
+   "7-21",
+   "7-22",
+   "7-31",
+   "7-32",
+   "7-33",
+   "7-34",
+   "7-35",
+   "7-44",
+   "7-45",
+   "7-46",
+   "7-47",
+   "7-54"
+  ],
+  "provision": "Sch 7 Part 2 s.2",
+  "note": ""
+ },
+ "09c05a3f9edcd132": {
+  "how": "preceding lead-in",
+  "units": [
+   "7-43"
+  ],
+  "provision": "Sch 7 Part 2 s.2",
+  "note": ""
+ },
+ "ae33b2a5a06c17a2": {
+  "how": "parent clause",
+  "units": [
+   "7-3"
+  ],
+  "provision": "Sch 7 Part 2 s.4",
+  "note": ""
+ },
+ "a77a53d56d393cc8": {
+  "how": "listed sub-items",
+  "units": [
+   "7-36",
+   "7-42",
+   "7-43",
+   "7-57"
+  ],
+  "provision": "Sch 7 Part 2 s.4(2)",
+  "note": ""
+ },
+ "789777c71dc0f72c": {
+  "how": "parent clause",
+  "units": [
+   "7-4"
+  ],
+  "provision": "Sch 7 Part 2 s.4(3)(a)",
+  "note": ""
+ },
+ "448acdec849f3a6e": {
+  "how": "parent clause",
+  "units": [
+   "7-4"
+  ],
+  "provision": "Sch 7 Part 2 s.4(3)(b)",
+  "note": ""
+ },
+ "ec58d6851a6817ad": {
+  "how": "parent clause",
+  "units": [
+   "7-4"
+  ],
+  "provision": "Sch 7 Part 2 s.4(3)(c)",
+  "note": ""
+ },
+ "d8ff936f834aa3a4": {
+  "how": "parent clause",
+  "units": [
+   "7-3"
+  ],
+  "provision": "Sch 7 Part 2 s.4(4)",
+  "note": ""
+ },
+ "1f6f6204acfd74c0": {
+  "how": "parent clause",
+  "units": [
+   "7-3"
+  ],
+  "provision": "Sch 7 Part 2 s.4(9)",
+  "note": ""
+ },
+ "0977f7cba87e94e0": {
+  "how": "parent clause",
+  "units": [
+   "7-51"
+  ],
+  "provision": "Sch 7 Part 2 s.4(10)",
+  "note": ""
+ },
+ "6c987ff90b066bf1": {
+  "how": "named place",
+  "units": [
+   "7-37"
+  ],
+  "provision": "Sch 7 Part 2 s.4(12)",
+  "note": "Freshwater Atlas named watershed “Ospika River” is 99.7% in WMU 7-37 (slivers <0.2% elsewhere are boundary artefacts); the 1 200 m elevation limit needs a DEM, so not drawn"
+ },
+ "2f503273cde42690": {
+  "how": "parent clause",
+  "units": [
+   "7-18"
+  ],
+  "provision": "Sch 7 Part 2 s.4(13)",
+  "note": ""
+ },
+ "e46c1f7e5c5ac3e5": {
+  "how": "parent clause",
+  "units": [
+   "7-51"
+  ],
+  "provision": "Sch 7 Part 2 s.4(19)",
+  "note": ""
+ },
+ "e4a9b2b97ff300c1": {
+  "how": "parent clause",
+  "units": [
+   "7-52"
+  ],
+  "provision": "Sch 7 Part 2 s.4(20)",
+  "note": ""
+ },
+ "8ab3f0f60a477d50": {
+  "how": "listed sub-items",
+  "units": [
+   "7-36",
+   "7-42",
+   "7-43",
+   "7-50",
+   "7-51",
+   "7-52",
+   "7-53",
+   "7-54",
+   "7-57",
+   "7-19",
+   "7-20",
+   "7-21",
+   "7-22",
+   "7-31",
+   "7-33",
+   "7-35",
+   "7-46",
+   "7-47",
+   "7-48",
+   "7-49",
+   "7-55"
+  ],
+  "provision": "Sch 7 Part 2 s.13(5)",
+  "note": ""
+ },
+ "daea1601704834d6": {
+  "how": "listed sub-items",
+  "units": [
+   "7-33",
+   "7-43"
+  ],
+  "provision": "Sch 7 Part 2 s.13(12)",
+  "note": ""
+ },
+ "44f46d43f9641706": {
+  "how": "schedule 9 map cited by Sch 5 s.1",
+  "units": [
+   "5-5",
+   "5-6"
+  ],
+  "provision": "Sch 9 s.7(2)-(3)",
+  "note": ""
+ },
+ "65fa828767439c5b": {
+  "how": "schedule 9 map cited by Sch 7 s.4(23)",
+  "units": [
+   "7-27"
+  ],
+  "provision": "Sch 9 s.7(2)-(3)",
+  "note": ""
+ },
+ "6611fc296fa59142": {
+  "how": "schedule 9 map cited by Sch 7 s.4(22)",
+  "units": [
+   "7-27"
+  ],
+  "provision": "Sch 9 s.7(2)-(3)",
+  "note": ""
+ },
+ "d76b51c5fc344d7d": {
+  "how": "schedule 9 map cited by Sch 7 s.4(21)",
+  "units": [
+   "7-27",
+   "7-28"
+  ],
+  "provision": "Sch 9 s.7(2)-(3)",
+  "note": ""
+ }
+}

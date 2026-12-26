@@ -11113,3 +11113,13 @@ body.hs-filter-map-modal-open { overflow: hidden !important; }
  #abProfilePage .hs-ab-priority-group>summary{display:block;list-style:none;margin-bottom:10px}
  #abProfilePage .hs-ab-priority-group>summary::-webkit-details-marker{display:none}
 }
+
+/* Hunt Map coordinate copy: same pin control as the Species Map. */
+.hs-coordinate-control{transform:translateY(calc(-1 * var(--hs-coordinate-offset,0px)))}
+.hs-coordinate-control .hs-coordinate-drop-pin{width:50px;height:50px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(15,20,17,.94);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 8px 24px rgba(0,0,0,.30);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
+.hs-coordinate-control .hs-coordinate-drop-pin[aria-pressed="true"]{background:#527b56;border-color:rgba(255,255,255,.28)}
+.hs-coordinate-control .hs-coordinate-drop-pin svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hs-coordinate-armed .mapboxgl-canvas{cursor:crosshair!important}
+.hs-coordinate-armed .mapboxgl-popup,.hs-coordinate-armed .mapboxgl-popup *,.hs-coordinate-armed .mapboxgl-marker,.hs-coordinate-armed .mapboxgl-marker *{pointer-events:none!important}
+.hs-coordinate-copy-toast{position:absolute;left:50%;bottom:calc(80px + env(safe-area-inset-bottom) + var(--hs-coordinate-offset,0px));z-index:10002;transform:translate(-50%,10px);opacity:0;transition:opacity .16s ease,transform .16s ease;pointer-events:none;white-space:nowrap;background:rgba(15,20,17,.96);color:#fff;padding:10px 14px;border-radius:999px;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.hs-coordinate-copy-toast.show{opacity:1;transform:translate(-50%,0)}
