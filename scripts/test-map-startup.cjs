@@ -8,7 +8,7 @@ async function main() {
   const entry = source.slice(source.indexOf('function fullMapInit()'), source.indexOf('// ── Build base Mapbox map'));
   const loader = {style:{display:'flex'}};
   let resized = 0;
-  const ctx = {fullMapInitialized:{BC:true}, fullMapProvince:'BC',fullMapInstance:{resize(){resized++;},loaded(){return true;}},document:{getElementById(){return loader;}}};
+  const ctx = {window:{addEventListener(){}}, fullMapInitialized:{BC:true}, fullMapProvince:'BC',fullMapInstance:{resize(){resized++;},loaded(){return true;}},document:{getElementById(){return loader;}}};
   vm.createContext(ctx);vm.runInContext(entry,ctx);ctx.fullMapInit();
   assert.equal(resized,1);assert.equal(loader.style.display,'flex'); // Re-entry does not hide an in-progress load.
   // A failed WebGL constructor must remain retryable rather than marked initialized.

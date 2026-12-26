@@ -2,6 +2,8 @@
 #hs-map-startup-splash{display:none;position:fixed!important;inset:var(--hs-splash-top,0px) 0 var(--hs-splash-bottom,0px)!important;width:auto!important;height:auto!important;z-index:2147483646!important;background:#101512!important;align-items:center;justify-content:center;flex-direction:column;gap:22px;pointer-events:auto;isolation:isolate;overflow:hidden}
 html[data-hs-map-splash] #hs-map-startup-splash{display:flex!important}
 html[data-hs-map-splash] body>nav:has(#authNavBtn),html[data-hs-map-splash] #hsMobileTabbar,html[data-hs-map-splash] #hsSpeciesTabbar{z-index:2147483647!important}
+/* The species map Distribution | Hunting switch is navigation too: a slow map must never trap the user. */
+html[data-hs-map-splash] :is(#hsHuntingMapLink,#hsMapActiveLabel){z-index:2147483647!important}
 #hs-map-startup-splash .hs-map-startup-mark{position:relative;width:min(40vw,52vh);aspect-ratio:1;flex:none;isolation:isolate}
 #hs-map-startup-splash .hs-map-startup-logo{display:block;width:100%;height:100%;object-fit:contain;clip-path:inset(2.35% round 20%)}
 /* Static rounded mask; the only animated property is a compositor-friendly transform. */
