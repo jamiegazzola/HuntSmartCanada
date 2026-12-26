@@ -1,0 +1,2658 @@
+{
+"law_current": "Dec 15, 2026",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi",
+"synopsis": {
+"1": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf",
+"2": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-2-lower-mainland.pdf",
+"3": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf",
+"4": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-4-kootenay.pdf",
+"5": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-5-cariboo.pdf",
+"6": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-6-skeena.pdf",
+"7A": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7a-omineca.pdf",
+"7B": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf",
+"8": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-8-okanagan.pdf"
+},
+"counts": {
+"synopsis-only": 26,
+"dates": 30,
+"method": 2
+},
+"issues": [
+{
+"unit": "1-6",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-7",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-8",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-9",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-10",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-11",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-12",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-13",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-14",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "1-15",
+"region": "1",
+"family": "California Quail",
+"species": "California Quail",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Oct 1 – Nov 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-1-vancouver-island.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule1",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Oct 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "5 (15)",
+"page": 3,
+"units_text": "1-1 to 1-15"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-12",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-13",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-14",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-15",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-16",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-17",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-18",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-19",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-20",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-26",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-27",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-28",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-29",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-30",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-31",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-32",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-33",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-34",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-35",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-36",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-37",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-38",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-39",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-40",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-41",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-41",
+"region": "3",
+"family": "Coyote",
+"species": "Coyote",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Sept 1 – June 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "June 30",
+"partial": false,
+"bag": "NBL",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-42",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-42",
+"region": "3",
+"family": "Coyote",
+"species": "Coyote",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Sept 1 – June 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "June 30",
+"partial": false,
+"bag": "NBL",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-43",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-43",
+"region": "3",
+"family": "Coyote",
+"species": "Coyote",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Sept 1 – June 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "June 30",
+"partial": false,
+"bag": "NBL",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-44",
+"region": "3",
+"family": "Black Bear",
+"species": "Black Bear",
+"cls": "Any",
+"method": "General",
+"kind": "dates",
+"synopsis": "Any Apr 1 – June 30; Any Sept 1 – Nov 30",
+"law": "Any Apr 1 – June 20; Any Sept 1 – Nov 30",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"14"
+],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 30",
+"partial": false,
+"bag": "2",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Apr 1",
+"close": "June 20",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+},
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "Nov 30",
+"partial": false,
+"item": "14",
+"text": "BLACK BEAR · 3-12 to 3-20, 3-26 to 3-44 · Apr. 1 to June 20 Sept. 1 to Nov. 30"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-44",
+"region": "3",
+"family": "Coyote",
+"species": "Coyote",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Sept 1 – June 30",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 1",
+"close": "June 30",
+"partial": false,
+"bag": "NBL",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-46",
+"region": "3",
+"family": "White-tailed Deer",
+"species": "White-tailed Deer",
+"cls": "Bucks",
+"method": "General",
+"kind": "dates",
+"synopsis": "Bucks Sept 20 – Dec 10",
+"law": "Bucks Dec 11 – Dec 20; Bucks Sept 20 – Dec 10",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"10.1",
+"8.1"
+],
+"synopsis_rows": [
+{
+"cls": "Bucks",
+"method": "General",
+"open": "Sept 20",
+"close": "Dec 10",
+"partial": false,
+"bag": "Refer to Regional Bag",
+"page": 3,
+"units_text": "3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Bucks",
+"method": "General",
+"open": "Sept 20",
+"close": "Dec 10",
+"partial": false,
+"item": "8.1",
+"text": "WHITE-TAILED DEER Bucks · 3-46 · Sept. 20 to Dec. 10"
+},
+{
+"cls": "Bucks",
+"method": "General",
+"open": "Dec 11",
+"close": "Dec 20",
+"partial": false,
+"item": "10.1",
+"text": "WHITE-TAILED DEER Either Sex · 3-12 to 3-20, 3-26 to 3-44, 3-46** · Dec. 11 to Dec. 20"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-46",
+"region": "3",
+"family": "White-tailed Deer",
+"species": "White-tailed Deer",
+"cls": "Antlerless",
+"method": "General",
+"kind": "dates",
+"synopsis": "Antlerless Oct 10 – Oct 31",
+"law": "Antlerless Dec 11 – Dec 20; Antlerless Oct 10 – Oct 31",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [
+"10.1",
+"9"
+],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Oct 10",
+"close": "Oct 31",
+"partial": false,
+"bag": "Limits on p.",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Oct 10",
+"close": "Oct 31",
+"partial": false,
+"item": "9",
+"text": "WHITE-TAILED DEER Antlerless · 3-12 to 3-20, 3-26 to 3-44, 3-46** · Oct. 10 to Oct. 31"
+},
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Dec 11",
+"close": "Dec 20",
+"partial": false,
+"item": "10.1",
+"text": "WHITE-TAILED DEER Either Sex · 3-12 to 3-20, 3-26 to 3-44, 3-46** · Dec. 11 to Dec. 20"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "3-46",
+"region": "3",
+"family": "White-tailed Deer",
+"species": "White-tailed Deer",
+"cls": "Antlerless",
+"method": "Youth Only",
+"kind": "synopsis-only",
+"synopsis": "Antlerless Nov 1 – Nov 30 · Youth Only",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "Youth Only",
+"open": "Nov 1",
+"close": "Nov 30",
+"partial": false,
+"bag": "33 and the",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-46",
+"region": "3",
+"family": "White-tailed Deer",
+"species": "White-tailed Deer",
+"cls": "Bucks",
+"method": "Bow Only",
+"kind": "synopsis-only",
+"synopsis": "Bucks Dec 11 – Dec 20 · Bow Only",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Bucks",
+"method": "Bow Only",
+"open": "Dec 11",
+"close": "Dec 20",
+"partial": false,
+"bag": "on p. 14",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "3-46",
+"region": "3",
+"family": "White-tailed Deer",
+"species": "White-tailed Deer",
+"cls": "Antlerless",
+"method": "Bow Only",
+"kind": "synopsis-only",
+"synopsis": "Antlerless Dec 11 – Dec 20 · Bow Only",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-3-thompson.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule3",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "Bow Only",
+"open": "Dec 11",
+"close": "Dec 20",
+"partial": false,
+"bag": "on p. 14",
+"page": 3,
+"units_text": "3-12 to 3-20, 3-26 to 3-44, 3-46"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "4-32",
+"region": "4",
+"family": "Cougar",
+"species": "Cougar",
+"cls": "Any",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Any Sept 10 – Mar 31",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-4-kootenay.pdf#page=4",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule4",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Any",
+"method": "General",
+"open": "Sept 10",
+"close": "Mar 31",
+"partial": false,
+"bag": "1",
+"page": 4,
+"units_text": "4-9 to 4-19, 4-27, 4-32, 4-33, 4-37, 4-40"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "6-28",
+"region": "6",
+"family": "Moose",
+"species": "Moose",
+"cls": "Bulls+",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Bulls+ Sept 1 – Oct 31 (part of unit)",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-6-skeena.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule6",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Bulls+",
+"method": "General",
+"open": "Sept 1",
+"close": "Oct 31",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "s 6-28, 6-29"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "6-29",
+"region": "6",
+"family": "Moose",
+"species": "Moose",
+"cls": "Bulls+",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Bulls+ Sept 1 – Oct 31",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-6-skeena.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule6",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Bulls+",
+"method": "General",
+"open": "Sept 1",
+"close": "Oct 31",
+"partial": false,
+"bag": "",
+"page": 3,
+"units_text": "s 6-28, 6-29"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "7-32",
+"region": "7B",
+"family": "Elk",
+"species": "Elk",
+"cls": "3 Point Bulls",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "3 Point Bulls Sept 1 – Oct 31",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule7",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "3 Point Bulls",
+"method": "General",
+"open": "Sept 1",
+"close": "Oct 31",
+"partial": false,
+"bag": "1",
+"page": 3,
+"units_text": "*7-20, *7-21, 7-32 to 7-35, ***7-43, 7-44, 7-45, *7-46, 7-58"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "7-32",
+"region": "7B",
+"family": "Elk",
+"species": "Elk",
+"cls": "Antlerless",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Antlerless Sept 15 – Oct 15",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule7",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Sept 15",
+"close": "Oct 15",
+"partial": false,
+"bag": "1",
+"page": 3,
+"units_text": "*7-20, *7-21, 7-32 to 7-34, *7-35, ***7-43, 7-44, 7-45, *7-46, 7-49, 7-58"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "7-33",
+"region": "7B",
+"family": "Elk",
+"species": "Elk",
+"cls": "3 Point Bulls",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "3 Point Bulls Sept 1 – Oct 31",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule7",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "3 Point Bulls",
+"method": "General",
+"open": "Sept 1",
+"close": "Oct 31",
+"partial": false,
+"bag": "1",
+"page": 3,
+"units_text": "*7-20, *7-21, 7-32 to 7-35, ***7-43, 7-44, 7-45, *7-46, 7-58"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "7-33",
+"region": "7B",
+"family": "Elk",
+"species": "Elk",
+"cls": "Antlerless",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Antlerless Sept 15 – Oct 15",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule7",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Sept 15",
+"close": "Oct 15",
+"partial": false,
+"bag": "1",
+"page": 3,
+"units_text": "*7-20, *7-21, 7-32 to 7-34, *7-35, ***7-43, 7-44, 7-45, *7-46, 7-49, 7-58"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "7-34",
+"region": "7B",
+"family": "Elk",
+"species": "Elk",
+"cls": "3 Point Bulls",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "3 Point Bulls Sept 1 – Oct 31",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule7",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "3 Point Bulls",
+"method": "General",
+"open": "Sept 1",
+"close": "Oct 31",
+"partial": false,
+"bag": "1",
+"page": 3,
+"units_text": "*7-20, *7-21, 7-32 to 7-35, ***7-43, 7-44, 7-45, *7-46, 7-58"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "7-34",
+"region": "7B",
+"family": "Elk",
+"species": "Elk",
+"cls": "Antlerless",
+"method": "General",
+"kind": "synopsis-only",
+"synopsis": "Antlerless Sept 15 – Oct 15",
+"law": "No season",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-7b-peace.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule7",
+"law_items": [],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Sept 15",
+"close": "Oct 15",
+"partial": false,
+"bag": "1",
+"page": 3,
+"units_text": "*7-20, *7-21, 7-32 to 7-34, *7-35, ***7-43, 7-44, 7-45, *7-46, 7-49, 7-58"
+}
+],
+"law_rows": [],
+"region5_deer": false
+},
+{
+"unit": "2-16",
+"region": "2",
+"family": "Mule Deer (Black-tailed)",
+"species": "Mule Deer (Black-tailed)",
+"cls": "Bucks",
+"method": "Bow Only",
+"kind": "method",
+"synopsis": "Bucks Dec 16 – Jan 15 (part of unit) · Bow Only; Bucks Jan 1 – Jan 15 (part of unit) · Bow Only; Bucks Sept 1 – Dec 15 (part of unit) · Bow Only",
+"law": "Bucks Dec 16 – Jan 15 (part of unit) · any legal weapon; Bucks Jan 1 – Jan 15 (part of unit) · any legal weapon; Bucks Sept 1 – Dec 15 (part of unit) · any legal weapon",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-2-lower-mainland.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule2",
+"law_items": [
+"Part 2"
+],
+"synopsis_rows": [
+{
+"cls": "Bucks",
+"method": "Bow Only",
+"open": "Sept 1",
+"close": "Dec 15",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "2-16"
+},
+{
+"cls": "Bucks",
+"method": "Bow Only",
+"open": "Jan 1",
+"close": "Jan 15",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "2-16"
+},
+{
+"cls": "Bucks",
+"method": "Bow Only",
+"open": "Dec 16",
+"close": "Jan 15",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "2-16"
+}
+],
+"law_rows": [
+{
+"cls": "Bucks",
+"method": "General",
+"open": "Sept 1",
+"close": "Dec 15",
+"partial": true,
+"item": "Part 2",
+"text": "(1) On that portion of M.U. 2-16 known as (a) Bowen Island, the open season for antlered mule (black-tailed) deer is September 1 to December 15, for antlerless mule (black-tailed) deer the open season is November 5 to December 5 and for any deer (antlered or antlerless), the open season is January 1 to January 15, and (b) Texada Island, the open seasons for mule (black-tailed) deer bucks and antle"
+},
+{
+"cls": "Bucks",
+"method": "General",
+"open": "Jan 1",
+"close": "Jan 15",
+"partial": true,
+"item": "Part 2",
+"text": "(1) On that portion of M.U. 2-16 known as (a) Bowen Island, the open season for antlered mule (black-tailed) deer is September 1 to December 15, for antlerless mule (black-tailed) deer the open season is November 5 to December 5 and for any deer (antlered or antlerless), the open season is January 1 to January 15, and (b) Texada Island, the open seasons for mule (black-tailed) deer bucks and antle"
+},
+{
+"cls": "Bucks",
+"method": "General",
+"open": "Dec 16",
+"close": "Jan 15",
+"partial": true,
+"item": "Part 2",
+"text": "(1) On that portion of M.U. 2-16 known as (a) Bowen Island, the open season for antlered mule (black-tailed) deer is September 1 to December 15, for antlerless mule (black-tailed) deer the open season is November 5 to December 5 and for any deer (antlered or antlerless), the open season is January 1 to January 15, and (b) Texada Island, the open seasons for mule (black-tailed) deer bucks and antle"
+}
+],
+"region5_deer": false
+},
+{
+"unit": "2-16",
+"region": "2",
+"family": "Mule Deer (Black-tailed)",
+"species": "Mule Deer (Black-tailed)",
+"cls": "Antlerless",
+"method": "Bow Only",
+"kind": "method",
+"synopsis": "Antlerless Dec 16 – Jan 15 (part of unit) · Bow Only; Antlerless Jan 1 – Jan 15 (part of unit) · Bow Only; Antlerless Nov 5 – Dec 5 (part of unit) · Bow Only",
+"law": "Antlerless Dec 16 – Jan 15 (part of unit) · any legal weapon; Antlerless Jan 1 – Jan 15 (part of unit) · any legal weapon; Antlerless Nov 5 – Dec 5 (part of unit) · any legal weapon",
+"synopsis_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/hunting/regulations/hunting-trapping-synopsis-region-2-lower-mainland.pdf#page=3",
+"law_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/190_84_00_multi#Schedule2",
+"law_items": [
+"Part 2"
+],
+"synopsis_rows": [
+{
+"cls": "Antlerless",
+"method": "Bow Only",
+"open": "Nov 5",
+"close": "Dec 5",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "2-16"
+},
+{
+"cls": "Antlerless",
+"method": "Bow Only",
+"open": "Jan 1",
+"close": "Jan 15",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "2-16"
+},
+{
+"cls": "Antlerless",
+"method": "Bow Only",
+"open": "Dec 16",
+"close": "Jan 15",
+"partial": true,
+"bag": "",
+"page": 3,
+"units_text": "2-16"
+}
+],
+"law_rows": [
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Nov 5",
+"close": "Dec 5",
+"partial": true,
+"item": "Part 2",
+"text": "(1) On that portion of M.U. 2-16 known as (a) Bowen Island, the open season for antlered mule (black-tailed) deer is September 1 to December 15, for antlerless mule (black-tailed) deer the open season is November 5 to December 5 and for any deer (antlered or antlerless), the open season is January 1 to January 15, and (b) Texada Island, the open seasons for mule (black-tailed) deer bucks and antle"
+},
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Jan 1",
+"close": "Jan 15",
+"partial": true,
+"item": "Part 2",
+"text": "(1) On that portion of M.U. 2-16 known as (a) Bowen Island, the open season for antlered mule (black-tailed) deer is September 1 to December 15, for antlerless mule (black-tailed) deer the open season is November 5 to December 5 and for any deer (antlered or antlerless), the open season is January 1 to January 15, and (b) Texada Island, the open seasons for mule (black-tailed) deer bucks and antle"
+},
+{
+"cls": "Antlerless",
+"method": "General",
+"open": "Dec 16",
+"close": "Jan 15",
+"partial": true,
+"item": "Part 2",
+"text": "(1) On that portion of M.U. 2-16 known as (a) Bowen Island, the open season for antlered mule (black-tailed) deer is September 1 to December 15, for antlerless mule (black-tailed) deer the open season is November 5 to December 5 and for any deer (antlered or antlerless), the open season is January 1 to January 15, and (b) Texada Island, the open seasons for mule (black-tailed) deer bucks and antle"
+}
+],
+"region5_deer": false
+}
+]
+}

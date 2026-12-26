@@ -5,3 +5,10 @@ config.js
 
 netlify/generated/
 __pycache__/
+
+# Alberta species ETL: local env, raw downloads and generated tiles
+.venv-geo/
+data/raw/abmi/*.tif
+data/raw/abmi/*.tiff
+data/raw/alberta/*.geojson
+data/processed/alberta/tiles/

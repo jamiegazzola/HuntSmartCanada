@@ -24,42 +24,7 @@
   }
 
   function fallbackLayersHTML() {
-    var base = currentBase();
-    var terrain = current3D();
-    var visibility = currentOverlayVisibility();
-    var slider = 100 - visibility;
-    function choice(label, active, action, extra) {
-      return '<button type="button" class="hs-wc-choice ' + (extra || '') + (active ? ' active' : '') + '" onclick="' + action + '">' + label + '</button>';
-    }
-    return '<div class="hs-wc-panel-head">' +
-      '<div><div class="hs-wc-panel-title">Map layers</div><div class="hs-wc-panel-sub">Basemap, terrain and boundary visibility</div></div>' +
-      '<button type="button" class="hs-wc-close" onclick="hsFallbackCloseLayers()" aria-label="Close layers">×</button>' +
-      '</div>' +
-      '<div class="hs-wc-panel-body">' +
-        '<section class="hs-wc-section">' +
-          '<div class="hs-wc-label"><span>Basemap</span></div>' +
-          '<div class="hs-wc-seg three">' +
-            choice('Satellite', base === 'satellite', "hsFallbackSetBase('satellite')", 'satellite') +
-            choice('Topo', base === 'topo', "hsFallbackSetBase('topo')", '') +
-            choice('Dark', base === 'streets', "hsFallbackSetBase('streets')", '') +
-          '</div>' +
-        '</section>' +
-        '<section class="hs-wc-section">' +
-          '<div class="hs-wc-label"><span>Terrain</span></div>' +
-          '<div class="hs-wc-seg two">' +
-            choice('2D', !terrain, 'hsFallbackSet3D(false)', '') +
-            choice('3D', terrain, 'hsFallbackSet3D(true)', '') +
-          '</div>' +
-        '</section>' +
-        '<section class="hs-wc-section">' +
-          '<div class="hs-wc-label"><span>Boundary visibility</span><span class="hs-wc-live">' + visibility + '%</span></div>' +
-          '<div class="hs-wc-slider-row">' +
-            '<input type="range" min="0" max="100" step="1" value="' + slider + '" oninput="hsFallbackSetOverlayOpacity(this.value)">' +
-            '<span class="hs-wc-slider-value">' + visibility + '%</span>' +
-          '</div>' +
-          '<div class="hs-wc-note">Reduce boundary fill when you want satellite imagery and terrain to dominate.</div>' +
-        '</section>' +
-      '</div>';
+    return '<div class="hs-wc-panel-head"><div class="hs-wc-panel-title">Map style</div><button type="button" class="hs-wc-close" onclick="hsFallbackCloseLayers()" aria-label="Close map style">×</button></div><div class="hs-wc-panel-body">'+window.HSMapStylePicker.markup('leh')+'</div>';
   }
 
   function renderFallbackLayers() {

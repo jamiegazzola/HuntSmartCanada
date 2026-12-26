@@ -1,0 +1,1944 @@
+[
+ {
+  "lawKey": "ba2ec8c9bdf90371",
+  "subsection": "(1)",
+  "name": "Bishop River Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-14"
+  ],
+  "registry": [
+   505
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-14",
+    "areaKm2": 193.198
+   },
+   {
+    "wmu": "5-5",
+    "areaKm2": 2.402
+   },
+   {
+    "wmu": "5-4",
+    "areaKm2": 2.019
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-14",
+   "5-5",
+   "5-4"
+  ],
+  "citationMismatch": "Regulation cites M.U. 2-14; official park boundary lies in 2-14, 5-5, 5-4"
+ },
+ {
+  "lawKey": "4a253c80960bb06e",
+  "subsection": "(1)",
+  "name": "Callaghan Lake Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-6"
+  ],
+  "registry": [
+   544
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-11",
+    "areaKm2": 3.73
+   },
+   {
+    "wmu": "2-6",
+    "areaKm2": 23.184
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-11",
+   "2-6"
+  ],
+  "citationMismatch": "Regulation cites M.U. 2-6; official park boundary lies in 2-11, 2-6"
+ },
+ {
+  "lawKey": "2106b77163027028",
+  "subsection": "(1)",
+  "name": "Chilliwack Lake Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-3"
+  ],
+  "registry": [
+   571
+  ],
+  "layer": "park",
+  "nameNote": "Registry name: Sx̱ótsaqel / Chilliwack Lake Park",
+  "mapped": [
+   {
+    "wmu": "2-3",
+    "areaKm2": 91.792
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-3"
+  ]
+ },
+ {
+  "lawKey": "e929c7380d2bb537",
+  "subsection": "(1)",
+  "name": "Clendinning Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-6"
+  ],
+  "registry": [
+   588
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-13",
+    "areaKm2": 12.168
+   },
+   {
+    "wmu": "2-6",
+    "areaKm2": 291.302
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-13",
+   "2-6"
+  ],
+  "citationMismatch": "Regulation cites M.U. 2-6; official park boundary lies in 2-13, 2-6"
+ },
+ {
+  "lawKey": "038aa1aa7045463b",
+  "subsection": "(1)",
+  "name": "Coquihalla Summit Recreation Area",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-17"
+  ],
+  "registry": [
+   599
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-17",
+    "areaKm2": 57.255
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-17"
+  ]
+ },
+ {
+  "lawKey": "c958d4d3de484b02",
+  "subsection": "(1)",
+  "name": "Duck Lake Protected Area",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-12"
+  ],
+  "registry": [
+   636
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-12",
+    "areaKm2": 7.684
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-12"
+  ]
+ },
+ {
+  "lawKey": "5c453eea59997fd8",
+  "subsection": "(1)",
+  "name": "E.C. Manning Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-17"
+  ],
+  "registry": [
+   645
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-17",
+    "areaKm2": 46.386
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-17"
+  ]
+ },
+ {
+  "lawKey": "a11bde4d0bde86a6",
+  "subsection": "(1)",
+  "name": "Homathko Estuary Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-15"
+  ],
+  "registry": [
+   751
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-15",
+    "areaKm2": 4.195
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-15"
+  ]
+ },
+ {
+  "lawKey": "5d43288ffd0d9ef0",
+  "subsection": "(1)",
+  "name": "Indian Arm Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-8"
+  ],
+  "registry": [
+   759
+  ],
+  "layer": "park",
+  "nameNote": "Registry name: Say Nuth Khaw Yum Park [a.k.a. Indian Arm Park]",
+  "mapped": [
+   {
+    "wmu": "2-8",
+    "areaKm2": 66.858
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-8"
+  ]
+ },
+ {
+  "lawKey": "865a6b376653c6a2",
+  "subsection": "(1)",
+  "name": "Inland Lake Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-12"
+  ],
+  "registry": [
+   4843
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-12",
+    "areaKm2": 27.579
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-12"
+  ]
+ },
+ {
+  "lawKey": "6358f0e958de2ae7",
+  "subsection": "(1)",
+  "name": "Malaspina Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-12"
+  ],
+  "registry": [
+   4917
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-12",
+    "areaKm2": 5.756
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-12"
+  ]
+ },
+ {
+  "lawKey": "d572ff0972b4e548",
+  "subsection": "(1)",
+  "name": "Mount Elphinstone Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-5"
+  ],
+  "registry": [
+   889
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-5",
+    "areaKm2": 1.403
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-5"
+  ]
+ },
+ {
+  "lawKey": "531052846c14b416",
+  "subsection": "(1)",
+  "name": "Mount Richardson Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-5"
+  ],
+  "registry": [
+   907
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-5",
+    "areaKm2": 10.007
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-5"
+  ]
+ },
+ {
+  "lawKey": "6d16918483b8fcfe",
+  "subsection": "(1)",
+  "name": "Pinecone Burke Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-8"
+  ],
+  "registry": [
+   964
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-7",
+    "areaKm2": 25.929
+   },
+   {
+    "wmu": "2-8",
+    "areaKm2": 345.744
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-7",
+   "2-8"
+  ],
+  "citationMismatch": "Regulation cites M.U. 2-8; official park boundary lies in 2-7, 2-8"
+ },
+ {
+  "lawKey": "60b5534edd2f70b0",
+  "subsection": "(1)",
+  "name": "Simson Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-5"
+  ],
+  "registry": [
+   1085
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-16",
+    "areaKm2": 4.847
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-16"
+  ],
+  "citationMismatch": "Regulation cites M.U. 2-5; official park boundary lies in 2-16"
+ },
+ {
+  "lawKey": "c617370df0ae7159",
+  "subsection": "(1)",
+  "name": "Skagit Valley Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-2"
+  ],
+  "registry": [
+   1091
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-2",
+    "areaKm2": 279.217
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-2"
+  ]
+ },
+ {
+  "lawKey": "24cd6f97625ebeae",
+  "subsection": "(1)",
+  "name": "South Texada Island Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-16"
+  ],
+  "registry": [
+   1106
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-16",
+    "areaKm2": 10.951
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-16"
+  ]
+ },
+ {
+  "lawKey": "573d13bba2ae1e9c",
+  "subsection": "(1)",
+  "name": "Spipiyus Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-5"
+  ],
+  "registry": [
+   4812
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-5",
+    "areaKm2": 29.823
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-5"
+  ]
+ },
+ {
+  "lawKey": "f090444156393a50",
+  "subsection": "(1)",
+  "name": "Tantalus Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-6"
+  ],
+  "registry": [
+   1154
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-5",
+    "areaKm2": 4.313
+   },
+   {
+    "wmu": "2-6",
+    "areaKm2": 109.761
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-5",
+   "2-6"
+  ],
+  "citationMismatch": "Regulation cites M.U. 2-6; official park boundary lies in 2-5, 2-6"
+ },
+ {
+  "lawKey": "fcbf5260ac69afb9",
+  "subsection": "(1)",
+  "name": "Upper Lillooet River Park",
+  "dates": "Jun 16 – Sep 9",
+  "units": [
+   "2-11"
+  ],
+  "registry": [
+   1195
+  ],
+  "layer": "park",
+  "nameNote": "Regulation: Upper Lillooet River Park; registry: Upper Lillooet Park",
+  "mapped": [
+   {
+    "wmu": "2-11",
+    "areaKm2": 195.219
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-11"
+  ]
+ },
+ {
+  "lawKey": "20de9502350636ce",
+  "subsection": "(2)",
+  "name": "Cinnemousun Narrows Park",
+  "dates": "Apr 16 – Sep 19",
+  "units": [
+   "3-26",
+   "3-36"
+  ],
+  "registry": [
+   581
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "3-26",
+    "areaKm2": 3.958
+   },
+   {
+    "wmu": "3-36",
+    "areaKm2": 1.876
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "3-26",
+   "3-36"
+  ]
+ },
+ {
+  "lawKey": "a0cab51e2b336681",
+  "subsection": "(2)",
+  "name": "Shuswap Lake Marine Park",
+  "dates": "Apr 16 – Sep 19",
+  "units": [
+   "3-26",
+   "3-36"
+  ],
+  "registry": [
+   1062,
+   1067,
+   1068,
+   1069,
+   1070,
+   1075,
+   1076,
+   1073,
+   1056,
+   1061,
+   1059,
+   1055,
+   1064,
+   1078,
+   1060,
+   1066,
+   1077,
+   1065,
+   1074,
+   5113,
+   4905,
+   5110,
+   5452
+  ],
+  "layer": "park",
+  "nameNote": "Multi-site marine park: every registry site named Shuswap Lake Marine Park is included",
+  "mapped": [
+   {
+    "wmu": "3-26",
+    "areaKm2": 2.808
+   },
+   {
+    "wmu": "3-36",
+    "areaKm2": 6.441
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "3-26",
+   "3-36"
+  ]
+ },
+ {
+  "lawKey": "361f6dc7279a1b8d",
+  "subsection": "(3)",
+  "name": "Cathedral Protected Area",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-3"
+  ],
+  "registry": [
+   4932
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-3",
+    "areaKm2": 3.466
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-3"
+  ]
+ },
+ {
+  "lawKey": "8201a4ad88503382",
+  "subsection": "(3)",
+  "name": "Darke Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-8"
+  ],
+  "registry": [
+   615
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-8",
+    "areaKm2": 15.041
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-8"
+  ]
+ },
+ {
+  "lawKey": "4090ce60e8df9035",
+  "subsection": "(3)",
+  "name": "Eneas Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-8"
+  ],
+  "registry": [
+   660
+  ],
+  "layer": "park",
+  "nameNote": "Regulation: Eneas Lake Park; registry: Eneas Lakes Park",
+  "mapped": [
+   {
+    "wmu": "8-8",
+    "areaKm2": 10.357
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-8"
+  ]
+ },
+ {
+  "lawKey": "2d8f4f3301a15a20",
+  "subsection": "(3)",
+  "name": "Fintry Protected Area",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-11"
+  ],
+  "registry": [
+   4937
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-11",
+    "areaKm2": 30.854
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-11"
+  ]
+ },
+ {
+  "lawKey": "4e8f07642b625b1e",
+  "subsection": "(3)",
+  "name": "Gladstone Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-15"
+  ],
+  "registry": [
+   699
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-15",
+    "areaKm2": 364.553
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-15"
+  ]
+ },
+ {
+  "lawKey": "8eb94b92911d216a",
+  "subsection": "(3)",
+  "name": "Granby Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-15"
+  ],
+  "registry": [
+   710
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-14",
+    "areaKm2": 13.617
+   },
+   {
+    "wmu": "8-14",
+    "areaKm2": 27.534
+   },
+   {
+    "wmu": "8-15",
+    "areaKm2": 371.747
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-14",
+   "8-14",
+   "8-15"
+  ],
+  "citationMismatch": "Regulation cites M.U. 8-15; official park boundary lies in 4-14, 8-14, 8-15"
+ },
+ {
+  "lawKey": "e77549cb027471c6",
+  "subsection": "(3)",
+  "name": "Graystokes Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-23",
+   "8-10",
+   "8-12",
+   "8-13",
+   "8-14"
+  ],
+  "registry": [
+   5118
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-10",
+    "areaKm2": 59.439
+   },
+   {
+    "wmu": "8-23",
+    "areaKm2": 22.431
+   },
+   {
+    "wmu": "8-13",
+    "areaKm2": 2.316
+   },
+   {
+    "wmu": "8-14",
+    "areaKm2": 14.888
+   },
+   {
+    "wmu": "8-12",
+    "areaKm2": 19.466
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-10",
+   "8-23",
+   "8-13",
+   "8-14",
+   "8-12"
+  ]
+ },
+ {
+  "lawKey": "80682c50fdcdb1db",
+  "subsection": "(3)",
+  "name": "Keremeos Columns Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-2"
+  ],
+  "registry": [
+   788
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-2",
+    "areaKm2": 0.202
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-2"
+  ]
+ },
+ {
+  "lawKey": "3650dce0d32144fd",
+  "subsection": "(3)",
+  "name": "Nickel Plate Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-7"
+  ],
+  "registry": [
+   922
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-7",
+    "areaKm2": 1.166
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-7"
+  ]
+ },
+ {
+  "lawKey": "4dffdced3ba4405d",
+  "subsection": "(3)",
+  "name": "Okanagan Mountain Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-9"
+  ],
+  "registry": [
+   944
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-9",
+    "areaKm2": 113.24
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-9"
+  ]
+ },
+ {
+  "lawKey": "fe65d3b1db068c0b",
+  "subsection": "(3)",
+  "name": "Silver Star Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "8-22",
+   "8-25",
+   "8-26"
+  ],
+  "registry": [
+   1084
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-26",
+    "areaKm2": 29.389
+   },
+   {
+    "wmu": "8-22",
+    "areaKm2": 15.515
+   },
+   {
+    "wmu": "8-25",
+    "areaKm2": 11.301
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-26",
+   "8-22",
+   "8-25"
+  ]
+ },
+ {
+  "lawKey": "077ef9d256d709a5",
+  "subsection": "(4)",
+  "name": "Big Creek Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-3",
+   "5-4"
+  ],
+  "registry": [
+   501
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-4",
+    "areaKm2": 563.776
+   },
+   {
+    "wmu": "5-3",
+    "areaKm2": 116.197
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-4",
+   "5-3"
+  ]
+ },
+ {
+  "lawKey": "dc740a5508203967",
+  "subsection": "(4)",
+  "name": "Calvert Island Conservancy",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-8"
+  ],
+  "registry": [
+   5164
+  ],
+  "layer": "cons",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-8",
+    "areaKm2": 185.681
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-8"
+  ]
+ },
+ {
+  "lawKey": "82f4516e90a79db3",
+  "subsection": "(4)",
+  "name": "Cariboo Mountains Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-15"
+  ],
+  "registry": [
+   551
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-15",
+    "areaKm2": 1129.016
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-15"
+  ]
+ },
+ {
+  "lawKey": "89d0b5b874c023a1",
+  "subsection": "(4)",
+  "name": "Cariboo River Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-15"
+  ],
+  "registry": [
+   553
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-15",
+    "areaKm2": 31.457
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-15"
+  ]
+ },
+ {
+  "lawKey": "7652125f87a44c05",
+  "subsection": "(4)",
+  "name": "Churn Creek Protected Area",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-3"
+  ],
+  "registry": [
+   579
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-3",
+    "areaKm2": 370.352
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-3"
+  ]
+ },
+ {
+  "lawKey": "484963c72a134206",
+  "subsection": "(4)",
+  "name": "Elk Valley Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-23"
+  ],
+  "registry": [
+   654
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-23",
+    "areaKm2": 0.782
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-23"
+  ]
+ },
+ {
+  "lawKey": "d88e76c68fb48c1b",
+  "subsection": "(4)",
+  "name": "Fiordland Conservancy",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-9"
+  ],
+  "registry": [
+   5166
+  ],
+  "layer": "cons",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-9",
+    "areaKm2": 836.202
+   },
+   {
+    "wmu": "6-3",
+    "areaKm2": 9.144
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-9",
+   "6-3"
+  ],
+  "citationMismatch": "Regulation cites M.U. 5-9; official park boundary lies in 5-9, 6-3"
+ },
+ {
+  "lawKey": "2fd4ddb1967380d1",
+  "subsection": "(4)",
+  "name": "Flat Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-2"
+  ],
+  "registry": [
+   678
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-2",
+    "areaKm2": 42.75
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-2"
+  ]
+ },
+ {
+  "lawKey": "a94cf973e9f8ca32",
+  "subsection": "(4)",
+  "name": "Gladstone Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-14"
+  ],
+  "registry": [
+   699
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-14",
+    "areaKm2": 30.749
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-14"
+  ]
+ },
+ {
+  "lawKey": "a06d30fa865229e6",
+  "subsection": "(4)",
+  "name": "Goat Range Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-17",
+   "4-30"
+  ],
+  "registry": [
+   701
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-17",
+    "areaKm2": 231.939
+   },
+   {
+    "wmu": "4-29",
+    "areaKm2": 11.234
+   },
+   {
+    "wmu": "4-30",
+    "areaKm2": 545.899
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-17",
+   "4-29",
+   "4-30"
+  ],
+  "citationMismatch": "Regulation cites M.U. 4-17, 4-30; official park boundary lies in 4-17, 4-29, 4-30"
+ },
+ {
+  "lawKey": "f9ecb7c1001e3533",
+  "subsection": "(4)",
+  "name": "Hakai Conservation Study Area",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-8"
+  ],
+  "registry": [
+   729
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-8",
+    "areaKm2": 5.452
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-8"
+  ]
+ },
+ {
+  "lawKey": "48c0af5a079b1b52",
+  "subsection": "(4)",
+  "name": "Hamber Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-40"
+  ],
+  "registry": [
+   732
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-40",
+    "areaKm2": 248.401
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-40"
+  ]
+ },
+ {
+  "lawKey": "4503dc285591e8d8",
+  "subsection": "(4)",
+  "name": "Homathko River-Tatlayoko Protected Area",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-5",
+   "2-15"
+  ],
+  "registry": [
+   752
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "2-15",
+    "areaKm2": 14.566
+   },
+   {
+    "wmu": "5-5",
+    "areaKm2": 338.716
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "2-15",
+   "5-5"
+  ]
+ },
+ {
+  "lawKey": "02fa10c04badb6be",
+  "subsection": "(4)",
+  "name": "Itcha Ilgachuz Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-12"
+  ],
+  "registry": [
+   766
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-12",
+    "areaKm2": 1084.893
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-12"
+  ]
+ },
+ {
+  "lawKey": "51ec0df43e67885a",
+  "subsection": "(4)",
+  "name": "Junction Sheep Range Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-14"
+  ],
+  "registry": [
+   778
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-2",
+    "areaKm2": 0.854
+   },
+   {
+    "wmu": "5-14",
+    "areaKm2": 46.069
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-2",
+   "5-14"
+  ],
+  "citationMismatch": "Regulation cites M.U. 5-14; official park boundary lies in 5-2, 5-14"
+ },
+ {
+  "lawKey": "ffd3e3464edee258",
+  "subsection": "(4)",
+  "name": "Kluskoil Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-13"
+  ],
+  "registry": [
+   811
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-13",
+    "areaKm2": 156.973
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-13"
+  ]
+ },
+ {
+  "lawKey": "bf72284a599af37e",
+  "subsection": "(4)",
+  "name": "Koeye Conservancy",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-8"
+  ],
+  "registry": [
+   5173
+  ],
+  "layer": "cons",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-8",
+    "areaKm2": 187.441
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-8"
+  ]
+ },
+ {
+  "lawKey": "dd999edcc3c08a95",
+  "subsection": "(4)",
+  "name": "Lockhart Creek Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-6"
+  ],
+  "registry": [
+   838
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-6",
+    "areaKm2": 37.186
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-6"
+  ]
+ },
+ {
+  "lawKey": "f361f4408c0c955c",
+  "subsection": "(4)",
+  "name": "Marl Creek Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-36"
+  ],
+  "registry": [
+   857
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-36",
+    "areaKm2": 0.937
+   },
+   {
+    "wmu": "4-34",
+    "areaKm2": 0.774
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-36",
+   "4-34"
+  ],
+  "citationMismatch": "Regulation cites M.U. 4-36; official park boundary lies in 4-36, 4-34"
+ },
+ {
+  "lawKey": "5f6fc054bcabc3ea",
+  "subsection": "(4)",
+  "name": "McDonald Creek Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-15",
+   "4-32"
+  ],
+  "registry": [
+   862
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-15",
+    "areaKm2": 2.338
+   },
+   {
+    "wmu": "4-32",
+    "areaKm2": 2.341
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-15",
+   "4-32"
+  ]
+ },
+ {
+  "lawKey": "b54f79aff2e9994c",
+  "subsection": "(4)",
+  "name": "Moose Valley Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-2"
+  ],
+  "registry": [
+   881
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-2",
+    "areaKm2": 25.001
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-2"
+  ]
+ },
+ {
+  "lawKey": "929f6d6900f8e403",
+  "subsection": "(4)",
+  "name": "Nazko Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-13"
+  ],
+  "registry": [
+   919
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-13",
+    "areaKm2": 120.522
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-13"
+  ]
+ },
+ {
+  "lawKey": "dff8a9d0a75bd837",
+  "subsection": "(4)",
+  "name": "Nunsti Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-4"
+  ],
+  "registry": [
+   939
+  ],
+  "layer": "park",
+  "nameNote": "Regulation spells Nunsti; registry spells Nuntsi",
+  "mapped": [
+   {
+    "wmu": "5-4",
+    "areaKm2": 205.851
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-4"
+  ]
+ },
+ {
+  "lawKey": "8d1f85733bb2460e",
+  "subsection": "(4)",
+  "name": "Pilot Bay Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-6"
+  ],
+  "registry": [
+   963
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-6",
+    "areaKm2": 3.37
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-6"
+  ]
+ },
+ {
+  "lawKey": "32fac828c909ba24",
+  "subsection": "(4)",
+  "name": "Premier Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-21"
+  ],
+  "registry": [
+   973
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-21",
+    "areaKm2": 8.365
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-21"
+  ]
+ },
+ {
+  "lawKey": "949df841b9b2e8b7",
+  "subsection": "(4)",
+  "name": "Schoolhouse Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-2"
+  ],
+  "registry": [
+   1035
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-2",
+    "areaKm2": 50.512
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-2"
+  ]
+ },
+ {
+  "lawKey": "2f57910a7c5011df",
+  "subsection": "(4)",
+  "name": "Syringa Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-15"
+  ],
+  "registry": [
+   1146
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-15",
+    "areaKm2": 45.343
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-15"
+  ]
+ },
+ {
+  "lawKey": "6fc7f317bcc6bd70",
+  "subsection": "(4)",
+  "name": "T́sa-latĺ/Smokehouse Conservancy",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-7"
+  ],
+  "registry": [
+   5184
+  ],
+  "layer": "cons",
+  "nameNote": "Registry name: Tsa-Latĺ / Smokehouse Conservancy",
+  "mapped": [
+   {
+    "wmu": "1-14",
+    "areaKm2": 4.234
+   },
+   {
+    "wmu": "5-7",
+    "areaKm2": 375.762
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "1-14",
+   "5-7"
+  ],
+  "citationMismatch": "Regulation cites M.U. 5-7; official park boundary lies in 1-14, 5-7"
+ },
+ {
+  "lawKey": "06445d88e657df12",
+  "subsection": "(4)",
+  "name": "Ts`ilɁos Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-4",
+   "5-5"
+  ],
+  "registry": [
+   1182
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-5",
+    "areaKm2": 858.705
+   },
+   {
+    "wmu": "5-4",
+    "areaKm2": 1488.464
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-5",
+   "5-4"
+  ]
+ },
+ {
+  "lawKey": "303255ea31df070c",
+  "subsection": "(4)",
+  "name": "Tweedsmuir Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-10",
+   "5-11"
+  ],
+  "registry": [
+   1188
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-10",
+    "areaKm2": 3412.174
+   },
+   {
+    "wmu": "5-11",
+    "areaKm2": 1986.709
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-10",
+   "5-11"
+  ]
+ },
+ {
+  "lawKey": "23a710e28966381e",
+  "subsection": "(4)",
+  "name": "Valhalla Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-16"
+  ],
+  "registry": [
+   1199
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-15",
+    "areaKm2": 7.98
+   },
+   {
+    "wmu": "4-16",
+    "areaKm2": 493.799
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-15",
+   "4-16"
+  ],
+  "citationMismatch": "Regulation cites M.U. 4-16; official park boundary lies in 4-15, 4-16"
+ },
+ {
+  "lawKey": "7c621b9522dfda71",
+  "subsection": "(4)",
+  "name": "West Arm Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-7"
+  ],
+  "registry": [
+   1214
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-7",
+    "areaKm2": 262.759
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-7"
+  ]
+ },
+ {
+  "lawKey": "de378fd0cf6b5b47",
+  "subsection": "(4)",
+  "name": "White Pelican Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "5-13"
+  ],
+  "registry": [
+   1223
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "5-13",
+    "areaKm2": 37.627
+   },
+   {
+    "wmu": "5-14",
+    "areaKm2": 2.603
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "5-13",
+   "5-14"
+  ],
+  "citationMismatch": "Regulation cites M.U. 5-13; official park boundary lies in 5-13, 5-14"
+ },
+ {
+  "lawKey": "c3d5ef25e80f3ce9",
+  "subsection": "(4)",
+  "name": "Whiteswan Lake Park",
+  "dates": "Jul 1 – Aug 31",
+  "units": [
+   "4-24"
+  ],
+  "registry": [
+   1226
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-24",
+    "areaKm2": 21.068
+   },
+   {
+    "wmu": "4-21",
+    "areaKm2": 1.454
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-24",
+   "4-21"
+  ],
+  "citationMismatch": "Regulation cites M.U. 4-24; official park boundary lies in 4-24, 4-21"
+ },
+ {
+  "lawKey": "86a463fea95b76f8",
+  "subsection": "(6)",
+  "name": "Naikoon Park",
+  "dates": "April 1 – September 14",
+  "units": [
+   "6-13"
+  ],
+  "registry": [
+   913
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "6-13",
+    "areaKm2": 693.197
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "6-13"
+  ]
+ },
+ {
+  "lawKey": "d3f239602458679f",
+  "subsection": "(6)",
+  "name": "Wells Gray Park",
+  "dates": "June 1 – September 19",
+  "units": [
+   "3-40",
+   "3-46"
+  ],
+  "registry": [
+   1212
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "3-46",
+    "areaKm2": 3079.53
+   },
+   {
+    "wmu": "3-45",
+    "areaKm2": 2275.435
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "3-46",
+   "3-45"
+  ],
+  "citationMismatch": "Regulation cites M.U. 3-40, 3-46; official park boundary lies in 3-46, 3-45"
+ },
+ {
+  "lawKey": "038a4cfac8b3e3b7",
+  "subsection": "(6)",
+  "name": "Cathedral Park",
+  "dates": "April 16 – August 24",
+  "units": [
+   "8-3"
+  ],
+  "registry": [
+   559
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "8-3",
+    "areaKm2": 330.14
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "8-3"
+  ]
+ },
+ {
+  "lawKey": "517ceab0384c4750",
+  "subsection": "(6)",
+  "name": "Kokanee Glacier Park",
+  "dates": "December 1 – October 31",
+  "units": [
+   "4-17",
+   "4-18"
+  ],
+  "registry": [
+   813
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "4-17",
+    "areaKm2": 66.961
+   },
+   {
+    "wmu": "4-18",
+    "areaKm2": 252.476
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "4-17",
+   "4-18"
+  ]
+ },
+ {
+  "lawKey": "55ad7ca9647395ee",
+  "subsection": "(6)",
+  "name": "Tā Ch'Ilā Park",
+  "dates": "April 1 – September 30",
+  "units": [
+   "6-23"
+  ],
+  "registry": [
+   521
+  ],
+  "layer": "park",
+  "nameNote": "",
+  "mapped": [
+   {
+    "wmu": "6-23",
+    "areaKm2": 47.329
+   }
+  ],
+  "issues": [],
+  "actualUnits": [
+   "6-23"
+  ]
+ }
+]

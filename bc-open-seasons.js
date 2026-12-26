@@ -1,3 +1,61 @@
+/* Shared compact map-style picker. Opacity is expressed as overlay visibility. */
+(function(){
+ 'use strict';
+ if(window.HSMapStylePicker)return;
+ const styles=document.createElement('style');
+ styles.id='hsMapStylePickerStyles';
+ styles.textContent=`
+/* Compact segmented map-style controls, shared across desktop and mobile. */
+.hs-map-style-picker{display:grid;gap:13px;color:#e7efe8;font-family:inherit}
+.hs-map-style-picker .hs-map-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border:1px solid #354339;border-radius:8px;background:#101813}
+.hs-map-style-picker button.hs-map-style-choice{display:flex!important;align-items:center;justify-content:center;min-width:0;min-height:34px;margin:0!important;padding:8px 5px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#b9c6bb!important;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;box-shadow:none!important;white-space:nowrap}
+.hs-map-style-picker button.hs-map-style-choice[aria-pressed=true]{background:#34553e!important;color:#e5f5ea!important;box-shadow:0 1px 3px #0003!important}
+.hs-map-style-picker button.hs-map-style-choice:hover:not([aria-pressed=true]){background:#243128!important;color:#e0eae2!important}
+.hs-map-style-picker button.hs-map-style-choice:focus-visible{outline:2px solid #9ccba9;outline-offset:1px}
+.hs-map-style-picker .hs-map-style-opacity{display:grid;gap:4px}
+.hs-map-style-picker .hs-map-style-opacity-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:#d4dfd6}
+.hs-map-style-picker output{color:#b1dfbd;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.hs-map-style-picker input[type=range]{display:block;width:100%!important;margin:0!important;height:24px;accent-color:#89c59a;cursor:pointer}
+#bcOpenSeasonsPage #osUnifiedSettingsPanel[role="dialog"]{width:min(320px,calc(100vw - 28px))!important;border-radius:12px!important;background:#171e19!important;padding:0 13px 13px!important}
+#bcOpenSeasonsPage #osUnifiedSettingsPanel .hs-gos-settings-head{min-height:44px;margin:0 -13px 11px;padding:0 13px;background:#171e19!important}
+#bcOpenSeasonsPage #osUnifiedSettingsPanel .hs-gos-settings-head strong{font-size:14px}
+#mapPage.hs-premium-map #hsWorldSettingsPanel.hs-wc-settings-panel{width:min(320px,calc(100vw - 28px))!important;background:#171e19!important;border-radius:12px!important}
+#mapPage #hsWorldSettingsPanel .hs-wc-panel-head{padding:7px 13px;min-height:44px}
+#mapPage #hsWorldSettingsPanel .hs-wc-panel-body{padding:11px 13px 13px}
+:is(#gosModal,#hsModal) .hs-map-style-picker{padding:4px 0 8px}
+@media(max-width:768px){.hs-map-style-picker button.hs-map-style-choice{min-height:44px!important}.hs-map-style-picker input[type=range]{height:36px}}
+`;
+ document.head.appendChild(styles);
+ function style(mode){return mode==='gos'?osMapStyle:_fullMapStyle}
+ function opacity(mode){return Math.round((mode==='gos'?osOverlayVisibility:_fullMapWMUOpacity)*100)}
+ function markup(mode){
+  const selected=style(mode), pct=opacity(mode);
+  return '<div class="hs-map-style-picker" data-hs-style-mode="'+mode+'"><div class="hs-map-style-grid" role="group" aria-label="Map type">'+[['streets','Streets'],['satellite','Satellite'],['topo','Topo']].map(([key,label])=>'<button type="button" class="hs-map-style-choice" data-hs-map-type="'+key+'" aria-pressed="'+String(selected===key)+'"><span>'+label+'</span></button>').join('')+'</div><div class="hs-map-style-opacity"><div class="hs-map-style-opacity-head"><span>Overlay opacity</span><output>'+pct+'%</output></div><input type="range" min="0" max="100" step="1" value="'+pct+'" aria-label="Overlay opacity"></div></div>';
+ }
+ function sync(mode){
+  for(const p of document.querySelectorAll('.hs-map-style-picker[data-hs-style-mode="'+mode+'"]')){
+   const selected=style(mode), pct=opacity(mode);
+   p.querySelectorAll('[data-hs-map-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hsMapType===selected)));
+   p.querySelector('input').value=String(pct);p.querySelector('output').textContent=pct+'%';
+  }
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.hs-map-style-picker [data-hs-map-type]');if(!b)return;
+  const mode=b.closest('.hs-map-style-picker').dataset.hsStyleMode,key=b.dataset.hsMapType;
+  if(key!==style(mode)){
+   if(mode==='gos')osSetTile(key);else if(typeof fullMapSetTile==='function')fullMapSetTile(key);
+  }
+  sync(mode);
+ },true);
+ document.addEventListener('input',e=>{
+  const p=e.target.closest('.hs-map-style-picker');if(!p||e.target.type!=='range')return;
+  const mode=p.dataset.hsStyleMode,n=Math.max(0,Math.min(100,Number(e.target.value)));
+  if(mode==='gos')osSetOverlayOpacity(n/100);else fullMapSetLEHOpacity(1-n/100);
+  sync(mode);
+ });
+ window.HSMapStylePicker={markup,sync};
+})();
+
 // SYNOPSIS AUDIT V2.1: Corrected Region 7A/7B WMU routing, restored Thinhorn rows, fixed V8.6 date guard, and rebuilt alphabetical Big Game / Small Game / Birds selector.
 // ══════════════════════════════════════════════════════════════
 // BC GENERAL OPEN SEASONS MAP — HuntSmart Canada
@@ -645,6 +703,7 @@ function osUpdateMapStatus() {
   else el.innerHTML = `<b>${osEscape(osRegionName(osSelectedRegion))}</b><span>Choose an opportunity from the right panel to highlight matching WMUs.</span>`;
 }
 function osFitBC() {
+  if(window.HSMapModeCamera?.get('gos'))return;
   if (!osMapInstance) return;
   osMapInstance.fitBounds([[-139.3,48.1],[-113.8,60.2]], { padding: 24, duration: 0, bearing:0, pitch:0 });
 }
@@ -665,6 +724,7 @@ function osFeatureBBox(f) {
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 function osZoomToRows(rows) {
+  if(window.HSMapModeCamera?.get('gos'))return;
   if (!osMapInstance) return;
   const wmus = new Set(osWMUsForRows(rows || osPanelRows()));
   const wmuGeo = (typeof BC_WMU_GEOJSON !== 'undefined' && BC_WMU_GEOJSON) || (typeof bcWmuGeoJSON !== 'undefined' && bcWmuGeoJSON);
@@ -1517,10 +1577,12 @@ function osUpdateMapStatus() {
 }
 
 function osFitBC(animated=false) {
+  if(window.HSMapModeCamera?.get('gos'))return;
   if (!osMapInstance) return;
   osMapInstance.fitBounds([[-139.3,48.1],[-113.8,60.2]], { padding: 24, duration: animated ? 600 : 0, bearing:0, pitch: osTerrain3D ? osMapInstance.getPitch() : 0 });
 }
 function osFitRegions(regionKeys) {
+  if(window.HSMapModeCamera?.get('gos'))return;
   if (!osMapInstance) return;
   const regGeo = (typeof BC_REGION_GEOJSON !== 'undefined') ? BC_REGION_GEOJSON : null;
   const keys = (regionKeys || osSelectedRegionKeys()).map(String);
@@ -1534,6 +1596,7 @@ function osFitRegions(regionKeys) {
 function osFitRegion(regionKey) { osFitRegions([regionKey]); }
 function osFitSelectionOrBC() { osHasSelectedRegions() ? osFitRegions() : osFitBC(true); }
 function osZoomToRows(rows) {
+  if(window.HSMapModeCamera?.get('gos'))return;
   if (!osMapInstance) return;
   const wmus = new Set(osWMUsForRows(rows || osPanelRows()));
   const wmuGeo = (typeof BC_WMU_GEOJSON !== 'undefined' && BC_WMU_GEOJSON) || (typeof bcWmuGeoJSON !== 'undefined' && bcWmuGeoJSON);
@@ -2334,7 +2397,7 @@ function osInitMap() {
   const map = new mapboxgl.Map({
     container: 'osMap',
     style: OS_MAP_STYLES[osMapStyle] || OS_MAP_STYLES.streets,
-    bounds: [[-140.2,47.6],[-112.8,60.6]],
+    ...(window.HSMapModeCamera?.get('gos') || {bounds:[[-140.2,47.6],[-112.8,60.6]]}),
     fitBoundsOptions: {padding:window.innerWidth<=600 ? {top:116,bottom:74,left:12,right:12} : {top:120,bottom:70,left:55,right:55},duration:0},
     minZoom: 3,
     maxZoom: 20,
@@ -2342,8 +2405,10 @@ function osInitMap() {
     attributionControl: true
   });
   map.addControl(new mapboxgl.ScaleControl(), 'bottom-left');
+  installHuntMapCoordinateCopy(map);
   osMapInstance = map;
   osMapInitialized = true;
+  window.HSMapModeCamera?.apply('gos',map);
   watchHuntMapStartup(map, 'osMapLoading', OS_WMU_FILL, () => osMapInstance === map, () => {
     map.remove();
     osMapInstance = null;
@@ -2884,6 +2949,7 @@ function osBindMapEvents() {
 }
 
 function osFitBC(animated=false) {
+  if(window.HSMapModeCamera?.get('gos'))return;
   if (!osMapInstance) return;
   osMapInstance.fitBounds([[-140.2,47.6],[-112.8,60.6]], {
     padding:window.innerWidth<=600 ? {top:116,bottom:74,left:12,right:12} : { top:120, bottom:70, left:55, right:55 },
@@ -2987,7 +3053,7 @@ function osBindMapEvents() {
   map._osEventsBoundV54 = true;
 
   map.on('mousemove', e => {
-    const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+    const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
     if (wmuMode) {
       const wf = typeof osTopWMUFeatureAtPoint === 'function' ? osTopWMUFeatureAtPoint(e.point) : null;
       if (wf) {
@@ -3039,7 +3105,7 @@ function osBindMapEvents() {
   });
 
   map.on('click', e => {
-    const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+    const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
     if (wmuMode) {
       const wf = typeof osTopWMUFeatureAtPoint === 'function' ? osTopWMUFeatureAtPoint(e.point) : null;
       if (wf) {
@@ -3180,7 +3246,7 @@ function osBindMapEvents() {
   if (!map || map._osEventsBoundV55) return;
   map._osEventsBoundV55 = true;
   map.on('mousemove', e => {
-    const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+    const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
     if (wmuMode) {
       const wf = typeof osTopWMUFeatureAtPoint === 'function' ? osTopWMUFeatureAtPoint(e.point) : null;
       if (wf) {
@@ -3227,7 +3293,7 @@ function osBindMapEvents() {
     if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
   });
   map.on('click', e => {
-    const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+    const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
     if (wmuMode) {
       const wf = typeof osTopWMUFeatureAtPoint === 'function' ? osTopWMUFeatureAtPoint(e.point) : null;
       if (wf) {
@@ -4463,7 +4529,7 @@ Object.assign(window, {
     if (!map || map._osEventsBoundV62) return;
     map._osEventsBoundV62 = true;
     map.on('mousemove', e => {
-      const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+      const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
       if (wmuMode) {
         const wf = v62WMUFeatureNearPoint(e.point);
         if (wf) {
@@ -4502,7 +4568,8 @@ Object.assign(window, {
       if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
     });
     map.on('click', e => {
-      const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+      if(window.HSMultiWMU?.pick('gos',map,e))return;
+      const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
       if (wmuMode) {
         const wf = v62WMUFeatureNearPoint(e.point);
         if (wf) {
@@ -4859,13 +4926,13 @@ Object.assign(window, {
         if (osHoveredRegion !== null) { try { map.setFeatureState({source:OS_REGION_SRC,id:osHoveredRegion},{hovered:false}); } catch(err) {} osHoveredRegion=null; }
         return;
       }
-      const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+      const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
       if (wmuMode) {
         const wf = wmuFeatureNearPoint(e.point);
         if (wf) {
           const p = wf.properties || {};
           const id = osNormalizeWMU(p.wmu_id || p.MU || p.WMUNIT_NUM || p.mu || '');
-          if (id && (!osSelectedRegionContainsWMU || osSelectedRegionContainsWMU(id))) {
+          if (id && (window.HSMultiWMU?.active('gos') || !osSelectedRegionContainsWMU || osSelectedRegionContainsWMU(id))) {
             if (osHoveredWMU !== null && osHoveredWMU !== wf.id) { try { map.setFeatureState({ source: OS_WMU_SRC, id: osHoveredWMU }, { hovered:false }); } catch(err) {} }
             osHoveredWMU = wf.id;
             try { map.setFeatureState({ source: OS_WMU_SRC, id:wf.id }, { hovered:true }); } catch(err) {}
@@ -4898,7 +4965,8 @@ Object.assign(window, {
       if (typeof osHideHoverLabel === 'function') osHideHoverLabel();
     });
     map.on('click', e => {
-      const wmuMode = typeof osWMUInteractionActive === 'function' && osWMUInteractionActive();
+      if(window.HSMultiWMU?.pick('gos',map,e))return;
+      const wmuMode = window.HSMultiWMU?.active('gos') || (typeof osWMUInteractionActive === 'function' && osWMUInteractionActive());
       const wf = wmuMode ? wmuFeatureNearPoint(e.point) : null;
       const p = wf?.properties || {};
       const id = osNormalizeWMU(p.wmu_id || p.MU || p.WMUNIT_NUM || p.mu || '');
@@ -5636,7 +5704,7 @@ Object.assign(window, {
         });
       }
       return true;
-    } catch(e) { console.warn('[GOS LEH v6.9 layers]', e); return false; }
+    } catch(e) { if (!/Style is not done loading/.test(e && e.message)) console.warn('[GOS LEH v6.9 layers]', e); return false; }
   }
   function matchingFeatures(all){
     const selectedSpecies = sp();
@@ -5988,7 +6056,7 @@ Object.assign(window, {
         });
       }
       return true;
-    } catch(e) { console.warn('[GOS LEH V7 layers]', e); return false; }
+    } catch(e) { if (!/Style is not done loading/.test(e && e.message)) console.warn('[GOS LEH V7 layers]', e); return false; }
   }
   function setVisible(on){
     const m = map(); if (!m) return;
@@ -6284,7 +6352,8 @@ Object.assign(window, {
       moveLEHToTop();
       if (!map._hsV71LehStyleBound) {
         map._hsV71LehStyleBound = true;
-        map.on('styledata', () => { setTimeout(() => { if (window.osLEHZonesManualVisible) refresh(); else clear(); }, 180); });
+        let selfStyleUntil = 0; // see note on the V7.2 handler: ignore our own style changes
+        map.on('styledata', () => { if (Date.now() < selfStyleUntil) return; setTimeout(() => { selfStyleUntil = Date.now() + 600; if (window.osLEHZonesManualVisible) refresh(); else clear(); }, 180); });
         map.on('idle', () => { if (window.osLEHZonesManualVisible) moveLEHToTop(); });
       }
       if (!map._hsV71LehHoverBound) {
@@ -6307,7 +6376,7 @@ Object.assign(window, {
         });
       }
       return true;
-    } catch(err) { console.warn('[GOS LEH V7.1 layers]', err); return false; }
+    } catch(err) { if (!/Style is not done loading/.test(err && err.message)) console.warn('[GOS LEH V7.1 layers]', err); return false; }
   }
   function setVisible(on){
     const map = m(); if (!map) return;
@@ -6605,11 +6674,13 @@ Object.assign(window, {
           hoverPopup.setLngLat(e.lngLat).setHTML(`<div class="os-leh-hover"><b>${esc(p.label || p.id || 'LEH zone')}</b><span>${esc(p.species || '')}</span></div>`).addTo(mp);
         });
         mp.on('mouseleave', FILL, () => { mp.getCanvas().style.cursor=''; try { mp.setFilter(HOVER_FILL, ['==',['get','id'],'__none__']); mp.setFilter(HOVER_LINE, ['==',['get','id'],'__none__']); } catch(err) {} if (hoverPopup) hoverPopup.remove(); });
-        mp.on('styledata', () => setTimeout(() => { if (window.osLEHZonesManualVisible) refresh(); else clear(); }, 220));
+        // Ignore styledata caused by our own clear/refresh (moveLayer/setData), which otherwise loops ~5x/s and keeps the map redrawing.
+        let selfStyleUntil = 0;
+        mp.on('styledata', () => { if (Date.now() < selfStyleUntil) return; setTimeout(() => { selfStyleUntil = Date.now() + 600; if (window.osLEHZonesManualVisible) refresh(); else clear(); }, 220); });
       }
       [FILL,LINE,HOVER_FILL,HOVER_LINE].forEach(id => { try { mp.moveLayer(id); } catch(e) {} });
       return true;
-    } catch(err) { console.warn('[GOS LEH V7.2 ensure]', err); return false; }
+    } catch(err) { if (!/Style is not done loading/.test(err && err.message)) console.warn('[GOS LEH V7.2 ensure]', err); return false; }
   }
   function visible(on){
     const mp = map(); if (!mp) return;
@@ -6892,11 +6963,13 @@ Object.assign(window, {
           try { m.setFilter(HOVER_FILL, ['==',['get','id'],'__none__']); m.setFilter(HOVER_LINE, ['==',['get','id'],'__none__']); } catch(err) {}
           if (hoverPopup) { hoverPopup.remove(); hoverPopup = null; }
         });
-        m.on('styledata', () => setTimeout(() => { if (window.osLEHZonesManualVisible) refresh(); else clear(true); }, 220));
+        // Ignore styledata caused by our own clear/refresh (moveLayer/setData), which otherwise loops ~5x/s and keeps the map redrawing.
+        let selfStyleUntil = 0;
+        m.on('styledata', () => { if (Date.now() < selfStyleUntil) return; setTimeout(() => { selfStyleUntil = Date.now() + 600; if (window.osLEHZonesManualVisible) refresh(); else clear(true); }, 220); });
       }
       V74_LAYERS.forEach(id => { try { m.moveLayer(id); } catch(e) {} });
       return true;
-    } catch(err) { console.warn('[GOS LEH V7.4 layers]', err); return false; }
+    } catch(err) { if (!/Style is not done loading/.test(err && err.message)) console.warn('[GOS LEH V7.4 layers]', err); return false; }
   }
   function setVisible(on){
     const m=mp(); if (!m) return;
@@ -8099,8 +8172,11 @@ Object.assign(window, {
     window.initOpenSeasonsPage = wrapped;
     try { initOpenSeasonsPage = wrapped; } catch(e) {}
   }
-  document.addEventListener('DOMContentLoaded', () => setTimeout(refreshSpeciesSelector, 100));
-  setTimeout(refreshSpeciesSelector, 400);
+  // Speed: skip the startup rebuild while the Seasons page is hidden (e.g. on Home); opening it runs
+  // initOpenSeasonsPage, whose wrapper above rebuilds the selector at 50 ms and 250 ms.
+  const refreshIfShown = () => { const pg = document.getElementById('bcOpenSeasonsPage'); if (!pg || pg.style.display === 'block' || window.__HS_GOS_EARLY_START__ && /\/bc-gos\/?$/.test(location.pathname)) refreshSpeciesSelector(); };
+  document.addEventListener('DOMContentLoaded', () => setTimeout(refreshIfShown, 100));
+  setTimeout(refreshIfShown, 400);
 })();
 
 
@@ -8382,43 +8458,7 @@ Object.assign(window, {
 
   // ── Layers modal ──────────────────────────────────────────
   function _gosLayersHTML() {
-    const tile = (typeof _osCurrentTile !== 'undefined' && _osCurrentTile) || 'streets';
-    const is3D  = !!(window.osTerrain3D || (typeof osTerrain3D !== 'undefined' && osTerrain3D));
-    const overlayPct = 75;
-    const wildfirePct = 60;
-    const wildfireOn = !!(window.osWildfireVisible);
-    const btn = (label, cls, active, fn) =>
-      `<button type="button" class="gos-modal-btn ${cls}${active?' active':''}" onclick="${fn}">${label}</button>`;
-    return `
-      <div class="gos-modal-head">
-        <span class="gos-modal-title">Map layers</span>
-        <button type="button" class="gos-modal-close" onclick="gosCloseModal()">&#10005;</button>
-      </div>
-      <div class="gos-modal-lbl">Map type</div>
-      <div class="gos-modal-seg3">
-        ${btn('Streets','map-type',tile==='streets',"gosSetTile('streets')")}
-        ${btn('Satellite','map-type',tile==='satellite',"gosSetTile('satellite')")}
-        ${btn('Topo','map-type',tile==='topo',"gosSetTile('topo')")}
-      </div>
-      <div class="gos-modal-lbl">Mode</div>
-      <div class="gos-modal-seg2">
-        ${btn('2D','mode',!is3D,"gosSet3D(false)")}
-        ${btn('3D','mode',is3D,"gosSet3D(true)")}
-      </div>
-      <div class="gos-modal-lbl">GOS overlay opacity</div>
-      <div class="gos-slider-row">
-        <input type="range" min="0" max="100" step="1" value="${overlayPct}" oninput="gosSetOverlayOpacity(this.value)">
-        <span class="gos-slider-val" id="gosOverlayVal">${overlayPct}%</span>
-      </div>
-      <div class="gos-modal-lbl">Historical wildfires</div>
-      <div class="gos-modal-seg2" style="margin-bottom:6px">
-        ${btn('Show','',wildfireOn,"gosSetWildfire(true)")}
-        ${btn('Hide','',!wildfireOn,"gosSetWildfire(false)")}
-      </div>
-      <div class="gos-slider-row">
-        <input type="range" min="0" max="100" step="1" value="${wildfirePct}" oninput="gosSetWildfireOpacity(this.value)">
-        <span class="gos-slider-val amber" id="gosWildfireVal">${wildfirePct}%</span>
-      </div>`;
+    return '<div class="gos-modal-head"><span class="gos-modal-title">Map style</span><button type="button" class="gos-modal-close" onclick="gosCloseModal()" aria-label="Close map style">×</button></div>'+window.HSMapStylePicker.markup('gos');
   }
 
   window.gosSetTile = function (type) {
@@ -8720,17 +8760,9 @@ Object.assign(window, {
   };
   window.gosCloseModal=function(){var s=$('gosScrim');if(s){s.classList.remove('hs-open');s.style.cssText='display:none!important';}['gosRbSearch','gosRbFilters','gosRbLayers'].forEach(function(id){var b=$(id);if(b)b.classList.remove('hs-active');});};
   function _glh(){
-    var tile=osMapStyle||'streets';
-    var i3=!!(window.osTerrain3D||(typeof osTerrain3D!=='undefined'&&osTerrain3D));
-    function B(l,c,on,f){return '<button type="button" class="hs-sc '+c+(on?' gos-on':'')+'" onclick="'+f+'">'+l+'</button>';}
-    return '<div class="hs-mh"><span class="hs-mt">Map layers</span><button type="button" class="hs-mx" onclick="gosCloseModal()">&#10005;</button></div>'
-      +'<div class="hs-ml">Map type</div><div class="hs-seg3">'+B('Dark','hs-mt-btn',tile==='streets',"gosSetTile('streets')")+B('Satellite','hs-mt-btn',tile==='satellite',"gosSetTile('satellite')")+B('Topo','hs-mt-btn',tile==='topo',"gosSetTile('topo')")+'</div>'
-      +'<div class="hs-ml">Mode</div><div class="hs-seg2">'+B('2D','hs-mode',!i3,"gosSet3D(false)")+B('3D','hs-mode',!!i3,"gosSet3D(true)")+'</div>'
-      +'<div class="hs-ml">GOS overlay opacity</div><div class="hs-slider-row"><input type="range" min="0" max="100" value="75" oninput="var v=document.getElementById(\'gosOpV\');if(v)v.textContent=Math.round(this.value)+\'%\'"><span class="hs-sv" id="gosOpV">75%</span></div>'
-      +'<div class="hs-ml">Historical wildfires</div>'
-      +'<div class="hs-seg2" style="margin-bottom:6px">'+B('Show','',!!window.osWildfireVisible,"gosSetWildfire(true)")+B('Hide','',!window.osWildfireVisible,"gosSetWildfire(false)")+'</div>'
-      +'<div class="hs-slider-row"><input type="range" min="0" max="100" value="60" oninput="var v=document.getElementById(\'gosWfV\');if(v)v.textContent=Math.round(this.value)+\'%\'"><span class="hs-sv hs-sv-amber" id="gosWfV">60%</span></div>';
+    return '<div class="hs-mh"><span class="hs-mt">Map style</span><button type="button" class="hs-mx" onclick="gosCloseModal()" aria-label="Close map style">×</button></div>'+window.HSMapStylePicker.markup('gos');
   }
+
   window.gosSetTile=function(t){window._osCurrentTile=t;try{if(typeof osSetTile==='function')osSetTile(t);}catch(e){}var m=$('gosModal');if(m)m.innerHTML=_glh();};
   window.gosSet3D=function(on){try{var cur=!!(window.osTerrain3D||(typeof osTerrain3D!=='undefined'&&osTerrain3D));if(cur!==on&&typeof osToggle3D==='function')osToggle3D();}catch(e){}_s3();var m=$('gosModal');if(m)m.innerHTML=_glh();};
   window.gosSetWildfire=function(show){window.osWildfireVisible=show;try{if(typeof osToggleWildfireClean==='function')osToggleWildfireClean(show);}catch(e){}var m=$('gosModal');if(m)m.innerHTML=_glh();};

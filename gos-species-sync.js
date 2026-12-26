@@ -80,7 +80,8 @@
     if (!values.length) return;
     var group = document.createElement('optgroup');
     group.label = label;
-    values.forEach(function (name) { group.appendChild(option(name, name)); });
+    // GOS elk seasons are all Rocky Mountain elk (Regions 4, 6, 7, 8); Roosevelt elk are LEH-only. Label only: the value stays "Elk".
+    values.forEach(function (name) { group.appendChild(option(name, name === 'Elk' ? 'Rocky Mountain Elk' : name)); });
     select.appendChild(group);
   }
 

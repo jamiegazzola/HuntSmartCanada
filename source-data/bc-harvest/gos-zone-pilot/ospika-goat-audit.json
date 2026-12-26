@@ -1,0 +1,13 @@
+{
+ "watershedKm2": 2980.4,
+ "belowKm2": 690.8,
+ "demMin": 666.3292846679688,
+ "demMax": 2667.10498046875,
+ "cellM": 60.0,
+ "source": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif",
+ "watershedId": 9161,
+ "errorNote": "Contour from a 60 m grid of NRCan MRDEM-30 (stated vertical accuracy a few metres); on typical valley slopes the 1 200 m line is within about 100-200 m of the drawn edge.",
+ "units": {
+  "7-37": 690.8
+ }
+}

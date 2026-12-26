@@ -355,10 +355,12 @@ function getAbPriorityKey(draw, species) {
   }
   if (s.includes('antelope') || s.includes('pronghorn')) {
     if (d.includes('archery')) return 'antelope_archery';
+    if (/non[\s-]*trophy/.test(d)) return 'non_trophy_antelope';  // 'non-trophy' also contains 'trophy'
     if (d.includes('trophy')) return 'trophy_antelope';
     return 'non_trophy_antelope';
   }
   if (s.includes('sheep')) {
+    if (/non[\s-]*trophy/.test(d)) return 'non_trophy_sheep';
     if (d.includes('trophy')) return 'trophy_sheep';
     return 'non_trophy_sheep';
   }

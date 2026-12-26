@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('map-startup-splash.js','utf8');
+let now=0,id=0;const tasks=new Map();
+const dataset={},logo={complete:true,naturalWidth:512,getAttribute:()=>'/logo.png',dataset:{src:'/logo.png'}};
+const win={},doc={documentElement:{dataset},getElementById:()=>({}),querySelector:()=>logo,addEventListener(){}};
+const schedule=(fn,delay)=>{const n=++id;tasks.set(n,{fn,time:now+delay});return n};
+const run=ms=>{const end=now+ms;while(true){const next=[...tasks].filter(([,t])=>t.time<=end).sort((a,b)=>a[1].time-b[1].time)[0];if(!next)break;now=next[1].time;tasks.delete(next[0]);next[1].fn();}now=end};
+vm.runInNewContext(source,{window:win,document:doc,location:{pathname:'/',hash:'',search:''},URLSearchParams,performance:{now:()=>now},setTimeout:schedule,clearTimeout:n=>tasks.delete(n),requestAnimationFrame:fn=>schedule(fn,16)});
+const splash=win.HSMapSplash;
+assert.equal(dataset.hsMapSplash,undefined,'home starts with no splash');
+splash.enter('fullMapLoading');splash.loaded('fullMapLoading');run(1500);assert.equal(dataset.hsMapSplash,'loading');run(82);assert.equal(dataset.hsMapSplash,undefined);
+splash.enter('osMapLoading');run(5000);assert.equal(dataset.hsMapSplash,'loading');splash.loaded('osMapLoading');assert.equal(dataset.hsMapSplash,undefined);
+splash.enter('fullMapLoading');run(100);splash.enter(null);run(5000);assert.equal(dataset.hsMapSplash,undefined);
+splash.enter('species');run(150);splash.fail('species','retry');assert.equal(dataset.hsMapSplash,'error');splash.loaded('species');assert.equal(dataset.hsMapSplash,undefined);
+splash.enter('osMapLoading');run(60000);assert.equal(dataset.hsMapSplash,'error');splash.loaded('osMapLoading');assert.equal(dataset.hsMapSplash,undefined);
+splash.enter('fullMapLoading',true);assert.equal(dataset.hsMapSplash,undefined,'already-loaded map has no splash');run(2000);assert.equal(dataset.hsMapSplash,undefined);
+splash.status('fullMapLoading','loading');assert.equal(dataset.hsMapSplash,'loading','a genuine subsequent load still starts the splash');splash.loaded('fullMapLoading');run(1700);assert.equal(dataset.hsMapSplash,undefined);
+console.log('PASS: fast minimum, slow readiness, navigation, error recovery, timeout');
+

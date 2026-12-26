@@ -219,6 +219,7 @@
     var panel = document.getElementById(PANEL_ID);
     var btn = document.getElementById(BUTTON_ID);
     if (!panel || !btn) return;
+    panel.querySelector('.hs-map-style-content').innerHTML=window.HSMapStylePicker.markup('gos');
     panel.classList.add('open');
     btn.classList.add('active');
     btn.setAttribute('aria-expanded', 'true');
@@ -258,25 +259,13 @@
       panel.id = PANEL_ID;
       panel.setAttribute('role', 'dialog');
       panel.setAttribute('aria-label', 'General Open Seasons map settings');
-      panel.innerHTML = '<div class="hs-gos-settings-head"><strong>Settings</strong><button type="button" class="hs-gos-settings-close" aria-label="Close settings">×</button></div>';
+      panel.innerHTML = '<div class="hs-gos-settings-head"><strong>Map style</strong><button type="button" class="hs-gos-settings-close" aria-label="Close settings">×</button></div><div class="hs-map-style-content"></div>';
       popovers.appendChild(panel);
       panel.querySelector('.hs-gos-settings-close').addEventListener('click', closeSettings);
     }
 
-    var filters = document.getElementById('osFilterPanel');
-    var basemap = actions.querySelector('.os-basemap-buttons') || panel.querySelector('.os-basemap-buttons');
-    var mode = actions.querySelector('.os-2d3d-toggle') || panel.querySelector('.os-2d3d-toggle');
-    var layers = document.getElementById('osLayersPanel');
-    var clear = actions.querySelector('.os-dock-clear') || panel.querySelector('.os-dock-clear');
-
-    if (filters && !panel.contains(filters)) panel.appendChild(makeSection('', filters));
-    if (basemap && !panel.contains(basemap)) panel.appendChild(makeSection('Map type', basemap));
-    if (mode && !panel.contains(mode)) panel.appendChild(makeSection('Terrain', mode));
-    if (layers && !panel.contains(layers)) panel.appendChild(makeSection('', layers));
-    if (clear && !panel.contains(clear)) {
-      panel.appendChild(makeSection('Reset', clear));
-      clear.addEventListener('click', function () { setTimeout(closeSettings, 0); });
-    }
+    // Existing filter and layer nodes stay available to the rest of the map.
+    panel.querySelector('.hs-map-style-content').innerHTML=window.HSMapStylePicker.markup('gos');
     return true;
   }
 

@@ -1,0 +1,2827 @@
+[
+ {
+  "key": "1-1",
+  "name": "Bergenham and Moberly",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section1",
+  "rebuilt": false
+ },
+ {
+  "key": "1-2",
+  "name": "Columbia Lake and River",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [
+   "4-25",
+   "4-26"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section2",
+  "rebuilt": false
+ },
+ {
+  "key": "1-3",
+  "name": "Delkatla",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section3",
+  "rebuilt": false
+ },
+ {
+  "key": "1-4",
+  "name": "George C. Reifel",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section4",
+  "rebuilt": false
+ },
+ {
+  "key": "1-5",
+  "name": "Lucy Island",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "1-6",
+  "name": "McDougall",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section6",
+  "rebuilt": false
+ },
+ {
+  "key": "1-7",
+  "name": "McGillivray Creek",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section7",
+  "rebuilt": false
+ },
+ {
+  "key": "1-8",
+  "name": "Reidemann",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section8",
+  "rebuilt": false
+ },
+ {
+  "key": "1-9",
+  "name": "Robert W. Starratt",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section9",
+  "rebuilt": false
+ },
+ {
+  "key": "1-10",
+  "name": "Serpentine River",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section10",
+  "rebuilt": false
+ },
+ {
+  "key": "1-12",
+  "name": "Tunkwa Lake",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section12",
+  "rebuilt": false
+ },
+ {
+  "key": "1-13",
+  "name": "Wasa Slough",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section13",
+  "rebuilt": false
+ },
+ {
+  "key": "1-14",
+  "name": "Ward Lake",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section14",
+  "rebuilt": false
+ },
+ {
+  "key": "1-15",
+  "name": "Elizabeth Lake",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section15",
+  "rebuilt": false
+ },
+ {
+  "key": "1-17",
+  "name": "Gwaii Haanas National Park Reserve",
+  "schedule": "1",
+  "category": "No hunting",
+  "mus": [
+   "6-12"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_02#section17",
+  "rebuilt": false
+ },
+ {
+  "key": "2-1",
+  "name": "Stum Lake",
+  "schedule": "2",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_03#section1",
+  "rebuilt": false
+ },
+ {
+  "key": "3-2",
+  "name": "Tranquille Wildlife Management Area",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section2",
+  "rebuilt": false
+ },
+ {
+  "key": "3-4",
+  "name": "Sicamous",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section4",
+  "rebuilt": false
+ },
+ {
+  "key": "3-5",
+  "name": "Salmon Arm",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "3-6",
+  "name": "Swan Lake",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section6",
+  "rebuilt": false
+ },
+ {
+  "key": "3-9",
+  "name": "Highway 3",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section9",
+  "rebuilt": true,
+  "how": "0.4 km of Highway 3, Hope–Manning Park and Manning Park–Princeton",
+  "caveat": "",
+  "units": [
+   "2-17",
+   "2-2",
+   "2-1",
+   "8-5",
+   "8-4"
+  ],
+  "areaKm2": 101.558
+ },
+ {
+  "key": "3-10",
+  "name": "Similkameen Mining Company Limited",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section10",
+  "rebuilt": false
+ },
+ {
+  "key": "3-12",
+  "name": "Addington Marsh",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section12",
+  "rebuilt": false
+ },
+ {
+  "key": "3-13",
+  "name": "Tabor Mountain",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "7-9"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section13",
+  "rebuilt": false
+ },
+ {
+  "key": "3-15",
+  "name": "Walter Clough Wildlife Management Area",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-17"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section15",
+  "rebuilt": false
+ },
+ {
+  "key": "3-16",
+  "name": "Argenta Marsh Wildlife Management Area",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section16",
+  "rebuilt": false
+ },
+ {
+  "key": "3-17",
+  "name": "North Thormanby Island",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "2-16"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section17",
+  "rebuilt": true,
+  "how": "North Thormanby Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "2-16"
+  ],
+  "areaKm2": 1.615
+ },
+ {
+  "key": "3-19",
+  "name": "The Province",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section19",
+  "rebuilt": false
+ },
+ {
+  "key": "3-22",
+  "name": "Pitt Wildlife Management Area",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "2-08"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section22",
+  "rebuilt": false
+ },
+ {
+  "key": "3-23",
+  "name": "Mt. Bergeron — Tumbler Ridge",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "7-21"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section23",
+  "rebuilt": false
+ },
+ {
+  "key": "3-24",
+  "name": "Kamloops",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "3-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section24",
+  "rebuilt": false
+ },
+ {
+  "key": "3-25",
+  "name": "Stone Mountain",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "7-50"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section25",
+  "rebuilt": true,
+  "how": "Stone Mountain Park within 1.6 km of the Alaska Highway (Highway 97)",
+  "caveat": "",
+  "units": [
+   "7-50",
+   "7-54",
+   "7-51"
+  ],
+  "areaKm2": 41.978
+ },
+ {
+  "key": "3-26",
+  "name": "Nekite River",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section26",
+  "rebuilt": false
+ },
+ {
+  "key": "3-28",
+  "name": "North Kitsumkalum",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section28",
+  "rebuilt": false
+ },
+ {
+  "key": "3-29",
+  "name": "Pacific Rim (Westcoast) National Park",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-3",
+   "1-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section29",
+  "rebuilt": false
+ },
+ {
+  "key": "3-30",
+  "name": "Garibaldi Park",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section30",
+  "rebuilt": false
+ },
+ {
+  "key": "3-31",
+  "name": "Roderick Haig-Brown Recreation Area",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "3-37"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section31",
+  "rebuilt": false
+ },
+ {
+  "key": "3-36",
+  "name": "Conkle Lake Park",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "8-12"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section36",
+  "rebuilt": false
+ },
+ {
+  "key": "3-37",
+  "name": "Line Creek Operations",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section37",
+  "rebuilt": false
+ },
+ {
+  "key": "3-38",
+  "name": "Okanagan Connector Highway",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "8-08"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section38",
+  "rebuilt": true,
+  "how": "0.4 km of Highway 97C between Highway 97 (Peachland) and the Aspen Grove junction",
+  "caveat": "The regulation says the junction with Highway 5 near Aspen Grove; in the road atlas the Connector meets Highway 5A at Aspen Grove (Highway 5 is 5.8 km away), so that junction is used.",
+  "units": [
+   "3-12",
+   "8-6",
+   "8-8"
+  ],
+  "areaKm2": 64.764
+ },
+ {
+  "key": "3-40",
+  "name": "Lazo Marsh",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-06"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section40",
+  "rebuilt": false
+ },
+ {
+  "key": "3-42",
+  "name": "Cathedral Park",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "8-03"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section42",
+  "rebuilt": false
+ },
+ {
+  "key": "3-43",
+  "name": "Road 248",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section43",
+  "rebuilt": false
+ },
+ {
+  "key": "3-44",
+  "name": "Nitinat River",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-3",
+   "1-4"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section44",
+  "rebuilt": false
+ },
+ {
+  "key": "3-45",
+  "name": "Cowichan Lake",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section45",
+  "rebuilt": false
+ },
+ {
+  "key": "3-46",
+  "name": "Trophy Mountain",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section46",
+  "rebuilt": false
+ },
+ {
+  "key": "3-47",
+  "name": "Saturna Island East End",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-01"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section47",
+  "rebuilt": false
+ },
+ {
+  "key": "3-48",
+  "name": "Radar Lake",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section48",
+  "rebuilt": false
+ },
+ {
+  "key": "3-49",
+  "name": "Kinuseo Falls",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "7-21"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section49",
+  "rebuilt": false
+ },
+ {
+  "key": "3-50",
+  "name": "Ucluelet",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section50",
+  "rebuilt": false
+ },
+ {
+  "key": "3-52",
+  "name": "JeweI Lake",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "8-14"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section52",
+  "rebuilt": false
+ },
+ {
+  "key": "3-53",
+  "name": "De Courcey Island",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-1"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section53",
+  "rebuilt": true,
+  "how": "De Courcy Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "1-1"
+  ],
+  "areaKm2": 1.972
+ },
+ {
+  "key": "3-54",
+  "name": "Centennial Beach",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "2-04"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section54",
+  "rebuilt": false
+ },
+ {
+  "key": "3-55",
+  "name": "Sun Peaks Resort",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "3-27"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section55",
+  "rebuilt": false
+ },
+ {
+  "key": "3-56",
+  "name": "Radium",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-25",
+   "4-35"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section56",
+  "rebuilt": false
+ },
+ {
+  "key": "3-57",
+  "name": "Edgewater",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-35"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section57",
+  "rebuilt": false
+ },
+ {
+  "key": "3-58",
+  "name": "Mudge Island",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "1-1"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section58",
+  "rebuilt": true,
+  "how": "Mudge Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "1-1"
+  ],
+  "areaKm2": 2.239
+ },
+ {
+  "key": "3-59",
+  "name": "Fording River/Greenhills Operations",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section59",
+  "rebuilt": false
+ },
+ {
+  "key": "3-60",
+  "name": "East Moberly Lake 169",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "7-31",
+   "7-32"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section60",
+  "rebuilt": true,
+  "how": "400 m around East Moberly Lake 169 Indian Reserve (reserve itself excluded)",
+  "caveat": "",
+  "units": [
+   "7-31",
+   "7-32"
+  ],
+  "areaKm2": 12.36
+ },
+ {
+  "key": "3-61",
+  "name": "Elkview Operations",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section61",
+  "rebuilt": false
+ },
+ {
+  "key": "3-62",
+  "name": "Coal Mountain Operations",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section62",
+  "rebuilt": false
+ },
+ {
+  "key": "3-63",
+  "name": "Sea to Sky Highway",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section63",
+  "rebuilt": true,
+  "how": "400 m of Highway 99 between Squamish and Whistler",
+  "caveat": "Measured from the highway centreline; the road allowance is a few metres wider.",
+  "units": [
+   "2-6",
+   "2-7"
+  ],
+  "areaKm2": 16.777
+ },
+ {
+  "key": "3-64",
+  "name": "Callaghan Road",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section64",
+  "rebuilt": false
+ },
+ {
+  "key": "3-65",
+  "name": "Kalamalka Lake Park",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "8-22"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section65",
+  "rebuilt": false
+ },
+ {
+  "key": "3-66",
+  "name": "Marble Canyon Park",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "3-17"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section66",
+  "rebuilt": false
+ },
+ {
+  "key": "3-67",
+  "name": "Shaman Island",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "6-25"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section67",
+  "rebuilt": false
+ },
+ {
+  "key": "3-68",
+  "name": "Burnt River",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [
+   "7-22"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section68",
+  "rebuilt": false
+ },
+ {
+  "key": "3-69",
+  "name": "Nisg̱a'a Highway",
+  "schedule": "3",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_04#section69",
+  "rebuilt": false
+ },
+ {
+  "key": "4-3",
+  "name": "Pitt Wildlife Management Area",
+  "schedule": "4",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_05#section3",
+  "rebuilt": false
+ },
+ {
+  "key": "4-5",
+  "name": "Naikoon Park",
+  "schedule": "4",
+  "category": "No hunting",
+  "mus": [
+   "6-13"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_05#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "4-6",
+  "name": "Kennedy Siding",
+  "schedule": "4",
+  "category": "No hunting",
+  "mus": [
+   "7-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_05#section6",
+  "rebuilt": false
+ },
+ {
+  "key": "5-2",
+  "name": "University of British Columbia Endowment Lands",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section2",
+  "rebuilt": false
+ },
+ {
+  "key": "5-3",
+  "name": "Ganges",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section3",
+  "rebuilt": false
+ },
+ {
+  "key": "5-4",
+  "name": "McQueen, Griffin and Isobel Lakes",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "3-28"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section4",
+  "rebuilt": true,
+  "how": "1 km of McQueen, Griffin and Isobel lakes (FWA)",
+  "caveat": "",
+  "units": [
+   "3-28"
+  ],
+  "areaKm2": 12.305
+ },
+ {
+  "key": "5-5",
+  "name": "Buntzen Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "5-6",
+  "name": "Skookumchuck Pulp Mill",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section6",
+  "rebuilt": false
+ },
+ {
+  "key": "5-7",
+  "name": "Englishman River",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section7",
+  "rebuilt": false
+ },
+ {
+  "key": "5-8",
+  "name": "Todagin Mountain",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section8",
+  "rebuilt": false
+ },
+ {
+  "key": "5-9",
+  "name": "Logan Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section9",
+  "rebuilt": true,
+  "how": "Logan Lake (FWA lake polygon nearest Logan Lake, 0.1 km)",
+  "caveat": "Shoreline is the mapped FWA lake edge, not a surveyed high-water mark.",
+  "units": [
+   "3-19"
+  ],
+  "areaKm2": 0.12
+ },
+ {
+  "key": "5-11",
+  "name": "Bowen Island",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section11",
+  "rebuilt": true,
+  "how": "Bowen Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "2-16"
+  ],
+  "areaKm2": 50.308
+ },
+ {
+  "key": "5-14",
+  "name": "Gibralter Mines",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section14",
+  "rebuilt": false
+ },
+ {
+  "key": "5-15",
+  "name": "Williams Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section15",
+  "rebuilt": false
+ },
+ {
+  "key": "5-16",
+  "name": "Provincial Gaol Camp No. 1",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section16",
+  "rebuilt": false
+ },
+ {
+  "key": "5-17",
+  "name": "Ocean Falls",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section17",
+  "rebuilt": false
+ },
+ {
+  "key": "5-18",
+  "name": "Kumdis Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-13"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section18",
+  "rebuilt": false
+ },
+ {
+  "key": "5-19",
+  "name": "Kathlyn Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section19",
+  "rebuilt": false
+ },
+ {
+  "key": "5-20",
+  "name": "Charlie Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section20",
+  "rebuilt": true,
+  "how": "Charlie Lake and 91 m of its shore (FWA)",
+  "caveat": "The Stoddard Creek part (Charlie Lake to Road 114) is not drawn.",
+  "units": [
+   "7-33"
+  ],
+  "areaKm2": 21.613
+ },
+ {
+  "key": "5-21",
+  "name": "Cowichan Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-04"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section21",
+  "rebuilt": false
+ },
+ {
+  "key": "5-23",
+  "name": "Nanaimo",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section23",
+  "rebuilt": false
+ },
+ {
+  "key": "5-27",
+  "name": "Cherry Point",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section27",
+  "rebuilt": false
+ },
+ {
+  "key": "5-28",
+  "name": "Highways",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section28",
+  "rebuilt": true,
+  "how": "Highway 99 from West Vancouver to Squamish (0.4 km west, 1.0 km east of the centreline)",
+  "caveat": "Subsections (5) and (6), the Hemlock Valley Recreation Area Road (50 m and 150 m either side of the \"second bridge across Sakwi Creek\"), are not drawn: the bridge is not in official GIS. Paragraph (7)(d), 0.4 km of Highway 113 from Terrace to Gingolx, was repealed by B.C. Reg. 97/2026 (July 1, 2026) and replaced by Schedule 3 s.69 (Closed Area No. 3-69/26) and the Schedule 9 s.22 map 9-22u/26; those official maps are shown instead.",
+  "units": [
+   "2-8"
+  ],
+  "areaKm2": 40.372
+ },
+ {
+  "key": "5-29",
+  "name": "Paaren's Beach",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section29",
+  "rebuilt": false
+ },
+ {
+  "key": "5-31",
+  "name": "Blind Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section31",
+  "rebuilt": false
+ },
+ {
+  "key": "5-32",
+  "name": "Sooke and Metchosin",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-1",
+   "1-2"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section32",
+  "rebuilt": false
+ },
+ {
+  "key": "5-33",
+  "name": "Elbow Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section33",
+  "rebuilt": false
+ },
+ {
+  "key": "5-34",
+  "name": "Rose Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section34",
+  "rebuilt": false
+ },
+ {
+  "key": "5-35",
+  "name": "Mayo Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section35",
+  "rebuilt": false
+ },
+ {
+  "key": "5-37",
+  "name": "Red Rock Seed Orchard",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section37",
+  "rebuilt": false
+ },
+ {
+  "key": "5-38",
+  "name": "Wells",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section38",
+  "rebuilt": false
+ },
+ {
+  "key": "5-41",
+  "name": "Line Creek Operations",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section41",
+  "rebuilt": false
+ },
+ {
+  "key": "5-44",
+  "name": "Link Island",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-1"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section44",
+  "rebuilt": true,
+  "how": "Link Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "1-1"
+  ],
+  "areaKm2": 0.268
+ },
+ {
+  "key": "5-45",
+  "name": "Lakelse Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section45",
+  "rebuilt": false
+ },
+ {
+  "key": "5-46",
+  "name": "Queen Charlotte City",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section46",
+  "rebuilt": false
+ },
+ {
+  "key": "5-47",
+  "name": "Sandspit",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section47",
+  "rebuilt": false
+ },
+ {
+  "key": "5-48",
+  "name": "Naramata",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section48",
+  "rebuilt": false
+ },
+ {
+  "key": "5-49",
+  "name": "Huntingdon and Sumas Mountain",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section49",
+  "rebuilt": true,
+  "how": "Electoral Area H, Fraser Valley Regional District",
+  "caveat": "",
+  "units": [
+   "2-3",
+   "2-4"
+  ],
+  "areaKm2": 121.189
+ },
+ {
+  "key": "5-53",
+  "name": "Hope",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-17",
+   "2-2"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section53",
+  "rebuilt": false
+ },
+ {
+  "key": "5-55",
+  "name": "Yale",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section55",
+  "rebuilt": false
+ },
+ {
+  "key": "5-56",
+  "name": "Popkum",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section56",
+  "rebuilt": false
+ },
+ {
+  "key": "5-57",
+  "name": "Greenhills Operations",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section57",
+  "rebuilt": false
+ },
+ {
+  "key": "5-58",
+  "name": "Masset",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-13"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section58",
+  "rebuilt": false
+ },
+ {
+  "key": "5-59",
+  "name": "Shoemaker Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-7"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section59",
+  "rebuilt": false
+ },
+ {
+  "key": "5-60",
+  "name": "Whistler",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section60",
+  "rebuilt": false
+ },
+ {
+  "key": "5-61",
+  "name": "Evans Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section61",
+  "rebuilt": false
+ },
+ {
+  "key": "5-62",
+  "name": "Squamish",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section62",
+  "rebuilt": false
+ },
+ {
+  "key": "5-63",
+  "name": "Nicomen",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section63",
+  "rebuilt": false
+ },
+ {
+  "key": "5-64",
+  "name": "Sechelt",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-5"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section64",
+  "rebuilt": false
+ },
+ {
+  "key": "5-65",
+  "name": "Gillies Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-14"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section65",
+  "rebuilt": false
+ },
+ {
+  "key": "5-66",
+  "name": "Saltery Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-12"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section66",
+  "rebuilt": false
+ },
+ {
+  "key": "5-67",
+  "name": "Blubber Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-16"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section67",
+  "rebuilt": false
+ },
+ {
+  "key": "5-68",
+  "name": "Lund",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-12"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section68",
+  "rebuilt": false
+ },
+ {
+  "key": "5-69",
+  "name": "Vananda",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section69",
+  "rebuilt": false
+ },
+ {
+  "key": "5-73",
+  "name": "Michael Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section73",
+  "rebuilt": true,
+  "how": "Michael Lake (FWA lake polygon nearest Ladysmith, 4.8 km)",
+  "caveat": "Shoreline is the mapped FWA lake edge, not a surveyed high-water mark. Michael Lake is taken as the one nearest Ladysmith in Oyster Land District.",
+  "units": [
+   "1-5"
+  ],
+  "areaKm2": 0.384
+ },
+ {
+  "key": "5-74",
+  "name": "Burrard Inlet",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section74",
+  "rebuilt": false
+ },
+ {
+  "key": "5-75",
+  "name": "Okanagan Falls",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section75",
+  "rebuilt": false
+ },
+ {
+  "key": "5-76",
+  "name": "Kaleden",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section76",
+  "rebuilt": false
+ },
+ {
+  "key": "5-77",
+  "name": "Coal Mountain Operations",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section77",
+  "rebuilt": false
+ },
+ {
+  "key": "5-78",
+  "name": "Highland Valley",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "3-18"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section78",
+  "rebuilt": false
+ },
+ {
+  "key": "5-81",
+  "name": "Fording Mountain",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section81",
+  "rebuilt": false
+ },
+ {
+  "key": "5-84",
+  "name": "Upper Halfway",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section84",
+  "rebuilt": false
+ },
+ {
+  "key": "5-85",
+  "name": "Sylvester Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section85",
+  "rebuilt": false
+ },
+ {
+  "key": "5-86",
+  "name": "York Lake",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section86",
+  "rebuilt": false
+ },
+ {
+  "key": "5-87",
+  "name": "Mascot Gold Mines Limited",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section87",
+  "rebuilt": false
+ },
+ {
+  "key": "5-88",
+  "name": "City of Terrace",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section88",
+  "rebuilt": false
+ },
+ {
+  "key": "5-89",
+  "name": "Grantham Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section89",
+  "rebuilt": false
+ },
+ {
+  "key": "5-91",
+  "name": "Waugh Lake — Skookumchuck",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-5"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section91",
+  "rebuilt": false
+ },
+ {
+  "key": "5-92",
+  "name": "Hemlock Valley",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section92",
+  "rebuilt": false
+ },
+ {
+  "key": "5-93",
+  "name": "Cold Fish Lake Camp",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-20"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section93",
+  "rebuilt": false
+ },
+ {
+  "key": "5-94",
+  "name": "Williams Lake River",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "5-2"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section94",
+  "rebuilt": false
+ },
+ {
+  "key": "5-95",
+  "name": "Equity Mines",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-09"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section95",
+  "rebuilt": false
+ },
+ {
+  "key": "5-96",
+  "name": "Miworth",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "7-15"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section96",
+  "rebuilt": false
+ },
+ {
+  "key": "5-98",
+  "name": "Texada Junction",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section98",
+  "rebuilt": false
+ },
+ {
+  "key": "5-99",
+  "name": "Village of 100 Mile House",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section99",
+  "rebuilt": false
+ },
+ {
+  "key": "5-100",
+  "name": "Snootli Creek Park",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "5-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section100",
+  "rebuilt": false
+ },
+ {
+  "key": "5-103",
+  "name": "Sea Island",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-04"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section103",
+  "rebuilt": false
+ },
+ {
+  "key": "5-104",
+  "name": "Tatlow Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-09"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section104",
+  "rebuilt": false
+ },
+ {
+  "key": "5-105",
+  "name": "Dawson Creek Environmental Demonstration Areas",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "7-20",
+   "7-33"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section105",
+  "rebuilt": false
+ },
+ {
+  "key": "5-106",
+  "name": "Babine River",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-08"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section106",
+  "rebuilt": false
+ },
+ {
+  "key": "5-110",
+  "name": "Windermere",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-25"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section110",
+  "rebuilt": false
+ },
+ {
+  "key": "5-111",
+  "name": "Fairmont",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-25"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section111",
+  "rebuilt": false
+ },
+ {
+  "key": "5-113",
+  "name": "Fort St. John Sewage Lagoons",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "7-33"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section113",
+  "rebuilt": false
+ },
+ {
+  "key": "5-114",
+  "name": "Westcan Terminals",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-4"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section114",
+  "rebuilt": false
+ },
+ {
+  "key": "5-115",
+  "name": "Mount Judge Howay Park",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section115",
+  "rebuilt": false,
+  "why": "No park named Mount Judge Howay Park in the TANTALIS registry (possibly renamed); not rebuilt"
+ },
+ {
+  "key": "5-116",
+  "name": "Fry Creek Recreation Area",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section116",
+  "rebuilt": false
+ },
+ {
+  "key": "5-118",
+  "name": "Central Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-16"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section118",
+  "rebuilt": false
+ },
+ {
+  "key": "5-119",
+  "name": "Lion's Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section119",
+  "rebuilt": false
+ },
+ {
+  "key": "5-120",
+  "name": "Tow Hill",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section120",
+  "rebuilt": false
+ },
+ {
+  "key": "5-121",
+  "name": "Brenda Mines",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "8-08"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section121",
+  "rebuilt": false
+ },
+ {
+  "key": "5-122",
+  "name": "Quinsam Coal Mine",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-10"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section122",
+  "rebuilt": false
+ },
+ {
+  "key": "5-123",
+  "name": "Selkirk",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-7",
+   "4-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section123",
+  "rebuilt": false
+ },
+ {
+  "key": "5-124",
+  "name": "Gillies Bay and Shelter Point Roads",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "2-16"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section124",
+  "rebuilt": false
+ },
+ {
+  "key": "5-125",
+  "name": "Comox Harbour",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-6"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section125",
+  "rebuilt": false
+ },
+ {
+  "key": "5-126",
+  "name": "Houston Community Forest",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-09"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section126",
+  "rebuilt": false
+ },
+ {
+  "key": "5-127",
+  "name": "Willow Heights Wildlife Reserve",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "8-06"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section127",
+  "rebuilt": false
+ },
+ {
+  "key": "5-128",
+  "name": "Upper Carmi Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "8-09"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section128",
+  "rebuilt": false
+ },
+ {
+  "key": "5-129",
+  "name": "Dokie",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "7-22",
+   "7-31"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section129",
+  "rebuilt": false
+ },
+ {
+  "key": "5-130",
+  "name": "Roberts Bank Superport and Tsawwassen Ferry Terminal Causeways",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section130",
+  "rebuilt": false
+ },
+ {
+  "key": "5-133",
+  "name": "Buckley Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-06"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section133",
+  "rebuilt": false
+ },
+ {
+  "key": "5-134",
+  "name": "Nanoose Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section134",
+  "rebuilt": false
+ },
+ {
+  "key": "5-135",
+  "name": "Cowichan River Park",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "1-04"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section135",
+  "rebuilt": false
+ },
+ {
+  "key": "5-136",
+  "name": "Crawford Bay",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-06"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section136",
+  "rebuilt": false
+ },
+ {
+  "key": "5-137",
+  "name": "White-Moscow Forest Service Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-24"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section137",
+  "rebuilt": false
+ },
+ {
+  "key": "5-138",
+  "name": "Whiteswan Forest Service Road",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "4-24"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section138",
+  "rebuilt": false
+ },
+ {
+  "key": "5-139",
+  "name": "Hudson Bay Mountain/Smithers Community Forest",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "6-9"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section139",
+  "rebuilt": false
+ },
+ {
+  "key": "5-140",
+  "name": "Lafarge to Pritchard",
+  "schedule": "5",
+  "category": "No shooting",
+  "mus": [
+   "3-20"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section140",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-2",
+  "name": "Silver Skagit Forest Service Road",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-2"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section2",
+  "rebuilt": true,
+  "how": "400 m of Silver Skagit FSR between Eureka Creek and Skagit Valley Park",
+  "caveat": "The regulation applies to Crown land only; private parcels inside the corridor are not removed.",
+  "units": [
+   "2-2"
+  ],
+  "areaKm2": 0.957
+ },
+ {
+  "key": "5.1-3",
+  "name": "Liumchen East Forest Service Road etc.",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-3"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section3",
+  "rebuilt": true,
+  "how": "400 m of the FTEN road sections named in s.3",
+  "caveat": "The regulation applies to Crown land only; private parcels inside the corridor are not removed.",
+  "units": [
+   "2-3"
+  ],
+  "areaKm2": 25.299
+ },
+ {
+  "key": "5.1-4",
+  "name": "McGuire and Tamihi Creek Forest Service Roads",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-3"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section4",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-5",
+  "name": "Bench, Foley and Nesakwatch Forest Service Roads",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-3"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-6",
+  "name": "Jones Lake and Lorenzetta Forest Service Roads",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-3"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section6",
+  "rebuilt": true,
+  "how": "400 m of the FTEN road sections named in s.6 and their active numbered spur sections",
+  "caveat": "The regulation applies to Crown land only; private parcels inside the corridor are not removed. Spurs are taken as the active FTEN sections carrying the road name plus a number.",
+  "units": [
+   "2-3"
+  ],
+  "areaKm2": 14.152
+ },
+ {
+  "key": "5.1-7",
+  "name": "Florence Lake Forest Service Road",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section7",
+  "rebuilt": true,
+  "how": "400 m of Florence Lake FSR north of the City (formerly District) of Mission",
+  "caveat": "The regulation applies to Crown land only; private parcels inside the corridor are not removed. Spur roads are not drawn.",
+  "units": [
+   "2-8"
+  ],
+  "areaKm2": 2.436
+ },
+ {
+  "key": "5.1-8",
+  "name": "Lost Creek Forest Service Road etc.",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section8",
+  "rebuilt": true,
+  "how": "400 m of the FTEN road sections named in s.8 and their active numbered spur sections",
+  "caveat": "The regulation applies to Crown land only; private parcels inside the corridor are not removed. Spurs are taken as the active FTEN sections carrying the road name plus a number (LOST nnnn for Lost Creek).",
+  "units": [
+   "2-8"
+  ],
+  "areaKm2": 52.225
+ },
+ {
+  "key": "5.1-9",
+  "name": "Hatzic",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section9",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-10",
+  "name": "Norrish Creek watershed",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-8"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section10",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-11",
+  "name": "Francis Lake, Sts'ailes (West) and Weaver Lake Forest Service Roads",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section11",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-12",
+  "name": "Chehalis Forest Service Road",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section12",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-13",
+  "name": "Squamish River Valley",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-6"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section13",
+  "rebuilt": false
+ },
+ {
+  "key": "5.1-14",
+  "name": "Chehalis Fleetwood",
+  "schedule": "5.1",
+  "category": "No shooting",
+  "mus": [
+   "2-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_06#section14",
+  "rebuilt": false
+ },
+ {
+  "key": "6-3",
+  "name": "Cultus Lake",
+  "schedule": "6",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_07#section3",
+  "rebuilt": true,
+  "how": "Cultus Lake (FWA lake polygon nearest Chilliwack, 9.3 km)",
+  "caveat": "Shoreline is the mapped FWA lake edge, not a surveyed high-water mark.",
+  "units": [
+   "2-3"
+  ],
+  "areaKm2": 6.356
+ },
+ {
+  "key": "6-4",
+  "name": "Garibaldi Park",
+  "schedule": "6",
+  "category": "No shooting",
+  "mus": [
+   "2-06"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_07#section4",
+  "rebuilt": true,
+  "how": "Garibaldi Park boundary (Jan 1 – Aug 31)",
+  "caveat": "",
+  "units": [
+   "2-9",
+   "2-7",
+   "2-8"
+  ],
+  "areaKm2": 1886.666,
+  "note": "Cited M.U. 2-6 not reached by the rebuilt shape"
+ },
+ {
+  "key": "6-6",
+  "name": "Osoyoos Oxbows",
+  "schedule": "6",
+  "category": "No shooting",
+  "mus": [
+   "8-01"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_07#section6",
+  "rebuilt": false
+ },
+ {
+  "key": "6-7",
+  "name": "Cowichan Bay",
+  "schedule": "6",
+  "category": "No shooting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_07#section7",
+  "rebuilt": false
+ },
+ {
+  "key": "7-5",
+  "name": "Bowen Island",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "2-16"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "7-6",
+  "name": "Lot 495 N.W.D.",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "2-4"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section6",
+  "rebuilt": false
+ },
+ {
+  "key": "7-7",
+  "name": "Murtle Lake Nature Conservancy",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "3-45"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section7",
+  "rebuilt": false
+ },
+ {
+  "key": "7-13",
+  "name": "Mount Assiniboine Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "4-25"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section13",
+  "rebuilt": false
+ },
+ {
+  "key": "7-15",
+  "name": "Tweedsmuir Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "5-11"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section15",
+  "rebuilt": true,
+  "how": "0.4 km of Highway 20 inside Tweedsmuir Park, west of Young Creek",
+  "caveat": "",
+  "units": [
+   "5-11"
+  ],
+  "areaKm2": 0.253
+ },
+ {
+  "key": "7-21",
+  "name": "Atlin Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "6-25",
+   "6-27"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section21",
+  "rebuilt": false
+ },
+ {
+  "key": "7-27",
+  "name": "Provincial Parks",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "7-1",
+   "7-24"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section27",
+  "rebuilt": false
+ },
+ {
+  "key": "7-33",
+  "name": "Tweedsmuir Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "5-10"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section33",
+  "rebuilt": false
+ },
+ {
+  "key": "7-34",
+  "name": "Golden Bear Access Road",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "6-22",
+   "6-26"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section34",
+  "rebuilt": false
+ },
+ {
+  "key": "7-35",
+  "name": "Creston Valley Wildlife Management Area",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "4-7"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section35",
+  "rebuilt": false
+ },
+ {
+  "key": "7-36",
+  "name": "Kakwa Recreation Area",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "7-19"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section36",
+  "rebuilt": false
+ },
+ {
+  "key": "7-37",
+  "name": "Silver Star Recreation Area",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "8-22"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section37",
+  "rebuilt": false
+ },
+ {
+  "key": "7-38",
+  "name": "Sunshine Meadows",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "4-25"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section38",
+  "rebuilt": false
+ },
+ {
+  "key": "7-39",
+  "name": "Cody Caves",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "4-18"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section39",
+  "rebuilt": false
+ },
+ {
+  "key": "7-40",
+  "name": "Norbury Lake Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "4-22"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section40",
+  "rebuilt": false
+ },
+ {
+  "key": "7-42",
+  "name": "Eskers Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section42",
+  "rebuilt": false
+ },
+ {
+  "key": "7-44",
+  "name": "Gwillim Lake Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "7-21"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section44",
+  "rebuilt": false
+ },
+ {
+  "key": "7-45",
+  "name": "Woodhus Slough",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "1-6"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section45",
+  "rebuilt": false
+ },
+ {
+  "key": "7-46",
+  "name": "Lukwa Lake",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "1-6"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section46",
+  "rebuilt": false
+ },
+ {
+  "key": "7-48",
+  "name": "Beaver Lodge Trust Lands",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "1-06"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section48",
+  "rebuilt": false
+ },
+ {
+  "key": "7-49",
+  "name": "Khutzeymateen Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "6-14"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section49",
+  "rebuilt": false
+ },
+ {
+  "key": "7-50",
+  "name": "Spatsizi Plateau Wilderness Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "6-20"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section50",
+  "rebuilt": false
+ },
+ {
+  "key": "7-52",
+  "name": "Whistler Olympic Park",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "2-6"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section52",
+  "rebuilt": false
+ },
+ {
+  "key": "7-53",
+  "name": "Highway 3 — Loop Bridge and Alexander Bridge",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "4-23"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section53",
+  "rebuilt": false
+ },
+ {
+  "key": "7-54",
+  "name": "Fontas",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "7-47"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section54",
+  "rebuilt": false
+ },
+ {
+  "key": "7-55",
+  "name": "Lord River",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "5-4",
+   "5-5"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section55",
+  "rebuilt": false
+ },
+ {
+  "key": "7-56",
+  "name": "Chilko — Newton",
+  "schedule": "7",
+  "category": "No hunting",
+  "mus": [
+   "5-4"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_08#section56",
+  "rebuilt": false
+ },
+ {
+  "key": "8-1",
+  "name": "Cecil Lake",
+  "schedule": "8",
+  "category": "No hunting",
+  "mus": [
+   "7-33"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_09#section1",
+  "rebuilt": false
+ },
+ {
+  "key": "8-3",
+  "name": "Sunset Prairie",
+  "schedule": "8",
+  "category": "No hunting",
+  "mus": [
+   "7-32"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_09#section3",
+  "rebuilt": false
+ },
+ {
+  "key": "8-4",
+  "name": "Bear Mountain",
+  "schedule": "8",
+  "category": "No hunting",
+  "mus": [
+   "7-20"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_09#section4",
+  "rebuilt": false
+ },
+ {
+  "key": "8-5",
+  "name": "K'waal and Kitkiata Watersheds",
+  "schedule": "8",
+  "category": "No hunting",
+  "mus": [
+   "6-11"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_09#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "8.1-1",
+  "name": "Burns Bog",
+  "schedule": "8.1",
+  "category": "No hunting",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_10#section1",
+  "rebuilt": false
+ },
+ {
+  "key": "9-1",
+  "name": "",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-18"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section1",
+  "rebuilt": false
+ },
+ {
+  "key": "9-2",
+  "name": "Pemberton",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section2",
+  "rebuilt": false
+ },
+ {
+  "key": "9-3",
+  "name": "Naramata",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section3",
+  "rebuilt": false
+ },
+ {
+  "key": "9-4",
+  "name": "Barnston Island",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section4",
+  "rebuilt": false
+ },
+ {
+  "key": "9-7",
+  "name": "Cultus Lake",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section7",
+  "rebuilt": false
+ },
+ {
+  "key": "9-9",
+  "name": "Nicomen",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section9",
+  "rebuilt": false
+ },
+ {
+  "key": "9-10",
+  "name": "Chilliwack Valley",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-3"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section10",
+  "rebuilt": false
+ },
+ {
+  "key": "9-11",
+  "name": "Sechelt",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-5"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section11",
+  "rebuilt": false
+ },
+ {
+  "key": "9-12",
+  "name": "Powell River",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-12"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section12",
+  "rebuilt": false
+ },
+ {
+  "key": "9-14",
+  "name": "Sechelt",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-5"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section14",
+  "rebuilt": false
+ },
+ {
+  "key": "9-15",
+  "name": "Skaha Lake",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section15",
+  "rebuilt": false
+ },
+ {
+  "key": "9-17",
+  "name": "Lakelse Lake",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "6-11"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section17",
+  "rebuilt": false
+ },
+ {
+  "key": "9-19",
+  "name": "Naikoon Park",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "6-13"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section19",
+  "rebuilt": false
+ },
+ {
+  "key": "9-20",
+  "name": "Canal Flats",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "4-25"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section20",
+  "rebuilt": false
+ },
+ {
+  "key": "9-22",
+  "name": "Highways",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "5-13",
+   "5-14",
+   "5-2"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section22",
+  "rebuilt": true,
+  "how": "0.4 km of Highways 16 (Prince Rupert–Alberta), 37 (outside Kitimat), 97 (north of the Cottonwood River), 29 (Chetwynd–Charlie Lake), 35, 6 (Bench–Banting creeks), 5 (Hope–Kamloops), 27, 39, 37A and 118",
+  "caveat": "Paragraphs (i), (k), (l), (o), (p), (q) and (t) end at points not in official GIS and are not drawn (Tibbles Road and West Fraser Road have their own official maps). Measured from the road centreline; the road allowance is slightly wider.",
+  "units": [
+   "2-17",
+   "3-19",
+   "3-13",
+   "6-16",
+   "6-14",
+   "6-15",
+   "6-3",
+   "6-11",
+   "6-10",
+   "6-8",
+   "6-9",
+   "6-5",
+   "6-4",
+   "6-17",
+   "6-30",
+   "6-24",
+   "6-23",
+   "6-22",
+   "6-19",
+   "6-21",
+   "6-20",
+   "6-25",
+   "7-5",
+   "7-3",
+   "7-1",
+   "7-13",
+   "7-7",
+   "7-15",
+   "7-9",
+   "7-12",
+   "7-8",
+   "7-23",
+   "7-24",
+   "7-16",
+   "7-25",
+   "7-30",
+   "7-21",
+   "7-22",
+   "7-31",
+   "7-45",
+   "7-44",
+   "7-33",
+   "7-34",
+   "7-35",
+   "7-32",
+   "7-50",
+   "7-42",
+   "7-53",
+   "7-52",
+   "7-54",
+   "7-51",
+   "7-49",
+   "7-48"
+  ],
+  "areaKm2": 3130.933,
+  "note": "Cited M.U. 5-13, 5-14, 5-2 not reached by the rebuilt shape"
+ },
+ {
+  "key": "9-23",
+  "name": "Savary Island",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section23",
+  "rebuilt": true,
+  "how": "Savary Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "2-12"
+  ],
+  "areaKm2": 4.973
+ },
+ {
+  "key": "9-25",
+  "name": "Port Clements",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "6-13"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section25",
+  "rebuilt": false
+ },
+ {
+  "key": "9-26",
+  "name": "Stamp Lagoon",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [
+   "1-07"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section26",
+  "rebuilt": false
+ },
+ {
+  "key": "9-27",
+  "name": "Campbell River to Nanaimo",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section27",
+  "rebuilt": false
+ },
+ {
+  "key": "9-28",
+  "name": "Quadra Island",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section28",
+  "rebuilt": false
+ },
+ {
+  "key": "9-29",
+  "name": "Nanaimo to Ladysmith",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section29",
+  "rebuilt": false
+ },
+ {
+  "key": "9-30",
+  "name": "Ladysmith to Malahat",
+  "schedule": "9",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_11#section30",
+  "rebuilt": false
+ },
+ {
+  "key": "10-2",
+  "name": "Groundbirch",
+  "schedule": "10",
+  "category": "Weapon restriction",
+  "mus": [
+   "7-21"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section2",
+  "rebuilt": false
+ },
+ {
+  "key": "10-3",
+  "name": "One Island Pasture",
+  "schedule": "10",
+  "category": "Weapon restriction",
+  "mus": [
+   "7-20"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section3",
+  "rebuilt": false
+ },
+ {
+  "key": "11-1",
+  "name": "Nicomen",
+  "schedule": "11",
+  "category": "Weapon restriction",
+  "mus": [],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section1",
+  "rebuilt": false
+ },
+ {
+  "key": "11-3",
+  "name": "Keats Island",
+  "schedule": "11",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-16"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section3",
+  "rebuilt": true,
+  "how": "Keats Island (Freshwater Atlas island polygon)",
+  "caveat": "Shoreline is the mapped FWA coastline, not a surveyed low- or high-water mark.",
+  "units": [
+   "2-16"
+  ],
+  "areaKm2": 6.218
+ },
+ {
+  "key": "11-4",
+  "name": "Grand Forks",
+  "schedule": "11",
+  "category": "Weapon restriction",
+  "mus": [
+   "8-15"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section4",
+  "rebuilt": false
+ },
+ {
+  "key": "11-5",
+  "name": "Management Unit 1-1",
+  "schedule": "11",
+  "category": "Weapon restriction",
+  "mus": [
+   "1-1"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section5",
+  "rebuilt": false
+ },
+ {
+  "key": "13-1",
+  "name": "Delta/Surrey Dykes",
+  "schedule": "13",
+  "category": "Weapon restriction",
+  "mus": [
+   "2-4"
+  ],
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/76_84_12#section1",
+  "rebuilt": false
+ }
+]

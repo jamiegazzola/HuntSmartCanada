@@ -15,7 +15,7 @@ async function until(expr){for(let i=0;i<100;i++){if(await ev(expr))return;await
 
 
 
-for(const mobile of [false,true]){
+for(const mobile of process.env.GOS_DESKTOP_ONLY?[false]:[false,true]){
  const label=mobile?'mobile':'desktop';
  await c('Emulation.setDeviceMetricsOverride',{width:mobile?390:1280,height:mobile?844:900,deviceScaleFactor:1,mobile});
  await c('Emulation.setTouchEmulationEnabled',{enabled:mobile});
@@ -24,10 +24,11 @@ for(const mobile of [false,true]){
  await sleep(450);
  const p=await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
  await sleep(250);
- if(mobile){await c('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await c('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+ if(mobile&&process.env.GOS_LABEL_SMOKE){await ev('document.querySelector('+JSON.stringify(selector)+').click()');}
+ else if(mobile){await c('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await c('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
  else {await c('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});}
  }
-const checks=[
+const checks=process.env.GOS_LABEL_SMOKE?[['7-21','Elk','24'],['7-43','Elk','24','25','28'],['6-9','Mountain Goat','17']]:[
  ['7-43','Elk','24','25','28'],['7-43','Mule Deer (Black-tailed)','west','east'],['7-42','Elk','23','26','27'],
  ['6-9','Mountain Goat','17'],['7-20','White-tailed Deer','20','21'],['7-21','Elk','24'],['7-46','Elk','24'],
  ['7-58','Bison','22'],...['4-3','4-4','4-5','4-20'].flatMap(u=>[[u,'White-tailed Deer','15'],[u,'Mule Deer (Black-tailed)','14']])
@@ -49,13 +50,32 @@ for(const [u,sp,...ids] of checks){
  for(const id of ids){
  const sel='[data-pilot-ref="'+id+'"]';
  await until('!!document.querySelector('+JSON.stringify(sel)+')');
+ if(u==='7-43'&&sp==='Elk'){
+  const title=await ev('document.querySelector('+JSON.stringify(sel)+')?.querySelector(".pv-season-title strong")?.textContent');
+  assert(title===({'24':'6 point Bull Elk','25':'3 point Bull Elk','28':'Antlerless Elk'}[id]),'incorrect Elk season title '+title);
+ }
  await click(sel);await sleep(350);
  if(!await ev('document.querySelector('+JSON.stringify(sel)+')?.getAttribute("aria-pressed")==="true"'))await click(sel);
  if(id==='17'){
  await until("!osMapInstance.getSource('hs-local-gos-zone')?._data.features.length&&document.querySelector('.pv-pilot-source-map').href.endsWith('#page=4')");console.log('PASS source only',label,u);continue;
  }
  await until("osMapInstance.getSource('hs-local-gos-zone')?._data.features[0]?.properties.referenceIds.includes('"+id+"')&&osMapInstance.queryRenderedFeatures({layers:['hs-local-gos-zone']}).some(f=>f.properties.wmu==='"+u+"'&&f.properties.species===osSelSpecies)");
+ if(u==='7-43'&&sp==='Elk'){
+  const zone=await ev("osMapInstance.getSource('hs-local-gos-zone')._data.features[0].properties.zone");
+  assert(zone===(id==='24'?'A':'B'),'incorrect Elk zone '+zone);
+ }
+ await until("osMapInstance.getLayer('hs-local-gos-zone-label')&&osMapInstance.getPaintProperty('hs-local-gos-zone','fill-color')==='#32b66b'&&document.querySelector('.os-map-legend').innerText.includes('Open for this season')&&document.querySelector('.os-map-legend').innerText.includes('Not open for this season')");
+ await until("osMapInstance.queryRenderedFeatures({layers:['hs-local-gos-zone-label']}).some(f=>f.properties.displayLabel.startsWith('Open for this season'))");
+ const labelText=await ev("osMapInstance.getSource('hs-local-gos-zone-label-point')._data.features[0].properties.displayLabel");
+ const anchor=await ev("(()=>{const labels=osMapInstance.getSource('hs-local-gos-zone-label-point')._data.features;const area=osMapInstance.getSource('hs-local-gos-zone')._data.features[0];return labels.length>=1&&labels[0].geometry.type==='Point'&&turf.booleanPointInPolygon(labels[0],area)})()");
+ assert(anchor,'expected open-area label anchored inside the selected polygon');
+ const visibleLabels=await ev("osMapInstance.queryRenderedFeatures({layers:['hs-local-gos-zone-label']}).length");
+ assert(visibleLabels>=1&&visibleLabels<=2,'expected one label per open/closed area, got '+visibleLabels);
+ const isolated=await ev("osMapInstance.getPaintProperty('os-wmu-fill','fill-opacity')===0&&osMapInstance.getSource('hs-local-gos-zone')._data.features.length===1");assert(isolated,'surrounding WMUs must have no fill');
+ if(u==='7-21'){const complement=await ev("(()=>{const a=osMapInstance.getSource('hs-local-gos-zone')._data.features[0];const b=osMapInstance.getSource('hs-local-gos-zone-excluded')._data.features[0];const unit=osGetWMUGeoJSON().features.find(f=>HSMapResearch.cleanMU(f.properties.wmu_id||f.properties.MU||f.properties.WMUNIT_NUM||f.properties.mu)==='7-21');return !!b&&Math.abs(turf.area(a)+turf.area(b)-turf.area(unit))/turf.area(unit)<.001})()");assert(complement,'open and red excluded areas must partition the selected WMU');}
+ assert(labelText.startsWith('Open for this season')&&labelText.includes('(estimated)'),'map label incorrect '+labelText);
  const txt=await ev("document.querySelector('.pv-content').innerText");
+ assert(txt.includes('Green = open for this season (estimated); red = not open for this season.'),'missing card key');
  assert(!txt.includes('NaN')&&!txt.includes('undefined'),'label error');
  console.log('PASS',label,u,id);
  }

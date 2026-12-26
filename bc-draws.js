@@ -380,9 +380,14 @@ window.HSAppRoutes = (() => {
 
 let pendingBCPageSerial = 0;
 function showPage(page) {
+  window.HSMapModeCamera?.navigation(page);
+  const mapSplashKey=page==='map'?'fullMapLoading':page==='bcOpenSeasons'?'osMapLoading':null;
+  const status=mapSplashKey&&document.getElementById(mapSplashKey)?.dataset.state;
+  window.HSMapSplash?.enter(mapSplashKey,status==='ready');
+  if(mapSplashKey&&(status==='ready'||status==='error'))window.HSMapSplash?.status(mapSplashKey,status);
   const navigationSerial = ++pendingBCPageSerial;
   if (window.__HS_GOS_EARLY_START__ && !DATA.length &&
-      ['filter','draws','saved','map','drawDetail'].includes(page)) {
+      ['filter','draws','saved','map','drawDetail','compare'].includes(page)) {
     loadAppData().then(() => {
       if (navigationSerial === pendingBCPageSerial) window.showPage(page);
     }).catch(error => console.error('[HuntSmart draw navigation]',error));
@@ -453,7 +458,7 @@ function showPage(page) {
     setTimeout(() => checkMobile(), 50);
   }
   if (page==='compare') renderComparePage();
-  if (page==='bcOpenSeasons') { if (typeof initOpenSeasonsPage === 'function') initOpenSeasonsPage(); }
+  if (page==='bcOpenSeasons') { if (typeof initOpenSeasonsPage === 'function' && !(window.HSMapModeCamera?.get('gos')&&osMapInstance?.getLayer('os-wmu-fill'))) initOpenSeasonsPage(); }
   window.scrollTo(0,0);
 }
 

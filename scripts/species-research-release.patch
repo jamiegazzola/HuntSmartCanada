@@ -33,7 +33,7 @@
      localStorage.setItem('bc-species-map-era', mode);
 @@ -744,6 +751,17 @@
    const herdSource = 'https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/wildlife-wildlife-habitat/caribou/bc_caribou_herds_population_estimates.pdf';
-   const islandSource = 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/bc-timber-sales/ems-sfm-certification/business-area/strait-of-georgia/tsg_elk_mgmt_policy_pacific_tsa_former_tfl44-june_2011.pdf';
+   const islandSource = 'https://www.env.gov.bc.ca/esd/distdata/ecosystems/frpa/Ungulate_Data_and_Maps/shapefiles/shapefiles.zip';
    const epuSource = 'https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/SBOT_Roosevelt_Elk_Population_Abundance_2013_to_2023/FeatureServer/4';
 +  // The legend describes the exact rendered data, never a generic range scale.
 +  function showModernLegend(title, entries, description, sources) {
@@ -94,8 +94,8 @@
          attachDistributionLayer(rooseveltMainlandData,'roosevelt-recent');
 +        showModernLegend('Roosevelt elk · elk/km²',[
 +          ['#7fb77a','Rare / <0.004'],['#3f9646','0.004–<0.10'],['#f4d03f','0.10–<0.40'],['#d73027','≥0.40']
-+        ],'Historical Island (2011) and mainland (1990) + 2013–23 mainland estimates. Not current local density.',[
-+          ['BC Island map (2011)',islandSource],['1990 archive',archiveSource],['2013–23 estimates',epuSource]
++        ],'Historical Island (2005 compilation) and mainland (1990) + 2013–23 mainland estimates. Not current local density.',[
++          ['BC Island GIS (2005)',islandSource],['1990 archive',archiveSource],['2013–23 estimates',epuSource]
 +        ]);
        } else if (item.key === 'caribou' && viewMode === 'modern') {
          // BC_CARIBOU_POPULATION_2023: official BC herd boundaries combined with
