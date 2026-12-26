@@ -830,13 +830,14 @@ function fullMapInit() {
     fullMapInstance.resize();
     return;
   }
-  setHuntMapStatus('fullMapLoading', 'loading', `Loading ${province === 'BC' ? 'BC' : province === 'SK' ? 'Saskatchewan' : 'Alberta'} map…`);
+  setHuntMapStatus('fullMapLoading', 'loading', `Loading ${province === 'BC' ? 'BC' : province === 'YT' ? 'Yukon' : province === 'SK' ? 'Saskatchewan' : 'Alberta'} map…`);
   const init = () => {
     if (province !== fullMapProvince || fullMapInstance) return;
     const token = (typeof MAPBOX_TOKEN !== 'undefined') ? MAPBOX_TOKEN : '';
     if (!token) throw new Error('Mapbox token missing');
     mapboxgl.accessToken = token;
     if (province === 'BC') _fullMapInitBC();
+    else if (province === 'YT') _fullMapInitYT();
     else if (province === 'SK') _fullMapInitSK();
     else _fullMapInitAB();
   };
@@ -855,7 +856,7 @@ function _fullMapBuild(center, zoom) {
 
   // A deep link already has a selected WMU and the lightweight vector index.
   // Start at that extent instead of downloading and rendering the province first.
-  let initialBounds = fullMapProvince === 'AB' ? [[-120.2, 48.8], [-109.6, 60.2]] : fullMapProvince === 'SK' ? _SK_BOUNDS : [[-139.3, 48.1], [-113.8, 60.2]];
+  let initialBounds = fullMapProvince === 'AB' ? [[-120.2, 48.8], [-109.6, 60.2]] : fullMapProvince === 'YT' ? _YT_BOUNDS : fullMapProvince === 'SK' ? _SK_BOUNDS : [[-139.3, 48.1], [-113.8, 60.2]];
   const focused = fullMapProvince==='BC' && fullMapSelectedWMU && fullMapSelRegions.size===1;
   if(focused){
     const feature = (typeof bcWmuGeoJSON!=='undefined' && bcWmuGeoJSON)?.features?.find(f=>f.properties.wmu_id===fullMapSelectedWMU);
@@ -890,6 +891,7 @@ function _fullMapFitProvinceOverview(prov) {
   if (!fullMapInstance) return;
   const bounds = prov === 'AB'
     ? [[-120.2, 48.8], [-109.6, 60.2]]
+    : prov === 'YT' ? _YT_BOUNDS
     : prov === 'SK' ? _SK_BOUNDS
     : [[-139.3, 48.1], [-113.8, 60.2]];
   fullMapInstance.resize();
@@ -1038,6 +1040,25 @@ function _fullMapInitBC() {
 }
 
 // ── AB init ──
+// Yukon: the base map only; subzones, seasons, harvest and closed areas come from the lazily loaded
+// Yukon module (yt-open-seasons.js, installed by scripts/install-yt-ab-gos.cjs as window.HSYTGOS).
+const _YT_BOUNDS = [[-141.1, 59.9], [-123.7, 69.7]];
+function _fullMapInitYT() {
+  const map = _fullMapBuild([-135.5, 64.2], 4.2);
+  if (!map) return;
+  fullMapInstance = map;
+  fullMapInitialized['YT'] = true;
+  map.on('load', () => {
+    if (fullMapInstance !== map) return;
+    setHuntMapStatus('fullMapLoading', 'ready');
+    window.HSMapSplash?.status('fullMapLoading', 'ready');
+    _syncTileButtons();
+    _fullMapFitProvinceOverview('YT');
+    window.HSYTGOS?.setActive(true);
+    if (_fullMapTerrain3D) _applyTerrain(true);
+  });
+}
+
 // Saskatchewan: the base map only; zones, seasons, draws and closed areas come from the lazily loaded
 // Saskatchewan module (sk-open-seasons.js, installed by scripts/install-sk-gos.cjs as window.HSSKGOS).
 const _SK_BOUNDS = [[-110.1, 48.9], [-101.3, 60.1]];
