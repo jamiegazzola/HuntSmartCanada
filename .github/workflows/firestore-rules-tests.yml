@@ -1,0 +1,49 @@
+name: Firestore Rules Tests (emulator)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - firebase.rules-test.json
+      - tests/firestore-rules/**
+      - sync.js
+      - auth.js
+      - hunting-partners.js
+      - hs-auth-attribution.js
+      - admin.html
+      - admin-growth.js
+      - .github/workflows/firestore-rules-tests.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firestore-rules-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tests/firestore-rules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/firestore-rules/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('tests/firestore-rules/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+      # Emulator only, demo-* project id: no credentials, no production access.
+      - run: npm test
