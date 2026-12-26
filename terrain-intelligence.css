@@ -75,7 +75,8 @@
   display: flex !important;
   align-items: center !important;
   width: max-content !important;
-  max-width: 382px !important;
+  /* Room for "Limited Entry | General Open Seasons" (the old 382px cap cut it off); the left controls end near 650px. */
+  max-width: calc(100vw - 680px) !important;
   min-height: 42px !important;
   padding: 0 !important;
   gap: 7px !important;
@@ -98,8 +99,8 @@
 #bcOpenSeasonsPage > .hs-im-shellbar .hs-im-controls {
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  flex-wrap: nowrap !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important; /* narrow windows: the mode pill drops under the province pill instead of off-screen */
   gap: 7px !important;
   overflow: visible !important;
   padding: 0 !important;
