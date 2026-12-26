@@ -369,6 +369,7 @@
         '<div class="hs-im-seg hs-im-province" aria-label="Province">' +
           '<button type="button" data-hs-im-province="BC">BC</button>' +
           '<button type="button" data-hs-im-province="AB">Alberta</button>' +
+          (window.HSYTGOS ? '<button type="button" data-hs-im-province="YT">Yukon</button>' : '') +
           (window.HSSKGOS ? '<button type="button" data-hs-im-province="SK">Sask</button>' : '') +
         '</div>' +
         '<div class="hs-im-seg hs-im-mode" aria-label="BC hunting system">' +
@@ -404,7 +405,8 @@
   }
 
   function scopeText() {
-    if (state.province === 'AB') return 'Alberta draw map';
+    if (state.province === 'AB') return state.mode === 'gos' ? 'Alberta general seasons' : 'Alberta draw map';
+    if (state.province === 'YT') return 'Yukon general seasons';
     if (state.province === 'SK') return 'Saskatchewan seasons';
     const bits = ['BC'];
     if (state.mode === 'gos') {
@@ -442,8 +444,8 @@
       const modeGroup = bar.querySelector('.hs-im-mode');
       if (modeGroup) {
         // Saskatchewan has seasons only. terrain-intelligence.css can force this group visible with !important, so hide it the same way.
-        if (state.province === 'SK') modeGroup.style.setProperty('display', 'none', 'important');
-        else { modeGroup.style.removeProperty('display'); modeGroup.style.display = state.province === 'BC' ? '' : 'none'; }
+        if (state.province === 'YT' || state.province === 'SK') modeGroup.style.setProperty('display', 'none', 'important');
+        else { modeGroup.style.removeProperty('display'); modeGroup.style.display = state.province === 'BC' || window.HSABGOS ? '' : 'none'; }
       }
       bar.querySelectorAll('[data-hs-im-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.hsImMode === state.mode));
       const scope = bar.querySelector('[data-hs-im-scope]');
@@ -493,6 +495,13 @@
 
   function switchMode(mode) {
     const next = mode === 'gos' ? 'gos' : 'leh';
+    // Alberta general seasons stay on the Alberta map (ab-open-seasons.js via site/ab-gos-loader.js).
+    if (state.province === 'AB' && window.HSABGOS) {
+      state.mode = next;
+      window.HSABGOS.setActive(next === 'gos');
+      syncUI();
+      return;
+    }
     if (next === state.mode && ((next === 'gos' && surface() === 'gos') || (next === 'leh' && surface() === 'leh'))) return;
     const from = snapshot();
     openInteractive(next, { province: next === 'gos' ? 'BC' : state.province, transfer:from });
@@ -501,12 +510,21 @@
   function switchProvince(province) {
     const next = String(province || 'BC').toUpperCase();
     const from = snapshot();
+    if (next !== 'AB' && window.HSABGOS?.isActive()) window.HSABGOS.setActive(false);
+    if (next !== 'YT' && window.HSYTGOS?.isActive()) window.HSYTGOS.setActive(false);
     if (next !== 'SK' && window.HSSKGOS?.isActive()) window.HSSKGOS.setActive(false);
     if (next === 'SK' && window.HSSKGOS) {
       // Saskatchewan: seasons, draws and closed areas (sk-open-seasons.js); the module turns on once the Saskatchewan map has loaded.
       state.province = 'SK';
       state.mode = 'gos';
       openInteractive('leh', { province:'SK' });
+      return;
+    }
+    if (next === 'YT' && window.HSYTGOS) {
+      // Yukon: general seasons only (yt-open-seasons.js); the module turns on once the Yukon map has loaded.
+      state.province = 'YT';
+      state.mode = 'gos';
+      openInteractive('leh', { province:'YT' });
       return;
     }
     if (next === 'AB') {
@@ -564,7 +582,7 @@
     const wrapped = function (province) {
       const result = rawFullMapSetProvince.apply(window, arguments);
       state.province = String(province || 'BC').toUpperCase();
-      state.mode = state.province === 'SK' ? 'gos' : 'leh';
+      state.mode = state.province === 'YT' || state.province === 'SK' ? 'gos' : 'leh';
       setTimeout(syncUI, 0);
       return result;
     };

@@ -1,0 +1,8922 @@
+{
+"source": "https://albertaregulations.ca/2026-Alberta-Hunting-Regulations.pdf",
+"edition": "2026",
+"sha256": "f0f5352abec4a1be4ed2d77979d4092e29e9fa73f3f1c9455ad334b353118c3d",
+"legend": {
+"draw": "Season applies only to special licence (draw) holders",
+"archery": "Bow and arrow only",
+"general": "Firearm, crossbow or bow"
+},
+"rows": [
+{
+"page": 47,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 3"
+]
+],
+"text": "S1 - N3",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 4",
+"Nov 7"
+],
+[
+"Nov 11",
+"Nov 14"
+],
+[
+"Nov 18",
+"Nov 21"
+],
+[
+"Nov 25",
+"Nov 28"
+]
+],
+"text": "N4 - N7, N11 - N14, N18 - N21, N25 - N28",
+"draw": false,
+"note": "Wed – Sat only"
+}
+],
+"units": [
+"102",
+"104",
+"106",
+"108",
+"110",
+"112",
+"116",
+"118",
+"119",
+"124",
+"128",
+"130",
+"132",
+"134",
+"136",
+"138",
+"140",
+"142",
+"144",
+"148",
+"150",
+"151",
+"152",
+"156",
+"158",
+"160"
+],
+"unitsText": "102, 104, 106, 108, 110, 112, 116, 118, 119, 124, 128, 130, 132, 134, 136, 138, 140, 142, 144, 148, 150, 151, 152, 156, 158, 160",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 3"
+]
+],
+"text": "S1 - N3",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 4",
+"Nov 7"
+],
+[
+"Nov 11",
+"Nov 14"
+],
+[
+"Nov 18",
+"Nov 21"
+],
+[
+"Nov 25",
+"Nov 28"
+]
+],
+"text": "N4 - N7, N11 - N14, N18 - N21, N25 - N28",
+"draw": true,
+"note": "Wed – Sat only"
+}
+],
+"units": [
+"102",
+"104",
+"106",
+"108",
+"110",
+"112",
+"116",
+"118",
+"119",
+"124",
+"128",
+"130",
+"132",
+"134",
+"136",
+"138",
+"140",
+"142",
+"144",
+"148",
+"150",
+"151",
+"152",
+"156",
+"158",
+"160"
+],
+"unitsText": "102, 104, 106, 108, 110, 112, 116, 118, 119, 124, 128, 130, 132, 134, 136, 138, 140, 142, 144, 148, 150, 151, 152, 156, 158, 160",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 3"
+]
+],
+"text": "S1 - N3",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 4",
+"Nov 7"
+],
+[
+"Nov 11",
+"Nov 14"
+],
+[
+"Nov 18",
+"Nov 21"
+],
+[
+"Nov 25",
+"Nov 28"
+]
+],
+"text": "N4 - N7, N11 - N14, N18 - N21, N25 - N28",
+"draw": true,
+"note": "Wed – Sat only"
+}
+],
+"units": [
+"102",
+"116",
+"118",
+"119",
+"124",
+"142",
+"144",
+"148",
+"150",
+"151",
+"152",
+"158",
+"160"
+],
+"unitsText": "102, 116, 118, 119, 124, 142, 144, 148, 150, 151, 152, 158, 160",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 3"
+]
+],
+"text": "S1 - N3",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 4",
+"Nov 7"
+],
+[
+"Nov 11",
+"Nov 14"
+],
+[
+"Nov 18",
+"Nov 21"
+],
+[
+"Nov 25",
+"Nov 28"
+]
+],
+"text": "N4 - N7, N11 - N14, N18 - N21, N25 - N28",
+"draw": true,
+"note": "Wed – Sat only"
+}
+],
+"units": [
+"104",
+"106",
+"108",
+"110",
+"112",
+"128",
+"130",
+"132",
+"134",
+"136",
+"138",
+"140",
+"156"
+],
+"unitsText": "104, 106, 108, 110, 112, 128, 130, 132, 134, 136, 138, 140, 156",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 3"
+]
+],
+"text": "S1 - N3",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 4",
+"Nov 7"
+],
+[
+"Nov 11",
+"Nov 14"
+],
+[
+"Nov 18",
+"Nov 21"
+],
+[
+"Nov 25",
+"Nov 28"
+]
+],
+"text": "N4 - N7, N11 - N14, N18 - N21, N25 - N28",
+"draw": true,
+"note": "Wed – Sat only"
+}
+],
+"units": [
+"104",
+"106",
+"108",
+"110",
+"112",
+"128",
+"130",
+"132",
+"134",
+"136",
+"138",
+"140",
+"156"
+],
+"unitsText": "104, 106, 108, 110, 112, 128, 130, 132, 134, 136, 138, 140, 156",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"102",
+"116",
+"118",
+"119",
+"124",
+"148",
+"150",
+"151",
+"152",
+"156",
+"158",
+"160",
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "102, 116, 118, 119, 124, 148, 150, 151, 152, 156, 158, 160, 162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 30"
+]
+],
+"text": "S1 - S30",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Oct 1",
+"Oct 24"
+]
+],
+"text": "O1 - O24",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Oct 25",
+"Nov 16"
+]
+],
+"text": "O25 - N16",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 17",
+"Dec 31"
+]
+],
+"text": "N17 - D31",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"102",
+"104",
+"108"
+],
+"unitsText": "102, 104, 108",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 30"
+]
+],
+"text": "S1 - S30",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Oct 1",
+"Oct 24"
+]
+],
+"text": "O1 - O24",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Oct 25",
+"Nov 16"
+]
+],
+"text": "O25 - N16",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 17",
+"Dec 31"
+]
+],
+"text": "N17 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"124",
+"128",
+"142",
+"144",
+"148",
+"150"
+],
+"unitsText": "(124, 128, 142, 144, 148, 150)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 10"
+]
+],
+"text": "N1 - N10",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 11",
+"Nov 20"
+]
+],
+"text": "N11 - N20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 21",
+"Nov 30"
+]
+],
+"text": "N21 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"116",
+"118",
+"119",
+"624",
+"624"
+],
+"unitsText": "116, 118, 119, 624 (WMU 624 – Monday to Friday only)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Dec 1",
+"Dec 31"
+]
+],
+"text": "D1 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"116",
+"118",
+"119"
+],
+"unitsText": "116, 118, 119 (Monday to Saturday only)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"116",
+"118",
+"119"
+],
+"unitsText": "116, 118, 119 (Monday to Saturday only)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"110",
+"132",
+"136",
+"138",
+"151",
+"152",
+"156",
+"158",
+"160",
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "110, (132, 136, 138), (151, 152), (156, 158, 160), (162, 163, 164, 166)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"102",
+"104",
+"108"
+],
+"unitsText": "102, 104, 108",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 47,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger) and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"106",
+"112",
+"130",
+"134",
+"140"
+],
+"unitsText": "106, 112, 130, 134, 140",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Jan 31"
+]
+],
+"text": "N1 - J31, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"151",
+"152",
+"156",
+"158",
+"160"
+],
+"unitsText": "(151, 152), (156, 158, 160)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 1",
+"Dec 31"
+]
+],
+"text": "D1 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"110",
+"132",
+"136",
+"138",
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "110, (132, 136, 138), (162, 163, 164, 166)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 18",
+"Nov 20"
+]
+],
+"text": "N18 - N20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 26",
+"Nov 28"
+]
+],
+"text": "N26 - N28",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 13",
+"Jan 15"
+]
+],
+"text": "J13 - J15, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 21",
+"Jan 23"
+]
+],
+"text": "J21 - J23, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"732"
+],
+"unitsText": "732 (CFB Suffield)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"204",
+"206",
+"208",
+"214",
+"216",
+"220",
+"221",
+"222",
+"224",
+"226",
+"228",
+"230",
+"232",
+"234",
+"236",
+"238",
+"240",
+"242",
+"244",
+"246",
+"250",
+"252",
+"254",
+"256",
+"258",
+"260"
+],
+"unitsText": "200, 202, 203, 204, 206, 208, 214, 216, 220, 221, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 246, 250, 252, 254, 256, 258, 260",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212",
+"247",
+"248"
+],
+"unitsText": "212, 247, 248",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Oct 17",
+"Oct 31"
+]
+],
+"text": "O17 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 9",
+"Nov 30"
+]
+],
+"text": "N9 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"936"
+],
+"unitsText": "936",
+"notes": [],
+"unitNotes": {
+"936": [
+"See page 42 for descriptions of 3-point or larger elk."
+]
+}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"210"
+],
+"unitsText": "210",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"210"
+],
+"unitsText": "210",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"204",
+"228",
+"230",
+"232",
+"234",
+"236",
+"238",
+"240",
+"244",
+"246",
+"250",
+"252",
+"254",
+"256",
+"258",
+"260"
+],
+"unitsText": "200, 202, 203, 204, 228, 230, 232, 234, 236, 238, 240, 244, 246, 250, 252, 254, 256, 258, 260",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212",
+"247",
+"248"
+],
+"unitsText": "212, 247, 248",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"206",
+"208",
+"210",
+"214",
+"216",
+"220",
+"221",
+"222",
+"224",
+"226",
+"242"
+],
+"unitsText": "206, 208, 210, 214, 216, 220, 221, 222, 224, 226, 242",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"206",
+"208",
+"210",
+"214",
+"216",
+"220",
+"221",
+"222",
+"224",
+"226",
+"242"
+],
+"unitsText": "206, 208, 210, 214, 216, 220, 221, 222, 224, 226, 242",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"204",
+"206",
+"208",
+"210",
+"214",
+"216",
+"220",
+"221",
+"222",
+"224",
+"226",
+"228",
+"230",
+"232",
+"234",
+"236",
+"238",
+"240",
+"242",
+"244",
+"246",
+"250",
+"252",
+"254",
+"256",
+"258",
+"260"
+],
+"unitsText": "200, 202, 203, 204, 206, 208, 210, 214, 216, 220, 221, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 246, 250, 252, 254, 256, 258, 260",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212",
+"247"
+],
+"unitsText": "212, 247",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Oct 17",
+"Oct 31"
+]
+],
+"text": "O17 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 23"
+]
+],
+"text": "N1 - N23",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"936"
+],
+"unitsText": "936",
+"notes": [],
+"unitNotes": {
+"936": [
+"See page 42 for descriptions of 3-point or larger elk."
+]
+}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Dec 7"
+]
+],
+"text": "O25 - D7",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"248"
+],
+"unitsText": "248",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212",
+"247",
+"248"
+],
+"unitsText": "212, 247, 248",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Oct 17",
+"Oct 31"
+]
+],
+"text": "O17 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 23"
+]
+],
+"text": "N1 - N23",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"936"
+],
+"unitsText": "936",
+"notes": [],
+"unitNotes": {
+"936": [
+"See page 42 for descriptions of 3-point or larger elk."
+]
+}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 30"
+]
+],
+"text": "O25 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"214"
+],
+"unitsText": "214",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"216",
+"221",
+"224"
+],
+"unitsText": "216, 221, 224",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 50,
+"zone": "Prairie",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"232",
+"234",
+"204",
+"228",
+"230",
+"206",
+"222",
+"226",
+"244",
+"246",
+"208",
+"210",
+"220",
+"236",
+"238",
+"256",
+"240",
+"242",
+"250",
+"252",
+"254",
+"258",
+"260"
+],
+"unitsText": "(200, 202, 203, 232, 234), (204, 228, 230), (206, 222, 226, 244, 246), (208, 210, 220), (236, 238, 256), (240, 242), 250, (252, 254, 258, 260)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 1",
+"Dec 31"
+]
+],
+"text": "D1 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"232",
+"234",
+"240",
+"242"
+],
+"unitsText": "(200, 202, 203, 232, 234), (240, 242)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Jan 31"
+]
+],
+"text": "N1 - J31, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"204",
+"228",
+"230",
+"206",
+"222",
+"226",
+"244",
+"246",
+"208",
+"210",
+"220",
+"236",
+"238",
+"256",
+"252",
+"254",
+"258",
+"260"
+],
+"unitsText": "(204, 228, 230), (206, 222, 226, 244, 246), (208, 210, 220), (236, 238, 256), (252, 254, 258, 260)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"224"
+],
+"unitsText": "224",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"250"
+],
+"unitsText": "250",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 20"
+]
+],
+"text": "O25 - N20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 21",
+"Dec 31"
+]
+],
+"text": "N21 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"214"
+],
+"unitsText": "214",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 25"
+]
+],
+"text": "N1 - N25",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 26",
+"Dec 31"
+]
+],
+"text": "N26 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"216",
+"221"
+],
+"unitsText": "216, 221",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 51,
+"zone": "Parkland",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30^2",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 1",
+"Dec 31"
+]
+],
+"text": "D1 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"212"
+],
+"unitsText": "212",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"310",
+"312",
+"314",
+"316",
+"318",
+"320",
+"322",
+"324",
+"332",
+"334",
+"336",
+"337",
+"338",
+"348"
+],
+"unitsText": "310, 312, 314, 316, 318, 320, 322, 324, 332, 334, 336, 337, 338, 348",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 30"
+]
+],
+"text": "O25 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"300",
+"302",
+"303",
+"304",
+"305",
+"306",
+"308"
+],
+"unitsText": "300, 302, 303, 304, 305, 306, 308",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"326",
+"328",
+"330",
+"339",
+"340",
+"342",
+"344",
+"346",
+"347",
+"349",
+"350",
+"351",
+"352",
+"353",
+"354",
+"355",
+"356",
+"357",
+"358",
+"359",
+"360"
+],
+"unitsText": "326, 328, 330, 339, 340, 342, 344, 346, 347, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"310",
+"312",
+"334",
+"336",
+"348"
+],
+"unitsText": "310, 312, 334, 336, 348",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"352",
+"353",
+"355"
+],
+"unitsText": "352, 353, 355",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"316"
+],
+"unitsText": "316",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"326",
+"328",
+"330",
+"347",
+"349",
+"350",
+"351",
+"354",
+"356"
+],
+"unitsText": "326, 328, 330, 347, 349, 350, 351, 354, 356",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"314",
+"318",
+"320",
+"322",
+"324",
+"332",
+"337",
+"338"
+],
+"unitsText": "314, 318, 320, 322, 324, 332, 337, 338",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"339",
+"340",
+"342",
+"344",
+"346",
+"357",
+"358",
+"359",
+"360"
+],
+"unitsText": "339, 340, 342, 344, 346, 357, 358, 359, 360",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 30"
+]
+],
+"text": "O25 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"300",
+"302",
+"303",
+"304",
+"305",
+"306",
+"308"
+],
+"unitsText": "300, 302, 303, 304, 305, 306, 308",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Dec 20"
+]
+],
+"text": "S17 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"357",
+"359",
+"360"
+],
+"unitsText": "357, 359, 360",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"314",
+"320",
+"322",
+"332"
+],
+"unitsText": "314, 320, 322, 332",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 30"
+]
+],
+"text": "O25 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"300",
+"302",
+"303",
+"304",
+"305",
+"306",
+"308"
+],
+"unitsText": "300, 302, 303, 304, 305, 306, 308",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"358"
+],
+"unitsText": "358",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"310",
+"312",
+"314",
+"316",
+"320",
+"322",
+"332",
+"334",
+"336",
+"337"
+],
+"unitsText": "310, 312, 314, 316, 320, 322, 332, 334, 336, 337",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Oct 31"
+]
+],
+"text": "S24 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"347",
+"349",
+"350",
+"351",
+"352",
+"353",
+"354",
+"355",
+"356",
+"357",
+"358",
+"359",
+"360"
+],
+"unitsText": "347, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"318",
+"324",
+"338",
+"348"
+],
+"unitsText": "318, 324, 338, 348",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 30"
+]
+],
+"text": "O25 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"300",
+"302",
+"303",
+"304",
+"306",
+"308"
+],
+"unitsText": "300, 302, 303, 304, 306, 308",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Oct 31"
+]
+],
+"text": "S24 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"326",
+"328",
+"330",
+"339",
+"340",
+"342",
+"344",
+"346"
+],
+"unitsText": "326, 328, 330, 339, 340, 342, 344, 346",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"352",
+"353",
+"355"
+],
+"unitsText": "352, 353, 355",
+"notes": [],
+"unitNotes": {
+"353": [
+"The special licence season for antlerless moose in WMU 353 and antlerless elk in WMU 344 applies only to a portion of the WMU."
+]
+}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"357"
+],
+"unitsText": "357",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlerless (calf only)",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"359",
+"360"
+],
+"unitsText": "359, 360",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"339",
+"340",
+"342",
+"344",
+"346",
+"347",
+"349",
+"350",
+"351",
+"352",
+"353",
+"354",
+"355",
+"356",
+"357",
+"358",
+"359",
+"360"
+],
+"unitsText": "339, 340, 342, 344, 346, 347, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 30"
+]
+],
+"text": "O25 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"302",
+"303",
+"304",
+"305",
+"306",
+"308",
+"310",
+"312",
+"314"
+],
+"unitsText": "302, 303, 304, 305, 306, 308, 310, 312, 314",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"316",
+"318",
+"320",
+"322",
+"324",
+"326",
+"328",
+"330",
+"332",
+"334",
+"336",
+"337",
+"338",
+"348"
+],
+"unitsText": "316, 318, 320, 322, 324, 326, 328, 330, 332, 334, 336, 337, 338, 348",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 9",
+"Oct 24"
+]
+],
+"text": "S9 - O24",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Oct 25",
+"Dec 24"
+]
+],
+"text": "O25 - D24",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 25",
+"Jan 31"
+]
+],
+"text": "D25 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"300"
+],
+"unitsText": "300",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Dec 20"
+]
+],
+"text": "S17 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"340",
+"342",
+"344"
+],
+"unitsText": "340, 342, 344",
+"notes": [],
+"unitNotes": {
+"344": [
+"The special licence season for antlerless moose in WMU 353 and antlerless elk in WMU 344 applies only to a portion of the WMU."
+]
+}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"330",
+"352"
+],
+"unitsText": "330, 352",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 52,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Dec 20"
+]
+],
+"text": "O25 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"302",
+"304",
+"305",
+"306",
+"308",
+"310"
+],
+"unitsText": "302, 304, 305, 306, 308, 310",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Dec 31"
+]
+],
+"text": "O25 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"303"
+],
+"unitsText": "303",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 24"
+]
+],
+"text": "S1 - O24",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Oct 25",
+"Nov 20"
+]
+],
+"text": "O25 - N20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 21",
+"Dec 31"
+]
+],
+"text": "N21 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"312",
+"314"
+],
+"unitsText": "312, 314",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 25"
+]
+],
+"text": "N1 - N25",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 26",
+"Dec 20"
+]
+],
+"text": "N26 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"318",
+"332"
+],
+"unitsText": "318, 332",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 25"
+]
+],
+"text": "N1 - N25",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 26",
+"Dec 31"
+]
+],
+"text": "N26 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"324"
+],
+"unitsText": "324",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"334",
+"336"
+],
+"unitsText": "334, 336",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Oct 31"
+]
+],
+"text": "S17 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"346"
+],
+"unitsText": "346",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Oct 31"
+]
+],
+"text": "S17 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"357",
+"358",
+"359",
+"360"
+],
+"unitsText": "357, 358, 359, 360",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 25"
+]
+],
+"text": "N1 - N25",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 26",
+"Dec 31"
+]
+],
+"text": "N26 - D31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Jan 1",
+"Jan 31"
+]
+],
+"text": "J1 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"320",
+"322"
+],
+"unitsText": "320, 322",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"337",
+"338",
+"348"
+],
+"unitsText": "337, 338, 348",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Oct 31"
+]
+],
+"text": "S17 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"353",
+"354",
+"355",
+"356"
+],
+"unitsText": "353, 354, 355, 356",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 53,
+"zone": "Foothills",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 9",
+"Oct 31"
+]
+],
+"text": "S9 - O31",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"302",
+"303",
+"306",
+"308"
+],
+"unitsText": "302, 303, 306, 308",
+"notes": [],
+"unitNotes": {
+"302": [
+"WMU 302 is open only for full-curl class 1 sheep."
+]
+}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Sept 23"
+]
+],
+"text": "S9 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"404",
+"406",
+"408"
+],
+"unitsText": "404, 406, 408",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "S9 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"429",
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445",
+"446"
+],
+"unitsText": "429, 436, 437, 438, 439, 440, 441, 442, 444, 445, 446",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434"
+],
+"unitsText": "412, 414, 416, 417, 418, 420, 422, 426, 428, 430, 432, 434",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 23"
+]
+],
+"text": "S1 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434"
+],
+"unitsText": "412, 414, 416, 417, 418, 420, 422, 426, 428, 430, 432, 434",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 23"
+]
+],
+"text": "S1 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 15"
+]
+],
+"text": "N1 - N15",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Sept 23"
+]
+],
+"text": "S9 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"404",
+"406",
+"408"
+],
+"unitsText": "404, 406, 408",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "S9 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"440",
+"441",
+"442",
+"444",
+"445",
+"446"
+],
+"unitsText": "440, 441, 442, 444, 445, 446",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"429",
+"430",
+"432",
+"434",
+"436",
+"437",
+"438",
+"439"
+],
+"unitsText": "412, 414, 416, 417, 418, 420, 422, 426, 428, 429, 430, 432, 434, 436, 437, 438, 439",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 23"
+]
+],
+"text": "S1 - S23",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 23"
+]
+],
+"text": "S1 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Sept 23"
+]
+],
+"text": "S9 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"404",
+"406"
+],
+"unitsText": "404, 406",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "S9 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Oct 31"
+]
+],
+"text": "S24 - O31",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"412",
+"414"
+],
+"unitsText": "412, 414",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434",
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445",
+"446"
+],
+"unitsText": "416, 417, 418, 420, 422, 426, 428, 430, 432, 434, 436, 437, 438, 439, 440, 441, 442, 444, 445, 446",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Oct 31"
+]
+],
+"text": "S24 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"429"
+],
+"unitsText": "429",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Sept 23"
+]
+],
+"text": "S9 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Nov 30"
+]
+],
+"text": "S24 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"408"
+],
+"unitsText": "408",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 16"
+]
+],
+"text": "S1 - S16",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "S9 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (6-point or larger) and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Sept 16"
+]
+],
+"text": "S9 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"404",
+"406",
+"408"
+],
+"unitsText": "404, 406, 408",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk and 6-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (6-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434"
+],
+"unitsText": "412, 414, 416, 417, 418, 420, 422, 426, 428, 430, 432, 434",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk and 6-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (6-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445",
+"446"
+],
+"unitsText": "436, 437, 438, 439, 440, 441, 442, 444, 445, 446",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk and 6-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"429"
+],
+"unitsText": "429",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk and 6-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 16"
+]
+],
+"text": "S1 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [
+"See page 42 for descriptions of 3-point or larger elk and 6-point or larger elk."
+],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 16"
+]
+],
+"text": "S1 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"400",
+"402"
+],
+"unitsText": "400, 402",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 54,
+"zone": "Mountain",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"438",
+"439",
+"441",
+"444"
+],
+"unitsText": "438, 439, 441, 444",
+"notes": [],
+"unitNotes": {
+"438": [
+"The draw season for antlerless elk in WMU 438, 441 and 444 applies only to a portion of the WMU (see draw booklet for maps), however, the"
+],
+"441": [
+"The draw season for antlerless elk in WMU 438, 441 and 444 applies only to a portion of the WMU (see draw booklet for maps), however, the"
+],
+"444": [
+"The draw season for antlerless elk in WMU 438, 441 and 444 applies only to a portion of the WMU (see draw booklet for maps), however, the"
+]
+}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Oct 31"
+]
+],
+"text": "S9 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "S9 - N30",
+"draw": true,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Sept 24",
+"Oct 31"
+]
+],
+"text": "S24 - O31",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"437"
+],
+"unitsText": "437",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 10"
+]
+],
+"text": "N1 - N10",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 11",
+"Nov 20"
+]
+],
+"text": "N11 - N20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 21",
+"Nov 30"
+]
+],
+"text": "N21 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"438"
+],
+"unitsText": "438",
+"notes": [],
+"unitNotes": {
+"438": [
+"The draw season for class 1 sheep is valid in Area 438C (See 2026 Alberta Hunting Draws Booklet)."
+]
+}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Aug 25",
+"Oct 31"
+]
+],
+"text": "A25 - O31",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434",
+"436",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445"
+],
+"unitsText": "412, 414, 416, 417, 418, 420, 422, 426, 428, 430, 432, 434, 436, 438, 439, 440, 441, 442, 444, 445",
+"notes": [],
+"unitNotes": {
+"444": [
+"The season for class 1 sheep in WMU 444 applies only to the portion south of the Beaverdam Road."
+]
+}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Aug 25",
+"Oct 31"
+]
+],
+"text": "A25 - O31",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"444",
+"446"
+],
+"unitsText": "444, 446",
+"notes": [],
+"unitNotes": {
+"444": [
+"The draw season for class 1 sheep in WMU 444 applies only to the portion north of the Beaverdam Road."
+]
+}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 9",
+"Oct 31"
+]
+],
+"text": "S9 - O31",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"400",
+"402",
+"404",
+"406",
+"408"
+],
+"unitsText": "400, 402, 404, 406, 408",
+"notes": [],
+"unitNotes": {
+"400": [
+"WMU 400 is open only for full-curl class 1 sheep."
+]
+}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Resident",
+"archery": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"408"
+],
+"unitsText": "408 (west of Highway 40)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Non-resident and non-resident alien",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "S9 - N30",
+"draw": true,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [
+"These seasons are only valid for hunters who have obtained class 1 sheep special licences through a class S outfitter or through a draw"
+],
+"unitNotes": {}
+},
+{
+"page": 55,
+"zone": "Mountain",
+"species": "Bighorn Sheep",
+"speciesText": "Class 1 sheep",
+"type": "Non-resident and non-resident alien",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 15"
+]
+],
+"text": "S1 - O15",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434",
+"436",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445"
+],
+"unitsText": "412, 414, 416, 417, 418, 420, 422, 426, 428, 430, 432, 434, 436, 438, 439, 440, 441, 442, 444, 445",
+"notes": [
+"These seasons are only valid for hunters who have obtained class 1 sheep special licences through a class S outfitter or through a draw"
+],
+"unitNotes": {
+"444": [
+"The season for class 1 sheep in WMU 444 applies only to the portion south of the Beaverdam Road."
+]
+}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"500",
+"501",
+"502",
+"503",
+"504",
+"505",
+"506",
+"507",
+"508",
+"509",
+"510"
+],
+"unitsText": "500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "A25 - A31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"511",
+"512",
+"514",
+"515",
+"516",
+"517",
+"518",
+"519",
+"520",
+"524",
+"525",
+"528",
+"529",
+"530",
+"531",
+"532",
+"534",
+"536",
+"539",
+"540",
+"541",
+"542",
+"544"
+],
+"unitsText": "511, 512, 514, 515, 516, 517, 518, 519, 520, 524, 525, 528, 529, 530, 531, 532, 534, 536, 539, 540, 541, 542, 544",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"521",
+"522",
+"523",
+"526",
+"527",
+"535",
+"537"
+],
+"unitsText": "521, 522, 523, 526, 527, 535, 537",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed deer",
+"type": "Antlered and antlerless",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"841"
+],
+"unitsText": "841",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"500",
+"501",
+"503",
+"505",
+"507",
+"508"
+],
+"unitsText": "500, 501, 503, 505, 507, 508",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "A25 - A31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"512",
+"514",
+"515",
+"516",
+"517",
+"518",
+"519",
+"528",
+"529",
+"530",
+"531",
+"532",
+"534",
+"536",
+"539",
+"540",
+"541",
+"542"
+],
+"unitsText": "512, 514, 515, 516, 517, 518, 519, 528, 529, 530, 531, 532, 534, 536, 539, 540, 541, 542",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"535"
+],
+"unitsText": "535",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"841"
+],
+"unitsText": "841",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"502",
+"504",
+"506",
+"509",
+"510"
+],
+"unitsText": "502, 504, 506, 509, 510",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "A25 - A31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"511"
+],
+"unitsText": "511",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"521",
+"522",
+"523",
+"526",
+"527",
+"537"
+],
+"unitsText": "521, 522, 523, 526, 527, 537",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "A25 - A31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"520",
+"524",
+"525",
+"544"
+],
+"unitsText": "520, 524, 525, 544",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Dec 20"
+]
+],
+"text": "S17 - D20",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"521",
+"522",
+"523",
+"526",
+"527"
+],
+"unitsText": "521, 522, 523, 526, 527",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"502",
+"504",
+"506",
+"509",
+"510"
+],
+"unitsText": "502, 504, 506, 509, 510",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Mule Deer",
+"speciesText": "Mule deer",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"537"
+],
+"unitsText": "537",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"500",
+"501",
+"502",
+"503",
+"504",
+"506",
+"507",
+"508",
+"509"
+],
+"unitsText": "500, 501, 502, 503, 504, 506, 507, 508, 509",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Oct 31"
+]
+],
+"text": "S17 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"841"
+],
+"unitsText": "841",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 24",
+"Oct 31"
+]
+],
+"text": "S24 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"521",
+"522",
+"523",
+"526",
+"527",
+"535",
+"537"
+],
+"unitsText": "521, 522, 523, 526, 527, 535, 537",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "A25 - A31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"511",
+"512",
+"514",
+"515",
+"516",
+"517",
+"518",
+"519",
+"520",
+"524",
+"525",
+"528",
+"529",
+"530",
+"536",
+"541",
+"542",
+"544"
+],
+"unitsText": "511, 512, 514, 515, 516, 517, 518, 519, 520, 524, 525, 528, 529, 530, 536, 541, 542, 544",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"505",
+"510"
+],
+"unitsText": "505, 510",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "A25 - A31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "S1 - N30^1",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"531",
+"532",
+"534",
+"539",
+"540"
+],
+"unitsText": "531, 532, 534, 539, 540",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlerless (calf only)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"505",
+"510"
+],
+"unitsText": "505, 510",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlerless (calf only)",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 23"
+]
+],
+"text": "A25 - S23",
+"draw": true,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"521",
+"522",
+"523",
+"526",
+"527"
+],
+"unitsText": "521, 522, 523, 526, 527",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (6-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"509"
+],
+"unitsText": "509",
+"notes": [
+"From December 1, 2026 – March 31, 2027, hunters must call 1-800-661-3729 (toll free) prior to hunting each day to determine if the season remains open. Please see mywildalberta.com for details."
+],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Nov 30"
+]
+],
+"text": "N1 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"500",
+"501",
+"502",
+"503",
+"504",
+"505",
+"506",
+"507",
+"508",
+"510",
+"511",
+"514"
+],
+"unitsText": "500, 501, 502, 503, 504, 505, 506, 507, 508, 510, 511, 514",
+"notes": [
+"From December 1, 2026 – March 31, 2027, hunters must call 1-800-661-3729 (toll free) prior to hunting each day to determine if the season remains open. Please see mywildalberta.com for details."
+],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"512",
+"515",
+"516",
+"517",
+"518",
+"519"
+],
+"unitsText": "512, 515, 516, 517, 518, 519",
+"notes": [
+"From December 1, 2026 – March 31, 2027, hunters must call 1-800-661-3729 (toll free) prior to hunting each day to determine if the season remains open. Please see mywildalberta.com for details."
+],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"520",
+"521",
+"522",
+"523",
+"524",
+"525",
+"526",
+"527",
+"528",
+"535",
+"537",
+"540",
+"544"
+],
+"unitsText": "520, 521, 522, 523, 524, 525, 526, 527, 528, 535, 537, 540, 544",
+"notes": [
+"From December 1, 2026 – March 31, 2027, hunters must call 1-800-661-3729 (toll free) prior to hunting each day to determine if the season remains open. Please see mywildalberta.com for details."
+],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger)",
+"archery": [
+{
+"dates": [
+[
+"Sept 17",
+"Nov 30"
+]
+],
+"text": "S17 - N30",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"841"
+],
+"unitsText": "841",
+"notes": [
+"From December 1, 2026 – March 31, 2027, hunters must call 1-800-661-3729 (toll free) prior to hunting each day to determine if the season remains open. Please see mywildalberta.com for details."
+],
+"unitNotes": {}
+},
+{
+"page": 56,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Sept 16"
+]
+],
+"text": "A25 - S16",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 17",
+"Oct 31"
+]
+],
+"text": "S17 - O31",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"520",
+"521",
+"522",
+"523",
+"526",
+"527",
+"528",
+"535",
+"537",
+"544"
+],
+"unitsText": "520, 521, 522, 523, 526, 527, 528, 535, 537, 544",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 57,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"503"
+],
+"unitsText": "503",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 57,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"500",
+"501",
+"502",
+"507",
+"508",
+"511",
+"514"
+],
+"unitsText": "500, 501, 502, 507, 508, 511, 514",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 57,
+"zone": "Boreal",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlerless",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Oct 31"
+]
+],
+"text": "S1 - O31",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Nov 1",
+"Dec 20"
+]
+],
+"text": "N1 - D20",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 21",
+"Jan 31"
+]
+],
+"text": "D21 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"504",
+"505",
+"506",
+"509",
+"510"
+],
+"unitsText": "504, 505, 506, 509, 510",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 57,
+"zone": "All",
+"species": "Cougar",
+"speciesText": "Cougar",
+"type": "Fall and winter (residents only; no dogs)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Mar 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"102",
+"103",
+"104",
+"105",
+"106",
+"112",
+"124",
+"125",
+"126",
+"127",
+"128",
+"129",
+"130",
+"134",
+"135",
+"136",
+"137",
+"138",
+"139",
+"140",
+"141",
+"142",
+"143",
+"144",
+"145",
+"146",
+"147",
+"148",
+"149",
+"150",
+"151",
+"152",
+"153",
+"154",
+"155",
+"156",
+"157",
+"158",
+"159",
+"160",
+"161",
+"162",
+"163",
+"164",
+"165",
+"166",
+"200",
+"201",
+"202",
+"203",
+"204",
+"205",
+"206",
+"207",
+"208",
+"209",
+"210",
+"220",
+"222",
+"226",
+"227",
+"228",
+"229",
+"230",
+"231",
+"232",
+"233",
+"234",
+"235",
+"236",
+"237",
+"238",
+"239",
+"240",
+"241",
+"242",
+"243",
+"244",
+"250",
+"251",
+"252",
+"253",
+"254",
+"255",
+"256",
+"257",
+"258",
+"259",
+"260",
+"500",
+"501",
+"502",
+"504",
+"520",
+"528",
+"530",
+"531",
+"532",
+"533",
+"534",
+"536",
+"539",
+"540",
+"541"
+],
+"unitsText": "102-106, 112, 124-130, 134-166, 200-210, 220, 222, 226-244, 250-260, 500-502, 504, 520, 528, 530-534, 536, 539-541",
+"notes": [],
+"unitNotes": {},
+"rangeExpanded": true
+},
+{
+"page": 57,
+"zone": "All",
+"species": "Cougar",
+"speciesText": "Cougar",
+"type": "Fall (residents only; no dogs)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Aug 25",
+"Nov 30"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"108",
+"110",
+"116",
+"117",
+"118",
+"119",
+"132",
+"214",
+"216",
+"221",
+"224",
+"246",
+"357",
+"358",
+"359",
+"360",
+"412",
+"413",
+"414",
+"415",
+"416",
+"417",
+"418",
+"419",
+"420",
+"421",
+"422",
+"423",
+"424",
+"425",
+"426",
+"427",
+"428",
+"429",
+"430",
+"431",
+"432",
+"433",
+"434",
+"435",
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"443",
+"444",
+"445",
+"446",
+"503",
+"506",
+"508",
+"514",
+"518",
+"519",
+"521",
+"522",
+"523",
+"524",
+"525",
+"526",
+"527",
+"529",
+"535",
+"537",
+"542",
+"544"
+],
+"unitsText": "108, 110, 116-119, 132, 214, 216, 221, 224, 246, 357-360, 412-446, 503, 506, 508, 514, 518, 519, 521-527, 529, 535, 537, 542, 544",
+"notes": [],
+"unitNotes": {},
+"rangeExpanded": true
+},
+{
+"page": 57,
+"zone": "All",
+"species": "Cougar",
+"speciesText": "Cougar",
+"type": "Winter (dogs allowed; call the cougar hotline daily)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Dec 1",
+"Mar 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"108",
+"110",
+"116",
+"117",
+"118",
+"119",
+"132",
+"214",
+"216",
+"221",
+"224",
+"246",
+"300",
+"301",
+"302",
+"303",
+"304",
+"305",
+"306",
+"307",
+"308",
+"309",
+"310",
+"311",
+"312",
+"313",
+"314",
+"315",
+"316",
+"317",
+"318",
+"319",
+"320",
+"321",
+"322",
+"323",
+"324",
+"325",
+"326",
+"327",
+"328",
+"329",
+"330",
+"331",
+"332",
+"333",
+"334",
+"335",
+"336",
+"337",
+"338",
+"339",
+"340",
+"341",
+"342",
+"343",
+"344",
+"345",
+"346",
+"347",
+"348",
+"349",
+"350",
+"351",
+"352",
+"353",
+"354",
+"355",
+"356",
+"357",
+"358",
+"359",
+"360",
+"400",
+"401",
+"402",
+"403",
+"404",
+"405",
+"406",
+"407",
+"408",
+"412",
+"413",
+"414",
+"415",
+"416",
+"417",
+"418",
+"419",
+"420",
+"421",
+"422",
+"423",
+"424",
+"425",
+"426",
+"427",
+"428",
+"429",
+"430",
+"431",
+"432",
+"433",
+"434",
+"435",
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"443",
+"444",
+"445",
+"446",
+"503",
+"505",
+"506",
+"507",
+"508",
+"509",
+"510",
+"511",
+"512",
+"513",
+"514",
+"515",
+"516",
+"517",
+"518",
+"519",
+"521",
+"522",
+"523",
+"524",
+"525",
+"526",
+"527",
+"529",
+"535",
+"537",
+"542",
+"544",
+"624"
+],
+"unitsText": "108, 110, 116-119, 132, 214, 216, 221, 224, 246, 300-360, 400-408, 412-446, 503, 505-519, 521-527, 529, 535, 537, 542, 544, 624",
+"notes": [],
+"unitNotes": {},
+"rangeExpanded": true
+},
+{
+"page": 57,
+"zone": "All",
+"species": "Cougar",
+"speciesText": "Cougar",
+"type": "Archery only (residents only)",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Mar 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212",
+"247",
+"248"
+],
+"unitsText": "212, 247, 248",
+"notes": [],
+"unitNotes": {},
+"rangeExpanded": true
+},
+{
+"page": 57,
+"zone": "All",
+"species": "Cougar",
+"speciesText": "Cougar",
+"type": "Archery only (residents only)",
+"archery": [
+{
+"dates": [
+[
+"Dec 1",
+"Mar 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {},
+"rangeExpanded": true
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Fall season",
+"archery": [
+{
+"dates": [
+[
+"Aug 25",
+"Aug 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"326",
+"328",
+"330",
+"339",
+"340",
+"342",
+"344",
+"346",
+"347",
+"349",
+"350",
+"351",
+"352",
+"353",
+"354",
+"355",
+"356",
+"357",
+"358",
+"359",
+"360",
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"429",
+"430",
+"432",
+"434",
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445",
+"446",
+"511",
+"512",
+"514",
+"515",
+"516",
+"517",
+"518",
+"519",
+"520",
+"521",
+"522",
+"523",
+"524",
+"525",
+"526",
+"527",
+"528",
+"529",
+"530",
+"531",
+"532",
+"534",
+"535",
+"536",
+"537",
+"539",
+"540",
+"541",
+"542",
+"544"
+],
+"unitsText": "326, 328, 330, 339, 340, 342, 344, 346, 347, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 412, 414, 416, 417, 418, 420, 422, 426, 428, 429, 430, 432, 434, 436, 437, 438, 439, 440, 441, 442, 444, 445, 446, 511, 512, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 534, 535, 536, 537, 539, 540, 541, 542, 544",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Fall season",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212"
+],
+"unitsText": "212",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Fall season",
+"archery": [
+{
+"dates": [
+[
+"Sept 9",
+"Oct 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"410"
+],
+"unitsText": "410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Fall season",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 1",
+"Nov 30"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"204",
+"206",
+"208",
+"214",
+"216",
+"220",
+"221",
+"222",
+"224",
+"226",
+"228",
+"230",
+"232",
+"234",
+"236",
+"238",
+"240",
+"242",
+"244",
+"246",
+"250",
+"252",
+"254",
+"256",
+"258",
+"260",
+"300",
+"302",
+"303",
+"304",
+"305",
+"306",
+"308",
+"310",
+"312",
+"314",
+"316",
+"318",
+"320",
+"322",
+"324",
+"332",
+"334",
+"336",
+"337",
+"338",
+"348",
+"400",
+"402",
+"500",
+"501",
+"502",
+"503",
+"504",
+"505",
+"506",
+"507",
+"508",
+"509",
+"510",
+"841"
+],
+"unitsText": "200, 202, 203, 204, 206, 208, 214, 216, 220, 221, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 246, 250, 252, 254, 256, 258, 260, 300, 302, 303, 304, 305, 306, 308, 310, 312, 314, 316, 318, 320, 322, 324, 332, 334, 336, 337, 338, 348, 400, 402, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 841",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Fall season",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 9",
+"Nov 30"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"404",
+"406",
+"408"
+],
+"unitsText": "404, 406, 408",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Spring season",
+"archery": [
+{
+"dates": [
+[
+"Apr 1",
+"May 31"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"212",
+"410"
+],
+"unitsText": "212, 410",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Spring season",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Apr 1",
+"May 15"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"400",
+"404",
+"406",
+"408",
+"841"
+],
+"unitsText": "400, 404, 406, 408, 841",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Spring season",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Apr 1",
+"June 15"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"200",
+"202",
+"203",
+"204",
+"206",
+"208",
+"214",
+"216",
+"220",
+"221",
+"222",
+"224",
+"226",
+"228",
+"230",
+"232",
+"234",
+"236",
+"238",
+"240",
+"242",
+"244",
+"246",
+"250",
+"252",
+"254",
+"256",
+"258",
+"260",
+"300",
+"302",
+"303",
+"304",
+"305",
+"306",
+"308",
+"310",
+"312",
+"314",
+"316",
+"318",
+"320",
+"322",
+"324",
+"326",
+"328",
+"330",
+"332",
+"334",
+"336",
+"337",
+"338",
+"339",
+"340",
+"342",
+"348",
+"402",
+"429"
+],
+"unitsText": "200, 202, 203, 204, 206, 208, 214, 216, 220, 221, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 246, 250, 252, 254, 256, 258, 260, 300, 302, 303, 304, 305, 306, 308, 310, 312, 314, 316, 318, 320, 322, 324, 326, 328, 330, 332, 334, 336, 337, 338, 339, 340, 342, 348, 402, 429",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 58,
+"zone": "All",
+"species": "Black Bear",
+"speciesText": "Black bear",
+"type": "Spring season",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Apr 1",
+"June 30"
+]
+],
+"text": "",
+"draw": false,
+"note": ""
+}
+],
+"units": [
+"344",
+"346",
+"347",
+"349",
+"350",
+"351",
+"352",
+"353",
+"354",
+"355",
+"356",
+"357",
+"358",
+"359",
+"360",
+"412",
+"414",
+"416",
+"417",
+"418",
+"420",
+"422",
+"426",
+"428",
+"430",
+"432",
+"434",
+"436",
+"437",
+"438",
+"439",
+"440",
+"441",
+"442",
+"444",
+"445",
+"446",
+"500",
+"501",
+"502",
+"503",
+"504",
+"505",
+"506",
+"507",
+"508",
+"509",
+"510",
+"511",
+"512",
+"514",
+"515",
+"516",
+"517",
+"518",
+"519",
+"520",
+"521",
+"522",
+"523",
+"524",
+"525",
+"526",
+"527",
+"528",
+"529",
+"530",
+"531",
+"532",
+"534",
+"535",
+"536",
+"537",
+"539",
+"540",
+"541",
+"542",
+"544"
+],
+"unitsText": "344, 346, 347, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 412, 414, 416, 417, 418, 420, 422, 426, 428, 430, 432, 434, 436, 437, 438, 439, 440, 441, 442, 444, 445, 446, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 534, 535, 536, 537, 539, 540, 541, 542, 544",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "White-tailed Deer",
+"speciesText": "White-tailed Deer",
+"type": "Antlered and antlerless (CFB Wainwright special licence)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 26",
+"Nov 28"
+]
+],
+"text": "N26 - N28",
+"draw": true,
+"note": "Bow and arrow or muzzle loader"
+},
+{
+"dates": [
+[
+"Nov 30",
+"Dec 2"
+],
+[
+"Dec 3",
+"Dec 5"
+],
+[
+"Dec 7",
+"Dec 9"
+],
+[
+"Dec 10",
+"Dec 12"
+]
+],
+"text": "N30 - D2, D3 - D5, D7 - D9, D10 - D12 ",
+"draw": true,
+"note": "Rifle"
+}
+],
+"units": [
+"728",
+"730"
+],
+"unitsText": "728, 730 (CFB Wainwright)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Mule Deer",
+"speciesText": "Mule Deer",
+"type": "Antlered and antlerless (CFB Wainwright special licence)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 26",
+"Nov 28"
+]
+],
+"text": "N26 - N28",
+"draw": true,
+"note": "Bow and arrow or muzzle loader"
+},
+{
+"dates": [
+[
+"Nov 30",
+"Dec 2"
+],
+[
+"Dec 3",
+"Dec 5"
+],
+[
+"Dec 7",
+"Dec 9"
+],
+[
+"Dec 10",
+"Dec 12"
+]
+],
+"text": "N30 - D2, D3 - D5, D7 - D9, D10 - D12 ",
+"draw": true,
+"note": "Rifle"
+}
+],
+"units": [
+"728",
+"730"
+],
+"unitsText": "728, 730 (CFB Wainwright)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Moose",
+"speciesText": "Moose",
+"type": "Antlered and antlerless (CFB Wainwright special licence)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 26",
+"Nov 28"
+]
+],
+"text": "N26 - N28",
+"draw": true,
+"note": "Bow and arrow or muzzle loader"
+},
+{
+"dates": [
+[
+"Nov 30",
+"Dec 5"
+],
+[
+"Dec 7",
+"Dec 12"
+]
+],
+"text": "N30 - D5, D7 - D12 ",
+"draw": true,
+"note": "Rifle"
+}
+],
+"units": [
+"728",
+"730"
+],
+"unitsText": "728, 730 (CFB Wainwright)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered and antlerless (CFB Wainwright special licence)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Nov 26",
+"Nov 28"
+]
+],
+"text": "N26 - N28",
+"draw": true,
+"note": "Bow and arrow or muzzle loader"
+},
+{
+"dates": [
+[
+"Nov 30",
+"Dec 12"
+]
+],
+"text": "N30 - D12 ",
+"draw": true,
+"note": "Rifle"
+}
+],
+"units": [
+"728",
+"730"
+],
+"unitsText": "728, 730 (CFB Wainwright)",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Elk",
+"speciesText": "Elk",
+"type": "Antlered (3-point or larger) (WMU 300 elk special licence)",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 9",
+"Oct 24"
+]
+],
+"text": "S9 - O24",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Oct 25",
+"Dec 24"
+]
+],
+"text": "O25 - D24",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Dec 25",
+"Jan 31"
+]
+],
+"text": "D25 - J31, 2027",
+"draw": true,
+"note": ""
+},
+{
+"dates": [
+[
+"Feb 1",
+"Feb 28"
+]
+],
+"text": "F1 - F28, 2027",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"300"
+],
+"unitsText": "300",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Pronghorn",
+"speciesText": "Pronghorn",
+"type": "Archery special licence",
+"archery": [
+{
+"dates": [
+[
+"Sept 1",
+"Sept 26"
+]
+],
+"text": "S1 - S26 ",
+"draw": true,
+"note": ""
+}
+],
+"general": [],
+"units": [
+"102",
+"104",
+"106",
+"108",
+"112",
+"116",
+"118",
+"119",
+"124",
+"128",
+"138",
+"140",
+"142",
+"144",
+"148",
+"150",
+"151",
+"152",
+"160",
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "102, 104, 106, 108, 112, 116, 118, 119, 124, 128, 138, 140, 142, 144, 148, 150, 151, 152, 160, 162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Pronghorn",
+"speciesText": "Pronghorn",
+"type": "Class 1 (buck) special licence",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 28",
+"Oct 3"
+]
+],
+"text": "S28 - O3",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"138",
+"142",
+"144",
+"150",
+"151",
+"152",
+"160",
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "138, 142, 144, 150, 151, 152, 160, 162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Pronghorn",
+"speciesText": "Pronghorn",
+"type": "Class 1 (buck) special licence",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Oct 19",
+"Oct 24"
+]
+],
+"text": "O19 - O24",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"102",
+"104",
+"106",
+"108",
+"112",
+"116",
+"118",
+"119",
+"124",
+"128",
+"140",
+"148"
+],
+"unitsText": "102, 104, 106, 108, 112, 116, 118, 119, 124, 128, 140, 148",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Pronghorn",
+"speciesText": "Pronghorn",
+"type": "Class 2 (doe/fawn) special licence",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Oct 1",
+"Oct 3"
+],
+[
+"Oct 5",
+"Oct 7"
+]
+],
+"text": "O1 - O3, O5 - O7",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"138",
+"142",
+"144",
+"150",
+"151",
+"152",
+"160",
+"162",
+"163",
+"164",
+"166"
+],
+"unitsText": "138, 142, 144, 150, 151, 152, 160, 162, 163, 164, 166",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Pronghorn",
+"speciesText": "Pronghorn",
+"type": "Class 2 (doe/fawn) special licence",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Oct 22",
+"Oct 24"
+],
+[
+"Oct 26",
+"Oct 28"
+]
+],
+"text": "O22 - O24, O26 - O28",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"102",
+"104",
+"106",
+"108",
+"112",
+"116",
+"118",
+"119",
+"124",
+"128",
+"140",
+"148"
+],
+"unitsText": "102, 104, 106, 108, 112, 116, 118, 119, 124, 128, 140, 148",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Bighorn Sheep",
+"speciesText": "Bighorn Sheep",
+"type": "Class 2 sheep (ewe) special licence",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 10",
+"Oct 31"
+]
+],
+"text": "S10 - O31",
+"draw": true,
+"note": ""
+}
+],
+"units": [
+"410",
+"416",
+"420",
+"432",
+"437",
+"440",
+"442",
+"444",
+"446"
+],
+"unitsText": "410, 416, 420, 432, 437, 440, 442, 444, 446",
+"notes": [],
+"unitNotes": {}
+},
+{
+"page": 60,
+"zone": "Special licence",
+"species": "Bighorn Sheep",
+"speciesText": "Bighorn Sheep",
+"type": "Class 2 sheep (ewe) special licence, part of the WMU",
+"archery": [],
+"general": [
+{
+"dates": [
+[
+"Sept 10",
+"Oct 31"
+]
+],
+"text": "S10 - O31",
+"draw": true,
+"note": "Only in the class 2 sheep areas named in the 2026 Alberta Hunting Draws booklet"
+}
+],
+"units": [
+"402",
+"404",
+"406",
+"408",
+"418",
+"422",
+"426",
+"430",
+"434",
+"438",
+"445"
+],
+"unitsText": "(402 – 303, 306), 402 – 308, 402A, 404A, 404B, 406A, 406B, 408A, 408B, 418A, 418B, 418C, 422A, 426A, 430B, 434A, 434B, 438A, 438C, 438D, 445A, 445B",
+"notes": [],
+"unitNotes": {}
+}
+]
+}
