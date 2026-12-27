@@ -54,6 +54,9 @@ body #bcOpenSeasonsPage .os-panel:has(#hsGosResearch) .os-results-panel{
 @media(min-width:821px){
  body #mapPage.hs-premium-map #fullMapResultsDrawer:has(#hsLehResearch:not([hidden])){top:70px!important;right:0!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:12px 0 0 12px!important}
  body #bcOpenSeasonsPage .os-panel:has(#hsGosResearch){right:0!important}
+ /* 3D / zoom buttons sit 16px left of the edge-pinned WMU panel (they used the old 450px inspector width: ~120px gap). */
+ body #mapPage.hs-premium-map.hs-premium-results-open:has(#fullMapResultsDrawer #hsLehResearch:not([hidden])) #fullMapControlStack{right:calc(clamp(340px,25vw,460px) + 16px)!important}
+ body #mapPage.hs-premium-map.hs-premium-results-open:has(#fullMapResultsDrawer #hsLehResearch:not([hidden])) .mapboxgl-ctrl-bottom-right{right:clamp(340px,25vw,460px)!important}
 }
 @media(max-width:820px){
  .hs-map-research-share,.hs-map-research [data-share-status]{grid-column:1/-1}
