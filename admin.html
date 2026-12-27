@@ -521,8 +521,16 @@ td.mono { font-family: var(--mono); font-size: 12px; }
 <body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 
+<!-- AUTH GATE: data loads only for accounts with the Firebase `admin` custom claim. -->
+<div id="auth-gate">
+  <span class="badge">Admin</span>
+  <h1>HuntSmart Admin</h1>
+  <p id="auth-gate-msg">Sign in with an administrator account to continue.</p>
+  <button class="btn-gold" id="auth-gate-signin" type="button">Sign in with Google</button>
+</div>
+
 <!-- MAIN APP -->
-<div id="app">
+<div id="app" style="display:none">
   <header>
     <div class="header-left">
       <img src="./Images/logo.png" alt="HuntSmart Canada" style="height:36px;object-fit:contain;">
@@ -744,6 +752,8 @@ td.mono { font-family: var(--mono); font-size: 12px; }
 import { initializeApp }      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, getDocs, query, where, orderBy, limit }
                                from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut }
+                               from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey:            "AIzaSyDgiLQD2MVdX-OoeviFpQSRPT6isZNJVVQ",
@@ -757,9 +767,52 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 
-// ── Load users on open ────────────────────────
-loadUsers();
-document.getElementById('signout-btn').style.display = 'none';
+// ── Admin sign-in gate ────────────────────────
+// Firestore rules only allow these reads for the `admin` custom claim
+// (set with scripts/set-admin-claim.cjs); this gate mirrors that check.
+const auth = getAuth(app);
+const gateEl = document.getElementById('auth-gate');
+const gateMsg = document.getElementById('auth-gate-msg');
+const gateBtn = document.getElementById('auth-gate-signin');
+const appEl = document.getElementById('app');
+const signoutBtn = document.getElementById('signout-btn');
+
+function showGate(message, signedIn) {
+  appEl.style.display = 'none';
+  gateEl.style.display = '';
+  gateMsg.textContent = message;
+  gateBtn.textContent = signedIn ? 'Sign out' : 'Sign in with Google';
+  gateBtn.disabled = false;
+}
+
+gateBtn.addEventListener('click', async () => {
+  gateBtn.disabled = true;
+  try {
+    if (auth.currentUser) await signOut(auth);
+    else await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (e) {
+    console.warn('[admin] sign-in failed', e && e.code);
+    showGate('Sign-in did not complete. Try again.', !!auth.currentUser);
+  }
+});
+signoutBtn.onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { showGate('Sign in with an administrator account to continue.', false); return; }
+  let isAdmin = false;
+  try {
+    const token = await user.getIdTokenResult(true);
+    isAdmin = token.claims.admin === true;
+  } catch (e) {
+    console.warn('[admin] could not verify admin claim', e && e.code);
+  }
+  if (!isAdmin) { showGate('This account does not have admin access.', true); return; }
+  gateEl.style.display = 'none';
+  appEl.style.display = '';
+  signoutBtn.style.display = '';
+  loadUsers();
+  window.dispatchEvent(new CustomEvent('hs-admin-ready'));
+});
 
 // ── Helpers ──────────────────────────────────
 function fmtDate(ts) {

@@ -1,54 +1,179 @@
 rules_version = '2';
+
+// HuntSmart Canada Firestore security rules.
+//
+// Every path the web/iOS client uses is matched explicitly below. Anything not
+// matched is denied. Firebase Admin (Cloud Functions, scripts) bypasses rules.
+//
+// Administrators are identified ONLY by the Firebase Auth custom claim
+// `admin: true`, set server-side with scripts/set-admin-claim.cjs. No email
+// address or UID is hard-coded here.
+//
+// Tests: tests/firestore-rules (runs against the local emulator only).
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ── Users ──
-    // Read your own doc, OR read another user's doc if you are in their friends array.
-    match /users/{uid} {
-      allow read: if request.auth != null && (
-        request.auth.uid == uid ||
-        request.auth.uid in resource.data.friends
-      );
-      // Existing profile data remains user-writable. Billing authority must NOT rely
-      // on user-editable fields in this document.
-      allow write: if request.auth != null && request.auth.uid == uid;
+    function signedIn() {
+      return request.auth != null;
     }
 
-    // ── RevenueCat entitlement mirror ──
-    // A signed-in user may read their own mirrored entitlement state, but browser
-    // clients can never create/update/delete it. Firebase Admin / Cloud Functions
-    // write this collection outside client security rules.
-    match /billingEntitlements/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function friendDoc(ownerUid, friendUid) {
+      return /databases/$(database)/documents/users/$(ownerUid)/friends/$(friendUid);
+    }
+
+    // True when `ownerUid` has accepted the caller as a hunting partner.
+    // Only the owner's own friends list grants access to the owner's data.
+    function isAcceptedFriendOf(ownerUid) {
+      return signedIn()
+        && exists(friendDoc(ownerUid, request.auth.uid))
+        && get(friendDoc(ownerUid, request.auth.uid)).data.status == 'accepted';
+    }
+
+    // Same encoding as encodeEmail() in hunting-partners.js.
+    function encodedTokenEmail() {
+      return request.auth.token.email.lower().replace('\\.', ',').replace('@', '__at__');
+    }
+
+    // Profile fields that only the server (Firebase Admin) may set.
+    function serverOwnedProfileKeys() {
+      return ['subscriptionTier', 'subscriptionStatus', 'admin', 'isAdmin', 'role', 'entitlements'];
+    }
+
+    // ── User profiles ──────────────────────────────────────────
+    // A user reads and writes only their own profile; admins may read all.
+    // Partners never read a full profile (it holds email and usage stats).
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create: if isSelf(uid)
+        && !request.resource.data.keys().hasAny(serverOwnedProfileKeys());
+      allow update: if isSelf(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(serverOwnedProfileKeys());
+      allow delete: if isSelf(uid);
+
+      // ── Saved hunts (sync.js) ──
+      // Owner: full access. Accepted partner and admin: read only.
+      match /bcSavedDraws/{drawKey} {
+        allow read: if isSelf(uid) || isAcceptedFriendOf(uid) || isAdmin();
+        allow write: if isSelf(uid);
+      }
+      match /abSavedDraws/{drawKey} {
+        allow read: if isSelf(uid) || isAcceptedFriendOf(uid) || isAdmin();
+        allow write: if isSelf(uid);
+      }
+
+      // ── Hunting partners (hunting-partners.js) ──
+      // users/{uid}/friends/{friendUid} is uid's view of the relationship.
+      match /friends/{friendUid} {
+        function validEntry(status) {
+          return request.resource.data.keys().hasOnly(['email', 'displayName', 'status', 'addedAt'])
+            && request.resource.data.status == status
+            && request.resource.data.addedAt == request.time
+            && (request.resource.data.displayName == null || request.resource.data.displayName is string)
+            && request.resource.data.email is string
+            && request.resource.data.email.size() <= 320;
+        }
+
+        function callerEmailIsEntry() {
+          return request.auth.token.email != null
+            && request.resource.data.email == request.auth.token.email;
+        }
+
+        // Only the owner reads their own list.
+        allow read: if isSelf(uid);
+
+        // Owner manages their own entries (sending, accepting).
+        allow create, update: if isSelf(uid) && friendUid != uid
+          && (validEntry('pending_sent') || validEntry('pending_received') || validEntry('accepted'));
+
+        // The other person may only (a) drop a fresh request into the list,
+        // or (b) accept a request that the owner sent them.
+        allow create: if isSelf(friendUid) && friendUid != uid
+          && validEntry('pending_received') && callerEmailIsEntry();
+        allow update: if isSelf(friendUid)
+          && resource.data.status == 'pending_sent'
+          && validEntry('accepted') && callerEmailIsEntry();
+
+        // Either side may end the relationship or decline/cancel a request.
+        allow delete: if isSelf(uid) || isSelf(friendUid);
+      }
+    }
+
+    // ── Partner lookup by exact email (hunting-partners.js) ──────
+    // Signed-in users may look up one exact address; listing is denied.
+    // A user may only write the record for their own token email.
+    match /usersByEmail/{emailKey} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update: if signedIn()
+        && request.auth.token.email != null
+        && emailKey == encodedTokenEmail()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt']);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // ── Sign-in failure log (auth.js) ────────────────────────────
+    // Written before sign-in succeeds, so creation is unauthenticated but
+    // shape-checked. Only admins can read it; nobody can change entries.
+    match /auth_errors/{errorId} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['timestamp', 'method', 'errorCode', 'errorMsg', 'userAgent', 'isInApp', 'isMobile'])
+        && request.resource.data.method in ['google', 'email']
+        && request.resource.data.errorCode is string && request.resource.data.errorCode.size() <= 100
+        && request.resource.data.errorMsg is string && request.resource.data.errorMsg.size() <= 200
+        && request.resource.data.userAgent is string && request.resource.data.userAgent.size() <= 300
+        && request.resource.data.isInApp is bool
+        && request.resource.data.isMobile is bool
+        && request.resource.data.timestamp is timestamp;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // ── Visit counters (read by admin.html) ──────────────────────
+    // No client in this repository writes these; admin read only.
+    match /visit_counters/{counterId} {
+      allow read: if isAdmin();
       allow write: if false;
     }
 
-    // Premium research allowances and sandbox entitlements are server-owned.
+    // ── RevenueCat entitlement mirror ────────────────────────────
+    // Read-only for the owner; written only by Firebase Admin.
+    match /billingEntitlements/{uid} {
+      allow read: if isSelf(uid);
+      allow write: if false;
+    }
+
+    // Premium research allowances, sandbox entitlements and webhook
+    // idempotency records are server-owned.
     match /premiumResearch/{uid} { allow read, write: if false; }
     match /premiumResearchSandbox/{uid} { allow read, write: if false; }
     match /billingEntitlementsSandbox/{uid} { allow read, write: if false; }
+    match /revenuecatEvents/{eventId} { allow read, write: if false; }
 
-    // ── RevenueCat webhook idempotency records ──
-    match /revenuecatEvents/{eventId} {
-      allow read, write: if false;
-    }
-
-    // ── Friend Requests ──
+    // ── Friend requests (reserved; not used by the current client) ──
     match /friendRequests/{requestId} {
-      allow read: if request.auth != null && (
+      allow read: if signedIn() && (
         request.auth.uid == resource.data.from ||
         request.auth.uid == resource.data.to
       );
-      allow create: if request.auth != null &&
+      allow create: if signedIn() &&
         request.auth.uid == request.resource.data.from &&
         request.resource.data.status == 'pending';
-      allow update: if request.auth != null && (
+      allow update: if signedIn() && (
         request.auth.uid == resource.data.to ||
         request.auth.uid == resource.data.from
       );
-      allow delete: if request.auth != null &&
+      allow delete: if signedIn() &&
         request.auth.uid == resource.data.from;
     }
-
   }
 }

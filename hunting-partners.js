@@ -333,8 +333,9 @@ async function _renderFriendDraws(body, friend) {
 
   try {
     // Fetch their saved BC draws
-    const bcSnap = await getDocs(collection(db, 'users', friend.uid, 'savedDraws'));
-    const abSnap = await getDocs(collection(db, 'users', friend.uid, 'savedABDraws'));
+    // Same subcollections sync.js writes to.
+    const bcSnap = await getDocs(collection(db, 'users', friend.uid, 'bcSavedDraws'));
+    const abSnap = await getDocs(collection(db, 'users', friend.uid, 'abSavedDraws'));
 
     const bcDraws = bcSnap.docs.map(d => ({ ...d.data(), _prov: 'BC' }));
     const abDraws = abSnap.docs.map(d => ({ ...d.data(), _prov: 'AB' }));
@@ -370,16 +371,19 @@ async function _renderFriendDraws(body, friend) {
 
 function _drawRowHTML(d) {
   const prov = d._prov;
-  // BC draws have draw_number + species; AB draws have draw + species + wmu
+  // BC saved hunts (draws.json): Species, Class, Code, MU, Zone, Odds.
+  // AB saved hunts: species, draw, wmu.
   const title = prov === 'BC'
-    ? `${d.species || ''} — ${d.draw_number || d.draw || ''}`
+    ? [d.Species, d.Class].filter(Boolean).join(' ') + (d.Code ? ` — LEH ${d.Code}` : '')
     : `${d.species || ''} — WMU ${d.wmu || ''} (${d.draw || ''})`;
 
   const odds = prov === 'BC'
-    ? (d.weighted_avg != null ? `${(d.weighted_avg * 100).toFixed(1)}%` : '—')
+    ? (d.Odds || '—')
     : (d.weighted_avg != null ? `${(d.weighted_avg * 100).toFixed(1)}%` : '—');
 
-  const zone = prov === 'BC' ? (d.zone || d.region || '') : (d.wmu || '');
+  const zone = prov === 'BC'
+    ? [d.MU ? `MU ${d.MU}` : '', d.Zone ? `Zone ${d.Zone}` : ''].filter(Boolean).join(' · ')
+    : (d.wmu || '');
 
   return `
     <div class="hp-draw-row">
