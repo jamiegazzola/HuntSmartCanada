@@ -513,3 +513,26 @@ body #bcOpenSeasonsPage .os-panel.pv-panel.open{visibility:visible;transition:tr
 
 #gosPrototype #view-timing .hs-timing-season-context{margin:0;font-size:11px;color:#b6c9ba}
 #gosPrototype #view-timing .hs-timing-disputed{padding:7px 9px;border-left:3px solid #c98a42;background:#382b1b;color:#f3d199;font-size:12px}
+
+/* Phone map toolbar (2026-12-30): two rows so the species name is never squeezed or broken mid-word.
+   Row 1: species (full width) + Layers. Row 2: province switcher (stretched) + LEH/GOS. The search rail moves below row 2.
+   Selectors are deliberately specific: several older phone patches (mobile-map-shell-finalizer.js, map-ui-polish.js and the
+   rule above) set the species button to width 0 / 76 px and allow its text to wrap anywhere. */
+@media (max-width: 600px) {
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar,
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls { height: auto !important; max-height: none !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls { flex-wrap: wrap !important; column-gap: 4px !important; row-gap: 6px !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls :is(#hsSpeciesBtn,#gosSpeciesBtn) {
+    order: 0 !important; flex: 1 1 calc(100% - 52px) !important; width: auto !important; min-width: 0 !important; max-width: none !important;
+    padding: 0 14px !important; gap: 8px !important; font-size: 15px !important; font-weight: 700 !important; justify-content: center !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls :is(#hsSpeciesBtnText,#gosSpeciesBtnText) {
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; overflow-wrap: normal !important; width: auto !important; min-width: 0 !important; flex: 0 1 auto !important; line-height: 1.2 !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls :is(#hsSpeciesBtn,#gosSpeciesBtn) .hs-tp-arr { font-size: 10px !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls :is(#hsPremiumMobileLayers,#gosPremiumMobileLayers) { order: 1 !important; font-size: 10px !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls .hs-im-province { order: 2 !important; flex: 1 1 auto !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls .hs-im-province > button { flex: 1 1 0 !important; width: auto !important; max-width: none !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls .hs-im-mode { order: 3 !important; flex: 0 0 auto !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls .hs-im-mode > button { width: 52px !important; max-width: 52px !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) > .hs-im-shellbar .hs-im-controls .hs-im-guide-btn { order: 4 !important; }
+  html body :is(#mapPage,#bcOpenSeasonsPage) :is(#hsRail,#gosRail,.hs-rail) { top: 116px !important; }
+}
